@@ -1,0 +1,10 @@
+All of these are released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+MakeHuman system assets and the asset packs suits01, suits02, equipment01, shirts01, shoes01, skirts01 and hair01
+  https://static.makehumancommunity.org/assets/assetpacks.html
+  Clothes, hair and props by toigo, cortu, rehmanpolanski, donitz, joachip, joepal, o4saken, culturalibre and the MakeHuman team.
+  Bodies made with MPFB (the program itself is GPL; what it makes is not).
+Universal Animation Library by Quaternius
+  https://quaternius.com/packs/universalanimationlibrary.html
+Surfaces by ambientCG: Asphalt012, Grass004, Ground054, Snow006, Rock035, Bricks059, Concrete034, RoofingTiles006, Planks021, Bark007
+  https://ambientcg.com

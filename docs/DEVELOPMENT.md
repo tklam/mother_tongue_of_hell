@@ -1,0 +1,81 @@
+# Development notes
+
+Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` only starts `scripts/main.gd`.
+
+## Rules in detail
+* A new word is shown in full, then half hidden, then as English only (`scripts/learner.gd`).
+* Demons say their word aloud, except when you are meant to recall it. Tap a card to hear it again.
+* Misses, hints, slow answers and wrong deliveries mark a word as weak. Weak words come up more, lie on word stones, and
+  bring more look-alike tiles; new words wait while there are six or more. "Train weak words" uses nothing else.
+* Every swap costs 1 MP, so it pays to plan. Spelling a word in close to the fewest swaps gives MP back. Below 10 MP, one comes back every 8 s. At 0 MP a word only
+  cracks a demon, and a second one is needed. A demon shows its word from about 19 m away while you can still walk;
+  the swords button raises the board, and lowering it keeps the tiles. Get 34 m away and it gives up, unless it guards something.
+* The journal's revision rounds (listen, recall, match; `scripts/revision.gd`) restore HP and MP, less for words just revised.
+* At most six new words arrive per chapter (`PER_CHAPTER` in `scripts/learner.gd`).
+* Strong demons take several words: blocks on the card count them down, the next two are shown, and each word knocks them back.
+* The journal sorts words by topic (`data/topics.txt`), by first sound or weakest first, eight to a page; each group can be revised on its own.
+* Reviews are spaced over real days (`scripts/learner.gd`): 1, 3, 7, 16, 35, 90. A word due today is "fading" and comes up first; after a slip
+  it returns tomorrow. Known by heart = remembered on three later days. Daily revision is on each language's menu.
+* A word never met before slows the world for 3 s while it is spoken. Some known words are only spoken, not written.
+* Each chapter ends with a recap of its new and tricky words.
+* One-character words are spelled with a blank tile after them (`BLANK`, `tiles()` in `scripts/learner.gd`). The blank is only on the board and
+  the card, never in the saved word.
+* `data/renamed.json` carries progress over when a word is written differently from before: old spelling to new.
+* Word choice: Taiwan words for Mandarin, Hong Kong words for Cantonese. No simplified characters and no words coined in mainland China
+  (品質 / 質素, not 質量).
+* Phrases (`data/phrases.txt`, built by `tools/make_phrases.py`) unlock in the journal once both of their words have been met.
+* Every swap makes the player's hands form another seal (`scripts/hands.gd`); a spelled word is thrown.
+* Fire and glows are small additive sprites (`shaders/`), not full-screen effects. Frames are capped at 60 a second, 30 in menus. The pause
+  menu has a battery saver, and a phone that can't keep up draws the world a little coarser by itself.
+* At most four wandering demons join one fight.
+* Tile hints (pause menu, on by default): the tiles of each word are tinted in the colour of its card. Letters the card hides are never lit.
+* Heroes teach a small rule each (`data/heroes.json`).
+
+## Changing things
+| What | Where | Then run |
+|---|---|---|
+| Words | `data/vocabulary.txt`, `data/vocabulary_yue.txt` (same order!) | `tools/make_words.py`, `tools/make_fonts.py`, the voices tools |
+| Chapters: place, goal, demons, items needed, clocks, texts | `data/story.json` | `tools/make_fonts.py` if you use new characters |
+| Places | `scripts/themes.gd` | |
+| Demons | `scripts/demon.gd` (KINDS; `size` makes a giant), `tools/make_demons.py` | |
+| Necromancer | `scripts/rites.gd` | who comes back, how long it takes |
+| People and the undead | `tools/make_people.py` (CAST) | needs a folder with `blender/` (a Blender profile holding the MPFB extension), `data/` (unpacked MakeHuman asset packs, CC0 ones only) and `ual/` (Universal Animation Library) |
+| Uniforms, `.blend` originals | `tools/uniforms.py`, `tools/keep_blend.py` | run by `make_people.py` and `make_demons.py`; the badges come from `tools/badges/draw.py` and the clouds from `tools/make_clouds.py`, the journal cover from `tools/badges/cover.py`; the originals go to `mods/blend/` (needs `zstd`) |
+| The player's hands | `scripts/hands.gd` (SEALS), `tools/make_hands.py`, `tests/seal_shots.gd` | |
+| Surfaces | `scripts/surface.gd`, `shaders/surface.gdshader`, `tools/make_surfaces.py` | |
+| Gear | `scripts/gear.gd` and where `wears("…")` is asked in `scripts/main.gd` | |
+| Jump scares: how many, how often | MOST, FIRST, GAP in `scripts/scare.gd` | `tests/scare_check.gd` |
+| Tile friction | STICK, PULL, REACH in `scripts/board_view.gd` | `tests/drag_check.gd` |
+| Phrases | `data/phrases.txt` | `tools/make_phrases.py`, `tools/make_fonts.py` |
+| Journal topics | `data/topics.txt` | `tools/make_words.py` |
+| The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
+| Sounds, music, gothic models | `tools/make_sounds.py`, `make_music.py`, `make_gothic.py` | |
+
+Chapter goals: `hunt`, `words`, `survive`, `reach`, `rift`, `deliver`, `race`.
+
+## Tests
+```
+godot --headless --path . -s tests/test_core.gd                                  # board and learning logic
+godot --headless --path . --fixed-fps 60 -s tests/drag_check.gd                  # tile friction
+godot --headless --path . --fixed-fps 60 -s tests/mp_check.gd                    # MP, revision, map controls
+godot --headless --path . --fixed-fps 60 -s tests/standoff_check.gd              # walking while demons show their words
+godot --headless --path . --fixed-fps 60 -s tests/learn_check.gd                 # reviews over days, first meetings, recap
+godot --headless --path . --fixed-fps 60 -s tests/blank_check.gd                 # one-character words
+godot --headless --path . --fixed-fps 60 -s tests/compass_check.gd               # what the compass points to, chapter by chapter
+godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs
+godot --headless --path . --fixed-fps 60 -s tests/errand_check.gd                # deliveries: nobody shares a name
+godot --headless --path . --fixed-fps 60 -s tests/hands_check.gd                 # hand seals
+godot --path . --resolution 540x1200 -s tests/gfx_check.gd -- <folder> <tag>    # lights: pictures and cost
+godot --headless --path . --fixed-fps 60 -s tests/book_check.gd                  # the journal opening like a book
+godot --headless --path . --fixed-fps 60 -s tests/words_check.gd                 # journal groups and pages
+godot --headless --path . --fixed-fps 60 -s tests/hint_check.gd                  # coloured tile hints
+godot --headless --path . --fixed-fps 60 -s tests/fit_check.gd                   # no text leaves the screen
+godot --headless --path . --fixed-fps 60 -s tests/ai_check.gd                    # demons, stairs, lifts
+godot --headless --path . --fixed-fps 60 -s tests/campaign.gd -- ja 1 4          # a bot finishes chapters 1 to 4
+godot --headless --path . --fixed-fps 60 -s tests/pause_check.gd                 # nothing moves while paused
+godot --path . --resolution 1280x720 -s tests/play_smoke.gd -- ko                # real keys, touches and drags
+godot --path . -s tests/gallery.gd -- <folder>   and   tests/ui_shots.gd         # screenshots
+```
+
+## Android
+`tools/build_apk.sh` writes `build/mother_tongue_of_hell.apk`. Keep `.android_build/` safe: it holds the signing key.

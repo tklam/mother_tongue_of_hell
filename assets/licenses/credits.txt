@@ -1,0 +1,12 @@
+Made with Godot Engine.
+
+Buildings and props: KayKit by Kay Lousberg, and Kenney.
+People and the undead: MakeHuman and MPFB, with clothes and hair by toigo, cortu, rehmanpolanski, donitz, joachip, joepal, o4saken and culturalibre.
+Their motions: Universal Animation Library by Quaternius.
+Surfaces: ambientCG.
+All of these are in the public domain (CC0). Thank you!
+
+Font: Noto Sans CJK (SIL Open Font License).
+
+The voices are made by computer: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0).
+Readings: pypinyin and ToJyutping.

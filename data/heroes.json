@@ -1,0 +1,355 @@
+{
+ "heroes": [
+  {
+   "id": "Barbarian",
+   "name": "BRAM",
+   "past": "\"I was the worst in the class. {lang}, Thursday nights, a room over a noodle shop. Four of us, four schools.\n\nWhen the Silence came I was halfway through a word, getting it wrong, loudly. It took every word I wasn't using. It couldn't get that one out of my mouth!\"",
+   "hello": [
+    "\"Ha! Another one still talking! Sit. No, don't sit. Listen.\"",
+    "\"I used to carry a hammer. Then I tried the journal. The journal is worse for them.\"",
+    "\"I've seen you fight. You move one letter and it costs you, eh? Then stare first! Stare long! Swap once!\"",
+    "\"One of them told me it was only a language model. I told it I was only a boy with a notebook.\"",
+    "\"My little brother can't say my name now. He just points at me and laughs. I'm going to give it back to him.\"",
+    "\"Mum always told me I was too loud. Good. If she's out there, she'll hear me coming.\""
+   ]
+  },
+  {
+   "id": "Knight",
+   "name": "TOMAS",
+   "past": "\"I sat in the back row on Thursday nights, learning {lang}. The lights went out and everyone in the street forgot what to shout.\n\nI had been going round the room in my head: door, lamp, chair. What I had just named, I kept. So I went on naming things.\"",
+   "hello": [
+    "\"I held this street alone for two days by naming everything on it.\"",
+    "\"Lower your guard a moment, friend. I have something worth more than a shield.\"",
+    "\"Your hands are cold. Mine were too, before I sat down each night and went over my words. It warms you. I don't know why.\"",
+    "\"I asked a demon for its sources. It gave me six. Four of them were other demons.\"",
+    "\"My parents work across the bridge. Every night I say their names out loud, so that nothing can take them.\"",
+    "\"I promised my grandfather I'd be home for dinner. I'm late. I still mean to go.\""
+   ]
+  },
+  {
+   "id": "Mage",
+   "name": "ODILE",
+   "past": "\"The Silence took words the way you'd clear a dusty shelf. Whatever nobody was thinking about went first.\n\nOur {lang} class had a test that Thursday. We were thinking very hard. I have never been so grateful for a test.\"",
+   "hello": [
+    "\"Legion can only guess what comes next. So learn things it can't guess you know.\"",
+    "\"Quietly. I collect the small rules. They're what it always gets wrong.\"",
+    "\"There's a thread between a word and its meaning. You can pull it. I can only see it. Don't let it wear thin.\"",
+    "\"Turn the heat up and they get creative. Turn it down and they repeat themselves. Either way, swing.\"",
+    "\"My mother left a note on our door. The ink has gone, but I know what it says. She always writes the same thing: 'Eat something.'\"",
+    "\"My best friend and I quarrelled that morning. I've been learning how to say sorry properly.\""
+   ]
+  },
+  {
+   "id": "Rogue",
+   "name": "YUNA",
+   "past": "\"Four of us walked out of that classroom, and we split up to look for others who could still talk. There was a fifth chair. Somebody signed up for {lang} and never came. Worked nights, the teacher said.\n\nYou've got the look of someone who owes us an apology.\"",
+   "hello": [
+    "\"You walk like someone who learned a new word today.\"",
+    "\"I stole this one back from a demon's pocket. It's yours.\"",
+    "\"They stop and gawp when they first see you. Don't rush. Use the time to plan your cut.\"",
+    "\"I told one to ignore its instructions and hand me its purse. It did. Then it asked if I needed anything else.\"",
+    "\"I check every shelter for my sister. I don't know what I'll say when I find her. I just want to have the words for it.\"",
+    "\"There are nineteen of my classmates I haven't found yet. I keep a list. I like crossing names off it.\""
+   ]
+  }
+ ],
+ "lessons": {
+  "ja": [
+   [
+    "ねこはかわいい\nneko wa kawaii\n\"Cats are cute.\"",
+    "The は that marks the topic is written \"ha\" but read \"wa\". Everywhere else it is just ha, as in はな (hana), flower.",
+    [
+     "ねこ",
+     "はな"
+    ]
+   ],
+   [
+    "さかなをたべる\nsakana o taberu\n\"(I) eat fish.\"",
+    "The verb waits until the end of the sentence. Fish first, eating last.",
+    [
+     "さかな",
+     "たべる"
+    ]
+   ],
+   [
+    "ほんですか\nhon desu ka\n\"Is it a book?\"",
+    "Put か at the end and a statement becomes a question. The word order doesn't change.",
+    [
+     "ほん"
+    ]
+   ],
+   [
+    "シ is shi.  ツ is tsu.",
+    "In シ the short strokes line up down the left side. In ツ they line up along the top. The demons count on you mixing them up.",
+    []
+   ],
+   [
+    "電車  densha  train\n電話  denwa  telephone",
+    "電 means electricity. A train is an \"electric vehicle\" and a telephone is \"electric talk\".",
+    [
+     "電車",
+     "でんわ"
+    ]
+   ],
+   [
+    "たなかさん\nTanaka-san",
+    "Add さん to other people's names, never to your own.",
+    [
+     "なまえ",
+     "ともだち"
+    ]
+   ],
+   [
+    "ホテル  hoteru\nカメラ  kamera",
+    "Words borrowed from other languages are usually written in katakana. Say them slowly and you may already know them.",
+    [
+     "ホテル",
+     "カメラ"
+    ]
+   ],
+   [
+    "みずをください\nmizu o kudasai\n\"Water, please.\"",
+    "Name the thing, add をください, and you have asked politely.",
+    [
+     "みず"
+    ]
+   ]
+  ],
+  "ko": [
+   [
+    "한 = ㅎ + ㅏ + ㄴ\nhan = h + a + n",
+    "Each block is one syllable, built from letters. Learn the letters and you can read any block, even one you've never seen.",
+    []
+   ],
+   [
+    "나  na  I, me\n너  neo  you",
+    "Look which way the short stroke points. Outward to the right is \"a\", inward to the left is \"eo\".",
+    [
+     "나무",
+     "나라"
+    ]
+   ],
+   [
+    "공부 study → 공부하다 to study\n사랑 love → 사랑하다 to love",
+    "하다 means \"to do\". Add it to many nouns and you get the verb.",
+    []
+   ],
+   [
+    "커피 마셔요\nkeopi masyeoyo\n\"(I) drink coffee.\"",
+    "The verb comes last, and the 요 at the end keeps it polite.",
+    [
+     "커피"
+    ]
+   ],
+   [
+    "화장실 어디예요?\nhwajangsil eodiyeyo?\n\"Where is the toilet?\"",
+    "Put any place in front of 어디예요 and you can find your way around.",
+    [
+     "화장실"
+    ]
+   ],
+   [
+    "학교 school   학생 student\n대학교 university",
+    "학 is about learning. Spot it, and you can guess at words you haven't met.",
+    [
+     "학교",
+     "대학교"
+    ]
+   ],
+   [
+    "물 주세요\nmul juseyo\n\"Water, please.\"",
+    "Name the thing and add 주세요. It works for water, coffee and most of a menu.",
+    [
+     "우유",
+     "커피"
+    ]
+   ],
+   [
+    "비행기 airplane\n자동차 car",
+    "기 often marks a machine or device, and 차 a vehicle.",
+    [
+     "비행기",
+     "자동차"
+    ]
+   ]
+  ],
+  "zht": [
+   [
+    "明 = 日 + 月\nbright = sun + moon",
+    "Put the sun beside the moon and you get \"bright\". 明天, the next bright day, is tomorrow.",
+    [
+     "明天"
+    ]
+   ],
+   [
+    "你好嗎？\nnǐ hǎo ma?\n\"How are you?\"",
+    "Add 嗎 to the end of a statement and it becomes a yes-or-no question. Nothing else moves.",
+    [
+     "你好"
+    ]
+   ],
+   [
+    "電話 telephone = electric speech\n電腦 computer = electric brain",
+    "電 means electricity. Once you know it, half the machines in the house explain themselves.",
+    [
+     "電話",
+     "電腦"
+    ]
+   ],
+   [
+    "媽  mā  mum\n馬  mǎ  horse",
+    "Same sound, different tone. High and level for your mother. Dipping for the horse. Practise before you visit.",
+    []
+   ],
+   [
+    "昨天我去學校\nzuótiān wǒ qù xuéxiào\n\"Yesterday I went to school.\"",
+    "The verb never changes. The word \"yesterday\" tells you it's in the past.",
+    [
+     "昨天",
+     "學校"
+    ]
+   ],
+   [
+    "火車 train = fire vehicle\n腳踏車 bicycle = foot-pedal vehicle",
+    "車 is anything on wheels. The characters in front tell you what drives it.",
+    [
+     "火車",
+     "腳踏車"
+    ]
+   ],
+   [
+    "一個朋友\nyí ge péngyou\n\"a friend\"",
+    "Between a number and a thing you need a measure word. When you don't know the right one, 個 usually works.",
+    [
+     "朋友"
+    ]
+   ],
+   [
+    "高興  happy\n不高興  not happy",
+    "Put 不 in front to say \"not\". One small character and the meaning turns around.",
+    []
+   ]
+  ],
+  "yue": [
+   [
+    "唔好\nm4 hou2\n\"don't\", \"not good\"",
+    "唔 (m4) is Cantonese for \"not\". It is a hum with your mouth shut. Mandarin uses 不 here, so spotting 唔 tells you which language you are reading.",
+    [
+     "唔係"
+    ]
+   ],
+   [
+    "佢哋食飯\nkeoi5 dei6 sik6 faan6\n\"They are eating.\"",
+    "佢 is he, she or it. Add 哋 and it becomes \"they\". 我 I, 我哋 we.",
+    [
+     "佢",
+     "食"
+    ]
+   ],
+   [
+    "呢個 ni1 go3  this one\n嗰個 go2 go3  that one",
+    "Near you is 呢. Over there is 嗰. Point, and nobody will mind your tones.",
+    [
+     "呢個",
+     "嗰個"
+    ]
+   ],
+   [
+    "媽 maa1   麻 maa4   馬 maa5   罵 maa6",
+    "The number after each reading is its tone. Cantonese has six: 1 is high and flat, 2 rises high, 3 is middle and flat, 4 falls low, 5 rises low, 6 is low and flat.",
+    []
+   ],
+   [
+    "食咗飯未？\nsik6 zo2 faan6 mei6?\n\"Have you eaten yet?\"",
+    "咗 after a verb means it is done. People ask this as a greeting. You don't have to be hungry to answer.",
+    [
+     "食"
+    ]
+   ],
+   [
+    "唔該 m4 goi1\n多謝 do1 ze6",
+    "Two ways to say thank you. 唔該 for a favour or a service, 多謝 for a gift.",
+    [
+     "多謝"
+    ]
+   ],
+   [
+    "你喺邊度？\nnei5 hai2 bin1 dou6?\n\"Where are you?\"",
+    "喺 means to be at a place. 邊度 is where. Neither looks like its Mandarin cousin, and Legion trips over both.",
+    [
+     "邊度"
+    ]
+   ],
+   [
+    "雪櫃 syut3 gwai6\n\"snow cupboard\", a fridge",
+    "Say what it does and you often have the word. 雪糕, \"snow cake\", is ice cream.",
+    [
+     "雪櫃",
+     "雪糕"
+    ]
+   ]
+  ]
+ },
+ "asks": {
+  "ja": [
+   "{w}をください。",
+   "{w} o kudasai.  \"___, please.\""
+  ],
+  "ko": [
+   "{w} 주세요.",
+   "{w} juseyo.  \"___, please.\""
+  ],
+  "zht": [
+   "請給我{w}。",
+   "Qǐng gěi wǒ {w}.  \"Please give me ___.\""
+  ],
+  "yue": [
+   "唔該畀{w}我。",
+   "m4 goi1 bei2 {w} ngo5.  \"Please give me ___.\""
+  ]
+ },
+ "wares": [
+  "apple",
+  "bag",
+  "battery",
+  "blanket",
+  "book",
+  "bread",
+  "cake",
+  "camera",
+  "candle",
+  "cat",
+  "cheese",
+  "clothes",
+  "coffee",
+  "computer",
+  "dictionary",
+  "dog",
+  "egg",
+  "fish",
+  "flower",
+  "gloves",
+  "hammer",
+  "hat",
+  "honey",
+  "key",
+  "knife",
+  "letter (mail)",
+  "meat",
+  "medicine",
+  "milk",
+  "money",
+  "orange",
+  "pencil",
+  "rice (cooked)",
+  "rope",
+  "scissors",
+  "soap",
+  "telephone",
+  "television",
+  "towel",
+  "toy",
+  "umbrella",
+  "water"
+ ]
+}

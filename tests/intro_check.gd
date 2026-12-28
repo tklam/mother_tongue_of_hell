@@ -1,0 +1,60 @@
+extends SceneTree
+## The opening: the film ends in the title, a touch skips it, another starts the game.
+## Run: godot --headless --path . --fixed-fps 60 -s tests/intro_check.gd [-- <folder for pictures>]
+func _initialize() -> void:
+	Learner.save_path = "user://intro_check.json"
+	run()
+
+func check(ok: bool, what: String) -> void:
+	print("ok    " if ok else "FAIL  ", what)
+
+func touch() -> void:
+	for down in [true, false]:
+		var e := InputEventScreenTouch.new()
+		e.pressed = down
+		e.position = Vector2(200, 300)
+		Input.parse_input_event(e)
+		await process_frame
+
+func snap(n: String) -> void:
+	var a := OS.get_cmdline_user_args()
+	if not a.is_empty():
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/intro_%s.png" % [a[0], n])
+
+func run() -> void:
+	change_scene_to_file("res://intro.tscn")
+	await process_frame
+	await process_frame
+	var i = current_scene
+	var next := 1.4
+	var n := 0
+	while not i.titled and i.time < 40:
+		await process_frame
+		if i.time > next:
+			await snap("%02d" % n)
+			n += 1
+			next += .8
+	check(i.titled and i.time < 36, "the film ends in the title after %.0f s" % i.time)
+	check(i.friends.size() == 4, "all four friends are there")
+	check(i.foes.is_empty() and i.letters.is_empty(), "with nobody but the giant left")
+	for k in 90:
+		await process_frame
+	await snap("title")
+	change_scene_to_file("res://intro.tscn")
+	await process_frame
+	await process_frame
+	i = current_scene
+	for k in 60:
+		await process_frame
+	await touch()
+	check(i.titled and not i.leaving, "one touch goes to the title, no further")
+	for k in 40:
+		await process_frame
+	await touch()
+	check(i.leaving, "the next one starts the game")
+	for k in 300:
+		await process_frame
+	check(current_scene and current_scene.scene_file_path == "res://main.tscn" and current_scene.menu.visible, "and the menu is there")
+	DirAccess.remove_absolute(Learner.save_path)
+	quit()

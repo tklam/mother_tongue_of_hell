@@ -1,0 +1,5 @@
+.godot/
+/build/
+/.android_build/
+.voice_build/
+__pycache__/

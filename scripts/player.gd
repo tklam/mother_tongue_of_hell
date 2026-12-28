@@ -1,0 +1,110 @@
+class_name Player
+extends CharacterBody3D
+## Free first-person movement: WASD + mouse on PC, thumb joystick + drag on a touchscreen.
+
+const SPEED := 6.5
+const EYE := 1.7
+
+var camera := Camera3D.new()
+var yaw := 0.0
+var pitch := 0.0
+var active := false
+var stick_id := -1
+var look_id := -1
+var stick_from := Vector2.ZERO
+var stick := Vector2.ZERO
+var bob := 0.0
+var kick := 0.0
+var shake := 0.0
+var pace := 1.0                  # speed multiplier: boots, deep water
+var zoom := false                # looking through binoculars
+
+signal stepped
+var lift: Elevator               # the one the player is standing in
+
+func _ready() -> void:
+	var c := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = .45
+	cap.height = 1.8
+	c.shape = cap
+	c.position.y = .9
+	add_child(c)
+	collision_layer = 8
+	collision_mask = City.WALL | City.CLUTTER | City.SEAL
+	floor_max_angle = deg_to_rad(50)
+	floor_snap_length = .6
+	add_child(camera)
+	camera.position.y = EYE
+	camera.far = 140
+	camera.current = true
+
+func stop() -> void:
+	active = false
+	stick_id = -1
+	look_id = -1
+	stick = Vector2.ZERO
+
+func _unhandled_input(e: InputEvent) -> void:
+	if not active:
+		return
+	var size := get_viewport().get_visible_rect().size
+	if e is InputEventScreenTouch:
+		if e.pressed and e.position.x < size.x / 2 and stick_id < 0:
+			stick_id = e.index
+			stick_from = e.position
+			stick = Vector2.ZERO
+		elif e.pressed and look_id < 0:
+			look_id = e.index
+		elif not e.pressed and e.index == stick_id:
+			stick_id = -1
+			stick = Vector2.ZERO
+		elif not e.pressed and e.index == look_id:
+			look_id = -1
+	elif e is InputEventScreenDrag:
+		if e.index == stick_id:
+			stick = ((e.position - stick_from) / 80.0).limit_length()
+		elif e.index == look_id:
+			turn(e.relative * .006)
+	elif e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		turn(e.relative * .0028)
+
+func turn(d: Vector2) -> void:
+	if zoom:
+		d *= .3
+	yaw -= d.x
+	pitch = clampf(pitch - d.y, -1.2, 1.2)
+
+func keys() -> Vector2:
+	var v := Vector2.ZERO
+	if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP): v.y -= 1
+	if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN): v.y += 1
+	if Input.is_physical_key_pressed(KEY_A): v.x -= 1
+	if Input.is_physical_key_pressed(KEY_D): v.x += 1
+	if Input.is_physical_key_pressed(KEY_LEFT): yaw += .035
+	if Input.is_physical_key_pressed(KEY_RIGHT): yaw -= .035
+	return v
+
+func _physics_process(dt: float) -> void:
+	var want := Vector2.ZERO
+	if active:
+		want = (keys() + stick).limit_length()
+	var dir := Basis(Vector3.UP, yaw) * Vector3(want.x, 0, want.y)
+	var fall := 0.0 if is_on_floor() else velocity.y - 22 * dt
+	velocity.y = 0
+	velocity = velocity.lerp(dir * SPEED * pace * (.4 if zoom else 1.0), minf(1, dt * 12))
+	velocity.y = fall
+	move_and_slide()
+	if lift:
+		position.y = lift.deck()
+	var was := bob
+	bob += Vector2(velocity.x, velocity.z).length() * dt * 1.6
+	if floorf(bob / PI) != floorf(was / PI):
+		stepped.emit()
+	shake = move_toward(shake, 0, dt * 1.6)
+	kick = move_toward(kick, 0, dt * 5)
+
+func apply_camera(yaw_off: float, pitch_off: float) -> void:
+	var jolt := shake * shake * .06
+	camera.rotation = Vector3(pitch + pitch_off + kick * .05 + randf_range(-jolt, jolt), yaw + yaw_off + randf_range(-jolt, jolt), randf_range(-jolt, jolt))
+	camera.position.y = EYE + sin(bob) * .04

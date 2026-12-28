@@ -1,0 +1,157 @@
+# Short phrases made of two words from vocabulary.txt.
+# meaning 1 + meaning 2 | English | ja | ko | zht | yue        ("-" = none in that language)
+# 1 and 2 mark which word a piece is; pieces without a number only join. "+" sticks to the piece before.
+# "=" gives the reading where the automatic one would be wrong ("_" for a space).
+red+apple|1red 2apple|1あかい 2りんご|1빨간 2사과|1紅色 的 2蘋果|1紅色 嘅 2蘋果
+yellow+banana|1yellow 2banana|1きいろい 2バナナ|1노란 2바나나|1黃色 的 2香蕉|1黃色 嘅 2香蕉
+green+vegetable|1green 2vegetables|1みどり +の 2やさい|1초록색 2야채|1綠色 的 2蔬菜|1綠色 嘅 2蔬菜
+white+rabbit|1white 2rabbit|1しろい 2うさぎ|1흰 2토끼|1白色 的 2兔子|1白色 嘅 2兔仔
+black+cat|1black 2cat|1くろい 2ねこ|1검은 2고양이|1黑色 的 2貓咪|1黑色 嘅 2貓仔
+blue+sky|1blue 2sky|1あおい 2そら|1파란 2하늘|1藍色 的 2天空|1藍色 嘅 2天空
+pink+flower|1pink 2flower|1ピンク +の 2はな|1분홍색 2꽃|1粉紅色 的 2花朵|1粉紅色 嘅 2花
+purple+grape|1purple 2grapes|1むらさき +の 2ぶどう|1보라색 2포도|1紫色 的 2葡萄|1紫色 嘅 2提子
+brown+bear|1brown 2bear|1ちゃいろ +の 2くま|1갈색 2곰|1棕色 的 2熊|1啡色 嘅 2熊
+grey+mouse|1grey 2mouse|1はいいろ +の 2ねずみ|1회색 2쥐|1灰色 的 2老鼠|1灰色 嘅 2老鼠
+yellow+lemon|1yellow 2lemon|1きいろい 2レモン|1노란 2레몬|1黃色 的 2檸檬|1黃色 嘅 2檸檬
+red+tomato|1red 2tomato|1あかい 2トマト|1빨간 2토마토|1紅色 的 2番茄|1紅色 嘅 2番茄
+blue+trousers|1blue 2trousers|1あおい 2ズボン|1파란 2바지|1藍色 的 2褲子|1藍色 嘅 2長褲
+white+shirt|1white 2shirt|1しろい 2シャツ|1흰 2셔츠|1白色 的 2襯衫|1白色 嘅 2恤衫
+black+umbrella|1black 2umbrella|1くろい 2かさ|1검은 2우산|1黑色 的 2雨傘|1黑色 嘅 2遮
+red+skirt|1red 2skirt|1あかい 2スカート|1빨간 2치마|1紅色 的 2裙子|1紅色 嘅 2裙
+green+hat|1green 2hat|1みどり +の 2ぼうし|1초록색 2모자|1綠色 的 2帽子|1綠色 嘅 2帽
+big+elephant|1big 2elephant|1おおきい 2ぞう|1큰 2코끼리|1很大 的 2大象|1好大 嘅 2大笨象
+small+bird|1small 2bird|1ちいさい 2とり|1작은 2새|1小 2鳥=niǎo|1好細 嘅 2雀仔
+small+cat|1small 2cat|1ちいさい 2ねこ|1작은 2고양이|1小小 的 2貓咪|1好細 嘅 2貓仔
+big+house|1big 2house|1おおきい 2いえ|1큰 2집|1很大 的 2房子|1好大 嘅 2屋
+big+fish|1big 2fish|1おおきい 2さかな|1큰 2물고기|1很大 的 2魚|1好大 嘅 2魚
+small+room|1small 2room|1ちいさい 2へや|1작은 2방|1很小 的 2房間|1好細 嘅 2房間
+big+bag|1big 2bag|1おおきい 2かばん|1큰 2가방|1很大 的 2包包|1好大 嘅 2手袋
+long+neck|1long 2neck|1ながい 2くび|1긴 2목|1很長=hěncháng 的 2脖子|1好長 嘅 2頸
+long+hair|1long 2hair|1ながい 2かみ|1긴 2머리|1很長=hěncháng 的 2頭髮|1好長 嘅 2頭髮
+short (length)+hair|1short 2hair|1みじかい 2かみ|1짧은 2머리|1很短 的 2頭髮|1好短 嘅 2頭髮
+long+tail|1long 2tail|1ながい 2しっぽ|1긴 2꼬리|1很長=hěncháng 的 2尾巴|1好長 嘅 2尾巴
+tall, high+mountain|1high 2mountain|1たかい 2やま|1높은 2산|1很高 的 2山|1好高 嘅 2山
+low+chair|1low 2chair|1ひくい 2いす|1낮은 2의자|1很低 的 2椅子|1好低 嘅 2凳仔
+new+shoes|1new 2shoes|1あたらしい 2くつ|1새 2신발|1新 的 2鞋子|1新 嘅 2鞋
+new+clothes|1new 2clothes|1あたらしい 2ふく|1새 2옷|1新 的 2衣服|1新 嘅 2衫褲
+new+friend|1new 2friend|1あたらしい 2ともだち|1새 2친구|1新 2朋友|1新 2朋友
+old (things)+house|1old 2house|1ふるい 2いえ|1오래된 2집|1很舊 的 2房子|1好舊 嘅 2屋
+old (things)+clock|1old 2clock|1ふるい 2とけい|1오래된 2시계|1很舊 的 2時鐘|1好舊 嘅 2時鐘
+old (things)+book|1old 2book|1ふるい 2ほん|1오래된 2책|1很舊 的 2書本|1好舊 嘅 2書
+good+friend|1good 2friend|1いい 2ともだち|1좋은 2친구|1好 2朋友|1好 2朋友
+bad+dream|1bad 2dream|1わるい 2ゆめ|1나쁜 2꿈|1不好 的 2夢|-
+hot (weather)+summer|1hot 2summer|1あつい 2なつ|1더운 2여름|1很熱 的 2夏天|1好熱 嘅 2夏天
+cold (weather)+winter|1cold 2winter|1さむい 2ふゆ|1추운 2겨울|1很冷 的 2冬天|1好凍 嘅 2冬天
+warm+spring|1warm 2spring|1あたたかい 2はる|1따뜻한=ttatteutan 2봄|1溫暖 的 2春天|1溫暖 嘅 2春天
+cool+autumn|1cool 2autumn|1すずしい 2あき|1시원한 2가을|1涼爽 的 2秋天|1涼爽 嘅 2秋天
+warm+blanket|1warm 2blanket|1あたたかい 2もうふ|1따뜻한=ttatteutan 2담요|1溫暖 的 2毯子|1暖笠笠 嘅 2被=pei5
+warm+coat|1warm 2coat|1あたたかい 2コート|1따뜻한=ttatteutan 2코트|1溫暖 的 2外套|1暖笠笠 嘅 2大褸
+cold (weather)+wind|1cold 2wind|1さむい 2かぜ|-|1很冷 的 2風|1好凍 嘅 2風
+dark+night|1dark 2night|1くらい 2よる|1어두운 2밤|1黑暗 的 2夜晚|1黑暗 嘅 2夜晚
+dark+forest|1dark 2forest|1くらい 2もり|1어두운 2숲|1黑暗 的 2森林|1黑暗 嘅 2森林
+bright+star|1bright 2star|1あかるい 2ほし|1밝은 2별|1明亮 的 2星星|1好光 嘅 2星星
+bright+moon|1bright 2moon|1あかるい 2つき|1밝은 2달|1明亮 的 2月亮|1好光 嘅 2月亮
+bright+room|1bright 2room|1あかるい 2へや|1밝은 2방|1明亮 的 2房間|1好光猛 嘅 2房間
+fast+horse|1fast 2horse|1はやい 2うま|1빠른 2말|1很快 的 2馬|1好快 嘅 2馬
+fast+car|1fast 2car|1はやい 2くるま|1빠른 2자동차|1很快 的 2汽車|1好快 嘅 2車
+slow+turtle|1slow 2turtle|1おそい 2かめ|1느린 2거북이|1很慢 的 2烏龜|1好慢 嘅 2烏龜
+heavy+stone|1heavy 2stone|1おもい 2いし|1무거운 2돌|1很重 的 2石頭|1好重 嘅 2石頭
+heavy+bag|1heavy 2bag|1おもい 2かばん|1무거운 2가방|1很重 的 2包包|1好重 嘅 2手袋
+heavy+box|1heavy 2box|1おもい 2はこ|1무거운 2상자|1很重 的 2箱子|1好重 嘅 2盒仔=hap2_zai2
+strong+tiger|1strong 2tiger|1つよい 2とら|1강한 2호랑이|1很強 的 2老虎|1大力 嘅 2老虎
+sweet+cake|1sweet 2cake|1あまい 2ケーキ|1달콤한 2케이크|1甜 的 2蛋糕|1甜 嘅 2蛋糕
+sweet+chocolate|1sweet 2chocolate|1あまい 2チョコ|1달콤한 2초콜릿|1甜 的 2巧克力|1甜 嘅 2朱古力
+sweet+strawberry|1sweet 2strawberry|1あまい 2いちご|1달콤한 2딸기|1甜 的 2草莓|1好甜 嘅 2士多啤梨
+sweet+watermelon|1sweet 2watermelon|1あまい 2すいか|1달콤한 2수박|1甜 的 2西瓜|1好甜 嘅 2西瓜
+sour+lemon|1sour 2lemon|1すっぱい 2レモン|1신 2레몬|1酸 的 2檸檬|1好酸 嘅 2檸檬
+bitter+coffee|1bitter 2coffee|1にがい 2コーヒー|1쓴 2커피|1苦 的 2咖啡|1好苦 嘅 2咖啡
+bitter+medicine|1bitter 2medicine|1にがい 2くすり|1쓴 2약|1苦 的 2藥|1好苦 嘅 2藥
+spicy+noodles|1spicy 2noodles|1からい 2めん|1매운 2국수|1辣 的 2麵條|1好辣 嘅 2麵
+spicy+soup|1spicy 2soup|1からい 2スープ|1매운 2국|1辣 的 2湯|1好辣 嘅 2湯
+delicious+bread|1delicious 2bread|1おいしい 2パン|1맛있는 2빵|1好吃 的 2麵包|1好好味 嘅 2麵包
+delicious+soup|1delicious 2soup|1おいしい 2スープ|1맛있는 2국|1好喝 的 2湯|1好好味 嘅 2湯
+delicious+cake|1delicious 2cake|1おいしい 2ケーキ|1맛있는 2케이크|1好吃 的 2蛋糕|1好好味 嘅 2蛋糕
+delicious+fruit|1delicious 2fruit|1おいしい 2くだもの|1맛있는 2과일|1好吃 的 2水果|1好好味 嘅 2生果
+delicious+breakfast|1delicious 2breakfast|1おいしい 2あさごはん|1맛있는 2아침밥|1好吃 的 2早餐|1好好味 嘅 2早餐
+drink+tea|1drink 2tea|2おちゃ +を 1のむ|2차 +를 1마시다|1喝 2茶|1飲 2茶
+drink+water|1drink 2water|2みず +を 1のむ|2물 +을 1마시다|1喝 2水|1飲 2水
+drink+milk|1drink 2milk|2ぎゅうにゅう +を 1のむ|2우유 +를 1마시다|1喝 2牛奶|1飲 2牛奶
+drink+coffee|1drink 2coffee|2コーヒー +を 1のむ|2커피 +를 1마시다|1喝 2咖啡|1飲 2咖啡
+drink+juice|1drink 2juice|2ジュース +を 1のむ|2주스 +를 1마시다|1喝 2果汁|1飲 2果汁
+drink+beer|1drink 2beer|2ビール +を 1のむ|2맥주 +를 1마시다|1喝 2啤酒|1飲 2啤酒
+eat+breakfast|1eat 2breakfast|2あさごはん +を 1たべる|2아침밥 +을 1먹다|1吃 2早餐|1食 2早餐
+eat+lunch|1eat 2lunch|2ひるごはん +を 1たべる|2점심밥 +을 1먹다|1吃 2午餐|1食 2晏晝飯
+eat+dinner|1eat 2dinner|2ばんごはん +を 1たべる|2저녁밥 +을 1먹다|1吃 2晚餐|1食 2晚飯
+eat+bread|1eat 2bread|2パン +を 1たべる|2빵 +을 1먹다|1吃 2麵包|1食 2麵包
+eat+noodles|1eat 2noodles|2めん +を 1たべる|2국수 +를 1먹다|1吃 2麵條|1食 2麵
+eat+fruit|1eat 2fruit|2くだもの +を 1たべる|2과일 +을 1먹다|1吃 2水果|1食 2生果
+eat+egg|1eat 2an egg|2たまご +を 1たべる|2계란 +을 1먹다|1吃 2雞蛋|1食 2雞蛋
+eat+ice cream|1eat 2ice cream|2アイス +を 1たべる|2아이스크림 +을 1먹다|1吃 2冰淇淋|1食 2雪糕
+eat+meat|1eat 2meat|2にく +を 1たべる|2고기 +를 1먹다|1吃 2肉|1食 2肉
+eat+vegetable|1eat 2vegetables|2やさい +を 1たべる|2야채 +를 1먹다|1吃 2蔬菜|1食 2蔬菜
+buy+bread|1buy 2bread|2パン +を 1かう|2빵 +을 1사다|1買 2麵包|1買 2麵包
+buy+shoes|1buy 2shoes|2くつ +を 1かう|2신발 +을 1사다|1買 2鞋子|1買 2鞋
+buy+hat|1buy 2a hat|2ぼうし +を 1かう|2모자 +를 1사다|1買 2帽子|1買 2帽
+buy+vegetable|1buy 2vegetables|2やさい +を 1かう|2야채 +를 1사다|1買 2蔬菜|1買 2蔬菜
+sell+fruit|1sell 2fruit|2くだもの +を 1うる|2과일 +을 1팔다|1賣 2水果|1賣 2生果
+sell+flower|1sell 2flowers|2はな +を 1うる|2꽃 +을 1팔다|1賣 2花|1賣 2花
+open+door|1open 2the door|2ドア +を 1あける|2문 +을 1열다|1打開 2門|1打開 2門
+open+window|1open 2the window|2まど +を 1あける|2창문 +을 1열다|1打開 2窗戶|1打開 2窗口
+close+window|1close 2the window|2まど +を 1しめる|2창문 +을 1닫다|1關上 2窗戶|1閂埋 2窗口
+close+door|1close 2the door|2ドア +を 1しめる|2문 +을 1닫다|1關上 2門|1閂埋 2門
+open+box|1open 2the box|2はこ +を 1あける|2상자 +를 1열다|1打開 2箱子|1打開 個 2盒=hap2
+wash+hand|1wash 2hands|2て +を 1あらう|2손 +을 1씻다|1洗 2手|1洗 2手
+wash+face|1wash 2your face|2かお +を 1あらう|2얼굴 +을 1씻다|1洗 2臉|1洗 2面
+wash+plate|1wash 2a plate|2さら +を 1あらう|-|1洗 2盤子|1洗 2碟=dip2
+wash+clothes|1wash 2clothes|2ふく +を 1あらう|-|1洗 2衣服|1洗 2衫
+wear+coat|1wear 2a coat|2コート +を 1きる|2코트 +를 1입다|1穿 2外套|1着=zoek3 2大褸
+wear+shirt|1wear 2a shirt|2シャツ +を 1きる|2셔츠 +를 1입다|1穿 2襯衫|1着=zoek3 2恤衫
+wear+dress|1wear 2a dress|2ドレス +を 1きる|2드레스 +를 1입다|1穿 2洋裝|1着=zoek3 2連身裙
+take off+shoes|1take off 2shoes|2くつ +を 1ぬぐ|2신발 +을 1벗다|1脫掉 2鞋子|1除 2鞋
+take off+socks|1take off 2socks|2くつした +を 1ぬぐ|2양말 +을 1벗다|1脫掉 2襪子|1除 2襪
+take off+coat|1take off 2a coat|2コート +を 1ぬぐ|2코트 +를 1벗다|1脫掉 2外套|1除 2大褸
+take off+hat|1take off 2a hat|2ぼうし +を 1ぬぐ|2모자 +를 1벗다|1脫掉 2帽子|1除 2帽
+write+name|1write 2your name|2なまえ +を 1かく|2이름 +을 1쓰다|1寫 2名字|1寫 2名
+write+letter (mail)|1write 2a letter|2てがみ +を 1かく|2편지 +를 1쓰다|1寫 2信|1寫 2信
+read+book|1read 2a book|2ほん +を 1よむ|2책 +을 1읽다|1看=kàn 2書|1睇 2書
+read+newspaper|1read 2the newspaper|2しんぶん +を 1よむ|2신문 +을 1읽다|1看=kàn 2報紙|1睇 2報紙
+see+star|1see 2stars|2ほし +を 1みる|2별 +을 1보다|1看=kàn 2星星|1睇 2星星
+see+film|1see 2a film|2えいが +を 1みる|2영화 +를 1보다|1看=kàn 2電影|1睇 2電影
+hear+music|1hear 2music|2おんがく +を 1きく|2음악 +을 1듣다|1聽 2音樂|1聽 2音樂
+sing+song|1sing 2a song|2うた +を 1うたう|2노래 +를 1부르다|1唱 2歌|1唱 2歌
+learn+English|1learn 2English|2えいご +を 1学ぶ=まなぶ|2영어 +를 1배우다|1學 2英文|1學 2英文
+speak+English|1speak 2English|2えいご +を 1はなす|2영어 +를 1말하다|1說 2英文|1講 2英文
+wait+friend|1wait for 2a friend|2ともだち +を 1まつ|2친구 +를 1기다리다|1等 2朋友|1等 2朋友
+sit+chair|1sit on 2a chair|2いす +に 1すわる|2의자 +에 1앉다|1坐 在 2椅子 上|1坐=co5 喺 2凳 度
+sit+floor|1sit on 2the floor|2ゆか +に 1すわる|2바닥 +에 1앉다|1坐 在 2地板 上|1坐=co5 喺 2地板 度
+go+school|1go to 2school|2がっこう +に 1いく|2학교 +에 1가다|1去 2學校|1去 2學校
+go+hospital|1go to 2hospital|2びょういん +に 1いく|2병원 +에 1가다|1去 2醫院|1去 2醫院
+go+park|1go to 2the park|2こうえん +に 1いく|2공원 +에 1가다|1去 2公園|1去 2公園
+go+sea|1go to 2the sea|2うみ +に 1いく|2바다 +에 1가다|1去 2海邊|1去 2海邊
+swim+sea|1swim in 2the sea|2うみ +で 1およぐ|2바다 +에서 1수영하다|在 2海裡 1游泳|喺 2海度 1游水
+ride+bicycle|1ride 2a bicycle|2じてんしゃ +に 1のる|2자전거 +를 1타다|-|-
+ride+bus|1ride 2a bus|2バス +に 1のる|2버스 +를 1타다|1搭 2公車|1搭 2巴士
+ride+train|1ride 2a train|2でんしゃ +に 1のる|2기차 +를 1타다|1搭 2火車|1搭 2火車
+cute+dog|1cute 2dog|1かわいい 2いぬ|1귀여운 2강아지|1可愛 的 2小狗|1得意 嘅 2狗仔
+cute+baby|1cute 2baby|1かわいい 2あかちゃん|1귀여운 2아기|1可愛 的 2嬰兒|1得意 嘅 2啤啤
+beautiful+flower|1beautiful 2flower|1きれい +な 2はな|1아름다운 2꽃|1美麗 的 2花朵|1好靚 嘅 2花
+beautiful+sea|1beautiful 2sea|1きれい +な 2うみ|1아름다운 2바다|1美麗 的 2大海|1好靚 嘅 2大海
+quiet+library|1quiet 2library|1しずか +な 2としょかん|1조용한 2도서관|1安靜 的 2圖書館|1好靜 嘅 2圖書館
+quiet+night|1quiet 2night|1しずか +な 2よる|1조용한 2밤|1安靜 的 2夜晚|1好靜 嘅 2夜晚
+expensive+car|1expensive 2car|1高価=こうか +な 2くるま|1비싼 2자동차|1很貴 的 2汽車|1好貴 嘅 2車
+cheap+ticket|1cheap 2ticket|1やすい 2きっぷ|1싼 2표|1便宜=piányi 的 2車票|1平=peng4 嘅 2飛
+difficult+exam|1difficult 2exam|1むずかしい 2しけん|1어려운 2시험|1很難 的 2考試|1好難 嘅 2考試
+easy+question|1easy 2question|1簡単=かんたん +な 2しつもん|1쉬운 2질문|1簡單 的 2問題|1容易 嘅 2問題
+interesting+book|1interesting 2book|1おもしろい 2ほん|1재미있는 2책|1有趣 的 2書|1有趣 嘅 2書
+kind+teacher|1kind 2teacher|1やさしい 2せんせい|1친절한 2선생님|1親切 的 2老師|-
+dangerous+animal|1dangerous 2animal|1危ない=あぶない 2どうぶつ|1위험한 2동물|1危險 的 2動物|1危險 嘅 2動物
+strange+sound|1strange 2sound|1へん +な 2おと|1이상한 2소리|1奇怪 的 2聲音|1奇怪 嘅 2聲音
+famous+singer|1famous 2singer|1ゆうめい +な 2かしゅ|1유명한 2가수|1有名 的 2歌手|1有名 嘅 2歌手
+wide+road|1wide 2road|1ひろい 2みち|1넓은 2길|1寬闊 的 2道路|1好闊 嘅 2馬路
+narrow+road|1narrow 2road|1せまい 2みち|1좁은 2길|1狹窄 的 2道路|1好窄 嘅 2馬路
+deep+sea|1deep 2sea|1ふかい 2うみ|1깊은 2바다|1很深 的 2大海|1好深 嘅 2大海
+clean+hand|1clean 2hands|1きれい +な 2て|1깨끗한 2손|1乾淨 的 2手|1乾淨 嘅 2手
+clean+water|1clean 2water|1きれい +な 2みず|1깨끗한 2물|1乾淨 的 2水|1乾淨 嘅 2水
+dirty+shoes|1dirty 2shoes|1きたない 2くつ|1더러운 2신발|1骯髒 的 2鞋子|1污糟 嘅 2鞋
+young+teacher|1young 2teacher|1わかい 2せんせい|1젊은 2선생님|1年輕 的 2老師|1後生 嘅 2老師
+sharp+knife|1sharp 2knife|1するどい 2ほうちょう|1날카로운 2칼|1鋒利 的 2刀子|1好利 嘅 2刀

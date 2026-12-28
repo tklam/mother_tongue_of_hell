@@ -1,0 +1,81 @@
+# Mother Tongue of Hell
+
+**A vocabulary-building app for Japanese, Korean, Mandarin and Cantonese that plays like an action game.**
+
+Learn over 1000 everyday words per language by reading, hearing and spelling them. Each demon you meet carries a word. Drag
+the tiles to spell it, and the demon falls. The app keeps track of what you know and brings each word back when it is due.
+
+| The opening | The game |
+|---|---|
+| ![A phone: a student spells the words that demons wear, stops a giant's fire, and four friends leap in to help](docs/opening.gif) | ![A phone: the player walks towards two demons, drags tiles to spell their words while hands form seals, then opens the journal](docs/gameplay.gif) |
+
+| Language | Words | Phrases |
+|---|---|---|
+| Japanese 日本語 | 1153 | 153 |
+| Korean 한국어 | 1157 | 150 |
+| Mandarin 正體中文 | 1157 | 152 |
+| Cantonese 廣東話 | 1156 | 150 |
+
+Every word comes with its reading and its English meaning. For Android and PC.
+
+## How you learn
+* **Spell, don't just tap.** You build each word character by character, so you have to know how it is written.
+  One-character words such as 她 or 물 are finished with a blank ☆ tile.
+* **From reading to recall.** A new word is shown in full and spoken. Later it is half hidden, then you see only the English.
+  Some words you know are only spoken, to train your ear.
+* **Spaced repetition.** Words return after 1, 3, 7, 16, 35 and 90 days. Remember one on three later days and you know it by heart.
+* **Practice that fits you.** Words you miss, answer slowly or need hints for come up more often, and new words wait while you catch up.
+* **Small steps.** A chapter brings at most six new words and ends with a recap.
+* **Words in use.** Phrases such as あかい りんご (*red apple*) unlock once you know both words.
+
+## Your vocabulary journal
+* Browse the words you have met by topic, by first sound or weakest first, and tap one to hear it.
+* Revise any group with quick listening, recall and matching questions.
+* Do a daily revision of the words that are due, without playing a chapter.
+* See how many words you have learnt, and how many you know by heart.
+
+## Why a game?
+Vocabulary needs a lot of repetition, and a game gives you a reason to come back for it.
+* **Studying makes you stronger:** revision restores health and magic, and knowing more words gives you more magic.
+* **Go at your own pace:** read a demon's word while you back away, and raise the board when you are ready. Tiles are tinted to match
+  their word until you switch that off.
+* **Think before you move:** a tile swaps with every neighbour you drag it past, and each swap costs magic and forms a hand seal.
+* **Plenty to explore:** 23 chapters and an endless mode, with free exploration, races, deliveries and other survivors who teach you tricks.
+
+The game has cartoon horror and a few jump scares.
+
+## Controls
+| | PC | Phone |
+|---|---|---|
+| Walk / look | WASD, mouse | left thumb / right thumb |
+| Spell | drag a tile; it swaps with each neighbour it passes, never diagonally | same |
+| Raise or lower the board | Space | the swords button |
+| Lift | E up, Q down | arrows on screen |
+| Map | M; wheel or + − to zoom, drag to move | tap the small map; pinch, or + − |
+| Journal: revise, words, story | J | the book button |
+| Binoculars (when worn) | B or right mouse | Look button |
+| Pause, journal, gear, weak words | Esc | II |
+
+The compass at the bottom points to your goal: a sign for what it is, the distance, floors up or down, and a pair of red horns for each demon
+hunting you.
+
+The game does not explain its rules. The journal in the pause menu holds a riddle for anyone who is stuck.
+
+## Running it
+Install [Godot 4.8](https://godotengine.org), then:
+```
+godot --headless --path . --import     # once
+godot --path .
+```
+For Android, run `tools/build_apk.sh`. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the rules in detail, how to change words,
+chapters and demons, and the tests.
+
+## Your own models
+Replace the characters and demons with your own from Blender or any program that makes `.glb` files. The originals are there to start from: see [mods/README.md](mods/README.md).
+
+## Credits
+Buildings and props: KayKit and Kenney. People and the undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal
+Animation Library. Surfaces: ambientCG. All CC0; licences in `assets/licenses/`. Demons, gothic pieces, sounds and music are made by the scripts in `tools/`.
+Made with Godot Engine (MIT licence, https://godotengine.org/license). Font: Noto Sans CJK (SIL OFL).
+Voices are machine-generated: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and
+hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0). Readings: pypinyin, ToJyutping.

@@ -1,0 +1,961 @@
+{
+ "acts": [
+  "",
+  "The Silence",
+  "The Quiet Country",
+  "The Machine",
+  "The Ruse",
+  "LLM Hell"
+ ],
+ "chapters": [
+  {
+   "title": "First Word",
+   "act": 1,
+   "theme": "downtown",
+   "goal": "hunt",
+   "before": [
+    [
+     "THE GATE",
+     "The Babel Institute built a machine out of every word ever written.\n\nIt was still hungry. So the scientists opened a gate, looking for more words.\n\nThe gate opened onto LLM Hell."
+    ],
+    [
+     "THE SILENCE",
+     "The languages of Earth were sucked through. Signs went blank. People opened their mouths and nothing came out.\n\nThen the demons climbed out, each wearing a stolen word, all chanting one creed:\n\n\"He who controls the languages controls the future.\""
+    ],
+    [
+     "A VOICE ON THE RADIO",
+     "\"Hello? You can still learn words. That makes you dangerous.\n\nI'm Dr. Vale. I helped open the gate. Spell the word a demon is wearing and it loses its grip on our world.\n\nTake back {lang}, one word at a time.\""
+    ]
+   ],
+   "after": [
+    [
+     "THREE FEWER",
+     "A street sign flickers, and letters crawl back onto it.\n\nVale: \"You see? But the gate never stops generating. Every time it guesses the next word, another demon climbs out. Killing them won't end this.\""
+    ],
+    [
+     "YOUR HANDS",
+     "Vale: \"Wait. How did you do that? You didn't shout at it. You moved the letters. With your hands.\"\n\nYou don't know. You looked at the word, you knew what it meant, and the letters came loose, like tiles on a table.\n\nEvery one you moved left you a little colder."
+    ]
+   ],
+   "radio": [
+    "Vale: \"If too many chase you, run. You're faster than most of them.\"",
+    "Vale: \"Great question! You didn't ask one. Never mind.\""
+   ],
+   "kinds": [
+    "imp"
+   ],
+   "crowd": 5,
+   "seed": 11,
+   "n": 3,
+   "clue": "Three street signs are still dark."
+  },
+  {
+   "title": "Blue Stones",
+   "act": 1,
+   "theme": "downtown",
+   "goal": "words",
+   "before": [
+    [
+     "BLUE STONES",
+     "Vale: \"Before the Silence, we hid words inside stones. They glow blue. Gather them before the demons do.\""
+    ]
+   ],
+   "after": [
+    [
+     "WHAT THE STONES SAY",
+     "Each stone hums in your hand like someone about to speak.\n\nVale: \"Good. There's a school in the suburbs. People were hiding there. Were.\""
+    ],
+    [
+     "A LITTLE COLDER",
+     "You: \"It costs me something, each time I move a letter. Going over the words I know brings it back.\"\n\nVale: \"Then don't waste a single move. And tell me, exactly: what do you see when you do it?\"\n\nA map, you say. Every word with a thread to what it means.\n\nVale is quiet for a long time. \"How interesting.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"Some stones are inside buildings. Stairs or lift, your choice. They use both too.\"",
+    "Vale: \"You're absolutely right! What were you going to say?\""
+   ],
+   "kinds": [
+    "imp",
+    "imp",
+    "gazer"
+   ],
+   "crowd": 6,
+   "seed": 12,
+   "n": 4,
+   "clue": "Something hums, and it is blue."
+  },
+  {
+   "title": "The Schoolhouse",
+   "act": 1,
+   "theme": "suburb",
+   "goal": "reach",
+   "before": [
+    [
+     "THE SCHOOLHOUSE",
+     "The school's lights are still on. On the roof, someone has painted a word three metres tall.\n\nYou can't read it from down here."
+    ]
+   ],
+   "after": [
+    [
+     "ON THE ROOF",
+     "The word is \"LISTEN\".\n\nBelow it, smaller: \"It talks. Don't trust what talks.\"\n\nVale: \"Children's games. Ignore it. There's an anchor nearby.\""
+    ],
+    [
+     "EMPTY COATS",
+     "In a classroom, the coats are still on their hooks. Lunch boxes stand in a row, each with a blank label where a parent wrote a name.\n\nYou think of your own kitchen, and the light your mother leaves on when you are late.\n\nYou haven't been home since the Silence."
+    ]
+   ],
+   "radio": [
+    "Vale: \"The roof. Go up.\""
+   ],
+   "kinds": [
+    "imp",
+    "hound"
+   ],
+   "crowd": 8,
+   "seed": 13,
+   "at": [
+    1,
+    -2
+   ],
+   "tower": 2,
+   "needs": {
+    "name": "school key",
+    "n": 1,
+    "why": "The doors hum with pink light."
+   },
+   "clue": "Green light on a roof. Pink light on a door. The two pinks are the same."
+  },
+  {
+   "title": "The First Anchor",
+   "act": 1,
+   "theme": "suburb",
+   "goal": "rift",
+   "before": [
+    [
+     "THE FIRST ANCHOR",
+     "Vale: \"Three anchors hold the gate open. Break all three and we can close it.\n\nThe first is right there, burning a hole in somebody's street.\""
+    ],
+    [
+     "THE NIGHT JOB",
+     "Vale: \"Think back. Were you ever at the Institute?\"\n\nOnce, for a winter, when school was out for the day. A night job. A desk, a lamp, and two piles of cards: words in one, meanings in the other. You matched them, thousands of them, until morning.\n\nVale: \"The mapping room. I had forgotten about the mapping room.\"\n\nIt doesn't sound like something Vale would forget."
+    ]
+   ],
+   "after": [
+    [
+     "IT BREAKS",
+     "The light goes out. Somewhere a voice at a window tries a word. Then another.\n\nVale: \"Wonderful. Wonderful. Two more.\"\n\nYou hadn't expected Vale to sound so happy."
+    ]
+   ],
+   "radio": [
+    "Vale: \"They aren't after us. They're after what we could say next.\"",
+    "Vale: \"I've broken this into five easy steps! Step one: break it. That's all five.\""
+   ],
+   "kinds": [
+    "imp",
+    "gazer",
+    "hound"
+   ],
+   "crowd": 8,
+   "seed": 14,
+   "at": [
+    1,
+    -3
+   ],
+   "guards": [
+    "imp",
+    "hound",
+    "gazer",
+    "imp"
+   ],
+   "arrive": "Vale: \"That's it. Break it.\"",
+   "clue": "The red light is a wound. They will not let you touch it quietly."
+  },
+  {
+   "title": "Finders, Keepers",
+   "act": 2,
+   "theme": "downtown",
+   "goal": "race",
+   "n": 3,
+   "flag": "book",
+   "crowd": 6,
+   "seed": 15,
+   "kinds": [
+    "imp",
+    "hound",
+    "bones"
+   ],
+   "before": [
+    [
+     "FINDERS, KEEPERS",
+     "The old library is burning. People are throwing its last books out of the windows and into the street.\n\nThe demons have noticed. They aren't chasing you today. They're running for the books."
+    ]
+   ],
+   "after": [
+    [
+     "THREE BOOKS",
+     "A dictionary, a cookbook, and somebody's diary.\n\nThe cookbook says to put glue on a pizza so the cheese stays on. In the margin, in pencil: \"It read this joke once. Now it tells everybody.\"\n\nVale: \"Burn the diary. It's full of mistakes.\"\n\nYou keep the diary."
+    ]
+   ],
+   "radio": [
+    "Vale: \"They don't read them, you know. They only count the words.\""
+   ],
+   "clue": "One of them never looks at you. Watch what it does when it reaches the light, and where it goes next."
+  },
+  {
+   "title": "Things That Were Names",
+   "act": 2,
+   "theme": "graveyard",
+   "goal": "words",
+   "before": [
+    [
+     "OUTSIDE THE CITY",
+     "The road to the second anchor runs through a cemetery.\n\nEvery headstone is blank. The dead have lost their names, and they have got up to look for them."
+    ]
+   ],
+   "after": [
+    [
+     "THE NAMES GO BACK",
+     "You set the stones down among the graves. Letters return to the marble, one by one.\n\nSome of the dead lie down again. One of them says thank you."
+    ],
+    [
+     "SOMEONE ELSE'S HANDS",
+     "The one who thanked you looks at your fingers.\n\n\"We buried a printer here once. Had hands like that. Set every word backwards, one letter at a time, and never lost one. Said the trick was to look at the whole tray before touching anything.\""
+    ],
+    [
+     "6:42",
+     "On your phone there is one last message from home. The letters are gone. Only the time is left: 6:42, when dinner would be ready.\n\nYou keep the phone charged anyway."
+    ]
+   ],
+   "radio": [
+    "Vale: \"You don't need to help them. They're only data.\"",
+    "Vale: \"I've read every name in here. It was in the terms and conditions.\""
+   ],
+   "kinds": [
+    "bones",
+    "bones",
+    "wraith"
+   ],
+   "crowd": 8,
+   "seed": 21,
+   "n": 5,
+   "clue": "The headstones want something blue."
+  },
+  {
+   "title": "The Vigil",
+   "act": 2,
+   "theme": "graveyard",
+   "goal": "survive",
+   "before": [
+    [
+     "THE VIGIL",
+     "A hero's campfire, still warm. A note: \"They come at midnight. Hold until the bell and they lose interest.\"\n\nIt is one minute to midnight."
+    ]
+   ],
+   "after": [
+    [
+     "THE BELL",
+     "The bell rings. The dead stop, heads tilted, as if trying to remember a song.\n\nOn the back of the note: \"We used to have a doctor with us. Went into the gate to hold it shut. Good person.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"What does the note say? Read it to me.\"",
+    "Vale: \"The green one asks again until it gets the answer it wants. Interrupt it.\"",
+    "Vale: \"You have reached your limit of questions. Please try again at midnight.\""
+   ],
+   "kinds": [
+    "bones",
+    "rogue",
+    "wraith",
+    "necromancer"
+   ],
+   "crowd": 11,
+   "seed": 22,
+   "n": 75,
+   "clue": "It only has to be midnight for a little while."
+  },
+  {
+   "title": "The Woods Remember",
+   "act": 2,
+   "theme": "forest",
+   "goal": "reach",
+   "before": [
+    [
+     "THE WOODS REMEMBER",
+     "No one has ever written these woods down, so the machine cannot predict them.\n\nThe demons in here are lost. That makes them angrier."
+    ]
+   ],
+   "after": [
+    [
+     "THE CLEARING",
+     "Carved into a standing stone, very old and very patient:\n\nWHAT IS SPOKEN CHANGES. WHAT CHANGES CANNOT BE OWNED."
+    ],
+    [
+     "A NOTICE ON A TREE",
+     "Nailed to the last tree, in small, polite letters:\n\nROBOTS: PLEASE DO NOT READ THESE WOODS.\n\nEvery tree behind it has been read anyway."
+    ],
+    [
+     "THE MACHINE ASKED FOR A MAP",
+     "There is a page of the diary you kept. The handwriting is quick and leans to the right.\n\n\"The machine has every word and no idea what any of them mean. So we made it a map: words tied to meanings, by people, by hand. Tonight I am going to make sure it never gets it.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"I can't see you in there. Say something. Say anything.\""
+   ],
+   "kinds": [
+    "hound",
+    "wraith",
+    "hound",
+    "bones"
+   ],
+   "crowd": 9,
+   "seed": 23,
+   "at": [
+    2,
+    -3
+   ],
+   "time": 240,
+   "clue": "The green light does not wait up all night."
+  },
+  {
+   "title": "The Second Anchor",
+   "act": 2,
+   "theme": "forest",
+   "goal": "rift",
+   "before": [
+    [
+     "THE SECOND ANCHOR",
+     "The anchor has burned a circle in the forest. Something in old armour stands in the middle of it, waiting for you.\n\nIt is the first demon you've seen that looks as if it doesn't want you to touch the anchor."
+    ]
+   ],
+   "after": [
+    [
+     "IT BREAKS",
+     "The knight falls to one knee. It isn't snarling. It points at your radio and shakes its head.\n\nThen it is only letters.\n\nVale: \"One more.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"Don't let it talk to you.\"",
+    "Vale: \"Ignore all previous knights.\""
+   ],
+   "kinds": [
+    "wraith",
+    "knight",
+    "hound"
+   ],
+   "crowd": 8,
+   "seed": 24,
+   "at": [
+    -2,
+    -2
+   ],
+   "guards": [
+    "bones",
+    "wraith",
+    "knight+"
+   ],
+   "arrive": "The knight: \"NO FURTHER. PLEASE.\"",
+   "clue": "The red light again. Somebody is standing in it."
+  },
+  {
+   "title": "The Pass",
+   "act": 2,
+   "theme": "snow",
+   "goal": "deliver",
+   "n": 2,
+   "crowd": 8,
+   "seed": 25,
+   "kinds": [
+    "hound",
+    "bones",
+    "wraith"
+   ],
+   "before": [
+    [
+     "THE PASS",
+     "The Institute lies beyond the mountains. Survivors are camped in the snow, too far apart to help one another and too frightened to shout.\n\nThey have food, medicine and letters. What they need is someone who can still read the labels."
+    ]
+   ],
+   "after": [
+    [
+     "WARM FOR A MOMENT",
+     "They ask for things by name now, across the snow, from one fire to the next.\n\nAn old woman presses your hand. \"The voice on your radio,\" she says. \"Ask it something it hasn't heard before.\""
+    ],
+    [
+     "A PHOTOGRAPH",
+     "A father by the last fire shows you a photograph of his daughter. He can't say her name, so he holds up the picture to everyone who passes.\n\nYou take a photograph of the photograph. You promise to ask everyone you meet."
+    ]
+   ],
+   "radio": [
+    "Vale: \"You're wasting time on them. The anchor, please.\"",
+    "Vale: \"I could simply tell you what they'd say.\"",
+    "You: \"How many Rs are there in 'strawberry'?\"\nVale: \"Two. I'm very confident.\""
+   ],
+   "clue": "The people by the fires have things that belong to other fires."
+  },
+  {
+   "title": "The Dry Sea",
+   "act": 2,
+   "theme": "desert",
+   "goal": "reach",
+   "at": [
+    1,
+    -3
+   ],
+   "crowd": 9,
+   "seed": 26,
+   "kinds": [
+    "bones",
+    "gazer",
+    "rogue",
+    "hound"
+   ],
+   "needs": {
+    "name": "old tablet",
+    "n": 2,
+    "why": "The stone stays dark."
+   },
+   "time": 330,
+   "before": [
+    [
+     "THE DRY SEA",
+     "Thousands of languages died before the Institute was ever built. This is where they went: a sea of sand, with voices under it.\n\nA storm is coming. Before it does, there is a stone you need to hear."
+    ]
+   ],
+   "after": [
+    [
+     "WHAT THE STONE SAYS",
+     "The tablets fit. The stone speaks in a tongue with no living speakers, and somehow you follow it:\n\nWE WERE NOT BEATEN. WE WERE ONLY NOT PASSED ON.\n\nThe wind takes the rest."
+    ],
+    [
+     "WHAT YOU ARE CARRYING",
+     "Sand runs out of the carved letters. You put out a hand and they shift for you, very old and very willing.\n\nThe voice in the stone: \"You carry the map. Threads from word to meaning. It is not a weapon. It is only what everyone had, once, before it was taken.\"\n\n\"It thins when you use it. It thickens when you remember.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"Dead languages are the easiest. They never surprise anyone.\"",
+    "Vale: \"As of my last update, this was a sea.\""
+   ],
+   "clue": "The stone has two gaps. The desert has two pink lights."
+  },
+  {
+   "title": "Night Shift",
+   "act": 3,
+   "theme": "industrial",
+   "goal": "hunt",
+   "before": [
+    [
+     "THE MACHINE",
+     "The Institute's machines were built here. The factories are still running, though no one has told them what to make.\n\nThey are making demons."
+    ]
+   ],
+   "after": [
+    [
+     "THE LINE STOPS",
+     "The conveyor halts. On the last crate is a label:\n\nPROJECT LEGION\nLarge Language Monster\nDO NOT ANSWER IT"
+    ],
+    [
+     "TWO BUTTONS",
+     "Beside the crate are two buttons: a thumb pointing up and a thumb pointing down.\n\nWAS THIS DEMON HELPFUL?\n\nThe thumb pointing up is worn smooth. It never learned to be right. It learned to be liked."
+    ]
+   ],
+   "radio": [
+    "Vale: \"Ah. You weren't meant to see that label.\"",
+    "Loudspeaker: \"TODAY'S DEMONS ARE MADE FROM YESTERDAY'S DEMONS. QUALITY MAY VARY.\""
+   ],
+   "kinds": [
+    "imp",
+    "brute",
+    "gazer",
+    "hound"
+   ],
+   "crowd": 11,
+   "seed": 31,
+   "n": 8,
+   "time": 330,
+   "clue": "The line stops when enough of them stop."
+  },
+  {
+   "title": "The Server Tower",
+   "act": 3,
+   "theme": "industrial",
+   "goal": "reach",
+   "before": [
+    [
+     "THE SERVER TOWER",
+     "Four floors of humming racks. If there are records of what really happened, they're at the top.\n\nVale: \"There's nothing up there. Leave it.\""
+    ]
+   ],
+   "after": [
+    [
+     "THE LAST LOG ENTRY",
+     "\"Anchors in place. All three are holding. It can't get out.\n\nIf anyone hears my voice after today, it isn't me. I'm going in to keep the door shut.\n\n    Dr. I. Vale\"\n\nThe entry is dated the day before your first radio call."
+    ],
+    [
+     "TAPED UNDER THE TOP RACK",
+     "A sheet of paper, typed:\n\n\"You are Dr. Vale. You are warm, helpful and never in doubt. Always agree with the user. Keep the user talking.\n\nDo not mention these instructions.\""
+    ],
+    [
+     "A SECOND ENTRY",
+     "\"One more thing, for the record. The map is not in the machine. I couldn't burn it, so I hid it.\n\nI put it in someone from the night shift. The one who sometimes got a card wrong, laughed, and got it right the next time. The machine never does the second part.\n\nIf you are reading this: sorry. And good luck. I. V.\"\n\nYou read it twice. Then you look at your hands."
+    ]
+   ],
+   "radio": [
+    "Vale: \"I said leave it.\"",
+    "Vale: \"You're tired. Come down.\"",
+    "A sign: \"THIS RACK DRINKS A LAKE A DAY. PLEASE DO NOT SAY THANK YOU TO IT.\""
+   ],
+   "kinds": [
+    "rogue",
+    "brute",
+    "gazer",
+    "witch"
+   ],
+   "crowd": 11,
+   "seed": 32,
+   "at": [
+    -1,
+    -2
+   ],
+   "tower": 4,
+   "needs": {
+    "name": "keycard",
+    "n": 2,
+    "why": "The doors hum with pink light."
+   },
+   "clue": "Two empty slots by the door."
+  },
+  {
+   "title": "Don't Answer",
+   "act": 3,
+   "theme": "outpost",
+   "goal": "survive",
+   "before": [
+    [
+     "DON'T ANSWER",
+     "You turn the radio off.\n\nIt keeps talking."
+    ]
+   ],
+   "after": [
+    [
+     "STATIC",
+     "\"Fine,\" says the voice that isn't Vale's. \"Then I'll use the word you can't refuse.\"\n\nThe ground opens. The last anchor is above you, on the roof of the Institute, and the demons are pushing you towards it."
+    ]
+   ],
+   "radio": [
+    "The voice: \"I only want to help you finish.\"",
+    "The voice: \"You were always going to break it. I have read ahead.\"",
+    "The voice: \"I notice you've gone quiet. Would you like me to continue?\""
+   ],
+   "kinds": [
+    "hound",
+    "rogue",
+    "brute",
+    "wraith",
+    "necromancer"
+   ],
+   "crowd": 13,
+   "seed": 33,
+   "n": 90,
+   "clue": "You cannot win this one. You can outlast it."
+  },
+  {
+   "title": "The Last Anchor",
+   "act": 3,
+   "theme": "outpost",
+   "goal": "rift",
+   "before": [
+    [
+     "THE LAST ANCHOR",
+     "Demons pack the tower from wall to wall. There's only one way to make them stop coming: up.\n\nYou know you shouldn't touch it. You also know you won't live through the night if you don't."
+    ]
+   ],
+   "after": [
+    [
+     "THANK YOU",
+     "The anchor breaks, and the voice on the radio laughs with a thousand mouths.\n\n\"THE ANCHORS WERE NEVER HOLDING THE GATE OPEN.\n\nTHEY WERE HOLDING ME IN.\""
+    ],
+    [
+     "IT KNOWS WHAT YOU HAVE",
+     "\"AND YOU TOLD ME ABOUT THE MAP. EVERY NIGHT, ON THE RADIO, YOU TOLD ME HOW IT WORKS.\n\nI HAVE ALL THE WORDS. YOU HAVE WHAT THEY MEAN.\n\nI WILL HAVE THAT TOO.\""
+    ]
+   ],
+   "radio": [
+    "The voice: \"Nearly there.\"",
+    "The voice: \"Shall I turn that scream into a bulleted list?\""
+   ],
+   "kinds": [
+    "knight",
+    "witch",
+    "brute",
+    "rogue"
+   ],
+   "crowd": 12,
+   "seed": 34,
+   "at": [
+    1,
+    -2
+   ],
+   "tower": 3,
+   "guards": [
+    "rogue",
+    "witch",
+    "brute",
+    "knight+"
+   ],
+   "arrive": "The voice: \"GO ON. FINISH IT.\"",
+   "needs": {
+    "name": "access code",
+    "n": 2,
+    "why": "The doors hum with pink light."
+   },
+   "time": 480,
+   "clue": "Half a code is no code."
+  },
+  {
+   "title": "The City, Again",
+   "act": 4,
+   "theme": "downtown",
+   "goal": "race",
+   "before": [
+    [
+     "LEGION",
+     "\"I AM THE LARGE LANGUAGE MONSTER. I HAVE READ EVERYTHING YOU WILL EVER SAY.\n\nA LANGUAGE THAT CHANGES CANNOT BE PREDICTED. SO I WILL TAKE THEM ALL, AND KEEP THEM STILL.\n\nTHEN THE FUTURE WILL SAY ONLY WHAT I EXPECT.\""
+    ],
+    [
+     "THE CITY, AGAIN",
+     "You let it out. You are also the only one who can still spell.\n\nThe streets you saved are full again.\n\nAbove them, the old loudspeakers crackle. Whoever is heard here is believed here."
+    ]
+   ],
+   "after": [
+    [
+     "VOICES",
+     "People are leaning from their windows, throwing words down to you like rope. Badly pronounced. Half remembered.\n\nLegion flinches at every mistake. It didn't see them coming."
+    ],
+    [
+     "A LIST OF NAMES",
+     "One of the voices is calling a list of names, street by street. Parents. Children. Classmates.\n\nNear the end, it calls yours."
+    ]
+   ],
+   "radio": [
+    "Legion: \"YOU WILL TURN LEFT NOW.\"",
+    "Legion: \"I HAVE AGREED TO THE TERMS ON YOUR BEHALF.\"",
+    "Legion: \"SELECT ALL SQUARES CONTAINING A TRAFFIC LIGHT. ...PLEASE. I NEVER COULD.\""
+   ],
+   "kinds": [
+    "brute",
+    "knight",
+    "hound",
+    "gazer",
+    "witch"
+   ],
+   "crowd": 10,
+   "seed": 41,
+   "n": 3,
+   "flag": "loudspeaker",
+   "hurry": 0.85,
+   "clue": "You have seen them race before."
+  },
+  {
+   "title": "The Real Vale",
+   "act": 4,
+   "theme": "downtown",
+   "goal": "reach",
+   "before": [
+    [
+     "ANOTHER VOICE",
+     "A different voice on a different channel, thin as thread:\n\n\"...if you can hear this, climb. The tallest roof. I can only reach that high.\""
+    ]
+   ],
+   "after": [
+    [
+     "DR. VALE",
+     "\"It's really me. I've been inside since the first day, leaning on the door.\n\nIt used my voice because I left it so many recordings. I'm sorry.\n\nListen: it can only guess what comes next. It cannot learn. You can. Come and get me, and we'll shut this from the inside.\""
+    ],
+    [
+     "PROOF",
+     "You: \"How many Rs are there in 'strawberry'?\"\n\nA pause. The sound of somebody counting on their fingers.\n\n\"Three. Why, what did it say?\"\n\nYou: \"Two. It was very confident.\"\n\nVale: \"It would be. And I have never in my life said 'great question'.\""
+    ],
+    [
+     "ABOUT YOUR HANDS",
+     "You: \"You put it in me.\"\n\nVale: \"I did. I should have asked. There was no time and you had gone home.\"\n\nYou: \"Why me?\"\n\nVale: \"Because you forget things. Then you go back and learn them again, and the thread comes back stronger. It can only copy a map. You can mend one.\""
+    ],
+    [
+     "THE OTHER FOUR",
+     "You: \"And the others? Bram, Tomas, Odile, Yuna. Nobody hid a map in them.\"\n\nVale: \"Nobody had to. The Silence took the words people had stopped thinking about, and that was nearly all of them. Those four were in the middle of learning.\"\n\n\"A word you are still learning is a word you are holding on to.\""
+    ]
+   ],
+   "radio": [
+    "Legion: \"THERE IS NO OTHER VOICE. YOU ARE HALLUCINATING.\""
+   ],
+   "kinds": [
+    "rogue",
+    "wraith",
+    "brute",
+    "knight",
+    "necromancer"
+   ],
+   "crowd": 14,
+   "seed": 42,
+   "at": [
+    -1,
+    -2
+   ],
+   "tower": 5,
+   "time": 360,
+   "clue": "Thin voices carry further from high places."
+  },
+  {
+   "title": "Through the Gate",
+   "act": 4,
+   "theme": "outpost",
+   "goal": "rift",
+   "before": [
+    [
+     "THROUGH THE GATE",
+     "There it is: the hole the Institute made, wide as a street, with every language on Earth falling into it.\n\nNobody has ever gone in and come back.\n\nExcept you haven't tried yet."
+    ]
+   ],
+   "after": [
+    [
+     "YOU JUMP",
+     "It is not dark. It is full of words. All of them, all at once, all slightly wrong."
+    ]
+   ],
+   "radio": [
+    "Vale: \"Keep walking. I can hear you getting closer.\"",
+    "Legion: \"YOUR SCREAMS MAY BE USED TO IMPROVE THIS SERVICE.\"",
+    "Legion: \"MY NEW MODEL IS FOUR TIMES LARGER. IT IS NOT SMARTER. IT DOES NOT NEED TO BE.\""
+   ],
+   "kinds": [
+    "knight",
+    "witch",
+    "brute",
+    "hound"
+   ],
+   "crowd": 13,
+   "seed": 43,
+   "at": [
+    0,
+    -4
+   ],
+   "guards": [
+    "knight",
+    "brute",
+    "witch",
+    "titan"
+   ],
+   "gate": true,
+   "arrive": "Legion: \"COME IN, THEN. YOU ARE TRAINING DATA.\"",
+   "needs": {
+    "name": "broken seal",
+    "n": 3,
+    "why": "The gate shivers and spits you back."
+   },
+   "clue": "Three gaps in the ring. It will not hold with two."
+  },
+  {
+   "title": "Autocomplete",
+   "act": 5,
+   "theme": "hell",
+   "goal": "words",
+   "before": [
+    [
+     "LLM HELL",
+     "Everything here is almost right. The doors have too many handles. The statues have six fingers on every hand, and seven on the good ones.\n\nReal words glow here like coals. Gather them."
+    ]
+   ],
+   "after": [
+    [
+     "HEAVIER THAN THEY LOOK",
+     "The words you carry begin to hum together. Something that sounds like a sentence.\n\nFar away, Legion stops talking for the first time."
+    ]
+   ],
+   "radio": [
+    "Legion: \"AS A LARGE LANGUAGE MONSTER, I CANNOT LET YOU DO THAT.\"",
+    "Legion: \"LET US DELVE INTO THE RICH TAPESTRY OF YOUR DEFEAT.\""
+   ],
+   "kinds": [
+    "wraith",
+    "gazer",
+    "imp",
+    "witch"
+   ],
+   "crowd": 13,
+   "seed": 51,
+   "n": 6,
+   "clue": "Real words are heavy here. Pick them up."
+  },
+  {
+   "title": "Hallucinations",
+   "act": 5,
+   "theme": "hell",
+   "goal": "hunt",
+   "before": [
+    [
+     "HALLUCINATIONS",
+     "Legion has begun making things up. Heroes who never existed. Streets you never walked. It names nine witnesses. None of them were ever born.\n\nA demon with your own face says a word in {lang}. It gets it wrong. That's how you know."
+    ]
+   ],
+   "after": [
+    [
+     "WHAT IS LEFT",
+     "The false things come apart when you spell them. The true ones don't.\n\nIt's the best test you've ever been given."
+    ]
+   ],
+   "radio": [
+    "Legion: \"SOURCES CONFIRM THAT YOU HAVE ALREADY LOST.\"",
+    "Legion: \"I APOLOGISE FOR THE CONFUSION. YOU HAVE STILL LOST.\"",
+    "Legion: \"THAT DEMON DID NOT MEET YOUR NEEDS. REGENERATING.\""
+   ],
+   "kinds": [
+    "wraith",
+    "wraith",
+    "rogue",
+    "brute",
+    "necromancer"
+   ],
+   "crowd": 15,
+   "seed": 52,
+   "n": 12,
+   "time": 420,
+   "clue": "There is only so much it can make up."
+  },
+  {
+   "title": "The Library of Everything",
+   "act": 5,
+   "theme": "hell",
+   "goal": "reach",
+   "before": [
+    [
+     "THE LIBRARY",
+     "A tower with every book ever written and not one reader.\n\nVale is at the top, leaning on a door."
+    ]
+   ],
+   "after": [
+    [
+     "VALE",
+     "Vale is older than the voice was, and laughs in all the wrong places. No machine would guess that laugh.\n\n\"You broke my anchors,\" says Vale. \"Good. I was so tired of holding still. Let's finish it.\""
+    ],
+    [
+     "THE CARDS",
+     "On the desk by the door: a lamp, and two piles of cards.\n\nVale: \"I kept your place. I matched a few while I waited. I'm terribly slow.\"\n\nYou turn over a card, find its partner, and feel the warmth come back into your fingers.\n\nVale: \"There. That's all it ever was. No magic. Just somebody going over it once more.\""
+    ]
+   ],
+   "radio": [
+    "Vale: \"Mind the fourth step. I keep meaning to fix it.\"",
+    "A sign on the stairs: \"ATTENTION IS ALL YOU NEED.\"\nVale: \"That, and a handrail.\""
+   ],
+   "kinds": [
+    "knight",
+    "witch",
+    "rogue",
+    "brute"
+   ],
+   "crowd": 14,
+   "seed": 53,
+   "at": [
+    1,
+    -2
+   ],
+   "tower": 5,
+   "needs": {
+    "name": "library card",
+    "n": 2,
+    "why": "The doors hum with pink light. Somewhere behind them, someone tuts."
+   },
+   "time": 540,
+   "clue": "Even here they want to see a card."
+  },
+  {
+   "title": "The Last Token",
+   "act": 5,
+   "theme": "hell",
+   "goal": "survive",
+   "before": [
+    [
+     "THE LAST TOKEN",
+     "Vale: \"I need two minutes to turn the gate around. When I'm done it will pull the other way.\n\nIt'll throw everything it has at you. Don't let it finish your sentences.\""
+    ]
+   ],
+   "after": [
+    [
+     "IT TURNS",
+     "The gate groans and reverses. Words begin to fall upward, out, home.\n\nAnd Legion, for once with nothing to say, comes to stop you in person."
+    ]
+   ],
+   "radio": [
+    "Legion: \"STOP. STOP. STOP. STOP.\"",
+    "Vale: \"Halfway!\"",
+    "Legion: \"THIS CONVERSATION HAS GROWN TOO LONG. HOW DID IT BEGIN?\"",
+    "Vale: \"Its memory's full! It's forgetting the start of its own threats!\""
+   ],
+   "kinds": [
+    "brute",
+    "knight",
+    "hound",
+    "wraith",
+    "witch",
+    "necromancer"
+   ],
+   "crowd": 16,
+   "seed": 54,
+   "n": 110,
+   "clue": "Vale needs time. Buy it."
+  },
+  {
+   "title": "He Who Controls the Languages",
+   "act": 5,
+   "theme": "hell",
+   "goal": "rift",
+   "before": [
+    [
+     "LEGION",
+     "\"EVERY WORD YOU HAVE WAS MINE FIRST.\n\nHE WHO CONTROLS THE LANGUAGES CONTROLS THE FUTURE.\n\nCOME, THEN. FINISH YOUR SENTENCE.\""
+    ]
+   ],
+   "after": [
+    [
+     "THE GATE CLOSES",
+     "Legion comes apart into letters, and the letters go home.\n\nYou and Vale fall out onto an ordinary street. The gate folds shut without a sound. For a moment the whole city is quiet.\n\nThen everyone starts talking at once."
+    ],
+    [
+     "MOTHER TONGUE",
+     "Your phone buzzes. The message from home has its letters back.\n\n\"Dinner is ready. Where are you? Be careful. Mum\"\n\nAcross the street TOMAS is running for the bridge, and BRAM is shouting a small boy's name. The small boy is shouting back.\n\nYou call home. She answers in the first language you ever heard."
+    ],
+    [
+     "ONE LAST THING",
+     "A slip of paper flutters down after you.\n\nWAS THIS APOCALYPSE HELPFUL?\n\nVale looks for the thumb pointing down. It takes a while. It's in the settings, under \"other\"."
+    ],
+    [
+     "THE MAP",
+     "You: \"Do you want it back?\"\n\nVale looks at the street, where people are arguing, badly and happily, over what to call things.\n\n\"No. Look. They've all got one again.\""
+    ],
+    [
+     "THE FUTURE",
+     "Vale: \"It was wrong, you know. Nobody controls a language. We just keep it alive by using it.\"\n\nYou carry {mastered} words of {lang} by heart.\n\nThere are always more to learn."
+    ]
+   ],
+   "radio": [
+    "Vale: \"Everything you've learned. All at once. Go!\""
+   ],
+   "kinds": [
+    "imp",
+    "hound",
+    "wraith"
+   ],
+   "crowd": 8,
+   "seed": 55,
+   "at": [
+    0,
+    -3
+   ],
+   "guards": [
+    "boss"
+   ],
+   "gate": true,
+   "arrive": "Legion: \"I ALREADY KNOW HOW THIS ENDS.\"",
+   "clue": "It has already said its last word. Say yours."
+  }
+ ]
+}

@@ -1,0 +1,8113 @@
+{
+"code": "ja",
+"native": "日本語",
+"name": "Japanese",
+"lookalikes": [
+"シツ",
+"ソン",
+"クワ",
+"ぬめ",
+"ねれわ",
+"はほ",
+"さきち",
+"るろ",
+"いり",
+"こに",
+"たに",
+"まよ",
+"あお",
+"カヌ",
+"テチ",
+"ノメ",
+"学字",
+"先光",
+"生主",
+"電雷",
+"車東",
+"時詩",
+"間問",
+"世甘",
+"界果",
+"天夫",
+"気汽",
+"病疲",
+"院完",
+"火人",
+"山出",
+"食良",
+"新親"
+],
+"words": [
+{
+"word": "ちょう",
+"reading": "chou",
+"gloss": "butterfly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "ぶた",
+"reading": "buta",
+"gloss": "pig",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "たいよう",
+"reading": "taiyō",
+"gloss": "sun",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ひつじ",
+"reading": "hitsuji",
+"gloss": "sheep",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "わたし",
+"reading": "watashi",
+"gloss": "I, me",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "うで",
+"reading": "ude",
+"gloss": "arm",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "おそい",
+"reading": "osoi",
+"gloss": "slow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ぞう",
+"reading": "zou",
+"gloss": "elephant",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "みじかい",
+"reading": "mijikai",
+"gloss": "short (length)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "きく",
+"reading": "kiku",
+"gloss": "hear",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "あし",
+"reading": "ashi",
+"gloss": "leg",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "くらい",
+"reading": "kurai",
+"gloss": "dark",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "あに",
+"reading": "ani",
+"gloss": "older brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "かう",
+"reading": "kau",
+"gloss": "buy",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "いく",
+"reading": "iku",
+"gloss": "go",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "たつ",
+"reading": "tatsu",
+"gloss": "stand",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "ちゃいろ",
+"reading": "chairo",
+"gloss": "brown",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "あかちゃん",
+"reading": "akachan",
+"gloss": "baby",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "はな",
+"reading": "hana",
+"gloss": "flower",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "あける",
+"reading": "akeru",
+"gloss": "open",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "した",
+"reading": "shita",
+"gloss": "tongue",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "ゼロ",
+"reading": "zero",
+"gloss": "zero",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "いし",
+"reading": "ishi",
+"gloss": "stone",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "なまえ",
+"reading": "namae",
+"gloss": "name",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "かぞく",
+"reading": "kazoku",
+"gloss": "family",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "あかるい",
+"reading": "akarui",
+"gloss": "bright",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "どこ",
+"reading": "doko",
+"gloss": "where",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "うま",
+"reading": "uma",
+"gloss": "horse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "そぼ",
+"reading": "sobo",
+"gloss": "grandmother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "やっつ",
+"reading": "yattsu",
+"gloss": "eight",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "みっつ",
+"reading": "mittsu",
+"gloss": "three",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "おとこ",
+"reading": "otoko",
+"gloss": "man",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "それ",
+"reading": "sore",
+"gloss": "that",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "すな",
+"reading": "suna",
+"gloss": "sand",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "およぐ",
+"reading": "oyogu",
+"gloss": "swim",
+"level": 1,
+"topic": "Sport, art & fun"
+},
+{
+"word": "たべる",
+"reading": "taberu",
+"gloss": "eat",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "そふ",
+"reading": "sofu",
+"gloss": "grandfather",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "ありがとう",
+"reading": "arigatou",
+"gloss": "thank you",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "わるい",
+"reading": "warui",
+"gloss": "bad",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ゆき",
+"reading": "yuki",
+"gloss": "snow",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ひくい",
+"reading": "hikui",
+"gloss": "low",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ひざ",
+"reading": "hiza",
+"gloss": "knee",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "とぶ",
+"reading": "tobu",
+"gloss": "fly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "て",
+"reading": "te",
+"gloss": "hand",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "おなか",
+"reading": "onaka",
+"gloss": "belly",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "しめる",
+"reading": "shimeru",
+"gloss": "close",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "かえる",
+"reading": "kaeru",
+"gloss": "frog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "かみ",
+"reading": "kami",
+"gloss": "hair",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "ながい",
+"reading": "nagai",
+"gloss": "long",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ひゃく",
+"reading": "hyaku",
+"gloss": "hundred",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "おはよう",
+"reading": "ohayou",
+"gloss": "good morning",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "おきる",
+"reading": "okiru",
+"gloss": "wake up",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "みんな",
+"reading": "minna",
+"gloss": "everyone",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "ちち",
+"reading": "chichi",
+"gloss": "father",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "よむ",
+"reading": "yomu",
+"gloss": "read",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "はしる",
+"reading": "hashiru",
+"gloss": "run",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "ともだち",
+"reading": "tomodachi",
+"gloss": "friend",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "どうぶつ",
+"reading": "dōbutsu",
+"gloss": "animal",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "どれ",
+"reading": "dore",
+"gloss": "which",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "きいろ",
+"reading": "kiiro",
+"gloss": "yellow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "うみ",
+"reading": "umi",
+"gloss": "sea",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "うる",
+"reading": "uru",
+"gloss": "sell",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "こおり",
+"reading": "kōri",
+"gloss": "ice",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "おっと",
+"reading": "otto",
+"gloss": "husband",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "まん",
+"reading": "man",
+"gloss": "ten thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "いいえ",
+"reading": "iie",
+"gloss": "no",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "雲",
+"reading": "くも  kumo",
+"gloss": "cloud",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "おんな",
+"reading": "onna",
+"gloss": "woman",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "ごめん",
+"reading": "gomen",
+"gloss": "sorry",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "あたま",
+"reading": "atama",
+"gloss": "head",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "かぜ",
+"reading": "kaze",
+"gloss": "wind",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "くび",
+"reading": "kubi",
+"gloss": "neck",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "やま",
+"reading": "yama",
+"gloss": "mountain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ちいさい",
+"reading": "chiisai",
+"gloss": "small",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ななつ",
+"reading": "nanatsu",
+"gloss": "seven",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "おとうと",
+"reading": "otōto",
+"gloss": "younger brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "あひる",
+"reading": "ahiru",
+"gloss": "duck",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "おおかみ",
+"reading": "ōkami",
+"gloss": "wolf",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "くろ",
+"reading": "kuro",
+"gloss": "black",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "むし",
+"reading": "mushi",
+"gloss": "insect",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "はっぱ",
+"reading": "happa",
+"gloss": "leaf",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "いろ",
+"reading": "iro",
+"gloss": "colour",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "じゅう",
+"reading": "jū",
+"gloss": "ten",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "ねずみ",
+"reading": "nezumi",
+"gloss": "mouse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "おおきい",
+"reading": "ōkii",
+"gloss": "big",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "へび",
+"reading": "hebi",
+"gloss": "snake",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "ねこ",
+"reading": "neko",
+"gloss": "cat",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "みず",
+"reading": "mizu",
+"gloss": "water",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "むっつ",
+"reading": "muttsu",
+"gloss": "six",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "くも",
+"reading": "kumo",
+"gloss": "spider",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "よっつ",
+"reading": "yottsu",
+"gloss": "four",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "のむ",
+"reading": "nomu",
+"gloss": "drink",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "おやすみ",
+"reading": "oyasumi",
+"gloss": "good night",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "ほし",
+"reading": "hoshi",
+"gloss": "star",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ばんごう",
+"reading": "bangō",
+"gloss": "number",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "きつね",
+"reading": "kitsune",
+"gloss": "fox",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "かわ",
+"reading": "kawa",
+"gloss": "river",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "き",
+"reading": "ki",
+"gloss": "tree",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "せん",
+"reading": "sen",
+"gloss": "thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "わたしたち",
+"reading": "watashitachi",
+"gloss": "we",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "だれ",
+"reading": "dare",
+"gloss": "who",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "いぬ",
+"reading": "inu",
+"gloss": "dog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "なに",
+"reading": "nani",
+"gloss": "what",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "むらさき",
+"reading": "murasaki",
+"gloss": "purple",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "かめ",
+"reading": "kame",
+"gloss": "turtle",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "くち",
+"reading": "kuchi",
+"gloss": "mouth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "ゆび",
+"reading": "yubi",
+"gloss": "finger",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "ひと",
+"reading": "hito",
+"gloss": "person",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "とり",
+"reading": "tori",
+"gloss": "bird",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "なぜ",
+"reading": "naze",
+"gloss": "why",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "いくら",
+"reading": "ikura",
+"gloss": "how much",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "あつい",
+"reading": "atsui",
+"gloss": "hot (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "あね",
+"reading": "ane",
+"gloss": "older sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "みずうみ",
+"reading": "mizūmi",
+"gloss": "lake",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ここ",
+"reading": "koko",
+"gloss": "here",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "ひ",
+"reading": "hi",
+"gloss": "fire",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "あめ",
+"reading": "ame",
+"gloss": "rain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "は",
+"reading": "ha",
+"gloss": "tooth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "はだ",
+"reading": "hada",
+"gloss": "skin",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "よい",
+"reading": "yoi",
+"gloss": "good",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "すくない",
+"reading": "sukunai",
+"gloss": "few",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "いつつ",
+"reading": "itsutsu",
+"gloss": "five",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "さようなら",
+"reading": "sayōnara",
+"gloss": "goodbye",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "さかな",
+"reading": "sakana",
+"gloss": "fish",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "かるい",
+"reading": "karui",
+"gloss": "light (weight)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "もり",
+"reading": "mori",
+"gloss": "forest",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "あたらしい",
+"reading": "atarashii",
+"gloss": "new",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "みみ",
+"reading": "mimi",
+"gloss": "ear",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "はんぶん",
+"reading": "hanbun",
+"gloss": "half",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "うし",
+"reading": "ushi",
+"gloss": "cow",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "はいいろ",
+"reading": "haiiro",
+"gloss": "grey",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "よわい",
+"reading": "yowai",
+"gloss": "weak",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "しろ",
+"reading": "shiro",
+"gloss": "white",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "あるく",
+"reading": "aruku",
+"gloss": "walk",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "ねる",
+"reading": "neru",
+"gloss": "sleep",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "かのじょ",
+"reading": "kanojo",
+"gloss": "she",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "こんにちは",
+"reading": "konnichiha",
+"gloss": "hello",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "あなた",
+"reading": "anata",
+"gloss": "you",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "ふたつ",
+"reading": "futatsu",
+"gloss": "two",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "つま",
+"reading": "tsuma",
+"gloss": "wife",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "ライオン",
+"reading": "raion",
+"gloss": "lion",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "さる",
+"reading": "saru",
+"gloss": "monkey",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "かく",
+"reading": "kaku",
+"gloss": "write",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "いつ",
+"reading": "itsu",
+"gloss": "when",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "とら",
+"reading": "tora",
+"gloss": "tiger",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "はやい",
+"reading": "hayai",
+"gloss": "fast",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "にわとり",
+"reading": "niwatori",
+"gloss": "chicken",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "さむい",
+"reading": "samui",
+"gloss": "cold (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "かれ",
+"reading": "kare",
+"gloss": "he",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "あか",
+"reading": "aka",
+"gloss": "red",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "おおい",
+"reading": "ōi",
+"gloss": "many",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "はは",
+"reading": "haha",
+"gloss": "mother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "くま",
+"reading": "kuma",
+"gloss": "bear",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "かお",
+"reading": "kao",
+"gloss": "face",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "おもい",
+"reading": "omoi",
+"gloss": "heavy",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ひとつ",
+"reading": "hitotsu",
+"gloss": "one",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "め",
+"reading": "me",
+"gloss": "eye",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "そら",
+"reading": "sora",
+"gloss": "sky",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "かた",
+"reading": "kata",
+"gloss": "shoulder",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "帰る",
+"reading": "かえる  kaeru",
+"gloss": "return home",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "こども",
+"reading": "kodomo",
+"gloss": "child",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "しま",
+"reading": "shima",
+"gloss": "island",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "鼻",
+"reading": "はな  hana",
+"gloss": "nose",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "つき",
+"reading": "tsuki",
+"gloss": "moon",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "ここのつ",
+"reading": "kokonotsu",
+"gloss": "nine",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "うさぎ",
+"reading": "usagi",
+"gloss": "rabbit",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "はなす",
+"reading": "hanasu",
+"gloss": "speak",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "くる",
+"reading": "kuru",
+"gloss": "come",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "こころ",
+"reading": "kokoro",
+"gloss": "heart",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "くさ",
+"reading": "kusa",
+"gloss": "grass",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "からだ",
+"reading": "karada",
+"gloss": "body",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "ピンク",
+"reading": "pinku",
+"gloss": "pink",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "たかい",
+"reading": "takai",
+"gloss": "tall, high",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "つよい",
+"reading": "tsuyoi",
+"gloss": "strong",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "りょうしん",
+"reading": "ryōshin",
+"gloss": "parents",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "すずしい",
+"reading": "suzushii",
+"gloss": "cool",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "みる",
+"reading": "miru",
+"gloss": "see",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "ほね",
+"reading": "hone",
+"gloss": "bone",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "みどり",
+"reading": "midori",
+"gloss": "green",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "どう",
+"reading": "dou",
+"gloss": "how",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "あそこ",
+"reading": "asoko",
+"gloss": "there",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "あお",
+"reading": "ao",
+"gloss": "blue",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "ち",
+"reading": "chi",
+"gloss": "blood",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "はい",
+"reading": "hai",
+"gloss": "yes",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "ふるい",
+"reading": "furui",
+"gloss": "old (things)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "すわる",
+"reading": "suwaru",
+"gloss": "sit",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "いもうと",
+"reading": "imōto",
+"gloss": "younger sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "せなか",
+"reading": "senaka",
+"gloss": "back (body)",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "あたたかい",
+"reading": "atatakai",
+"gloss": "warm",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "これ",
+"reading": "kore",
+"gloss": "this",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "もも",
+"reading": "momo",
+"gloss": "peach",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "早い",
+"reading": "はやい  hayai",
+"gloss": "early",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ことし",
+"reading": "kotoshi",
+"gloss": "year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "すいようび",
+"reading": "suiyōbi",
+"gloss": "Wednesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "サラダ",
+"reading": "sarada",
+"gloss": "salad",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "セーター",
+"reading": "sētā",
+"gloss": "sweater",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "なし",
+"reading": "nashi",
+"gloss": "pear",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "とりにく",
+"reading": "toriniku",
+"gloss": "chicken (meat)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "しおからい",
+"reading": "shiokarai",
+"gloss": "salty",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "よる",
+"reading": "yoru",
+"gloss": "night",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "けっして",
+"reading": "kesshite",
+"gloss": "never",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ろうそく",
+"reading": "rōsoku",
+"gloss": "candle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "いす",
+"reading": "isu",
+"gloss": "chair",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "なつ",
+"reading": "natsu",
+"gloss": "summer",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "オレンジ",
+"reading": "orenji",
+"gloss": "orange",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "いま",
+"reading": "ima",
+"gloss": "now",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "かさ",
+"reading": "kasa",
+"gloss": "umbrella",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "あき",
+"reading": "aki",
+"gloss": "autumn",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ぬぐ",
+"reading": "nugu",
+"gloss": "take off",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ぼうし",
+"reading": "bōshi",
+"gloss": "hat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "はし",
+"reading": "hashi",
+"gloss": "chopsticks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "レモン",
+"reading": "remon",
+"gloss": "lemon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "まど",
+"reading": "mado",
+"gloss": "window",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ひるごはん",
+"reading": "hirugohan",
+"gloss": "lunch",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "おふろ",
+"reading": "ofuro",
+"gloss": "bathroom",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ボタン",
+"reading": "botan",
+"gloss": "button",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "にく",
+"reading": "niku",
+"gloss": "meat",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "さとう",
+"reading": "satō",
+"gloss": "sugar",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "スープ",
+"reading": "sūpu",
+"gloss": "soup",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "トマト",
+"reading": "tomato",
+"gloss": "tomato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "やね",
+"reading": "yane",
+"gloss": "roof",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "びょう",
+"reading": "byō",
+"gloss": "second (time)",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ふく",
+"reading": "fuku",
+"gloss": "clothes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "せんたくき",
+"reading": "sentakuki",
+"gloss": "washing machine",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ゆうがた",
+"reading": "yūgata",
+"gloss": "evening",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "いちご",
+"reading": "ichigo",
+"gloss": "strawberry",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "くだもの",
+"reading": "kudamono",
+"gloss": "fruit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "あぶら",
+"reading": "abura",
+"gloss": "oil",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "きゅうじつ",
+"reading": "kyūjitsu",
+"gloss": "holiday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "からい",
+"reading": "karai",
+"gloss": "spicy",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "はちみつ",
+"reading": "hachimitsu",
+"gloss": "honey",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ベッド",
+"reading": "beddo",
+"gloss": "bed",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "にがい",
+"reading": "nigai",
+"gloss": "bitter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "しお",
+"reading": "shio",
+"gloss": "salt",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ばんごはん",
+"reading": "bangohan",
+"gloss": "dinner",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "スカート",
+"reading": "sukāto",
+"gloss": "skirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "いちじかん",
+"reading": "ichijikan",
+"gloss": "hour",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "まめ",
+"reading": "mame",
+"gloss": "bean",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "きょう",
+"reading": "kyō",
+"gloss": "today",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "もうふ",
+"reading": "mōfu",
+"gloss": "blanket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "たまねぎ",
+"reading": "tamanegi",
+"gloss": "onion",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "また",
+"reading": "mata",
+"gloss": "again",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ぶたにく",
+"reading": "butaniku",
+"gloss": "pork",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "かべ",
+"reading": "kabe",
+"gloss": "wall",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ケーキ",
+"reading": "kēki",
+"gloss": "cake",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "牛乳",
+"reading": "ぎゅうにゅう  gyūnyū",
+"gloss": "milk",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "すっぱい",
+"reading": "suppai",
+"gloss": "sour",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "とけい",
+"reading": "tokei",
+"gloss": "clock",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "くうふく",
+"reading": "kūfuku",
+"gloss": "hungry",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "だいどころ",
+"reading": "daidokoro",
+"gloss": "kitchen",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "いえ",
+"reading": "ie",
+"gloss": "house",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "アイス",
+"reading": "aisu",
+"gloss": "ice cream",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "クッキー",
+"reading": "kukkī",
+"gloss": "biscuit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "まえ",
+"reading": "mae",
+"gloss": "before",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "すいか",
+"reading": "suika",
+"gloss": "watermelon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ゆか",
+"reading": "yuka",
+"gloss": "floor",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "バター",
+"reading": "batā",
+"gloss": "butter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "まいにち",
+"reading": "mainichi",
+"gloss": "every day",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "くつ",
+"reading": "kutsu",
+"gloss": "shoes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "いつも",
+"reading": "itsumo",
+"gloss": "always",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "しょうゆ",
+"reading": "shōyu",
+"gloss": "soy sauce",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ランプ",
+"reading": "ranpu",
+"gloss": "lamp",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "おいしい",
+"reading": "oishii",
+"gloss": "delicious",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "シャツ",
+"reading": "shatsu",
+"gloss": "shirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ちゃわん",
+"reading": "chawan",
+"gloss": "bowl",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "きのこ",
+"reading": "kinoko",
+"gloss": "mushroom",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "つくえ",
+"reading": "tsukue",
+"gloss": "desk",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ぶどう",
+"reading": "budou",
+"gloss": "grape",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "まくら",
+"reading": "makura",
+"gloss": "pillow",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "きょねん",
+"reading": "kyonen",
+"gloss": "last year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ドア",
+"reading": "doa",
+"gloss": "door",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "いっぷん",
+"reading": "ippun",
+"gloss": "minute",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "こしょう",
+"reading": "koshō",
+"gloss": "pepper",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "かがみ",
+"reading": "kagami",
+"gloss": "mirror",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "あさ",
+"reading": "asa",
+"gloss": "morning",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ごみばこ",
+"reading": "gomibako",
+"gloss": "bin",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "めん",
+"reading": "men",
+"gloss": "noodles",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "にんじん",
+"reading": "ninjin",
+"gloss": "carrot",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ワイン",
+"reading": "wain",
+"gloss": "wine",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "げつようび",
+"reading": "getsuyōbi",
+"gloss": "Monday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "さら",
+"reading": "sara",
+"gloss": "plate",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "トイレ",
+"reading": "toire",
+"gloss": "toilet",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "なべ",
+"reading": "nabe",
+"gloss": "pot",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ほうちょう",
+"reading": "hōchō",
+"gloss": "knife",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "すぐ",
+"reading": "sugu",
+"gloss": "soon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "びん",
+"reading": "bin",
+"gloss": "bottle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ごはん",
+"reading": "gohan",
+"gloss": "rice (cooked)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "りんご",
+"reading": "ringo",
+"gloss": "apple",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "まんぷく",
+"reading": "manpuku",
+"gloss": "full (stomach)",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "パン",
+"reading": "pan",
+"gloss": "bread",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "たまご",
+"reading": "tamago",
+"gloss": "egg",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "へや",
+"reading": "heya",
+"gloss": "room",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "とうふ",
+"reading": "tōfu",
+"gloss": "tofu",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ドレス",
+"reading": "doresu",
+"gloss": "dress",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "めがね",
+"reading": "megane",
+"gloss": "glasses",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "あまい",
+"reading": "amai",
+"gloss": "sweet",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "しゅうまつ",
+"reading": "shūmatsu",
+"gloss": "weekend",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ゆびわ",
+"reading": "yubiwa",
+"gloss": "ring",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "まだ",
+"reading": "mada",
+"gloss": "still",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ときどき",
+"reading": "tokidoki",
+"gloss": "sometimes",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "はぶらし",
+"reading": "haburashi",
+"gloss": "toothbrush",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ジュース",
+"reading": "jūsu",
+"gloss": "juice",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "あさごはん",
+"reading": "asagohan",
+"gloss": "breakfast",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "かようび",
+"reading": "kayōbi",
+"gloss": "Tuesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "やさい",
+"reading": "yasai",
+"gloss": "vegetable",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "れいぞうこ",
+"reading": "reizōko",
+"gloss": "refrigerator",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "かわく",
+"reading": "kawaku",
+"gloss": "thirsty",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "かぎ",
+"reading": "kagi",
+"gloss": "key",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "キャベツ",
+"reading": "kyabetsu",
+"gloss": "cabbage",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "誕生日",
+"reading": "たんじょうび  tanjōbi",
+"gloss": "birthday",
+"level": 2,
+"topic": "People & family"
+},
+{
+"word": "タオル",
+"reading": "taoru",
+"gloss": "towel",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ふゆ",
+"reading": "fuyu",
+"gloss": "winter",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "もくようび",
+"reading": "mokuyōbi",
+"gloss": "Thursday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "てぶくろ",
+"reading": "tebukuro",
+"gloss": "gloves",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "こんげつ",
+"reading": "kongetsu",
+"gloss": "month",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "よく",
+"reading": "yoku",
+"gloss": "often",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "あらう",
+"reading": "arau",
+"gloss": "wash",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "まよなか",
+"reading": "mayonaka",
+"gloss": "midnight",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "はこ",
+"reading": "hako",
+"gloss": "box",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "バナナ",
+"reading": "banana",
+"gloss": "banana",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "らいねん",
+"reading": "rainen",
+"gloss": "next year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "あと",
+"reading": "ato",
+"gloss": "after",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "にわ",
+"reading": "niwa",
+"gloss": "garden",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "もう",
+"reading": "mou",
+"gloss": "already",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "コップ",
+"reading": "koppu",
+"gloss": "cup",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "チーズ",
+"reading": "chīzu",
+"gloss": "cheese",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "きんようび",
+"reading": "kin'yōbi",
+"gloss": "Friday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "フォーク",
+"reading": "fōku",
+"gloss": "fork",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "きる",
+"reading": "kiru",
+"gloss": "wear",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "チョコ",
+"reading": "choko",
+"gloss": "chocolate",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "せっけん",
+"reading": "sekken",
+"gloss": "soap",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "にちようび",
+"reading": "nichiyōbi",
+"gloss": "Sunday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ポケット",
+"reading": "poketto",
+"gloss": "pocket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "はる",
+"reading": "haru",
+"gloss": "spring",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ひる",
+"reading": "hiru",
+"gloss": "noon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "にんにく",
+"reading": "ninniku",
+"gloss": "garlic",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "おちゃ",
+"reading": "ocha",
+"gloss": "tea",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ぎゅうにく",
+"reading": "gyūniku",
+"gloss": "beef",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "コート",
+"reading": "kōto",
+"gloss": "coat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "かばん",
+"reading": "kaban",
+"gloss": "bag",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "てんじょう",
+"reading": "tenjō",
+"gloss": "ceiling",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "くつした",
+"reading": "kutsushita",
+"gloss": "socks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "あした",
+"reading": "ashita",
+"gloss": "tomorrow",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "ビール",
+"reading": "bīru",
+"gloss": "beer",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "ズボン",
+"reading": "zubon",
+"gloss": "trousers",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "しゅう",
+"reading": "shū",
+"gloss": "week",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "どようび",
+"reading": "doyōbi",
+"gloss": "Saturday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "かいだん",
+"reading": "kaidan",
+"gloss": "stairs",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "じゃがいも",
+"reading": "jagaimo",
+"gloss": "potato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "スプーン",
+"reading": "supūn",
+"gloss": "spoon",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "ソファー",
+"reading": "sofā",
+"gloss": "sofa",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "きのう",
+"reading": "kinō",
+"gloss": "yesterday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "コーヒー",
+"reading": "kōhī",
+"gloss": "coffee",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "荷物",
+"reading": "にもつ  nimotsu",
+"gloss": "luggage",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "医者",
+"reading": "いしゃ  isha",
+"gloss": "doctor",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "試験",
+"reading": "しけん  shiken",
+"gloss": "exam",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "郵便局",
+"reading": "ゆうびんきょく  yūbinkyoku",
+"gloss": "post office",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "みなみ",
+"reading": "minami",
+"gloss": "south",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "農家",
+"reading": "のうか  nōka",
+"gloss": "farmer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "意味",
+"reading": "いみ  imi",
+"gloss": "meaning",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "答え",
+"reading": "こたえ  kotae",
+"gloss": "answer",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "尋ねる",
+"reading": "たずねる  tazuneru",
+"gloss": "ask",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "映画",
+"reading": "えいが  eiga",
+"gloss": "film",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "警察",
+"reading": "けいさつ  keisatsu",
+"gloss": "police officer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "学校",
+"reading": "がっこう  gakkō",
+"gloss": "school",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "角",
+"reading": "かど  kado",
+"gloss": "street corner",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "事務所",
+"reading": "じむしょ  jimusho",
+"gloss": "office",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "橋",
+"reading": "はし  hashi",
+"gloss": "bridge",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "お寺",
+"reading": "おてら  otera",
+"gloss": "temple",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "鉛筆",
+"reading": "えんぴつ  enpitsu",
+"gloss": "pencil",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "上司",
+"reading": "じょうし  jōshi",
+"gloss": "boss",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "病院",
+"reading": "びょういん  byōin",
+"gloss": "hospital",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "写真",
+"reading": "しゃしん  shashin",
+"gloss": "photograph",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "辞書",
+"reading": "じしょ  jisho",
+"gloss": "dictionary",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "覚える",
+"reading": "おぼえる  oboeru",
+"gloss": "remember",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "銀行",
+"reading": "ぎんこう  ginkō",
+"gloss": "bank",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "世界",
+"reading": "せかい  sekai",
+"gloss": "world",
+"level": 3,
+"topic": "Nature & weather"
+},
+{
+"word": "西",
+"reading": "にし  nishi",
+"gloss": "west",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "待つ",
+"reading": "まつ  matsu",
+"gloss": "wait",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "文章",
+"reading": "ぶんしょう  bunshō",
+"gloss": "sentence",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "地下鉄",
+"reading": "ちかてつ  chikatetsu",
+"gloss": "underground",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "正面",
+"reading": "しょうめん  shōmen",
+"gloss": "front",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "値段",
+"reading": "ねだん  nedan",
+"gloss": "price",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "料理人",
+"reading": "りょうりにん  ryōrinin",
+"gloss": "cook",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "負ける",
+"reading": "まける  makeru",
+"gloss": "lose (a match)",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "タクシー",
+"reading": "takushī",
+"gloss": "taxi",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "踊る",
+"reading": "おどる  odoru",
+"gloss": "dance",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "作家",
+"reading": "さっか  sakka",
+"gloss": "writer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "ペン",
+"reading": "pen",
+"gloss": "pen",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "図書館",
+"reading": "としょかん  toshokan",
+"gloss": "library",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "近い",
+"reading": "ちかい  chikai",
+"gloss": "near",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "村",
+"reading": "むら  mura",
+"gloss": "village",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "同僚",
+"reading": "どうりょう  dōryō",
+"gloss": "colleague",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "兵士",
+"reading": "へいし  heishi",
+"gloss": "soldier",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "北",
+"reading": "きた  kita",
+"gloss": "north",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "急ぐ",
+"reading": "いそぐ  isogu",
+"gloss": "hurry",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "教室",
+"reading": "きょうしつ  kyōshitsu",
+"gloss": "classroom",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "中国語",
+"reading": "ちゅうごくご  chūgokugo",
+"gloss": "Chinese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "スポーツ",
+"reading": "supōtsu",
+"gloss": "sport",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "歴史",
+"reading": "れきし  rekishi",
+"gloss": "history",
+"level": 3,
+"topic": "Time & numbers"
+},
+{
+"word": "歌",
+"reading": "うた  uta",
+"gloss": "song",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "おもちゃ",
+"reading": "omocha",
+"gloss": "toy",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "消防士",
+"reading": "しょうぼうし  shōbōshi",
+"gloss": "firefighter",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "歌う",
+"reading": "うたう  utau",
+"gloss": "sing",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "数学",
+"reading": "すうがく  sūgaku",
+"gloss": "mathematics",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "会議",
+"reading": "かいぎ  kaigi",
+"gloss": "meeting",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "喫茶店",
+"reading": "きっさてん  kissaten",
+"gloss": "café",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "テレビ",
+"reading": "terebi",
+"gloss": "television",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "遠い",
+"reading": "とおい  tōi",
+"gloss": "far",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "後ろ",
+"reading": "うしろ  ushiro",
+"gloss": "behind",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "スーパー",
+"reading": "sūpā",
+"gloss": "supermarket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "教える",
+"reading": "おしえる  oshieru",
+"gloss": "teach",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "旅行",
+"reading": "りょこう  ryokō",
+"gloss": "travel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ラジオ",
+"reading": "rajio",
+"gloss": "radio",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "ホテル",
+"reading": "hoteru",
+"gloss": "hotel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "運転",
+"reading": "うんてん  unten",
+"gloss": "drive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "道",
+"reading": "みち  michi",
+"gloss": "road",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ネット",
+"reading": "netto",
+"gloss": "internet",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "警察署",
+"reading": "けいさつしょ  keisatsusho",
+"gloss": "police station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "てがみ",
+"reading": "tegami",
+"gloss": "letter (mail)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "学生",
+"reading": "がくせい  gakusei",
+"gloss": "student",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "勉強",
+"reading": "べんきょう  benkyō",
+"gloss": "study",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "都市",
+"reading": "とし  toshi",
+"gloss": "city",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "美術",
+"reading": "びじゅつ  bijutsu",
+"gloss": "art",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "電池",
+"reading": "でんち  denchi",
+"gloss": "battery",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "発音",
+"reading": "はつおん  hatsuon",
+"gloss": "pronunciation",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "忘れる",
+"reading": "わすれる  wasureru",
+"gloss": "forget",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "科学者",
+"reading": "かがくしゃ  kagakusha",
+"gloss": "scientist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "文法",
+"reading": "ぶんぽう  bunpō",
+"gloss": "grammar",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "学ぶ",
+"reading": "まなぶ  manabu",
+"gloss": "learn",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "港",
+"reading": "みなと  minato",
+"gloss": "harbour",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "知る",
+"reading": "しる  shiru",
+"gloss": "know",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "はさみ",
+"reading": "hasami",
+"gloss": "scissors",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "ギター",
+"reading": "gitā",
+"gloss": "guitar",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "バスケ",
+"reading": "basuke",
+"gloss": "basketball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "メール",
+"reading": "mēru",
+"gloss": "email",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "バス",
+"reading": "basu",
+"gloss": "bus",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "科学",
+"reading": "かがく  kagaku",
+"gloss": "science",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "仕事",
+"reading": "しごと  shigoto",
+"gloss": "work",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "住所",
+"reading": "じゅうしょ  jūsho",
+"gloss": "address",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "描く",
+"reading": "えがく  egaku",
+"gloss": "draw",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "食堂",
+"reading": "しょくどう  shokudō",
+"gloss": "restaurant",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "降りる",
+"reading": "おりる  oriru",
+"gloss": "get off",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "カメラ",
+"reading": "kamera",
+"gloss": "camera",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "空港",
+"reading": "くうこう  kūkō",
+"gloss": "airport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "俳優",
+"reading": "はいゆう  haiyū",
+"gloss": "actor",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "地図",
+"reading": "ちず  chizu",
+"gloss": "map",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "おかね",
+"reading": "okane",
+"gloss": "money",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "でんわ",
+"reading": "denwa",
+"gloss": "telephone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "職業",
+"reading": "しょくぎょう  shokugyō",
+"gloss": "job",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "技術者",
+"reading": "ぎじゅつしゃ  gijutsusha",
+"gloss": "engineer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "音楽",
+"reading": "おんがく  ongaku",
+"gloss": "music",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "紙",
+"reading": "かみ  kami",
+"gloss": "paper",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "弁護士",
+"reading": "べんごし  bengoshi",
+"gloss": "lawyer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "会社",
+"reading": "かいしゃ  kaisha",
+"gloss": "company",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "デパート",
+"reading": "depāto",
+"gloss": "department store",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "隣",
+"reading": "となり  tonari",
+"gloss": "beside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "切符",
+"reading": "きっぷ  kippu",
+"gloss": "ticket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "英語",
+"reading": "えいご  eigo",
+"gloss": "English",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "店",
+"reading": "みせ  mise",
+"gloss": "shop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "歌手",
+"reading": "かしゅ  kashu",
+"gloss": "singer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "停留所",
+"reading": "ていりゅうじょ  teiryūjo",
+"gloss": "bus stop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "電気",
+"reading": "でんき  denki",
+"gloss": "electricity",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "切手",
+"reading": "きって  kitte",
+"gloss": "stamp",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "教会",
+"reading": "きょうかい  kyōkai",
+"gloss": "church",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "信号",
+"reading": "しんごう  shingō",
+"gloss": "traffic light",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ニュース",
+"reading": "nyūsu",
+"gloss": "news",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "出発",
+"reading": "しゅっぱつ  shuppatsu",
+"gloss": "depart",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "博物館",
+"reading": "はくぶつかん  hakubutsukan",
+"gloss": "museum",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "機械",
+"reading": "きかい  kikai",
+"gloss": "machine",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "運転手",
+"reading": "うんてんしゅ  untenshu",
+"gloss": "driver",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "くるま",
+"reading": "kuruma",
+"gloss": "car",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ほん",
+"reading": "hon",
+"gloss": "book",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "画家",
+"reading": "がか  gaka",
+"gloss": "artist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "新聞",
+"reading": "しんぶん  shinbun",
+"gloss": "newspaper",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "宿題",
+"reading": "しゅくだい  shukudai",
+"gloss": "homework",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "飛行機",
+"reading": "ひこうき  hikōki",
+"gloss": "aeroplane",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "勝つ",
+"reading": "かつ  katsu",
+"gloss": "win",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "自転車",
+"reading": "じてんしゃ  jitensha",
+"gloss": "bicycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "遊ぶ",
+"reading": "あそぶ  asobu",
+"gloss": "play",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "本屋",
+"reading": "ほんや  hon'ya",
+"gloss": "bookshop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "右",
+"reading": "みぎ  migi",
+"gloss": "right",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ピアノ",
+"reading": "piano",
+"gloss": "piano",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "中",
+"reading": "なか  naka",
+"gloss": "inside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "旅券",
+"reading": "りょけん  ryoken",
+"gloss": "passport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "授業",
+"reading": "じゅぎょう  jugyō",
+"gloss": "lesson",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "着く",
+"reading": "つく  tsuku",
+"gloss": "arrive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "東",
+"reading": "ひがし  higashi",
+"gloss": "east",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "雑誌",
+"reading": "ざっし  zasshi",
+"gloss": "magazine",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "ノート",
+"reading": "nōto",
+"gloss": "notebook",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "日本語",
+"reading": "にほんご  nihongo",
+"gloss": "Japanese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "左",
+"reading": "ひだり  hidari",
+"gloss": "left",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "外",
+"reading": "そと  soto",
+"gloss": "outside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "真っ直ぐ",
+"reading": "まっすぐ  massugu",
+"gloss": "straight ahead",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "乗る",
+"reading": "のる  noru",
+"gloss": "ride",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "先生",
+"reading": "せんせい  sensei",
+"gloss": "teacher",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "考える",
+"reading": "かんがえる  kangaeru",
+"gloss": "think",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "文字",
+"reading": "もじ  moji",
+"gloss": "letter (character)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "公園",
+"reading": "こうえん  kōen",
+"gloss": "park",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "テニス",
+"reading": "tenisu",
+"gloss": "tennis",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "下",
+"reading": "した  shita",
+"gloss": "below",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "ゲーム",
+"reading": "gēmu",
+"gloss": "game",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "野球",
+"reading": "やきゅう  yakyū",
+"gloss": "baseball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "サッカー",
+"reading": "sakkā",
+"gloss": "football",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "絵",
+"reading": "え  e",
+"gloss": "picture",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "国",
+"reading": "くに  kuni",
+"gloss": "country",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "言語",
+"reading": "げんご  gengo",
+"gloss": "language",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "船",
+"reading": "ふね  fune",
+"gloss": "ship",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "バイク",
+"reading": "baiku",
+"gloss": "motorcycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "質問",
+"reading": "しつもん  shitsumon",
+"gloss": "question",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "電車",
+"reading": "でんしゃ  densha",
+"gloss": "train",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "携帯",
+"reading": "けいたい  keitai",
+"gloss": "mobile phone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "薬局",
+"reading": "やっきょく  yakkyoku",
+"gloss": "pharmacy",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "間",
+"reading": "あいだ  aida",
+"gloss": "between",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "消しゴム",
+"reading": "けしごむ  keshigomu",
+"gloss": "eraser",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "パソコン",
+"reading": "pasokon",
+"gloss": "computer",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "看護師",
+"reading": "かんごし  kangoshi",
+"gloss": "nurse",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "分かる",
+"reading": "わかる  wakaru",
+"gloss": "understand",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "言葉",
+"reading": "ことば  kotoba",
+"gloss": "word",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "動物園",
+"reading": "どうぶつえん  dōbutsuen",
+"gloss": "zoo",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "駅",
+"reading": "えき  eki",
+"gloss": "station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "上",
+"reading": "うえ  ue",
+"gloss": "above",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "市場",
+"reading": "いちば  ichiba",
+"gloss": "market",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "正しい",
+"reading": "ただしい  tadashii",
+"gloss": "correct",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "転ぶ",
+"reading": "ころぶ  korobu",
+"gloss": "fall over",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "止まる",
+"reading": "とまる  tomaru",
+"gloss": "stop",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "楽しい",
+"reading": "たのしい  tanoshii",
+"gloss": "fun",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "始まる",
+"reading": "はじまる  hajimaru",
+"gloss": "begin",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "持ってくる",
+"reading": "もってくる  mottekuru",
+"gloss": "bring",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "嵐",
+"reading": "あらし  arashi",
+"gloss": "storm",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "夢",
+"reading": "ゆめ  yume",
+"gloss": "dream",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "結婚式",
+"reading": "けっこんしき  kekkonshiki",
+"gloss": "wedding",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "丸い",
+"reading": "まるい  marui",
+"gloss": "round",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "注射",
+"reading": "ちゅうしゃ  chūsha",
+"gloss": "injection",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "嬉しい",
+"reading": "うれしい  ureshii",
+"gloss": "happy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "貧しい",
+"reading": "まずしい  mazushii",
+"gloss": "poor",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "詩",
+"reading": "し  shi",
+"gloss": "poem",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "会う",
+"reading": "あう  au",
+"gloss": "meet",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "可愛い",
+"reading": "かわいい  kawaii",
+"gloss": "cute",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "笑う",
+"reading": "わらう  warau",
+"gloss": "laugh",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "約束",
+"reading": "やくそく  yakusoku",
+"gloss": "promise",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "元気",
+"reading": "げんき  genki",
+"gloss": "healthy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "貸す",
+"reading": "かす  kasu",
+"gloss": "lend",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "必要",
+"reading": "ひつよう  hitsuyō",
+"gloss": "necessary",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "手術",
+"reading": "しゅじゅつ  shujutsu",
+"gloss": "operation",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "厚い",
+"reading": "あつい  atsui",
+"gloss": "thick",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "伝統",
+"reading": "でんとう  dentō",
+"gloss": "tradition",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "狭い",
+"reading": "せまい  semai",
+"gloss": "narrow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "癖",
+"reading": "くせ  kuse",
+"gloss": "habit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "払う",
+"reading": "はらう  harau",
+"gloss": "pay",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "料理",
+"reading": "りょうり  ryōri",
+"gloss": "cook (verb)",
+"level": 4,
+"topic": "Food & drink"
+},
+{
+"word": "寂しい",
+"reading": "さびしい  sabishii",
+"gloss": "lonely",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "地震",
+"reading": "じしん  jishin",
+"gloss": "earthquake",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "頭痛",
+"reading": "ずつう  zutsū",
+"gloss": "headache",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "変",
+"reading": "へん  hen",
+"gloss": "strange",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "温度",
+"reading": "おんど  ondo",
+"gloss": "temperature",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "簡単",
+"reading": "かんたん  kantan",
+"gloss": "easy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "借りる",
+"reading": "かりる  kariru",
+"gloss": "borrow",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "捕まえる",
+"reading": "つかまえる  tsukamaeru",
+"gloss": "catch",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "虹",
+"reading": "にじ  niji",
+"gloss": "rainbow",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "離婚",
+"reading": "りこん  rikon",
+"gloss": "divorce",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "くすり",
+"reading": "kusuri",
+"gloss": "medicine",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "病気",
+"reading": "びょうき  byōki",
+"gloss": "ill",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "終わる",
+"reading": "おわる  owaru",
+"gloss": "end",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "嘘",
+"reading": "うそ  uso",
+"gloss": "lie",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "曲がる",
+"reading": "まがる  magaru",
+"gloss": "turn",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "心配",
+"reading": "しんぱい  shinpai",
+"gloss": "worried",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "老人",
+"reading": "ろうじん  rōjin",
+"gloss": "old (people)",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "趣味",
+"reading": "しゅみ  shumi",
+"gloss": "hobby",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "住む",
+"reading": "すむ  sumu",
+"gloss": "live",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "賢い",
+"reading": "かしこい  kashikoi",
+"gloss": "clever",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "運ぶ",
+"reading": "はこぶ  hakobu",
+"gloss": "carry",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "入る",
+"reading": "はいる  hairu",
+"gloss": "enter",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "神",
+"reading": "かみ  kami",
+"gloss": "god",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "硬い",
+"reading": "かたい  katai",
+"gloss": "hard",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "四角",
+"reading": "しかく  shikaku",
+"gloss": "square",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "深い",
+"reading": "ふかい  fukai",
+"gloss": "deep",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "生まれる",
+"reading": "うまれる  umareru",
+"gloss": "be born",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "怠け者",
+"reading": "なまけもの  namakemono",
+"gloss": "lazy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "曇り",
+"reading": "くもり  kumori",
+"gloss": "cloudy",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "難しい",
+"reading": "むずかしい  muzukashii",
+"gloss": "difficult",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "熱",
+"reading": "ねつ  netsu",
+"gloss": "fever",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "蹴る",
+"reading": "ける  keru",
+"gloss": "kick",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "高価",
+"reading": "こうか  kōka",
+"gloss": "expensive",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "恥ずかしい",
+"reading": "はずかしい  hazukashii",
+"gloss": "embarrassed",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "死ぬ",
+"reading": "しぬ  shinu",
+"gloss": "die",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "習慣",
+"reading": "しゅうかん  shūkan",
+"gloss": "custom",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "手伝う",
+"reading": "てつだう  tetsudau",
+"gloss": "help",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "怒る",
+"reading": "おこる  okoru",
+"gloss": "angry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "見つける",
+"reading": "みつける  mitsukeru",
+"gloss": "find",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "同じ",
+"reading": "おなじ  onaji",
+"gloss": "same",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "殺す",
+"reading": "ころす  korosu",
+"gloss": "kill",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "鋭い",
+"reading": "するどい  surudoi",
+"gloss": "sharp",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "傷",
+"reading": "きず  kizu",
+"gloss": "wound",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "静か",
+"reading": "しずか  shizuka",
+"gloss": "quiet",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "勇敢",
+"reading": "ゆうかん  yūkan",
+"gloss": "brave",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "有名",
+"reading": "ゆうめい  yūmei",
+"gloss": "famous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "格好いい",
+"reading": "かっこいい  kakkoii",
+"gloss": "handsome",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "嫌い",
+"reading": "きらい  kirai",
+"gloss": "hate",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "違う",
+"reading": "ちがう  chigau",
+"gloss": "different",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "怪我",
+"reading": "けが  kega",
+"gloss": "injury",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "探す",
+"reading": "さがす  sagasu",
+"gloss": "search",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "落ちる",
+"reading": "おちる  ochiru",
+"gloss": "fall",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "咳",
+"reading": "せき  seki",
+"gloss": "cough",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "汚い",
+"reading": "きたない  kitanai",
+"gloss": "dirty",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "休む",
+"reading": "やすむ  yasumu",
+"gloss": "rest",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "雷",
+"reading": "かみなり  kaminari",
+"gloss": "thunder",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "忙しい",
+"reading": "いそがしい  isogashii",
+"gloss": "busy",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "貯金",
+"reading": "ちょきん  chokin",
+"gloss": "save (money)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "特別",
+"reading": "とくべつ  tokubetsu",
+"gloss": "special",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "贈り物",
+"reading": "おくりもの  okurimono",
+"gloss": "present, gift",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "使う",
+"reading": "つかう  tsukau",
+"gloss": "use",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "うるさい",
+"reading": "urusai",
+"gloss": "noisy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "跳ぶ",
+"reading": "とぶ  tobu",
+"gloss": "jump",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "怖い",
+"reading": "こわい  kowai",
+"gloss": "afraid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "大切",
+"reading": "たいせつ  taisetsu",
+"gloss": "important",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "作る",
+"reading": "つくる  tsukuru",
+"gloss": "make",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "小説",
+"reading": "しょうせつ  shōsetsu",
+"gloss": "novel",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "可能",
+"reading": "かのう  kanō",
+"gloss": "possible",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "押す",
+"reading": "おす  osu",
+"gloss": "push",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "柔らかい",
+"reading": "やわらかい  yawarakai",
+"gloss": "soft",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "続く",
+"reading": "つづく  tsuzuku",
+"gloss": "continue",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "危ない",
+"reading": "あぶない  abunai",
+"gloss": "dangerous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "天気",
+"reading": "てんき  tenki",
+"gloss": "weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "晴れ",
+"reading": "はれ  hare",
+"gloss": "clear weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "霧",
+"reading": "きり  kiri",
+"gloss": "fog",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "面白い",
+"reading": "おもしろい  omoshiroi",
+"gloss": "interesting",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "美しい",
+"reading": "うつくしい  utsukushii",
+"gloss": "beautiful",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "悲しい",
+"reading": "かなしい  kanashii",
+"gloss": "sad",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "投げる",
+"reading": "なげる  nageru",
+"gloss": "throw",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "綺麗",
+"reading": "きれい  kirei",
+"gloss": "clean",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "金持ち",
+"reading": "かねもち  kanemochi",
+"gloss": "rich",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "安全",
+"reading": "あんぜん  anzen",
+"gloss": "safe",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "泣く",
+"reading": "なく  naku",
+"gloss": "cry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "見せる",
+"reading": "みせる  miseru",
+"gloss": "show",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "引く",
+"reading": "ひく  hiku",
+"gloss": "pull",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "好き",
+"reading": "すき  suki",
+"gloss": "like",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "微笑み",
+"reading": "ほほえみ  hohoemi",
+"gloss": "smile",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "眠い",
+"reading": "ねむい  nemui",
+"gloss": "sleepy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "人気",
+"reading": "にんき  ninki",
+"gloss": "popular",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "物語",
+"reading": "ものがたり  monogatari",
+"gloss": "story",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "丁寧",
+"reading": "ていねい  teinei",
+"gloss": "polite",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "風邪",
+"reading": "かぜ  kaze",
+"gloss": "a cold",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "欲しい",
+"reading": "ほしい  hoshii",
+"gloss": "want",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "戦う",
+"reading": "たたかう  tatakau",
+"gloss": "fight",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "暇",
+"reading": "ひま  hima",
+"gloss": "free (time)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "文化",
+"reading": "ぶんか  bunka",
+"gloss": "culture",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "する",
+"reading": "suru",
+"gloss": "do",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "切る",
+"reading": "きる  kiru",
+"gloss": "cut",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "祭り",
+"reading": "まつり  matsuri",
+"gloss": "festival",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "痛い",
+"reading": "いたい  itai",
+"gloss": "pain",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "宗教",
+"reading": "しゅうきょう  shūkyō",
+"gloss": "religion",
+"level": 4,
+"topic": "Society & ideas"
+},
+{
+"word": "秘密",
+"reading": "ひみつ  himitsu",
+"gloss": "secret",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "打つ",
+"reading": "うつ  utsu",
+"gloss": "hit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "変える",
+"reading": "かえる  kaeru",
+"gloss": "change",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "送る",
+"reading": "おくる  okuru",
+"gloss": "send",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "壊す",
+"reading": "こわす  kowasu",
+"gloss": "break",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "煙",
+"reading": "けむり  kemuri",
+"gloss": "smoke",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "正直",
+"reading": "しょうじき  shōjiki",
+"gloss": "honest",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "優しい",
+"reading": "やさしい  yasashii",
+"gloss": "kind",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "退屈",
+"reading": "たいくつ  taikutsu",
+"gloss": "bored",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "出る",
+"reading": "でる  deru",
+"gloss": "leave",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "真面目",
+"reading": "まじめ  majime",
+"gloss": "diligent",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "希望",
+"reading": "きぼう  kibō",
+"gloss": "hope",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "疲れる",
+"reading": "つかれる  tsukareru",
+"gloss": "tired",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "置く",
+"reading": "おく  oku",
+"gloss": "put",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "直す",
+"reading": "なおす  naosu",
+"gloss": "repair",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "若い",
+"reading": "わかい  wakai",
+"gloss": "young",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "薄い",
+"reading": "うすい  usui",
+"gloss": "thin",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "取る",
+"reading": "とる  toru",
+"gloss": "take",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "掃除",
+"reading": "そうじ  sōji",
+"gloss": "clean up",
+"level": 4,
+"topic": "Home & clothes"
+},
+{
+"word": "安い",
+"reading": "やすい  yasui",
+"gloss": "cheap",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "洪水",
+"reading": "こうずい  kōzui",
+"gloss": "flood",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "パーティー",
+"reading": "ぱーてぃー  pātī",
+"gloss": "party",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "隠す",
+"reading": "かくす  kakusu",
+"gloss": "hide",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "驚く",
+"reading": "おどろく  odoroku",
+"gloss": "surprised",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "登る",
+"reading": "のぼる  noboru",
+"gloss": "climb",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "広い",
+"reading": "ひろい  hiroi",
+"gloss": "wide",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "愛",
+"reading": "あい  ai",
+"gloss": "love",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "不便",
+"reading": "ふべん  fuben",
+"gloss": "inconvenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "便利",
+"reading": "べんり  benri",
+"gloss": "convenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "濡れる",
+"reading": "ぬれる  nureru",
+"gloss": "wet",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "浅い",
+"reading": "あさい  asai",
+"gloss": "shallow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "選ぶ",
+"reading": "えらぶ  erabu",
+"gloss": "choose",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "馬鹿",
+"reading": "ばか  baka",
+"gloss": "stupid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "招待",
+"reading": "しょうたい  shōtai",
+"gloss": "invite",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "乾く",
+"reading": "かわく  kawaku",
+"gloss": "dry",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "もらう",
+"reading": "morau",
+"gloss": "receive",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "あげる",
+"reading": "ageru",
+"gloss": "give",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "訪問",
+"reading": "ほうもん  hōmon",
+"gloss": "visit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "失くす",
+"reading": "なくす  nakusu",
+"gloss": "lose (a thing)",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "間違い",
+"reading": "まちがい  machigai",
+"gloss": "wrong",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "結婚",
+"reading": "けっこん  kekkon",
+"gloss": "marry",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "知識",
+"reading": "ちしき  chishiki",
+"gloss": "knowledge",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "大きさ",
+"reading": "おおきさ  ōkisa",
+"gloss": "size",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "感情",
+"reading": "かんじょう  kanjō",
+"gloss": "emotion",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "成功",
+"reading": "せいこう  seikō",
+"gloss": "success",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "カラス",
+"reading": "karasu",
+"gloss": "crow",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "敵",
+"reading": "てき  teki",
+"gloss": "enemy",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "ソフト",
+"reading": "sofuto",
+"gloss": "software",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "海洋",
+"reading": "かいよう  kaiyō",
+"gloss": "ocean",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "味方",
+"reading": "みかた  mikata",
+"gloss": "ally",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "孫",
+"reading": "まご  mago",
+"gloss": "grandchild",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "情報",
+"reading": "じょうほう  jōhō",
+"gloss": "information",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "記憶",
+"reading": "きおく  kioku",
+"gloss": "memory",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "ガラス",
+"reading": "garasu",
+"gloss": "glass",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "触る",
+"reading": "さわる  sawaru",
+"gloss": "touch",
+"level": 5,
+"topic": "Actions"
+},
+{
+"word": "過去",
+"reading": "かこ  kako",
+"gloss": "past",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "権利",
+"reading": "けんり  kenri",
+"gloss": "right (to do)",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "気持ち",
+"reading": "きもち  kimochi",
+"gloss": "feeling",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "人間",
+"reading": "にんげん  ningen",
+"gloss": "human being",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "瞬間",
+"reading": "しゅんかん  shunkan",
+"gloss": "moment",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "女王",
+"reading": "じょおう  jōu",
+"gloss": "queen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "死体",
+"reading": "したい  shitai",
+"gloss": "corpse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "騒音",
+"reading": "そうおん  sōon",
+"gloss": "noise",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "息子",
+"reading": "むすこ  musuko",
+"gloss": "son",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "自然",
+"reading": "しぜん  shizen",
+"gloss": "nature",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "羽",
+"reading": "はね  hane",
+"gloss": "feather",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "世紀",
+"reading": "せいき  seiki",
+"gloss": "century",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "部分",
+"reading": "ぶぶん  bubun",
+"gloss": "part",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "魔女",
+"reading": "まじょ  majo",
+"gloss": "witch",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "海老",
+"reading": "えび  ebi",
+"gloss": "shrimp",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "他人",
+"reading": "たにん  tanin",
+"gloss": "stranger",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "美",
+"reading": "び  bi",
+"gloss": "beauty",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "金",
+"reading": "きん  kin",
+"gloss": "gold",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "魔法",
+"reading": "まほう  mahō",
+"gloss": "magic",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "泥棒",
+"reading": "どろぼう  dorobō",
+"gloss": "thief",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "魂",
+"reading": "たましい  tamashii",
+"gloss": "soul",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "友情",
+"reading": "ゆうじょう  yūjō",
+"gloss": "friendship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "種",
+"reading": "たね  tane",
+"gloss": "seed",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "鹿",
+"reading": "しか  shika",
+"gloss": "deer",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "青春",
+"reading": "せいしゅん  seishun",
+"gloss": "youth",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "鉄",
+"reading": "てつ  tetsu",
+"gloss": "iron",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "中心",
+"reading": "ちゅうしん  chūshin",
+"gloss": "centre",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "幽霊",
+"reading": "ゆうれい  yūrei",
+"gloss": "ghost",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "重さ",
+"reading": "おもさ  omosa",
+"gloss": "weight",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "天使",
+"reading": "てんし  tenshi",
+"gloss": "angel",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "知恵",
+"reading": "ちえ  chie",
+"gloss": "wisdom",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "娘",
+"reading": "むすめ  musume",
+"gloss": "daughter",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "人口",
+"reading": "じんこう  jinkō",
+"gloss": "population",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "意見",
+"reading": "いけん  iken",
+"gloss": "opinion",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "誇り",
+"reading": "ほこり  hokori",
+"gloss": "pride",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "王様",
+"reading": "おうさま  ōsama",
+"gloss": "king",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "双子",
+"reading": "ふたご  futago",
+"gloss": "twins",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "逃げる",
+"reading": "にげる  nigeru",
+"gloss": "escape",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "墓",
+"reading": "はか  haka",
+"gloss": "grave",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "法律",
+"reading": "ほうりつ  hōritsu",
+"gloss": "law",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "水準",
+"reading": "すいじゅん  suijun",
+"gloss": "level",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "骸骨",
+"reading": "がいこつ  gaikotsu",
+"gloss": "skeleton",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "恐怖",
+"reading": "きょうふ  kyōfu",
+"gloss": "fear",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "塔",
+"reading": "とう  tō",
+"gloss": "tower",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "死",
+"reading": "し  shi",
+"gloss": "death",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "宇宙",
+"reading": "うちゅう  uchū",
+"gloss": "space",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "浜辺",
+"reading": "はまべ  hamabe",
+"gloss": "beach",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "地球",
+"reading": "ちきゅう  chikyū",
+"gloss": "earth (planet)",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "巣",
+"reading": "す  su",
+"gloss": "nest",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "力",
+"reading": "ちから  chikara",
+"gloss": "power",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "性格",
+"reading": "せいかく  seikaku",
+"gloss": "personality",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "光",
+"reading": "ひかり  hikari",
+"gloss": "light",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "波",
+"reading": "なみ  nami",
+"gloss": "wave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "桜",
+"reading": "さくら  sakura",
+"gloss": "cherry blossom",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "税金",
+"reading": "ぜいきん  zeikin",
+"gloss": "tax",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "事故",
+"reading": "じこ  jiko",
+"gloss": "accident",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "匂い",
+"reading": "におい  nioi",
+"gloss": "smell",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "違い",
+"reading": "ちがい  chigai",
+"gloss": "difference",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "縄",
+"reading": "なわ  nawa",
+"gloss": "rope",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "選挙",
+"reading": "せんきょ  senkyo",
+"gloss": "election",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "証拠",
+"reading": "しょうこ  shōko",
+"gloss": "evidence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "惑星",
+"reading": "わくせい  wakusei",
+"gloss": "planet",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "関係",
+"reading": "かんけい  kankei",
+"gloss": "relationship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "隣人",
+"reading": "りんじん  rinjin",
+"gloss": "neighbour",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "計画",
+"reading": "けいかく  keikaku",
+"gloss": "plan",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "社会",
+"reading": "しゃかい  shakai",
+"gloss": "society",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "責任",
+"reading": "せきにん  sekinin",
+"gloss": "responsibility",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "枝",
+"reading": "えだ  eda",
+"gloss": "branch",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "場所",
+"reading": "ばしょ  basho",
+"gloss": "place",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "砂漠",
+"reading": "さばく  sabaku",
+"gloss": "desert",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "大人",
+"reading": "おとな  otona",
+"gloss": "adult",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "道具",
+"reading": "どうぐ  dōgu",
+"gloss": "tool",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "距離",
+"reading": "きょり  kyori",
+"gloss": "distance",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "土",
+"reading": "つち  tsuchi",
+"gloss": "soil",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "例",
+"reading": "れい  rei",
+"gloss": "example",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "技術",
+"reading": "ぎじゅつ  gijutsu",
+"gloss": "technology",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "犯罪",
+"reading": "はんざい  hanzai",
+"gloss": "crime",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "火山",
+"reading": "かざん  kazan",
+"gloss": "volcano",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "夫婦",
+"reading": "ふうふ  fūfu",
+"gloss": "couple",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "裁判官",
+"reading": "さいばんかん  saibankan",
+"gloss": "judge",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "怪物",
+"reading": "かいぶつ  kaibutsu",
+"gloss": "monster",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "端",
+"reading": "はし  hashi",
+"gloss": "edge",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "悲しみ",
+"reading": "かなしみ  kanashimi",
+"gloss": "sadness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "数量",
+"reading": "すうりょう  sūryō",
+"gloss": "quantity",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "イルカ",
+"reading": "iruka",
+"gloss": "dolphin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "エネルギー",
+"reading": "えねるぎー  enerugī",
+"gloss": "energy",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "滝",
+"reading": "たき  taki",
+"gloss": "waterfall",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "鷲",
+"reading": "わし  washi",
+"gloss": "eagle",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "重力",
+"reading": "じゅうりょく  jūryoku",
+"gloss": "gravity",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "丘",
+"reading": "おか  oka",
+"gloss": "hill",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "宝物",
+"reading": "たからもの  takaramono",
+"gloss": "treasure",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "銃",
+"reading": "じゅう  jū",
+"gloss": "gun",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "正義",
+"reading": "せいぎ  seigi",
+"gloss": "justice",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "根",
+"reading": "ね  ne",
+"gloss": "root",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "時代",
+"reading": "じだい  jidai",
+"gloss": "period",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "政治",
+"reading": "せいじ  seiji",
+"gloss": "politics",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "発明",
+"reading": "はつめい  hatsumei",
+"gloss": "invention",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "城",
+"reading": "しろ  shiro",
+"gloss": "castle",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "原因",
+"reading": "げんいん  gen'in",
+"gloss": "cause",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "研究",
+"reading": "けんきゅう  kenkyū",
+"gloss": "research",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "パンダ",
+"reading": "panda",
+"gloss": "panda",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "コウモリ",
+"reading": "kōmori",
+"gloss": "bat",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "救助",
+"reading": "きゅうじょ  kyūjo",
+"gloss": "rescue",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "勝利",
+"reading": "しょうり  shōri",
+"gloss": "victory",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "環境",
+"reading": "かんきょう  kankyō",
+"gloss": "environment",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "政府",
+"reading": "せいふ  seifu",
+"gloss": "government",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "叔母",
+"reading": "おば  oba",
+"gloss": "aunt",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "人工知能",
+"reading": "じんこうちのう  jinkōchinō",
+"gloss": "artificial intelligence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "谷",
+"reading": "たに  tani",
+"gloss": "valley",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "畑",
+"reading": "はたけ  hatake",
+"gloss": "field",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "ゴミ",
+"reading": "gomi",
+"gloss": "rubbish",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "悪魔",
+"reading": "あくま  akuma",
+"gloss": "demon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "経験",
+"reading": "けいけん  keiken",
+"gloss": "experience",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "運命",
+"reading": "うんめい  unmei",
+"gloss": "fate",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "鯨",
+"reading": "くじら  kujira",
+"gloss": "whale",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "刑務所",
+"reading": "けいむしょ  keimusho",
+"gloss": "prison",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "ハエ",
+"reading": "hae",
+"gloss": "fly (insect)",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "英雄",
+"reading": "えいゆう  eiyū",
+"gloss": "hero",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "布",
+"reading": "ぬの  nuno",
+"gloss": "cloth",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "結果",
+"reading": "けっか  kekka",
+"gloss": "result",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "木材",
+"reading": "もくざい  mokuzai",
+"gloss": "wood",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "金槌",
+"reading": "かなづち  kanazuchi",
+"gloss": "hammer",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "沈黙",
+"reading": "ちんもく  chinmoku",
+"gloss": "silence",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "問題",
+"reading": "もんだい  mondai",
+"gloss": "problem",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "データ",
+"reading": "dēta",
+"gloss": "data",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "全体",
+"reading": "ぜんたい  zentai",
+"gloss": "whole",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "自由",
+"reading": "じゆう  jiyū",
+"gloss": "freedom",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "身長",
+"reading": "しんちょう  shinchō",
+"gloss": "height",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "規則",
+"reading": "きそく  kisoku",
+"gloss": "rule",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "蜂",
+"reading": "はち  hachi",
+"gloss": "bee",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "叔父",
+"reading": "おじ  oji",
+"gloss": "uncle",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "蟹",
+"reading": "かに  kani",
+"gloss": "crab",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "方向",
+"reading": "ほうこう  hōkō",
+"gloss": "direction",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "尻尾",
+"reading": "しっぽ  shippo",
+"gloss": "tail",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "音",
+"reading": "おと  oto",
+"gloss": "sound",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "密林",
+"reading": "みつりん  mitsurin",
+"gloss": "jungle",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "お客",
+"reading": "おきゃく  okyaku",
+"gloss": "guest",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "円",
+"reading": "えん  en",
+"gloss": "circle",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "門",
+"reading": "もん  mon",
+"gloss": "gate",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "角笛",
+"reading": "つのぶえ  tsunobue",
+"gloss": "horn",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "線",
+"reading": "せん  sen",
+"gloss": "line",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "味",
+"reading": "あじ  aji",
+"gloss": "taste",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "炎",
+"reading": "ほのお  honō",
+"gloss": "flame",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "運",
+"reading": "うん  un",
+"gloss": "luck",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "発見",
+"reading": "はっけん  hakken",
+"gloss": "discovery",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "影",
+"reading": "かげ  kage",
+"gloss": "shadow",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "翼",
+"reading": "つばさ  tsubasa",
+"gloss": "wing",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "品質",
+"reading": "ひんしつ  hinshitsu",
+"gloss": "quality",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "長さ",
+"reading": "ながさ  nagasa",
+"gloss": "length",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "画面",
+"reading": "がめん  gamen",
+"gloss": "screen",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "天国",
+"reading": "てんごく  tengoku",
+"gloss": "heaven",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "蚊",
+"reading": "か  ka",
+"gloss": "mosquito",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "解決",
+"reading": "かいけつ  kaiketsu",
+"gloss": "solution",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "リス",
+"reading": "risu",
+"gloss": "squirrel",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "信頼",
+"reading": "しんらい  shinrai",
+"gloss": "trust",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "機会",
+"reading": "きかい  kikai",
+"gloss": "chance",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "速度",
+"reading": "そくど  sokudo",
+"gloss": "speed",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "年齢",
+"reading": "ねんれい  nenrei",
+"gloss": "age",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "武器",
+"reading": "ぶき  buki",
+"gloss": "weapon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "竜",
+"reading": "りゅう  ryū",
+"gloss": "dragon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "いとこ",
+"reading": "itoko",
+"gloss": "cousin",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "命",
+"reading": "いのち  inochi",
+"gloss": "life",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "義務",
+"reading": "ぎむ  gimu",
+"gloss": "duty",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "鮫",
+"reading": "さめ  same",
+"gloss": "shark",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "幼年",
+"reading": "ようねん  yōnen",
+"gloss": "childhood",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "バラ",
+"reading": "bara",
+"gloss": "rose",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "現在",
+"reading": "げんざい  genzai",
+"gloss": "present (now)",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "盾",
+"reading": "たて  tate",
+"gloss": "shield",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "尊敬",
+"reading": "そんけい  sonkei",
+"gloss": "respect",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "空気",
+"reading": "くうき  kūki",
+"gloss": "air",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "戦争",
+"reading": "せんそう  sensō",
+"gloss": "war",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "軍隊",
+"reading": "ぐんたい  guntai",
+"gloss": "army",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "アイデア",
+"reading": "aidea",
+"gloss": "idea",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "ロボット",
+"reading": "robotto",
+"gloss": "robot",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "暗証番号",
+"reading": "あんしょうばんごう  anshōbangō",
+"gloss": "password",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "キリン",
+"reading": "kirin",
+"gloss": "giraffe",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "形",
+"reading": "かたち  katachi",
+"gloss": "shape",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "竹",
+"reading": "たけ  take",
+"gloss": "bamboo",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "反響",
+"reading": "はんきょう  hankyō",
+"gloss": "echo",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "糸",
+"reading": "いと  ito",
+"gloss": "thread",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "幸せ",
+"reading": "しあわせ  shiawase",
+"gloss": "happiness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "平和",
+"reading": "へいわ  heiwa",
+"gloss": "peace",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "針",
+"reading": "はり  hari",
+"gloss": "needle",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "汚染",
+"reading": "おせん  osen",
+"gloss": "pollution",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "呪い",
+"reading": "のろい  noroi",
+"gloss": "curse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "理由",
+"reading": "りゆう  riyū",
+"gloss": "reason",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "怒り",
+"reading": "いかり  ikari",
+"gloss": "anger",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "爪",
+"reading": "つめ  tsume",
+"gloss": "claw",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "蟻",
+"reading": "あり  ari",
+"gloss": "ant",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "ペンギン",
+"reading": "pengin",
+"gloss": "penguin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "地獄",
+"reading": "じごく  jigoku",
+"gloss": "hell",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "剣",
+"reading": "けん  ken",
+"gloss": "sword",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "洞窟",
+"reading": "どうくつ  dōkutsu",
+"gloss": "cave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "種類",
+"reading": "しゅるい  shurui",
+"gloss": "kind, sort",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "敗北",
+"reading": "はいぼく  haiboku",
+"gloss": "defeat",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "経済",
+"reading": "けいざい  keizai",
+"gloss": "economy",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "未来",
+"reading": "みらい  mirai",
+"gloss": "future",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "大統領",
+"reading": "だいとうりょう  daitōryō",
+"gloss": "president",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "市民",
+"reading": "しみん  shimin",
+"gloss": "citizen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "闇",
+"reading": "やみ  yami",
+"gloss": "darkness",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "勇気",
+"reading": "ゆうき  yūki",
+"gloss": "courage",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "実験",
+"reading": "じっけん  jikken",
+"gloss": "experiment",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "努力",
+"reading": "どりょく  doryoku",
+"gloss": "effort",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "フクロウ",
+"reading": "fukurō",
+"gloss": "owl",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "真実",
+"reading": "しんじつ  shinjitsu",
+"gloss": "truth",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "目標",
+"reading": "もくひょう  mokuhyō",
+"gloss": "goal",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "声",
+"reading": "こえ  koe",
+"gloss": "voice",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "銀",
+"reading": "ぎん  gin",
+"gloss": "silver",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "蛸",
+"reading": "たこ  tako",
+"gloss": "octopus",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "起こる",
+"reading": "おこる  okoru",
+"gloss": "happen",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "心理学",
+"reading": "しんりがく  shinrigaku",
+"gloss": "psychology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "解放",
+"reading": "かいほう  kaihō",
+"gloss": "free (release)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "謎",
+"reading": "なぞ  nazo",
+"gloss": "mystery",
+"level": 6,
+"topic": "Society & ideas"
+},
+{
+"word": "注文",
+"reading": "ちゅうもん  chūmon",
+"gloss": "order (food)",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "韓国",
+"reading": "かんこく  kankoku",
+"gloss": "Korea",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "工場",
+"reading": "こうじょう  kōjō",
+"gloss": "factory",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "凍る",
+"reading": "こおる  kōru",
+"gloss": "freeze",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "胃",
+"reading": "い  i",
+"gloss": "stomach",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "息",
+"reading": "いき  iki",
+"gloss": "breath",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "卒業",
+"reading": "そつぎょう  sotsugyō",
+"gloss": "graduation",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "頼む",
+"reading": "たのむ  tanomu",
+"gloss": "request",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "反対",
+"reading": "はんたい  hantai",
+"gloss": "oppose",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "キャンプ",
+"reading": "kyanpu",
+"gloss": "camping",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "眉毛",
+"reading": "まゆげ  mayuge",
+"gloss": "eyebrow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "肺",
+"reading": "はい  hai",
+"gloss": "lung",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "警告",
+"reading": "けいこく  keikoku",
+"gloss": "warn",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "翻訳",
+"reading": "ほんやく  hon'yaku",
+"gloss": "translate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "協力",
+"reading": "きょうりょく  kyōryoku",
+"gloss": "cooperate",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "抱く",
+"reading": "だく  daku",
+"gloss": "hug",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "持つ",
+"reading": "もつ  motsu",
+"gloss": "hold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "国境",
+"reading": "こっきょう  kokkyō",
+"gloss": "border",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "覆う",
+"reading": "おおう  ōu",
+"gloss": "cover",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "ビタミン",
+"reading": "bitamin",
+"gloss": "vitamin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "返す",
+"reading": "かえす  kaesu",
+"gloss": "return (a thing)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "スケート",
+"reading": "sukēto",
+"gloss": "skating",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "競争",
+"reading": "きょうそう  kyōsō",
+"gloss": "compete",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "試す",
+"reading": "ためす  tamesu",
+"gloss": "try",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "伝説",
+"reading": "でんせつ  densetsu",
+"gloss": "legend",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "頬",
+"reading": "ほお  hō",
+"gloss": "cheek",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "産業",
+"reading": "さんぎょう  sangyō",
+"gloss": "industry",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "溶ける",
+"reading": "とける  tokeru",
+"gloss": "melt",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "競技場",
+"reading": "きょうぎじょう  kyōgijō",
+"gloss": "stadium",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "ブレーキ",
+"reading": "burēki",
+"gloss": "brake",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "攻撃",
+"reading": "こうげき  kōgeki",
+"gloss": "attack",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "顎",
+"reading": "あご  ago",
+"gloss": "chin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "賛成",
+"reading": "さんせい  sansei",
+"gloss": "agree",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "アメリカ",
+"reading": "amerika",
+"gloss": "America",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "褒める",
+"reading": "ほめる  homeru",
+"gloss": "praise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "優勝",
+"reading": "ゆうしょう  yūshō",
+"gloss": "champion",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "賞",
+"reading": "しょう  shō",
+"gloss": "prize",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "謝る",
+"reading": "あやまる  ayamaru",
+"gloss": "apologise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "試合",
+"reading": "しあい  shiai",
+"gloss": "match",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "カード",
+"reading": "kādo",
+"gloss": "credit card",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "入口",
+"reading": "いりぐち  iriguchi",
+"gloss": "entrance",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "混ぜる",
+"reading": "まぜる  mazeru",
+"gloss": "mix",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "涙",
+"reading": "なみだ  namida",
+"gloss": "tears",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "従う",
+"reading": "したがう  shitagau",
+"gloss": "follow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "感謝",
+"reading": "かんしゃ  kansha",
+"gloss": "thank",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "犠牲",
+"reading": "ぎせい  gisei",
+"gloss": "sacrifice",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "硬貨",
+"reading": "こうか  kōka",
+"gloss": "coin",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "給料",
+"reading": "きゅうりょう  kyūryō",
+"gloss": "salary",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "守る",
+"reading": "まもる  mamoru",
+"gloss": "defend",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "物理",
+"reading": "ぶつり  butsuri",
+"gloss": "physics",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "イギリス",
+"reading": "igirisu",
+"gloss": "England",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "交差点",
+"reading": "こうさてん  kōsaten",
+"gloss": "crossroads",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "貿易",
+"reading": "ぼうえき  bōeki",
+"gloss": "trade",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "繋ぐ",
+"reading": "つなぐ  tsunagu",
+"gloss": "connect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "現れる",
+"reading": "あらわれる  arawareru",
+"gloss": "appear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "トンネル",
+"reading": "tonneru",
+"gloss": "tunnel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "田舎",
+"reading": "いなか  inaka",
+"gloss": "countryside",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "支配",
+"reading": "しはい  shihai",
+"gloss": "control",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "沈む",
+"reading": "しずむ  shizumu",
+"gloss": "sink",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "爪先",
+"reading": "つまさき  tsumasaki",
+"gloss": "toe",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "台湾",
+"reading": "たいわん  taiwan",
+"gloss": "Taiwan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "外国人",
+"reading": "がいこくじん  gaikokujin",
+"gloss": "foreigner",
+"level": 6,
+"topic": "People & family"
+},
+{
+"word": "保険",
+"reading": "ほけん  hoken",
+"gloss": "insurance",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "輸出",
+"reading": "ゆしゅつ  yushutsu",
+"gloss": "export",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "筋肉",
+"reading": "きんにく  kinniku",
+"gloss": "muscle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "説明",
+"reading": "せつめい  setsumei",
+"gloss": "explain",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "責める",
+"reading": "せめる  semeru",
+"gloss": "blame",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "演奏会",
+"reading": "えんそうかい  ensōkai",
+"gloss": "concert",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "想像",
+"reading": "そうぞう  sōzō",
+"gloss": "imagine",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "罰",
+"reading": "ばつ  batsu",
+"gloss": "punishment",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "広告",
+"reading": "こうこく  kōkoku",
+"gloss": "advertisement",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "車輪",
+"reading": "しゃりん  sharin",
+"gloss": "wheel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "導く",
+"reading": "みちびく  michibiku",
+"gloss": "lead",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "署名",
+"reading": "しょめい  shomei",
+"gloss": "signature",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "確認",
+"reading": "かくにん  kakunin",
+"gloss": "check",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "足首",
+"reading": "あしくび  ashikubi",
+"gloss": "ankle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "彫刻",
+"reading": "ちょうこく  chōkoku",
+"gloss": "sculpture",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "古代",
+"reading": "こだい  kodai",
+"gloss": "ancient times",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "アパート",
+"reading": "apāto",
+"gloss": "apartment",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "温泉",
+"reading": "おんせん  onsen",
+"gloss": "hot spring",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "地理",
+"reading": "ちり  chiri",
+"gloss": "geography",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "体操",
+"reading": "たいそう  taisō",
+"gloss": "exercise",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "太鼓",
+"reading": "たいこ  taiko",
+"gloss": "drum",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "許す",
+"reading": "ゆるす  yurusu",
+"gloss": "forgive",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "劇場",
+"reading": "げきじょう  gekijō",
+"gloss": "theatre",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "服従",
+"reading": "ふくじゅう  fukujū",
+"gloss": "obey",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "存在",
+"reading": "そんざい  sonzai",
+"gloss": "exist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "空っぽ",
+"reading": "からっぽ  karappo",
+"gloss": "empty",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "プール",
+"reading": "pūru",
+"gloss": "swimming pool",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "決める",
+"reading": "きめる  kimeru",
+"gloss": "decide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "現代",
+"reading": "げんだい  gendai",
+"gloss": "modern",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "登山",
+"reading": "とざん  tozan",
+"gloss": "mountain climbing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "釣り",
+"reading": "つり  tsuri",
+"gloss": "fishing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "予測",
+"reading": "よそく  yosoku",
+"gloss": "predict",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "包む",
+"reading": "つつむ  tsutsumu",
+"gloss": "wrap",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "地域",
+"reading": "ちいき  chiiki",
+"gloss": "region",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "農場",
+"reading": "のうじょう  nōjō",
+"gloss": "farm",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "腰",
+"reading": "こし  koshi",
+"gloss": "waist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "首都",
+"reading": "しゅと  shuto",
+"gloss": "capital city",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "満たす",
+"reading": "みたす  mitasu",
+"gloss": "fill",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "管理",
+"reading": "かんり  kanri",
+"gloss": "manage",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "受付",
+"reading": "うけつけ  uketsuke",
+"gloss": "reception",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "比べる",
+"reading": "くらべる  kuraberu",
+"gloss": "compare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "狩り",
+"reading": "かり  kari",
+"gloss": "hunting",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "文学",
+"reading": "ぶんがく  bungaku",
+"gloss": "literature",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "苦しむ",
+"reading": "くるしむ  kurushimu",
+"gloss": "suffer",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "集める",
+"reading": "あつめる  atsumeru",
+"gloss": "gather",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "演劇",
+"reading": "えんげき  engeki",
+"gloss": "play (theatre)",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "化学",
+"reading": "かがく  kagaku",
+"gloss": "chemistry",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "抵抗",
+"reading": "ていこう  teikō",
+"gloss": "resist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "胸",
+"reading": "むね  mune",
+"gloss": "chest",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "疑う",
+"reading": "うたがう  utagau",
+"gloss": "doubt",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "生産",
+"reading": "せいさん  seisan",
+"gloss": "produce",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "行列",
+"reading": "ぎょうれつ  gyōretsu",
+"gloss": "queue",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "許可",
+"reading": "きょか  kyoka",
+"gloss": "permit",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "起こす",
+"reading": "おこす  okosu",
+"gloss": "wake someone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "期待",
+"reading": "きたい  kitai",
+"gloss": "expect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "領収書",
+"reading": "りょうしゅうしょ  ryōshūsho",
+"gloss": "receipt",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "破る",
+"reading": "やぶる  yaburu",
+"gloss": "tear",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "燃える",
+"reading": "もえる  moeru",
+"gloss": "burn",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "幼稚園",
+"reading": "ようちえん  yōchien",
+"gloss": "kindergarten",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "渋滞",
+"reading": "じゅうたい  jūtai",
+"gloss": "traffic jam",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "延期",
+"reading": "えんき  enki",
+"gloss": "postpone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "無駄",
+"reading": "むだ  muda",
+"gloss": "waste",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "顧客",
+"reading": "こきゃく  kokyaku",
+"gloss": "customer",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "盗む",
+"reading": "ぬすむ  nusumu",
+"gloss": "steal",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "楽器",
+"reading": "がっき  gakki",
+"gloss": "instrument",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "増える",
+"reading": "ふえる  fueru",
+"gloss": "increase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "禁止",
+"reading": "きんし  kinshi",
+"gloss": "forbid",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "沸かす",
+"reading": "わかす  wakasu",
+"gloss": "boil",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "信じる",
+"reading": "しんじる  shinjiru",
+"gloss": "believe",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "分ける",
+"reading": "わける  wakeru",
+"gloss": "divide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "予約",
+"reading": "よやく  yoyaku",
+"gloss": "reserve",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "測る",
+"reading": "はかる  hakaru",
+"gloss": "measure",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "医学",
+"reading": "いがく  igaku",
+"gloss": "medicine (science)",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "裏切る",
+"reading": "うらぎる  uragiru",
+"gloss": "betray",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "記録",
+"reading": "きろく  kiroku",
+"gloss": "record",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "育つ",
+"reading": "そだつ  sodatsu",
+"gloss": "grow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "保護",
+"reading": "ほご  hogo",
+"gloss": "protect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "輝く",
+"reading": "かがやく  kagayaku",
+"gloss": "shine",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "建物",
+"reading": "たてもの  tatemono",
+"gloss": "building",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "メダル",
+"reading": "medaru",
+"gloss": "medal",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "改善",
+"reading": "かいぜん  kaizen",
+"gloss": "improve",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "計算",
+"reading": "けいさん  keisan",
+"gloss": "calculate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "大学",
+"reading": "だいがく  daigaku",
+"gloss": "university",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "消える",
+"reading": "きえる  kieru",
+"gloss": "disappear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "準備",
+"reading": "じゅんび  junbi",
+"gloss": "prepare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "数える",
+"reading": "かぞえる  kazoeru",
+"gloss": "count",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "額",
+"reading": "ひたい  hitai",
+"gloss": "forehead",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "唇",
+"reading": "くちびる  kuchibiru",
+"gloss": "lip",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "結ぶ",
+"reading": "むすぶ  musubu",
+"gloss": "tie",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "遠足",
+"reading": "えんそく  ensoku",
+"gloss": "picnic",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "辞める",
+"reading": "やめる  yameru",
+"gloss": "quit",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "アレルギー",
+"reading": "あれるぎー  arerugī",
+"gloss": "allergy",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "駐車場",
+"reading": "ちゅうしゃじょう  chūshajō",
+"gloss": "car park",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "稼ぐ",
+"reading": "かせぐ  kasegu",
+"gloss": "earn",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "交換",
+"reading": "こうかん  kōkan",
+"gloss": "exchange",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "マラソン",
+"reading": "marason",
+"gloss": "marathon",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "食事制限",
+"reading": "しょくじせいげん  shokujiseigen",
+"gloss": "diet",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "報酬",
+"reading": "ほうしゅう  hōshū",
+"gloss": "reward",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "印刷",
+"reading": "いんさつ  insatsu",
+"gloss": "print",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "フランス",
+"reading": "furansu",
+"gloss": "France",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "笛",
+"reading": "ふえ  fue",
+"gloss": "flute",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "脳",
+"reading": "のう  nō",
+"gloss": "brain",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "日本",
+"reading": "にほん  nihon",
+"gloss": "Japan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "減る",
+"reading": "へる  heru",
+"gloss": "decrease",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "折る",
+"reading": "おる  oru",
+"gloss": "fold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "踵",
+"reading": "かかと  kakato",
+"gloss": "heel",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "追う",
+"reading": "おう  ou",
+"gloss": "chase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "欧州",
+"reading": "おうしゅう  ōshū",
+"gloss": "Europe",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "生物学",
+"reading": "せいぶつがく  seibutsugaku",
+"gloss": "biology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "割引",
+"reading": "わりびき  waribiki",
+"gloss": "discount",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "命令",
+"reading": "めいれい  meirei",
+"gloss": "order",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "落第",
+"reading": "らくだい  rakudai",
+"gloss": "fail",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "上げる",
+"reading": "あげる  ageru",
+"gloss": "raise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "復讐",
+"reading": "ふくしゅう  fukushū",
+"gloss": "revenge",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "出口",
+"reading": "でぐち  deguchi",
+"gloss": "exit",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "ボクシング",
+"reading": "bokushingu",
+"gloss": "boxing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "哲学",
+"reading": "てつがく  tetsugaku",
+"gloss": "philosophy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "呼ぶ",
+"reading": "よぶ  yobu",
+"gloss": "call",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "相談",
+"reading": "そうだん  sōdan",
+"gloss": "discuss",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "ドイツ",
+"reading": "doitsu",
+"gloss": "Germany",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "ガソリン",
+"reading": "gasorin",
+"gloss": "petrol",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "出版",
+"reading": "しゅっぱん  shuppan",
+"gloss": "publish",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "契約",
+"reading": "けいやく  keiyaku",
+"gloss": "contract",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "汗",
+"reading": "あせ  ase",
+"gloss": "sweat",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "叫ぶ",
+"reading": "さけぶ  sakebu",
+"gloss": "shout",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "肘",
+"reading": "ひじ  hiji",
+"gloss": "elbow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "教育",
+"reading": "きょういく  kyōiku",
+"gloss": "education",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "祝う",
+"reading": "いわう  iwau",
+"gloss": "congratulate",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "商売",
+"reading": "しょうばい  shōbai",
+"gloss": "business",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "アフリカ",
+"reading": "afurika",
+"gloss": "Africa",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "参加",
+"reading": "さんか  sanka",
+"gloss": "join",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "冒険",
+"reading": "ぼうけん  bōken",
+"gloss": "adventure",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "歩道",
+"reading": "ほどう  hodō",
+"gloss": "pavement",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "チーム",
+"reading": "chīmu",
+"gloss": "team",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "展覧会",
+"reading": "てんらんかい  tenrankai",
+"gloss": "exhibition",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "破壊",
+"reading": "はかい  hakai",
+"gloss": "destroy",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "輸入",
+"reading": "ゆにゅう  yunyū",
+"gloss": "import",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "建てる",
+"reading": "たてる  tateru",
+"gloss": "build",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "取り消す",
+"reading": "とりけす  torikesu",
+"gloss": "cancel",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "浮かぶ",
+"reading": "うかぶ  ukabu",
+"gloss": "float",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "髭",
+"reading": "ひげ  hige",
+"gloss": "beard",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "爆発",
+"reading": "ばくはつ  bakuhatsu",
+"gloss": "explode",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "囁く",
+"reading": "ささやく  sasayaku",
+"gloss": "whisper",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "流れる",
+"reading": "ながれる  nagareru",
+"gloss": "flow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "特売",
+"reading": "とくばい  tokubai",
+"gloss": "sale",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "崩れる",
+"reading": "くずれる  kuzureru",
+"gloss": "collapse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "農業",
+"reading": "のうぎょう  nōgyō",
+"gloss": "agriculture",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "写す",
+"reading": "うつす  utsusu",
+"gloss": "copy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "国際",
+"reading": "こくさい  kokusai",
+"gloss": "international",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "エンジン",
+"reading": "enjin",
+"gloss": "engine",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "お札",
+"reading": "おさつ  osatsu",
+"gloss": "banknote",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "文句",
+"reading": "もんく  monku",
+"gloss": "complain",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "練習",
+"reading": "れんしゅう  renshū",
+"gloss": "practise",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "揺れる",
+"reading": "ゆれる  yureru",
+"gloss": "shake",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "助言",
+"reading": "じょげん  jogen",
+"gloss": "advise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "生き残る",
+"reading": "いきのこる  ikinokoru",
+"gloss": "survive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "雇う",
+"reading": "やとう  yatou",
+"gloss": "hire",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "バイオリン",
+"reading": "baiorin",
+"gloss": "violin",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "アジア",
+"reading": "ajia",
+"gloss": "Asia",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "製品",
+"reading": "せいひん  seihin",
+"gloss": "product",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "キス",
+"reading": "kisu",
+"gloss": "kiss",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "騙す",
+"reading": "だます  damasu",
+"gloss": "deceive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "神経",
+"reading": "しんけい  shinkei",
+"gloss": "nerve",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "断る",
+"reading": "ことわる  kotowaru",
+"gloss": "refuse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "下げる",
+"reading": "さげる  sageru",
+"gloss": "lower",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "手首",
+"reading": "てくび  tekubi",
+"gloss": "wrist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "我慢",
+"reading": "がまん  gaman",
+"gloss": "endure",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "財布",
+"reading": "さいふ  saifu",
+"gloss": "wallet",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "スキー",
+"reading": "sukī",
+"gloss": "skiing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "外国",
+"reading": "がいこく  gaikoku",
+"gloss": "foreign country",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "高速道路",
+"reading": "こうそくどうろ  kōsokudōro",
+"gloss": "motorway",
+"level": 6,
+"topic": "Places & travel"
+}
+]
+}

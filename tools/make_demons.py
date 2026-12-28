@@ -1,0 +1,261 @@
+"""Builds the three original demons and exports them as .glb.
+Run: blender -b --factory-startup -P tools/make_demons.py
+Limbs are separate objects with their origin at the joint, so the game animates them in code.
+Demons face -Y in Blender, which is +Z in Godot."""
+import bpy, math, os, random
+from mathutils import Vector, noise
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "demons")
+
+def mat(name, col, rough=.75, metal=0, emit=0, vcol=False):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*col, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if emit:
+        b.inputs["Emission Color"].default_value = (*col, 1)
+        b.inputs["Emission Strength"].default_value = emit
+    if vcol:
+        n = m.node_tree.nodes.new("ShaderNodeVertexColor"); n.layer_name = "Col"
+        m.node_tree.links.new(n.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+def only(o):
+    bpy.ops.object.select_all(action="DESELECT"); o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+
+def ball(p, r, s=(1, 1, 1), rot=(0, 0, 0), sub=3):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=p, rotation=rot)
+    o = bpy.context.object; o.scale = s
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return o
+
+def tube(a, b, r1, r2, v=10):
+    a, b = Vector(a), Vector(b); d = b - a
+    bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=d.length, location=(a + b) / 2)
+    o = bpy.context.object; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    return o
+
+def horn(points, r, m):
+    out = []
+    for i in range(len(points) - 1):
+        n = len(points) - 1
+        out.append(tube(points[i], points[i + 1], r * (1 - i / n), r * (1 - (i + 1) / n) + .002, 8))
+    return join(out, m)
+
+def join(parts, m, name="part"):
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parts: p.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    if len(parts) > 1: bpy.ops.object.join()
+    o = bpy.context.object; o.name = name
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.data.materials.clear(); o.data.materials.append(m)
+    return o
+
+def flesh(parts, m, base, dark, voxel=.035, faces=1400, rough=.03, seed=0):
+    """Fuse blobs into one organic, lumpy, colour-mottled mesh."""
+    o = join(parts, m)
+    r = o.modifiers.new("r", "REMESH"); r.mode = "VOXEL"; r.voxel_size = voxel
+    s = o.modifiers.new("s", "SMOOTH"); s.iterations = 4; s.factor = .5
+    for mod in ("r", "s"): bpy.ops.object.modifier_apply(modifier=mod)
+    off = Vector((seed * 7.3, seed * 3.1, seed))
+    for v in o.data.vertices:
+        v.co += v.normal * rough * noise.fractal(v.co * 5 + off, .8, 2, 4)
+    if len(o.data.polygons) > faces:
+        d = o.modifiers.new("d", "DECIMATE"); d.ratio = faces / len(o.data.polygons)
+        bpy.ops.object.modifier_apply(modifier="d")
+    c = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    for i, v in enumerate(o.data.vertices):
+        t = max(0, min(1, .55 + .8 * noise.fractal(v.co * 3.5 + off, .8, 2, 4) + .25 * v.normal.z))
+        c.data[i].color = (*[a * t + b * (1 - t) for a, b in zip(base, dark)], 1)
+    bpy.ops.object.shade_smooth()
+    return o
+
+def limb(name, pivot, parts, parent=None):
+    """Join finished pieces (keeping materials) and put the origin on the joint."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for p in parts: p.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    if len(parts) > 1: bpy.ops.object.join()
+    o = bpy.context.object; o.name = name; o.data.name = name
+    bpy.context.scene.cursor.location = pivot
+    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+    if parent:
+        bpy.context.view_layer.update()
+        o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted()
+    return o
+
+def mx(p): return (-p[0], p[1], p[2])
+
+def imp():
+    base, dark = (.36, .13, .06), (.09, .03, .025)
+    sk = mat("skin", base, vcol=True); bone = mat("bone", (.75, .66, .48), .5)
+    eye = mat("eye", (1, .55, .05), emit=6)
+    b = flesh([ball((0, 0, 1.28), .3, (1.15, .75, 1.05)), ball((0, .03, .95), .22, (1, .75, 1)),
+               ball((.27, 0, 1.45), .15), ball((-.27, 0, 1.45), .15), tube((0, 0, 1.45), (0, -.12, 1.65), .13, .11)], sk, base, dark, seed=1)
+    spikes = []
+    for s in (1, -1):
+        for a, l in ((0, .26), (.13, .2), (-.12, .2)):
+            spikes.append(horn([(s * (.3 + a * .3), a, 1.53), (s * (.4 + a * .3), a * 1.3, 1.53 + l * .7), (s * (.41 + a * .3), a * 1.4, 1.53 + l)], .045, bone))
+    for i in range(4): spikes.append(horn([(0, .2, 1.05 + i * .14), (0, .36, 1.12 + i * .14)], .035, bone))
+    body = limb("Body", (0, 0, .95), [b] + spikes)
+    h = flesh([ball((0, -.17, 1.76), .19, (.95, 1, 1.05)), ball((0, -.31, 1.68), .11, (1.1, .9, .7)),
+               tube((.14, -.15, 1.8), (.33, -.08, 1.92), .06, .01), tube((-.14, -.15, 1.8), (-.33, -.08, 1.92), .06, .01)], sk, base, dark, voxel=.025, faces=900, rough=.015, seed=2)
+    bits = [h]
+    for s in (1, -1):
+        bits.append(join([ball((s * .08, -.335, 1.8), .034, (1.3, .6, .75), sub=2)], eye))
+        bits.append(horn([(s * .09, -.2, 1.91), (s * .16, -.24, 2.03), (s * .14, -.31, 2.12)], .04, bone))
+    for i in range(6): bits.append(horn([(-.075 + i * .03, -.4, 1.69), (-.075 + i * .03, -.415, 1.63)], .013, bone))
+    limb("Head", (0, -.08, 1.62), bits, body)
+    for s, n in ((1, "ArmL"), (-1, "ArmR")):
+        f = lambda p: p if s == 1 else mx(p)
+        a = flesh([tube(f((.33, 0, 1.44)), f((.5, .06, 1.1)), .1, .075), ball(f((.5, .06, 1.1)), .085),
+                   tube(f((.5, .06, 1.1)), f((.52, -.16, .78)), .085, .06), ball(f((.52, -.18, .74)), .09)], sk, base, dark, voxel=.025, faces=700, rough=.015, seed=3)
+        cl = [horn([f((.46 + i * .055, -.2, .7)), f((.46 + i * .055, -.28, .6)), f((.46 + i * .055, -.27, .5))], .026, bone) for i in range(3)]
+        limb(n, f((.33, 0, 1.44)), [a] + cl, body)
+    for s, n in ((1, "LegL"), (-1, "LegR")):
+        f = lambda p: p if s == 1 else mx(p)
+        l = flesh([tube(f((.14, 0, .95)), f((.2, -.12, .52)), .14, .09), ball(f((.2, -.12, .52)), .095),
+                   tube(f((.2, -.12, .52)), f((.2, .06, .14)), .085, .055), ball(f((.2, -.03, .07)), .09, (1, 1.7, .7))], sk, base, dark, voxel=.03, faces=700, rough=.015, seed=4)
+        cl = [horn([f((.15 + i * .05, -.15, .06)), f((.15 + i * .05, -.25, .015))], .024, bone) for i in range(3)]
+        limb(n, f((.14, 0, .95)), [l] + cl)
+
+def gazer():
+    base, dark = (.2, .1, .3), (.035, .02, .07)
+    sk = mat("skin", base, vcol=True); bone = mat("bone", (.7, .62, .5), .5)
+    white = mat("sclera", (.85, .75, .45), .25); iris = mat("eye", (.1, 1, .35), emit=5)
+    dk = mat("pupil", (.01, .01, .01), .2); gum = mat("maw", (.35, .02, .03), .4, emit=.4)
+    c = (0, 0, 1.6)
+    b = flesh([ball(c, .62, sub=4), ball((0, -.34, 1.98), .3, (1.35, .8, .5)), ball((.42, .1, 1.35), .28), ball((-.42, .1, 1.35), .28)], sk, base, dark, voxel=.045, faces=2200, rough=.05, seed=5)
+    bits = [b, join([ball((0, -.44, 1.72), .27)], white), join([ball((0, -.66, 1.72), .12, (1, .55, 1))], iris),
+            join([ball((0, -.715, 1.72), .06, (.45, .5, 1.3), sub=2)], dk), join([ball((0, -.42, 1.3), .3, (1.25, .75, .5))], gum)]
+    for s in (1, -1):
+        bits.append(horn([(s * .4, 0, 2.0), (s * .66, -.05, 2.2), (s * .72, -.18, 2.44), (s * .62, -.32, 2.6)], .1, bone))
+        bits.append(horn([(s * .58, .1, 1.7), (s * .86, .12, 1.78)], .07, bone))
+    for i in range(7):
+        x = -.27 + i * .09
+        bits.append(horn([(x, -.62 + abs(x) * .45, 1.42), (x, -.68 + abs(x) * .45, 1.28)], .032, bone))
+    body = limb("Body", c, bits)
+    j = flesh([ball((0, -.3, 1.1), .3, (1.35, .95, .5)), ball((0, -.05, 1.12), .3, (1.3, 1, .6))], sk, base, dark, voxel=.035, faces=800, rough=.03, seed=6)
+    te = [horn([(-.25 + i * .1, -.5 + abs(-.25 + i * .1) * .4, 1.18), (-.25 + i * .1, -.55 + abs(-.25 + i * .1) * .4, 1.34)], .034, bone) for i in range(6)]
+    limb("Jaw", (0, .1, 1.2), [j] + te, body)
+    for i, x in enumerate((-.3, 0, .3)):
+        t = flesh([tube((x, .15, 1.15), (x * 1.3, .2, .8), .09, .06), tube((x * 1.3, .2, .8), (x * 1.2, .08, .45), .06, .015)], sk, base, dark, voxel=.03, faces=260, rough=.015, seed=7 + i)
+        limb("Tail%d" % i, (x, .15, 1.15), [t], body)
+
+def brute():
+    base, dark = (.33, .2, .18), (.1, .04, .04)
+    fur, furd = (.09, .055, .045), (.025, .015, .015)
+    sk = mat("skin", base, vcol=True); fm = mat("fur", fur, .95, vcol=True); bone = mat("bone", (.6, .52, .4), .5)
+    iron = mat("iron", (.13, .13, .15), .4, .9); eye = mat("eye", (1, .08, .02), emit=8); hot = mat("rune", (1, .2, .02), emit=5)
+    b = flesh([ball((0, 0, 1.85), .52, (1.2, .8, .95)), ball((0, -.04, 1.38), .38, (1.1, .85, 1)), ball((.52, 0, 2.1), .27), ball((-.52, 0, 2.1), .27),
+               ball((.22, -.3, 1.95), .24, (1.1, .6, .85)), ball((-.22, -.3, 1.95), .24, (1.1, .6, .85)), ball((0, .15, 2.2), .33, (1.2, .9, .8))], sk, base, dark, voxel=.05, faces=2200, rough=.04, seed=11)
+    belt = join([tube((0, -.02, 1.08), (0, -.02, 1.22), .4, .42, 14)], iron)
+    runes = [join([tube((x + .07, -.5 + abs(x) * .1, 2.0), (x - .05, -.47 + abs(x) * .1, 1.62), .012, .026, 5)], hot) for x in (-.15, 0, .15)]
+    body = limb("Body", (0, 0, 1.15), [b, belt] + runes)
+    h = flesh([ball((0, -.32, 2.4), .23, (1, 1.05, 1)), ball((0, -.54, 2.29), .15, (1.05, 1, .8)), ball((0, -.4, 2.5), .17, (1.3, .8, .5))], sk, base, dark, voxel=.03, faces=1100, rough=.02, seed=12)
+    bits = [h]
+    for s in (1, -1):
+        bits.append(join([ball((s * .1, -.545, 2.42), .035, (1.2, .6, .7), sub=2)], eye))
+        bits.append(horn([(s * .17, -.28, 2.52), (s * .42, -.27, 2.6), (s * .56, -.36, 2.8), (s * .5, -.5, 3.0)], .1, bone))
+        bits.append(horn([(s * .09, -.63, 2.22), (s * .11, -.7, 2.36)], .026, bone))
+    limb("Head", (0, -.15, 2.3), bits, body)
+    for s, n in ((1, "ArmL"), (-1, "ArmR")):
+        f = lambda p: p if s == 1 else mx(p)
+        a = flesh([tube(f((.62, 0, 2.1)), f((.84, .05, 1.6)), .21, .15), ball(f((.84, .05, 1.6)), .17),
+                   tube(f((.84, .05, 1.6)), f((.86, -.22, 1.12)), .18, .13), ball(f((.86, -.25, 1.03)), .19)], sk, base, dark, voxel=.04, faces=900, rough=.025, seed=13)
+        cuff = join([tube(f((.852, -.09, 1.36)), f((.86, -.21, 1.15)), .2, .185, 12)], iron)
+        cl = [horn([f((.76 + i * .1, -.34, .95)), f((.76 + i * .1, -.42, .8)), f((.76 + i * .1, -.38, .68))], .042, bone) for i in range(3)]
+        sp = [horn([f((.56 + i * .13, 0, 2.26 - i * .04)), f((.62 + i * .17, 0, 2.52 - i * .08))], .06, iron) for i in range(2)]
+        limb(n, f((.6, 0, 2.1)), [a, cuff] + cl + sp, body)
+    for s, n in ((1, "LegL"), (-1, "LegR")):
+        f = lambda p: p if s == 1 else mx(p)
+        l = flesh([tube(f((.24, 0, 1.15)), f((.31, -.16, .68)), .26, .17), ball(f((.31, -.16, .68)), .18),
+                   tube(f((.31, -.16, .68)), f((.31, .12, .32)), .15, .09), tube(f((.31, .12, .32)), f((.31, .0, .12)), .1, .12)], fm, fur, furd, voxel=.04, faces=900, rough=.05, seed=14)
+        hoof = join([tube(f((.31, -.05, 0)), f((.31, -.02, .17)), .18, .12, 10)], bone)
+        limb(n, f((.24, 0, 1.15)), [l, hoof])
+
+def hound():
+    """Skinless four-legged runner. Legs are named so the game can gallop them."""
+    base, dark = (.42, .07, .05), (.1, .02, .02)
+    sk = mat("skin", base, vcol=True); bone = mat("bone", (.75, .66, .5), .5); eye = mat("eye", (1, .8, .1), emit=7)
+    b = flesh([ball((0, -.35, .95), .3, (.9, 1.15, 1)), ball((0, .1, .95), .22, (.85, 1.5, .9)), ball((0, .5, .9), .24, (.9, 1.1, 1)), tube((0, -.55, 1.05), (0, -.85, 1.25), .17, .13)], sk, base, dark, voxel=.035, faces=1500, rough=.03, seed=31)
+    sp = [horn([(0, -.45 + i * .2, 1.2 - abs(i - 1) * .02), (0, -.35 + i * .2, 1.45 - i * .03)], .045, bone) for i in range(6)]
+    tail = horn([(0, .7, .95), (0, .95, 1.1), (0, 1.15, 1.4), (0, 1.2, 1.65)], .06, bone)
+    body = limb("Body", (0, 0, .95), [b, tail] + sp)
+    h = flesh([ball((0, -.98, 1.32), .17, (.9, 1.1, .95)), tube((0, -1.05, 1.32), (0, -1.42, 1.24), .13, .08)], sk, base, dark, voxel=.025, faces=800, rough=.015, seed=32)
+    hb = [h] + [join([ball((s * .1, -1.1, 1.4), .032, sub=2)], eye) for s in (1, -1)] + [horn([(s * .1, -.92, 1.44), (s * .2, -.75, 1.66)], .045, bone) for s in (1, -1)]
+    hb += [horn([(s * .055, -1.2 - i * .06, 1.22), (s * .06, -1.22 - i * .06, 1.12)], .016, bone) for s in (1, -1) for i in range(4)]
+    head = limb("Head", (0, -.85, 1.25), hb, body)
+    limb("Jaw", (0, -1.0, 1.2), [flesh([tube((0, -1.0, 1.17), (0, -1.36, 1.08), .09, .06)], sk, base, dark, voxel=.025, faces=250, rough=.01, seed=33)], head)
+    for n, x, y in (("LegL", .19, -.42), ("LegR", -.19, -.42), ("ArmL", .19, .52), ("ArmR", -.19, .52)):
+        k = -.1 if y < 0 else .14
+        l = flesh([tube((x, y, .92), (x * 1.2, y + k, .5), .12, .07), tube((x * 1.2, y + k, .5), (x * 1.2, y - .02, .1), .065, .045), ball((x * 1.2, y - .07, .06), .075, (1, 1.5, .7))], sk, base, dark, voxel=.028, faces=420, rough=.015, seed=34)
+        limb(n, (x, y, .92), [l] + [horn([(x * 1.2 + i * .035, y - .14, .05), (x * 1.2 + i * .035, y - .22, .01)], .018, bone) for i in (-1, 0, 1)])
+
+def wraith():
+    """A hooded shroud with nothing inside but a voice."""
+    base, dark = (.16, .2, .26), (.02, .025, .04)
+    sk = mat("skin", base, .95, vcol=True); bone = mat("bone", (.7, .72, .68), .5); eye = mat("eye", (.5, .9, 1), emit=8); void = mat("void", (.005, .005, .01), 1)
+    b = flesh([ball((0, 0, 1.75), .34, (1.25, .8, 1)), ball((0, .05, 1.3), .34, (1.05, .8, 1.3)), tube((0, .05, 1.3), (0, .25, .35), .42, .3)]
+              + [tube((math.cos(a) * .3, .2 + math.sin(a) * .22, .6), (math.cos(a) * .42, .35 + math.sin(a) * .3, .05 + .12 * (i % 3)), .15, .02) for i, a in enumerate([j * math.tau / 7 for j in range(7)])], sk, base, dark, voxel=.04, faces=1700, rough=.045, seed=41)
+    ribs = [horn([(s * .05, -.27, 1.72 - i * .12), (s * .2, -.29, 1.68 - i * .12), (s * .29, -.2, 1.7 - i * .12)], .025, bone) for s in (1, -1) for i in range(3)]
+    body = limb("Body", (0, 0, 1.4), [b] + ribs)
+    h = flesh([ball((0, 0, 2.2), .27, (1, 1.1, 1.15)), tube((0, .1, 2.35), (0, .38, 2.62), .16, .02)], sk, base, dark, voxel=.03, faces=800, rough=.025, seed=42)
+    limb("Head", (0, 0, 1.98), [h, join([ball((0, -.17, 2.17), .19, (.95, .75, 1.15))], void)] + [join([ball((s * .075, -.315, 2.22), .03, (1.5, .6, .7), sub=2)], eye) for s in (1, -1)], body)
+    for s, n in ((1, "ArmL"), (-1, "ArmR")):
+        f = lambda p: p if s == 1 else mx(p)
+        a = flesh([tube(f((.36, 0, 1.85)), f((.58, -.2, 1.45)), .13, .13), tube(f((.58, -.2, 1.45)), f((.6, -.55, 1.38)), .13, .17)], sk, base, dark, voxel=.03, faces=450, rough=.03, seed=43)
+        limb(n, f((.36, 0, 1.85)), [a] + [horn([f((.52 + i * .05, -.6, 1.38)), f((.5 + i * .06, -.82, 1.4 - abs(i - 1.5) * .02)), f((.5 + i * .065, -.98, 1.28))], .02, bone) for i in range(4)], body)
+
+def boss():
+    """Legion, the Large Language Monster: a towering body covered in talking mouths."""
+    base, dark = (.17, .05, .07), (.03, .01, .02)
+    sk = mat("skin", base, vcol=True); bone = mat("bone", (.62, .54, .42), .5); iron = mat("iron", (.1, .1, .12), .4, .9)
+    eye = mat("eye", (.2, .7, 1), emit=7); gum = mat("maw", (.5, .03, .03), .4, emit=.8); hot = mat("rune", (.2, .6, 1), emit=4)
+    b = flesh([ball((0, 0, 3.3), .95, (1.25, .8, .9)), ball((0, .05, 2.3), .7, (1.05, .85, 1.2)), ball((0, .1, 1.3), .75, (1.2, 1, 1.1)),
+               ball((0, .1, .45), 1.05, (1.35, 1.15, .55)), ball((.95, 0, 3.75), .45), ball((-.95, 0, 3.75), .45), tube((0, -.05, 3.8), (0, -.2, 4.4), .4, .3)]
+              + [tube((math.cos(a) * .7, math.sin(a) * .6 + .1, .5), (math.cos(a) * 1.9, math.sin(a) * 1.5 + .1, .05), .3, .06) for a in [i * math.tau / 9 for i in range(9)]],
+              sk, base, dark, voxel=.08, faces=3600, rough=.07, seed=21)
+    bits = [b]
+    def mouth(x, y, z, w, teeth):
+        bits.append(join([ball((x, y, z), w, (1.25, .5, .62))], gum))
+        for i in range(teeth):
+            tx = x + (i - (teeth - 1) / 2) * w * 2 / teeth; drop = w * .55 * (1 - ((tx - x) / w / 1.3) ** 2)
+            bits.append(horn([(tx, y - w * .42, z + drop), (tx, y - w * .52, z + drop - w * .5)], w * .13, bone))
+            bits.append(horn([(tx, y - w * .42, z - drop), (tx, y - w * .52, z - drop + w * .42)], w * .12, bone))
+    mouth(0, -.72, 3.2, .5, 7); mouth(.42, -.55, 2.3, .26, 5); mouth(-.45, -.6, 1.75, .3, 5); mouth(.3, -.85, .95, .32, 5)
+    for x, y, z in ((-.5, -.62, 2.55), (.62, -.6, 1.6), (-.2, -.72, 1.2), (.78, -.55, 3.0), (-.85, -.55, 2.95)):
+        bits.append(join([ball((x, y, z), .1, (1, .6, 1), sub=2)], eye))
+    for s in (1, -1):
+        for i in range(3): bits.append(horn([(s * (.75 + i * .25), .1, 4.0 - i * .08), (s * (.95 + i * .35), .15, 4.75 - i * .25)], .12, iron))
+    body = limb("Body", (0, 0, .6), bits)
+    h = flesh([ball((0, -.35, 4.75), .42, (1, 1.05, 1.1)), ball((0, -.6, 4.5), .27, (1.1, 1, .8))], sk, base, dark, voxel=.05, faces=1200, rough=.035, seed=22)
+    hb = [h]
+    for x, z in ((0, 5.0), (.2, 4.78), (-.2, 4.78)): hb.append(join([ball((x, -.76, z), .075, (1.2, .6, .8), sub=2)], eye))
+    for i in range(7):
+        a = math.pi * (i / 6); hb.append(horn([(math.cos(a) * .36, -.3, 4.85 + math.sin(a) * .3), (math.cos(a) * .7, -.3, 5.0 + math.sin(a) * .75), (math.cos(a) * .72, -.45, 5.15 + math.sin(a) * 1.05)], .09, bone))
+    limb("Head", (0, -.15, 4.3), hb, body)
+    j = flesh([ball((0, -.55, 4.28), .26, (1.05, 1, .5))], sk, base, dark, voxel=.05, faces=400, rough=.02, seed=23)
+    limb("Jaw", (0, -.3, 4.35), [j] + [horn([(-.18 + i * .09, -.76, 4.33), (-.18 + i * .09, -.8, 4.47)], .03, bone) for i in range(5)], bpy.data.objects["Head"])
+    for s, n in ((1, "ArmL"), (-1, "ArmR")):
+        f = lambda p: p if s == 1 else mx(p)
+        a = flesh([tube(f((1.1, 0, 3.7)), f((1.75, .1, 2.6)), .34, .22), ball(f((1.75, .1, 2.6)), .27), tube(f((1.75, .1, 2.6)), f((1.8, -.7, 1.7)), .26, .17), ball(f((1.8, -.8, 1.6)), .28)], sk, base, dark, voxel=.06, faces=1300, rough=.04, seed=24)
+        cl = [horn([f((1.6 + i * .13, -.92, 1.5)), f((1.58 + i * .15, -1.12, 1.2)), f((1.6 + i * .14, -1.05, .85))], .07, bone) for i in range(4)]
+        limb(n, f((1.05, 0, 3.7)), [a, join([tube(f((1.785, -.4, 2.03)), f((1.8, -.62, 1.78)), .27, .25, 12)], iron)] + cl, body)
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from keep_blend import keep
+ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+for name, fn in (("imp", imp), ("gazer", gazer), ("brute", brute), ("boss", boss), ("hound", hound), ("wraith", wraith)):
+    if ONLY and name not in ONLY: continue
+    reset(); fn()
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name + ".glb"), export_format="GLB", export_yup=True, export_apply=False)
+    keep(name)
+    print("DEMON", name, sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH"), [o.name for o in bpy.data.objects])

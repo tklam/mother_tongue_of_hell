@@ -1,0 +1,8183 @@
+{
+"code": "yue",
+"native": "廣東話",
+"name": "Cantonese",
+"lookalikes": [
+"未末",
+"天夫",
+"今令",
+"明朋",
+"友反",
+"老考",
+"師帥",
+"學覺",
+"生主",
+"蘋頻",
+"果界",
+"昨作",
+"中申",
+"國圖",
+"好奶",
+"謝射",
+"再冉",
+"見貝",
+"米來",
+"飯飲",
+"電雷",
+"話活",
+"腦惱",
+"校較",
+"醫酉",
+"氣汽",
+"時詩",
+"間問",
+"飛非",
+"機幾",
+"火人",
+"車東",
+"媽嗎",
+"爸爹",
+"西四",
+"喜嘉",
+"歡觀",
+"高亮",
+"興與",
+"漂票",
+"衣依",
+"服報",
+"牛午",
+"雞難",
+"蛋蛇",
+"院完",
+"世甘",
+"週過",
+"書晝",
+"館飽",
+"站占",
+"計討",
+"程稱",
+"沒設",
+"關開",
+"係系",
+"不下",
+"對封",
+"起趕",
+"腳卻",
+"踏蹈",
+"辦辨",
+"公分",
+"室空",
+"哋地",
+"嘅既",
+"唔吾",
+"咗左",
+"嘢野",
+"係系",
+"喺係",
+"冇有",
+"啲的",
+"佢巨",
+"嗰個",
+"睇看",
+"瞓訓",
+"攞羅",
+"諗念",
+"搵溫",
+"嬲男",
+"冧林"
+],
+"words": [
+{
+"word": "黑暗",
+"reading": "haak1 am3",
+"gloss": "dark",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "紫色",
+"reading": "zi2 sik1",
+"gloss": "purple",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "豬",
+"reading": "zyu1",
+"gloss": "pig",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "蝴蝶",
+"reading": "wu4 dip2",
+"gloss": "butterfly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "阿哥",
+"reading": "aa3 go1",
+"gloss": "older brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "大笨象",
+"reading": "daai6 ban6 zoeng6",
+"gloss": "elephant",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "大力",
+"reading": "daai6 lik6",
+"gloss": "strong",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "高",
+"reading": "gou1",
+"gloss": "tall, high",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "頭髮",
+"reading": "tau4 faat3",
+"gloss": "hair",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "多",
+"reading": "do1",
+"gloss": "many",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "我",
+"reading": "ngo5",
+"gloss": "I, me",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "啤啤",
+"reading": "be1 be1",
+"gloss": "baby",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "花",
+"reading": "faa1",
+"gloss": "flower",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "哈囉",
+"reading": "haa1 lo1",
+"gloss": "hello",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "膝頭哥",
+"reading": "sat1 tau4 go1",
+"gloss": "knee",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "石頭",
+"reading": "sek6 tau4",
+"gloss": "stone",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "名字",
+"reading": "ming4 zi6",
+"gloss": "name",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "手",
+"reading": "sau2",
+"gloss": "hand",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "羊",
+"reading": "joeng4",
+"gloss": "sheep",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "太陽",
+"reading": "taai3 joeng4",
+"gloss": "sun",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "零",
+"reading": "ling4",
+"gloss": "zero",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "游水",
+"reading": "jau4 seoi2",
+"gloss": "swim",
+"level": 1,
+"topic": "Sport, art & fun"
+},
+{
+"word": "屋企人",
+"reading": "uk1 kei2 jan4",
+"gloss": "family",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "嚟",
+"reading": "lai4",
+"gloss": "come",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "幾時",
+"reading": "gei2 si4",
+"gloss": "when",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "講",
+"reading": "gong2",
+"gloss": "speak",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "馬",
+"reading": "maa5",
+"gloss": "horse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "賣",
+"reading": "maai6",
+"gloss": "sell",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "阿嫲",
+"reading": "aa3 maa4",
+"gloss": "grandmother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "閂",
+"reading": "saan1",
+"gloss": "close",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "八個",
+"reading": "baat3 go3",
+"gloss": "eight",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "三個",
+"reading": "saam1 go3",
+"gloss": "three",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "男人",
+"reading": "naam4 jan2",
+"gloss": "man",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "呢度",
+"reading": "nei1 dou6",
+"gloss": "here",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "沙",
+"reading": "saa1",
+"gloss": "sand",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "飛",
+"reading": "fei1",
+"gloss": "fly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "飲",
+"reading": "jam2",
+"gloss": "drink",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "阿爺",
+"reading": "aa3 je4",
+"gloss": "grandfather",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "對唔住",
+"reading": "deoi3 m4 zyu6",
+"gloss": "sorry",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "十個",
+"reading": "sap6 go3",
+"gloss": "ten",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "熱",
+"reading": "jit6",
+"gloss": "hot (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "雪",
+"reading": "syut3",
+"gloss": "snow",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "青蛙",
+"reading": "cing1 waa1",
+"gloss": "frog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "新",
+"reading": "san1",
+"gloss": "new",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "背脊",
+"reading": "bui3 zek3",
+"gloss": "back (body)",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "打開",
+"reading": "daa2 hoi1",
+"gloss": "open",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "手指",
+"reading": "sau2 zi2",
+"gloss": "finger",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "心臟",
+"reading": "sam1 zong6",
+"gloss": "heart",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "短",
+"reading": "dyun2",
+"gloss": "short (length)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "一百",
+"reading": "jat1 baak3",
+"gloss": "hundred",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "早唞",
+"reading": "zou2 tau2",
+"gloss": "good night",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "去",
+"reading": "heoi3",
+"gloss": "go",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "邊個",
+"reading": "bin1 go3",
+"gloss": "who",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "老竇",
+"reading": "lou5 dau6",
+"gloss": "father",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "寫字",
+"reading": "se2 zi6",
+"gloss": "write",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "坐",
+"reading": "co5",
+"gloss": "sit",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "朋友",
+"reading": "pang4 jau5",
+"gloss": "friend",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "老鼠",
+"reading": "lou5 syu2",
+"gloss": "mouse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "動物",
+"reading": "dung6 mat6",
+"gloss": "animal",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "呢個",
+"reading": "ni1 go3",
+"gloss": "this",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "綠色",
+"reading": "luk6 sik1",
+"gloss": "green",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "海",
+"reading": "hoi2",
+"gloss": "sea",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "行",
+"reading": "haang4",
+"gloss": "walk",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "冰",
+"reading": "bing1",
+"gloss": "ice",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "老公",
+"reading": "lou5 gung1",
+"gloss": "husband",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "一萬",
+"reading": "jat1 maan6",
+"gloss": "ten thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "拜拜",
+"reading": "baai1 baai3",
+"gloss": "goodbye",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "雲",
+"reading": "wan4",
+"gloss": "cloud",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "女人",
+"reading": "neoi5 jan2",
+"gloss": "woman",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "係",
+"reading": "hai6",
+"gloss": "yes",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "面",
+"reading": "min6",
+"gloss": "face",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "風",
+"reading": "fung1",
+"gloss": "wind",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "膊頭",
+"reading": "bok3 tau4",
+"gloss": "shoulder",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "山",
+"reading": "saan1",
+"gloss": "mountain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "長",
+"reading": "coeng4",
+"gloss": "long",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "七個",
+"reading": "cat1 go3",
+"gloss": "seven",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "細佬",
+"reading": "sai3 lou2",
+"gloss": "younger brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "鴨",
+"reading": "aap3",
+"gloss": "duck",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "狼",
+"reading": "long4",
+"gloss": "wolf",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "白色",
+"reading": "baak6 sik1",
+"gloss": "white",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "昆蟲",
+"reading": "kwan1 cung4",
+"gloss": "insect",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "樹葉",
+"reading": "syu6 jip6",
+"gloss": "leaf",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "大",
+"reading": "daai6",
+"gloss": "big",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "細",
+"reading": "sai3",
+"gloss": "small",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "蛇",
+"reading": "se4",
+"gloss": "snake",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "貓",
+"reading": "maau1",
+"gloss": "cat",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "水",
+"reading": "seoi2",
+"gloss": "water",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "六個",
+"reading": "luk6 go3",
+"gloss": "six",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "蜘蛛",
+"reading": "zi1 zyu1",
+"gloss": "spider",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "四個",
+"reading": "sei3 go3",
+"gloss": "four",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "瞓覺",
+"reading": "fan3 gaau3",
+"gloss": "sleep",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "星星",
+"reading": "sing1 sing1",
+"gloss": "star",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "月光",
+"reading": "jyut6 gwong1",
+"gloss": "moon",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "號碼",
+"reading": "hou6 maa5",
+"gloss": "number",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "狐狸",
+"reading": "wu4 lei2",
+"gloss": "fox",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "河",
+"reading": "ho4",
+"gloss": "river",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "樹",
+"reading": "syu6",
+"gloss": "tree",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "一千",
+"reading": "jat1 cin1",
+"gloss": "thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "我哋",
+"reading": "ngo5 dei6",
+"gloss": "we",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "乜嘢",
+"reading": "mat1 je5",
+"gloss": "what",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "狗",
+"reading": "gau2",
+"gloss": "dog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "邊度",
+"reading": "bin1 dou6",
+"gloss": "where",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "粉紅色",
+"reading": "fan2 hung4 sik1",
+"gloss": "pink",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "烏龜",
+"reading": "wu1 gwai1",
+"gloss": "turtle",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "牙齒",
+"reading": "ngaa4 ci2",
+"gloss": "tooth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "腳",
+"reading": "goek3",
+"gloss": "leg",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "人",
+"reading": "jan4",
+"gloss": "person",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "雀",
+"reading": "zoek3",
+"gloss": "bird",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "點樣",
+"reading": "dim2 joeng2",
+"gloss": "how",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "邊一個",
+"reading": "bin1 jat1 go3",
+"gloss": "which",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "凍",
+"reading": "dung3",
+"gloss": "cold (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "家姐",
+"reading": "gaa1 ze1",
+"gloss": "older sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "湖",
+"reading": "wu4",
+"gloss": "lake",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "嗰度",
+"reading": "go2 dou6",
+"gloss": "there",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "火",
+"reading": "fo2",
+"gloss": "fire",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "雨",
+"reading": "jyu5",
+"gloss": "rain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "脷",
+"reading": "lei6",
+"gloss": "tongue",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "身體",
+"reading": "san1 tai2",
+"gloss": "body",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "差",
+"reading": "caa1",
+"gloss": "bad",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "重",
+"reading": "cung5",
+"gloss": "heavy",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "五個",
+"reading": "ng5 go3",
+"gloss": "five",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "早晨",
+"reading": "zou2 san4",
+"gloss": "good morning",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "魚",
+"reading": "jyu4",
+"gloss": "fish",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "光",
+"reading": "gwong1",
+"gloss": "bright",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "森林",
+"reading": "sam1 lam4",
+"gloss": "forest",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "舊",
+"reading": "gau6",
+"gloss": "old (things)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "鼻哥",
+"reading": "bei6 go1",
+"gloss": "nose",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "一半",
+"reading": "jat1 bun3",
+"gloss": "half",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "牛",
+"reading": "ngau4",
+"gloss": "cow",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "顏色",
+"reading": "ngaan4 sik1",
+"gloss": "colour",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "食",
+"reading": "sik6",
+"gloss": "eat",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "啡色",
+"reading": "fe1 sik1",
+"gloss": "brown",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "跑步",
+"reading": "paau2 bou6",
+"gloss": "run",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "起身",
+"reading": "hei2 san1",
+"gloss": "wake up",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "大家",
+"reading": "daai6 gaa1",
+"gloss": "everyone",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "多謝",
+"reading": "do1 ze6",
+"gloss": "thank you",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "你",
+"reading": "nei5",
+"gloss": "you",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "兩個",
+"reading": "loeng5 go3",
+"gloss": "two",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "老婆",
+"reading": "lou5 po4",
+"gloss": "wife",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "獅子",
+"reading": "si1 zi2",
+"gloss": "lion",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "馬騮",
+"reading": "maa5 lau1",
+"gloss": "monkey",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "買",
+"reading": "maai5",
+"gloss": "buy",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "點解",
+"reading": "dim2 gaai2",
+"gloss": "why",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "老虎",
+"reading": "lou5 fu2",
+"gloss": "tiger",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "慢",
+"reading": "maan6",
+"gloss": "slow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "雞",
+"reading": "gai1",
+"gloss": "chicken",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "暖",
+"reading": "nyun5",
+"gloss": "warm",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "佢",
+"reading": "keoi5",
+"gloss": "he, she",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "藍色",
+"reading": "laam4 sik1",
+"gloss": "blue",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "少",
+"reading": "siu2",
+"gloss": "few",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "阿媽",
+"reading": "aa3 maa1",
+"gloss": "mother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "熊",
+"reading": "hung4",
+"gloss": "bear",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "眼睛",
+"reading": "ngaan5 zing1",
+"gloss": "eye",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "輕",
+"reading": "heng1",
+"gloss": "light (weight)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "一個",
+"reading": "jat1 go3",
+"gloss": "one",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "耳仔",
+"reading": "ji5 zai2",
+"gloss": "ear",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "天空",
+"reading": "tin1 hung1",
+"gloss": "sky",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "手臂",
+"reading": "sau2 bei3",
+"gloss": "arm",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "睇見",
+"reading": "tai2 gin3",
+"gloss": "see",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "細路",
+"reading": "sai3 lou6",
+"gloss": "child",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "島",
+"reading": "dou2",
+"gloss": "island",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "嘴",
+"reading": "zeoi2",
+"gloss": "mouth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "頸",
+"reading": "geng2",
+"gloss": "neck",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "九個",
+"reading": "gau2 go3",
+"gloss": "nine",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "兔仔",
+"reading": "tou3 zai2",
+"gloss": "rabbit",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "睇書",
+"reading": "tai2 syu1",
+"gloss": "read",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "返屋企",
+"reading": "faan1 uk1 kei2",
+"gloss": "return home",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "血",
+"reading": "hyut3",
+"gloss": "blood",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "草",
+"reading": "cou2",
+"gloss": "grass",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "紅色",
+"reading": "hung4 sik1",
+"gloss": "red",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "灰色",
+"reading": "fui1 sik1",
+"gloss": "grey",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "低",
+"reading": "dai1",
+"gloss": "low",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "軟弱",
+"reading": "jyun5 joek6",
+"gloss": "weak",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "父母",
+"reading": "fu6 mou5",
+"gloss": "parents",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "快",
+"reading": "faai3",
+"gloss": "fast",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "聽到",
+"reading": "teng1 dou3",
+"gloss": "hear",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "皮膚",
+"reading": "pei4 fu1",
+"gloss": "skin",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "黑色",
+"reading": "hak1 sik1",
+"gloss": "black",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "幾多",
+"reading": "gei2 do1",
+"gloss": "how much",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "頭",
+"reading": "tau4",
+"gloss": "head",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "黃色",
+"reading": "wong4 sik1",
+"gloss": "yellow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "骨頭",
+"reading": "gwat1 tau4",
+"gloss": "bone",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "唔係",
+"reading": "m4 hai6",
+"gloss": "no",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "好",
+"reading": "hou2",
+"gloss": "good",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "企",
+"reading": "kei5",
+"gloss": "stand",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "細妹",
+"reading": "sai3 mui2",
+"gloss": "younger sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "肚",
+"reading": "tou5",
+"gloss": "belly",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "涼浸浸",
+"reading": "loeng4 zam3 zam3",
+"gloss": "cool",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "嗰個",
+"reading": "go2 go3",
+"gloss": "that",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "雪糕",
+"reading": "syut3 gou1",
+"gloss": "ice cream",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "舊年",
+"reading": "gau6 nin2",
+"gloss": "last year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "戒指",
+"reading": "gaai3 zi2",
+"gloss": "ring",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "蛋糕",
+"reading": "daan6 gou1",
+"gloss": "cake",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "蜜糖",
+"reading": "mat6 tong4",
+"gloss": "honey",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "甜",
+"reading": "tim4",
+"gloss": "sweet",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "口渴",
+"reading": "hau2 hot3",
+"gloss": "thirsty",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "除衫",
+"reading": "ceoi4 saam1",
+"gloss": "take off",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "桃子",
+"reading": "tou4 zi2",
+"gloss": "peach",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "牆",
+"reading": "coeng4",
+"gloss": "wall",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "朝早",
+"reading": "ziu1 zou2",
+"gloss": "morning",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "肉",
+"reading": "juk6",
+"gloss": "meat",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "豆腐",
+"reading": "dau6 fu6",
+"gloss": "tofu",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "星期四",
+"reading": "sing1 kei4 sei3",
+"gloss": "Thursday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "遮",
+"reading": "ze1",
+"gloss": "umbrella",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "樓梯",
+"reading": "lau4 tai1",
+"gloss": "stairs",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "冬天",
+"reading": "dung1 tin1",
+"gloss": "winter",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "啤梨",
+"reading": "be1 lei2",
+"gloss": "pear",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "半夜",
+"reading": "bun3 je2",
+"gloss": "midnight",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "檸檬",
+"reading": "ning4 mung1",
+"gloss": "lemon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "連身裙",
+"reading": "lin4 san1 kwan4",
+"gloss": "dress",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "士多啤梨",
+"reading": "si6 do1 be1 lei2",
+"gloss": "strawberry",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "蠟燭",
+"reading": "laap6 zuk1",
+"gloss": "candle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "秋天",
+"reading": "cau1 tin1",
+"gloss": "autumn",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "啤酒",
+"reading": "be1 zau2",
+"gloss": "beer",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "晚飯",
+"reading": "maan5 faan6",
+"gloss": "dinner",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "即刻",
+"reading": "zik1 hak1",
+"gloss": "soon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "胡椒粉",
+"reading": "wu4 ziu1 fan2",
+"gloss": "pepper",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "鈕扣",
+"reading": "nau2 kau3",
+"gloss": "button",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "雞肉",
+"reading": "gai1 juk6",
+"gloss": "chicken (meat)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "豆",
+"reading": "dau2",
+"gloss": "bean",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "凳仔",
+"reading": "dang3 zai2",
+"gloss": "chair",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "成日",
+"reading": "seng4 jat6",
+"gloss": "always",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "橙汁",
+"reading": "caang2 zap1",
+"gloss": "orange",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "筷子",
+"reading": "faai3 zi2",
+"gloss": "chopsticks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "沖涼房",
+"reading": "cung1 loeng4 fong2",
+"gloss": "bathroom",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "朱古力",
+"reading": "zyu1 gu1 lik1",
+"gloss": "chocolate",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "菠蘿",
+"reading": "bo1 lo4",
+"gloss": "pineapple",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "早",
+"reading": "zou2",
+"gloss": "early",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "洗衣機",
+"reading": "sai2 ji1 gei1",
+"gloss": "washing machine",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "夜晚",
+"reading": "je6 maan5",
+"gloss": "night",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "生果",
+"reading": "saang1 gwo2",
+"gloss": "fruit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "鐘頭",
+"reading": "zung1 tau4",
+"gloss": "hour",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "之後",
+"reading": "zi1 hau6",
+"gloss": "after",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "辣",
+"reading": "laat6",
+"gloss": "spicy",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "床",
+"reading": "cong4",
+"gloss": "bed",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "大褸",
+"reading": "daai6 lau1",
+"gloss": "coat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "紅酒",
+"reading": "hung4 zau2",
+"gloss": "wine",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "早餐",
+"reading": "zou2 caan1",
+"gloss": "breakfast",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "恤衫",
+"reading": "seot1 saam1",
+"gloss": "shirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "分鐘",
+"reading": "fan1 zung1",
+"gloss": "minute",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "冬菇",
+"reading": "dung1 gu1",
+"gloss": "mushroom",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "聽日",
+"reading": "ting1 jat6",
+"gloss": "tomorrow",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "被",
+"reading": "pei5",
+"gloss": "blanket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "紅蘿蔔",
+"reading": "hung4 lo4 baak6",
+"gloss": "carrot",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "之前",
+"reading": "zi1 cin4",
+"gloss": "before",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "豬肉",
+"reading": "zyu1 juk6",
+"gloss": "pork",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "地板",
+"reading": "dei6 baan2",
+"gloss": "floor",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "豉油",
+"reading": "si6 jau4",
+"gloss": "soy sauce",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "洗",
+"reading": "sai2",
+"gloss": "wash",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "芝士",
+"reading": "zi1 si2",
+"gloss": "cheese",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "鹹",
+"reading": "haam4",
+"gloss": "salty",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "時鐘",
+"reading": "si4 zung1",
+"gloss": "clock",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "苦",
+"reading": "fu2",
+"gloss": "bitter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "廚房",
+"reading": "cyu4 fong2",
+"gloss": "kitchen",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "房間",
+"reading": "fong4 gaan1",
+"gloss": "room",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "西瓜",
+"reading": "sai1 gwaa1",
+"gloss": "watermelon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "天花板",
+"reading": "tin1 faa1 baan2",
+"gloss": "ceiling",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "沙律",
+"reading": "saa1 leot2",
+"gloss": "salad",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "星期一",
+"reading": "sing1 kei4 jat1",
+"gloss": "Monday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "冷衫",
+"reading": "laang1 saam1",
+"gloss": "sweater",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "有時",
+"reading": "jau5 si4",
+"gloss": "sometimes",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "鹽",
+"reading": "jim4",
+"gloss": "salt",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "枱燈",
+"reading": "toi2 dang1",
+"gloss": "lamp",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "酸",
+"reading": "syun1",
+"gloss": "sour",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "好飽",
+"reading": "hou2 baau2",
+"gloss": "full (stomach)",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "碗",
+"reading": "wun2",
+"gloss": "bowl",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "今日",
+"reading": "gam1 jat6",
+"gloss": "today",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "椰菜",
+"reading": "je4 coi3",
+"gloss": "cabbage",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "書枱",
+"reading": "syu1 toi2",
+"gloss": "desk",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "提子",
+"reading": "tai4 zi2",
+"gloss": "grape",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "枕頭",
+"reading": "zam2 tau4",
+"gloss": "pillow",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "出年",
+"reading": "ceot1 nin2",
+"gloss": "next year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "窗口",
+"reading": "coeng1 hau2",
+"gloss": "window",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "秒鐘",
+"reading": "miu5 zung1",
+"gloss": "second (time)",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "糖",
+"reading": "tong4",
+"gloss": "sugar",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "鏡子",
+"reading": "geng3 zi2",
+"gloss": "mirror",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "晏晝",
+"reading": "aan3 zau3",
+"gloss": "noon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "垃圾桶",
+"reading": "laap6 saap3 tung2",
+"gloss": "bin",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "麵條",
+"reading": "min6 tiu4",
+"gloss": "noodles",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "薯仔",
+"reading": "syu4 zai2",
+"gloss": "potato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "果汁",
+"reading": "gwo2 zap1",
+"gloss": "juice",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "星期二",
+"reading": "sing1 kei4 ji6",
+"gloss": "Tuesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "碟",
+"reading": "dip2",
+"gloss": "plate",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "廁所",
+"reading": "ci3 so2",
+"gloss": "toilet",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "煲",
+"reading": "bou1",
+"gloss": "pot",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "刀",
+"reading": "dou1",
+"gloss": "knife",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "已經",
+"reading": "ji5 ging1",
+"gloss": "already",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "樽",
+"reading": "zeon1",
+"gloss": "bottle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "白飯",
+"reading": "baak6 faan6",
+"gloss": "rice (cooked)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "蘋果",
+"reading": "ping4 gwo2",
+"gloss": "apple",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "肚餓",
+"reading": "tou5 ngo6",
+"gloss": "hungry",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "麵包",
+"reading": "min6 baau1",
+"gloss": "bread",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "雞蛋",
+"reading": "gai1 daan2",
+"gloss": "egg",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "門",
+"reading": "mun4",
+"gloss": "door",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "粟米",
+"reading": "suk1 mai5",
+"gloss": "corn",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "褲",
+"reading": "fu3",
+"gloss": "trousers",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "襪子",
+"reading": "mat6 zi2",
+"gloss": "socks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "晏晝飯",
+"reading": "aan3 zau3 faan6",
+"gloss": "lunch",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "今個月",
+"reading": "gam1 go3 jyut6",
+"gloss": "month",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "手套",
+"reading": "sau2 tou3",
+"gloss": "gloves",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "再嚟",
+"reading": "zoi3 lai4",
+"gloss": "again",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "經常",
+"reading": "ging1 soeng4",
+"gloss": "often",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "牙刷",
+"reading": "ngaa4 caat2",
+"gloss": "toothbrush",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "咖啡",
+"reading": "gaa3 fe1",
+"gloss": "coffee",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "曲奇",
+"reading": "kuk1 kei4",
+"gloss": "biscuit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "星期三",
+"reading": "sing1 kei4 saam1",
+"gloss": "Wednesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "蔬菜",
+"reading": "so1 coi3",
+"gloss": "vegetable",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "雪櫃",
+"reading": "syut3 gwai6",
+"gloss": "refrigerator",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "好好味",
+"reading": "hou2 hou2 mei6",
+"gloss": "delicious",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "鎖匙",
+"reading": "so2 si4",
+"gloss": "key",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "蒜頭",
+"reading": "syun3 tau4",
+"gloss": "garlic",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "假期",
+"reading": "gaa3 kei4",
+"gloss": "holiday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "生日",
+"reading": "saang1 jat6",
+"gloss": "birthday",
+"level": 2,
+"topic": "People & family"
+},
+{
+"word": "星期五",
+"reading": "sing1 kei4 ng5",
+"gloss": "Friday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "鞋",
+"reading": "haai4",
+"gloss": "shoes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "今年",
+"reading": "gam1 nin4",
+"gloss": "year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "從來唔",
+"reading": "cung4 loi4 m4",
+"gloss": "never",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "着",
+"reading": "zoek3",
+"gloss": "wear",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "星期",
+"reading": "sing1 kei4",
+"gloss": "week",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "盒",
+"reading": "hap2",
+"gloss": "box",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "香蕉",
+"reading": "hoeng1 ziu1",
+"gloss": "banana",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "每日",
+"reading": "mui5 jat6",
+"gloss": "every day",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "屋",
+"reading": "uk1",
+"gloss": "house",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "花園",
+"reading": "faa1 jyun2",
+"gloss": "garden",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "仲係",
+"reading": "zung6 hai6",
+"gloss": "still",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "杯",
+"reading": "bui1",
+"gloss": "cup",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "湯",
+"reading": "tong1",
+"gloss": "soup",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "星期六",
+"reading": "sing1 kei4 luk6",
+"gloss": "Saturday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "叉",
+"reading": "caa1",
+"gloss": "fork",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "衫袋",
+"reading": "saam1 doi6",
+"gloss": "pocket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "油",
+"reading": "jau4",
+"gloss": "oil",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "番梘",
+"reading": "faan1 gaan2",
+"gloss": "soap",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "春天",
+"reading": "ceon1 tin1",
+"gloss": "spring",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "眼鏡",
+"reading": "ngaan5 geng2",
+"gloss": "glasses",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "夏天",
+"reading": "haa6 tin1",
+"gloss": "summer",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "傍晚",
+"reading": "pong4 maan5",
+"gloss": "evening",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "毛巾",
+"reading": "mou4 gan1",
+"gloss": "towel",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "洋蔥",
+"reading": "joeng4 cung1",
+"gloss": "onion",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "牛奶",
+"reading": "ngau4 naai5",
+"gloss": "milk",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "牛肉",
+"reading": "ngau4 juk6",
+"gloss": "beef",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "裙",
+"reading": "kwan4",
+"gloss": "skirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "手袋",
+"reading": "sau2 doi2",
+"gloss": "bag",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "屋頂",
+"reading": "uk1 deng2",
+"gloss": "roof",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "帽",
+"reading": "mou2",
+"gloss": "hat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "尋日",
+"reading": "cam4 jat6",
+"gloss": "yesterday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "茶",
+"reading": "caa4",
+"gloss": "tea",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "衫褲",
+"reading": "saam1 fu3",
+"gloss": "clothes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "週末",
+"reading": "zau1 mut6",
+"gloss": "weekend",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "星期日",
+"reading": "sing1 kei4 jat6",
+"gloss": "Sunday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "升降機",
+"reading": "sing1 gong3 gei1",
+"gloss": "elevator",
+"level": 2,
+"topic": "Places & travel"
+},
+{
+"word": "番茄",
+"reading": "faan1 ke2",
+"gloss": "tomato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "匙羹",
+"reading": "ci4 gang1",
+"gloss": "spoon",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "梳化",
+"reading": "so1 faa2",
+"gloss": "sofa",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "而家",
+"reading": "ji4 gaa1",
+"gloss": "now",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "牛油",
+"reading": "ngau4 jau4",
+"gloss": "butter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "教堂",
+"reading": "gaau3 tong2",
+"gloss": "church",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "搭",
+"reading": "daap3",
+"gloss": "ride",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "記得",
+"reading": "gei3 dak1",
+"gloss": "remember",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "動物園",
+"reading": "dung6 mat6 jyun4",
+"gloss": "zoo",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "護士",
+"reading": "wu6 si6",
+"gloss": "nurse",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "考試",
+"reading": "haau2 si5",
+"gloss": "exam",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "的士",
+"reading": "dik1 si2",
+"gloss": "taxi",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "歌曲",
+"reading": "go1 kuk1",
+"gloss": "song",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "玩具",
+"reading": "wun6 geoi6",
+"gloss": "toy",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "鉸剪",
+"reading": "gaau3 zin2",
+"gloss": "scissors",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "明白",
+"reading": "ming4 baak6",
+"gloss": "understand",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "上堂",
+"reading": "soeng5 tong4",
+"gloss": "lesson",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "南面",
+"reading": "naam4 min6",
+"gloss": "south",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "巴士站",
+"reading": "baa1 si2 zaam6",
+"gloss": "bus stop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "車飛",
+"reading": "ce1 fei1",
+"gloss": "ticket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "出面",
+"reading": "ceot1 min2",
+"gloss": "outside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "美術",
+"reading": "mei5 seot6",
+"gloss": "art",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "舖頭",
+"reading": "pou3 tau2",
+"gloss": "shop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "唔記得",
+"reading": "m4 gei3 dak1",
+"gloss": "forget",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "音樂",
+"reading": "jam1 ngok6",
+"gloss": "music",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "醫院",
+"reading": "ji1 jyun2",
+"gloss": "hospital",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "歌手",
+"reading": "go1 sau2",
+"gloss": "singer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "中間",
+"reading": "zung1 gaan1",
+"gloss": "between",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "答案",
+"reading": "daap3 on3",
+"gloss": "answer",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "工程師",
+"reading": "gung1 cing4 si1",
+"gloss": "engineer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "行李",
+"reading": "hang4 lei5",
+"gloss": "luggage",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "紙張",
+"reading": "zi2 zoeng1",
+"gloss": "paper",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "咖啡店",
+"reading": "gaa3 fe1 dim3",
+"gloss": "café",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "隔籬",
+"reading": "gaak3 lei4",
+"gloss": "beside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "同事",
+"reading": "tung4 si6",
+"gloss": "colleague",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "遠",
+"reading": "jyun5",
+"gloss": "far",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "筆記簿",
+"reading": "bat1 gei3 bou2",
+"gloss": "notebook",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "畫畫",
+"reading": "waak6 waa2",
+"gloss": "draw",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "落車",
+"reading": "lok6 ce1",
+"gloss": "get off",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "船",
+"reading": "syun4",
+"gloss": "ship",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "士兵",
+"reading": "si6 bing1",
+"gloss": "soldier",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "英文",
+"reading": "jing1 man2",
+"gloss": "English",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "百貨公司",
+"reading": "baak3 fo3 gung1 si1",
+"gloss": "department store",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "電芯",
+"reading": "din6 sam1",
+"gloss": "battery",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "藥房",
+"reading": "joek6 fong4",
+"gloss": "pharmacy",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "近",
+"reading": "kan5",
+"gloss": "near",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "文法",
+"reading": "man4 faat3",
+"gloss": "grammar",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "報紙",
+"reading": "bou3 zi2",
+"gloss": "newspaper",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "寫字樓",
+"reading": "se2 zi6 lau2",
+"gloss": "office",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "網球",
+"reading": "mong5 kau4",
+"gloss": "tennis",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "返工",
+"reading": "faan1 gung1",
+"gloss": "work",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "學生",
+"reading": "hok6 saang1",
+"gloss": "student",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "結他",
+"reading": "git3 taa1",
+"gloss": "guitar",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "職業",
+"reading": "zik1 jip6",
+"gloss": "job",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "數學",
+"reading": "sou3 hok6",
+"gloss": "mathematics",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "碼頭",
+"reading": "maa5 tau4",
+"gloss": "harbour",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "新聞",
+"reading": "san1 man4",
+"gloss": "news",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "鋼琴",
+"reading": "gong3 kam4",
+"gloss": "piano",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "城市",
+"reading": "sing4 si5",
+"gloss": "city",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "消防員",
+"reading": "siu1 fong4 jyun4",
+"gloss": "firefighter",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "入面",
+"reading": "jap6 min6",
+"gloss": "inside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "醫生",
+"reading": "ji1 sang1",
+"gloss": "doctor",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "村莊",
+"reading": "cyun1 zong1",
+"gloss": "village",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "溫書",
+"reading": "wan1 syu1",
+"gloss": "study",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "警察",
+"reading": "ging2 caat3",
+"gloss": "police officer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "郵局",
+"reading": "jau4 guk2",
+"gloss": "post office",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "開會",
+"reading": "hoi1 wui2",
+"gloss": "meeting",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "紅綠燈",
+"reading": "hung4 luk6 dang1",
+"gloss": "traffic light",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "私家車",
+"reading": "si1 gaa1 ce1",
+"gloss": "car",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "錢",
+"reading": "cin2",
+"gloss": "money",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "電腦",
+"reading": "din6 nou5",
+"gloss": "computer",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "發音",
+"reading": "faat3 jam1",
+"gloss": "pronunciation",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "科學",
+"reading": "fo1 hok6",
+"gloss": "science",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "地圖",
+"reading": "dei6 tou4",
+"gloss": "map",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "中文",
+"reading": "zung1 man2",
+"gloss": "Chinese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "諗",
+"reading": "nam2",
+"gloss": "think",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "手機",
+"reading": "sau2 gei1",
+"gloss": "mobile phone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "律師",
+"reading": "leot6 si1",
+"gloss": "lawyer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "日文",
+"reading": "jat6 man2",
+"gloss": "Japanese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "意思",
+"reading": "ji3 si1",
+"gloss": "meaning",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "車站",
+"reading": "ce1 zaam6",
+"gloss": "station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "學習",
+"reading": "hok6 zaap6",
+"gloss": "learn",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "互聯網",
+"reading": "wu6 lyun4 mong5",
+"gloss": "internet",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "橋",
+"reading": "kiu4",
+"gloss": "bridge",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "原子筆",
+"reading": "jyun4 zi2 bat1",
+"gloss": "pen",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "唱歌",
+"reading": "coeng3 go1",
+"gloss": "sing",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "足球",
+"reading": "zuk1 kau4",
+"gloss": "football",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "雜誌",
+"reading": "zaap6 zi3",
+"gloss": "magazine",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "世界",
+"reading": "sai3 gaai3",
+"gloss": "world",
+"level": 3,
+"topic": "Nature & weather"
+},
+{
+"word": "問",
+"reading": "man6",
+"gloss": "ask",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "輸",
+"reading": "syu1",
+"gloss": "lose (a match)",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "電郵",
+"reading": "din6 jau4",
+"gloss": "email",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "相片",
+"reading": "soeng3 pin2",
+"gloss": "photograph",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "超市",
+"reading": "ciu1 si5",
+"gloss": "supermarket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "出發",
+"reading": "ceot1 faat3",
+"gloss": "depart",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "電視",
+"reading": "din6 si6",
+"gloss": "television",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "廟宇",
+"reading": "miu6 jyu5",
+"gloss": "temple",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "農夫",
+"reading": "nung4 fu1",
+"gloss": "farmer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "街角",
+"reading": "gaai1 gok3",
+"gloss": "street corner",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "科學家",
+"reading": "fo1 hok6 gaa1",
+"gloss": "scientist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "東面",
+"reading": "dung1 min6",
+"gloss": "east",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "公司",
+"reading": "gung1 si1",
+"gloss": "company",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "司機",
+"reading": "si1 gei1",
+"gloss": "driver",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "歷史",
+"reading": "lik6 si2",
+"gloss": "history",
+"level": 3,
+"topic": "Time & numbers"
+},
+{
+"word": "字典",
+"reading": "zi6 din2",
+"gloss": "dictionary",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "畫家",
+"reading": "waa2 gaa1",
+"gloss": "artist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "贏",
+"reading": "jeng4",
+"gloss": "win",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "街市",
+"reading": "gaai1 si5",
+"gloss": "market",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "前面",
+"reading": "cin4 min6",
+"gloss": "front",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "飛機",
+"reading": "fei1 gei1",
+"gloss": "aeroplane",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "文字",
+"reading": "man4 zi6",
+"gloss": "letter (character)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "價錢",
+"reading": "gaa3 cin4",
+"gloss": "price",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "廚師",
+"reading": "cyu4 si1",
+"gloss": "cook",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "機場",
+"reading": "gei1 coeng4",
+"gloss": "airport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "地址",
+"reading": "dei6 zi2",
+"gloss": "address",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "機器",
+"reading": "gei1 hei3",
+"gloss": "machine",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "封信",
+"reading": "fung1 seon3",
+"gloss": "letter (mail)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "公園",
+"reading": "gung1 jyun2",
+"gloss": "park",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "路",
+"reading": "lou6",
+"gloss": "road",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "郵票",
+"reading": "jau4 piu3",
+"gloss": "stamp",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "揸車",
+"reading": "zaa1 ce1",
+"gloss": "drive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "差館",
+"reading": "caai1 gun2",
+"gloss": "police station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "電力",
+"reading": "din6 lik6",
+"gloss": "electricity",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "作家",
+"reading": "zok3 gaa1",
+"gloss": "writer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "國家",
+"reading": "gwok3 gaa1",
+"gloss": "country",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "問題",
+"reading": "man6 tai4",
+"gloss": "question",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "演員",
+"reading": "jin2 jyun4",
+"gloss": "actor",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "收音機",
+"reading": "sau1 jam1 gei1",
+"gloss": "radio",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "課室",
+"reading": "fo3 sat1",
+"gloss": "classroom",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "單車",
+"reading": "daan1 ce1",
+"gloss": "bicycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "籃球",
+"reading": "laam4 kau4",
+"gloss": "basketball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "火車",
+"reading": "fo2 ce1",
+"gloss": "train",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "遊戲",
+"reading": "jau4 hei3",
+"gloss": "game",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "餐廳",
+"reading": "caan1 teng1",
+"gloss": "restaurant",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "等",
+"reading": "dang2",
+"gloss": "wait",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "跳舞",
+"reading": "tiu3 mou5",
+"gloss": "dance",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "上面",
+"reading": "soeng6 min6",
+"gloss": "above",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "旅行",
+"reading": "leoi5 hang4",
+"gloss": "travel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "老師",
+"reading": "lou5 si1",
+"gloss": "teacher",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "護照",
+"reading": "wu6 ziu3",
+"gloss": "passport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "北面",
+"reading": "bak1 min6",
+"gloss": "north",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "相機",
+"reading": "soeng2 gei1",
+"gloss": "camera",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "書",
+"reading": "syu1",
+"gloss": "book",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "語言",
+"reading": "jyu5 jin4",
+"gloss": "language",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "快啲",
+"reading": "faai3 di1",
+"gloss": "hurry",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "下面",
+"reading": "haa6 min6",
+"gloss": "below",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "右邊",
+"reading": "jau6 bin6",
+"gloss": "right",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "到咗",
+"reading": "dou3 zo2",
+"gloss": "arrive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "學校",
+"reading": "hok6 haau6",
+"gloss": "school",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "知道",
+"reading": "zi1 dou3",
+"gloss": "know",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "生字",
+"reading": "saang1 zi6",
+"gloss": "word",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "圖書館",
+"reading": "tou4 syu1 gun2",
+"gloss": "library",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "棒球",
+"reading": "paang5 kau4",
+"gloss": "baseball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "直行",
+"reading": "zik6 haang4",
+"gloss": "straight ahead",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "圖畫",
+"reading": "tou4 waa2",
+"gloss": "picture",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "運動",
+"reading": "wan6 dung6",
+"gloss": "sport",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "玩耍",
+"reading": "waan4 saa2",
+"gloss": "play",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "電影",
+"reading": "din6 jing2",
+"gloss": "film",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "句子",
+"reading": "geoi3 zi2",
+"gloss": "sentence",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "電單車",
+"reading": "din6 daan1 ce1",
+"gloss": "motorcycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "地鐵",
+"reading": "dei6 tit3",
+"gloss": "underground",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "功課",
+"reading": "gung1 fo3",
+"gloss": "homework",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "巴士",
+"reading": "baa1 si2",
+"gloss": "bus",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "西面",
+"reading": "sai1 min6",
+"gloss": "west",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "書局",
+"reading": "syu1 guk2",
+"gloss": "bookshop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "後面",
+"reading": "hau6 min6",
+"gloss": "behind",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "鉛筆",
+"reading": "jyun4 bat1",
+"gloss": "pencil",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "電話",
+"reading": "din6 waa2",
+"gloss": "telephone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "老細",
+"reading": "lou5 sai3",
+"gloss": "boss",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "教",
+"reading": "gaau3",
+"gloss": "teach",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "擦膠",
+"reading": "caat3 gaau1",
+"gloss": "eraser",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "博物館",
+"reading": "bok3 mat6 gun2",
+"gloss": "museum",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "酒店",
+"reading": "zau2 dim3",
+"gloss": "hotel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "左邊",
+"reading": "zo2 bin6",
+"gloss": "left",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "銀行",
+"reading": "ngan4 hong4",
+"gloss": "bank",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "派對",
+"reading": "paai3 deoi3",
+"gloss": "party",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "行雷",
+"reading": "haang4 leoi4",
+"gloss": "thunder",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "寄出",
+"reading": "gei3 ceot1",
+"gloss": "send",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "文化",
+"reading": "man4 faa3",
+"gloss": "culture",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "方便",
+"reading": "fong1 bin6",
+"gloss": "convenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "故事",
+"reading": "gu3 si6",
+"gloss": "story",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "打爛",
+"reading": "daa2 laan6",
+"gloss": "break",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "乾",
+"reading": "gon1",
+"gloss": "dry",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "硬",
+"reading": "ngaang6",
+"gloss": "hard",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "痛",
+"reading": "tung3",
+"gloss": "pain",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "邀請",
+"reading": "jiu1 cing2",
+"gloss": "invite",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "勇敢",
+"reading": "jung5 gam2",
+"gloss": "brave",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "出名",
+"reading": "ceot1 meng2",
+"gloss": "famous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "窮",
+"reading": "kung4",
+"gloss": "poor",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "軟",
+"reading": "jyun5",
+"gloss": "soft",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "靚",
+"reading": "leng3",
+"gloss": "beautiful",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "婚禮",
+"reading": "fan1 lai5",
+"gloss": "wedding",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "畀錢",
+"reading": "bei2 cin2",
+"gloss": "pay",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "病",
+"reading": "beng6",
+"gloss": "ill",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "水浸",
+"reading": "seoi2 zam3",
+"gloss": "flood",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "寂寞",
+"reading": "zik6 mok6",
+"gloss": "lonely",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "殺",
+"reading": "saat3",
+"gloss": "kill",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "希望",
+"reading": "hei1 mong6",
+"gloss": "hope",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "爬",
+"reading": "paa4",
+"gloss": "climb",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "跌親",
+"reading": "dit3 can1",
+"gloss": "fall over",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "有趣",
+"reading": "jau5 ceoi3",
+"gloss": "interesting",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "頭痛",
+"reading": "tau4 tung3",
+"gloss": "headache",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "入去",
+"reading": "jap6 heoi3",
+"gloss": "enter",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "勤力",
+"reading": "kan4 lik6",
+"gloss": "diligent",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "打風",
+"reading": "daa2 fung1",
+"gloss": "storm",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "離婚",
+"reading": "lei4 fan1",
+"gloss": "divorce",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "彩虹",
+"reading": "coi2 hung4",
+"gloss": "rainbow",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "悶",
+"reading": "mun6",
+"gloss": "bored",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "一樣",
+"reading": "jat1 joeng6",
+"gloss": "same",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "改變",
+"reading": "goi2 bin3",
+"gloss": "change",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "搵",
+"reading": "wan2",
+"gloss": "search",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "展示",
+"reading": "zin2 si6",
+"gloss": "show",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "出世",
+"reading": "ceot1 sai3",
+"gloss": "be born",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "得閒",
+"reading": "dak1 haan4",
+"gloss": "free (time)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "污糟",
+"reading": "wu1 zou1",
+"gloss": "dirty",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "好心",
+"reading": "hou2 sam1",
+"gloss": "kind",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "霧",
+"reading": "mou6",
+"gloss": "fog",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "濕",
+"reading": "sap1",
+"gloss": "wet",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "探人",
+"reading": "taam3 jan4",
+"gloss": "visit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "藥物",
+"reading": "joek6 mat6",
+"gloss": "medicine",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "打交",
+"reading": "daa2 gaau1",
+"gloss": "fight",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "詩",
+"reading": "si1",
+"gloss": "poem",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "溫度",
+"reading": "wan1 dou6",
+"gloss": "temperature",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "跳",
+"reading": "tiu3",
+"gloss": "jump",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "圓形",
+"reading": "jyun4 jing4",
+"gloss": "round",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "忙",
+"reading": "mong4",
+"gloss": "busy",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "厚",
+"reading": "hau5",
+"gloss": "thick",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "繼續",
+"reading": "gai3 zuk6",
+"gloss": "continue",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "錯",
+"reading": "co3",
+"gloss": "wrong",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "聰明",
+"reading": "cung1 ming4",
+"gloss": "clever",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "平",
+"reading": "peng4",
+"gloss": "cheap",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "傷口",
+"reading": "soeng1 hau2",
+"gloss": "wound",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "後生",
+"reading": "hau6 saang1",
+"gloss": "young",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "啱",
+"reading": "ngaam1",
+"gloss": "correct",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "小說",
+"reading": "siu2 syut3",
+"gloss": "novel",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "神",
+"reading": "san4",
+"gloss": "god",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "講大話",
+"reading": "gong2 daai6 waa6",
+"gloss": "lie",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "闊",
+"reading": "fut3",
+"gloss": "wide",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "借畀人",
+"reading": "ze3 bei2 jan4",
+"gloss": "lend",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "眼瞓",
+"reading": "ngaan5 fan3",
+"gloss": "sleepy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "怕醜",
+"reading": "paa3 cau2",
+"gloss": "embarrassed",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "受歡迎",
+"reading": "sau6 fun1 jing4",
+"gloss": "popular",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "想要",
+"reading": "soeng2 jiu3",
+"gloss": "want",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "特別",
+"reading": "dak6 bit6",
+"gloss": "special",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "秘密",
+"reading": "bei3 mat6",
+"gloss": "secret",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "手術",
+"reading": "sau2 seot6",
+"gloss": "operation",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "感冒",
+"reading": "gam2 mou6",
+"gloss": "a cold",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "難",
+"reading": "naan4",
+"gloss": "difficult",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "地震",
+"reading": "dei6 zan3",
+"gloss": "earthquake",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "整返好",
+"reading": "zing2 faan2 hou2",
+"gloss": "repair",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "拉",
+"reading": "laai1",
+"gloss": "pull",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "靚仔",
+"reading": "leng3 zai2",
+"gloss": "handsome",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "做",
+"reading": "zou6",
+"gloss": "do",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "開心",
+"reading": "hoi1 sam1",
+"gloss": "happy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "壞習慣",
+"reading": "waai6 zaap6 gwaan3",
+"gloss": "habit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "發燒",
+"reading": "faat3 siu1",
+"gloss": "fever",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "深",
+"reading": "sam1",
+"gloss": "deep",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "居住",
+"reading": "geoi1 zyu6",
+"gloss": "live",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "借",
+"reading": "ze3",
+"gloss": "borrow",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "離開",
+"reading": "lei4 hoi1",
+"gloss": "leave",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "受傷",
+"reading": "sau6 soeng1",
+"gloss": "injury",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "煮飯",
+"reading": "zyu2 faan6",
+"gloss": "cook (verb)",
+"level": 4,
+"topic": "Food & drink"
+},
+{
+"word": "安靜",
+"reading": "on1 zing6",
+"gloss": "quiet",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "煙霧",
+"reading": "jin1 mou6",
+"gloss": "smoke",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "跌落嚟",
+"reading": "dit3 lok6 lai4",
+"gloss": "fall",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "傳統",
+"reading": "cyun4 tung2",
+"gloss": "tradition",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "開始",
+"reading": "hoi1 ci2",
+"gloss": "begin",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "放低",
+"reading": "fong3 dai1",
+"gloss": "put",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "有禮貌",
+"reading": "jau5 lai5 maau6",
+"gloss": "polite",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "傷心",
+"reading": "soeng1 sam1",
+"gloss": "sad",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "容易",
+"reading": "jung4 ji6",
+"gloss": "easy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "攞",
+"reading": "lo2",
+"gloss": "take",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "陰天",
+"reading": "jam1 tin1",
+"gloss": "cloudy",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "揀選",
+"reading": "gaan2 syun2",
+"gloss": "choose",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "重要",
+"reading": "zung6 jiu3",
+"gloss": "important",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "掟",
+"reading": "deng3",
+"gloss": "throw",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "淺",
+"reading": "cin2",
+"gloss": "shallow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "完咗",
+"reading": "jyun4 zo2",
+"gloss": "end",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "需要",
+"reading": "seoi1 jiu3",
+"gloss": "necessary",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "嬲",
+"reading": "nau1",
+"gloss": "angry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "興趣",
+"reading": "hing3 ceoi3",
+"gloss": "hobby",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "天氣",
+"reading": "tin1 hei3",
+"gloss": "weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "好天",
+"reading": "hou2 tin1",
+"gloss": "clear weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "擔心",
+"reading": "daam1 sam1",
+"gloss": "worried",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "微笑",
+"reading": "mei4 siu3",
+"gloss": "smile",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "搬運",
+"reading": "bun1 wan6",
+"gloss": "carry",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "有錢",
+"reading": "jau5 cin2",
+"gloss": "rich",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "貴",
+"reading": "gwai3",
+"gloss": "expensive",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "可能",
+"reading": "ho2 nang4",
+"gloss": "possible",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "夢",
+"reading": "mung6",
+"gloss": "dream",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "唔見咗",
+"reading": "m4 gin3 zo2",
+"gloss": "lose (a thing)",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "捉住",
+"reading": "zuk1 zyu6",
+"gloss": "catch",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "好玩",
+"reading": "hou2 waan2",
+"gloss": "fun",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "笑",
+"reading": "siu3",
+"gloss": "laugh",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "嚇親",
+"reading": "haak3 can1",
+"gloss": "surprised",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "奇怪",
+"reading": "kei4 gwaai3",
+"gloss": "strange",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "宗教",
+"reading": "zung1 gaau3",
+"gloss": "religion",
+"level": 4,
+"topic": "Society & ideas"
+},
+{
+"word": "懶惰",
+"reading": "laan5 do6",
+"gloss": "lazy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "健康",
+"reading": "gin6 hong1",
+"gloss": "healthy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "憎恨",
+"reading": "zang1 han6",
+"gloss": "hate",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "結婚",
+"reading": "git3 fan1",
+"gloss": "marry",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "嘈",
+"reading": "cou4",
+"gloss": "noisy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "節日",
+"reading": "zit3 jat6",
+"gloss": "festival",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "打針",
+"reading": "daa2 zam1",
+"gloss": "injection",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "打",
+"reading": "daa2",
+"gloss": "hit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "禮物",
+"reading": "lai5 mat6",
+"gloss": "present, gift",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "咳嗽",
+"reading": "kat1 sau3",
+"gloss": "cough",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "習俗",
+"reading": "zaap6 zuk6",
+"gloss": "custom",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "應承",
+"reading": "jing1 sing4",
+"gloss": "promise",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "推",
+"reading": "teoi1",
+"gloss": "push",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "停低",
+"reading": "ting4 dai1",
+"gloss": "stop",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "帶嚟",
+"reading": "daai3 lai4",
+"gloss": "bring",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "踢",
+"reading": "tek3",
+"gloss": "kick",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "執屋",
+"reading": "zap1 uk1",
+"gloss": "clean up",
+"level": 4,
+"topic": "Home & clothes"
+},
+{
+"word": "蠢材",
+"reading": "ceon2 coi4",
+"gloss": "stupid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "喊",
+"reading": "haam3",
+"gloss": "cry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "攰",
+"reading": "gui6",
+"gloss": "tired",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "轉彎",
+"reading": "zyun3 waan1",
+"gloss": "turn",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "老實",
+"reading": "lou5 sat6",
+"gloss": "honest",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "愛",
+"reading": "oi3",
+"gloss": "love",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "驚",
+"reading": "geng1",
+"gloss": "afraid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "收到",
+"reading": "sau1 dou2",
+"gloss": "receive",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "切",
+"reading": "cit3",
+"gloss": "cut",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "得意",
+"reading": "dak1 ji3",
+"gloss": "cute",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "窄",
+"reading": "zaak3",
+"gloss": "narrow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "畀",
+"reading": "bei2",
+"gloss": "give",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "儲錢",
+"reading": "cou5 cin2",
+"gloss": "save (money)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "唔方便",
+"reading": "m4 fong1 bin6",
+"gloss": "inconvenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "休息",
+"reading": "jau1 sik1",
+"gloss": "rest",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "乾淨",
+"reading": "gon1 zeng6",
+"gloss": "clean",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "鍾意",
+"reading": "zung1 ji3",
+"gloss": "like",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "安全",
+"reading": "on1 cyun4",
+"gloss": "safe",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "危險",
+"reading": "ngai4 him2",
+"gloss": "dangerous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "四方形",
+"reading": "sei3 fong1 jing4",
+"gloss": "square",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "薄",
+"reading": "bok6",
+"gloss": "thin",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "匿",
+"reading": "nei1",
+"gloss": "hide",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "老人家",
+"reading": "lou5 jan4 gaa1",
+"gloss": "old (people)",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "幫手",
+"reading": "bong1 sau2",
+"gloss": "help",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "利",
+"reading": "lei6",
+"gloss": "sharp",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "用",
+"reading": "jung6",
+"gloss": "use",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "整",
+"reading": "zing2",
+"gloss": "make",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "見面",
+"reading": "gin3 min6",
+"gloss": "meet",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "搵到",
+"reading": "wan2 dou2",
+"gloss": "find",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "唔同",
+"reading": "m4 tung4",
+"gloss": "different",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "死",
+"reading": "sei2",
+"gloss": "die",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "未來",
+"reading": "mei6 loi4",
+"gloss": "future",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "選舉",
+"reading": "syun2 geoi2",
+"gloss": "election",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "泥土",
+"reading": "nai4 tou2",
+"gloss": "soil",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "行星",
+"reading": "haang4 sing1",
+"gloss": "planet",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "怪獸",
+"reading": "gwaai3 sau3",
+"gloss": "monster",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "人類",
+"reading": "jan4 leoi6",
+"gloss": "human being",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "速度",
+"reading": "cuk1 dou6",
+"gloss": "speed",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "密碼",
+"reading": "mat6 maa5",
+"gloss": "password",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "質素",
+"reading": "zat1 sou3",
+"gloss": "quality",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "大人",
+"reading": "daai6 jan4",
+"gloss": "adult",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "叢林",
+"reading": "cung4 lam4",
+"gloss": "jungle",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "鄰居",
+"reading": "leon4 geoi1",
+"gloss": "neighbour",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "結果",
+"reading": "git3 gwo2",
+"gloss": "result",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "解決",
+"reading": "gaai2 kyut3",
+"gloss": "solution",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "靈魂",
+"reading": "ling4 wan4",
+"gloss": "soul",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "鐵",
+"reading": "tit3",
+"gloss": "iron",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "犯罪",
+"reading": "faan6 zeoi6",
+"gloss": "crime",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "監獄",
+"reading": "gaam1 juk6",
+"gloss": "prison",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "天使",
+"reading": "tin1 si3",
+"gloss": "angel",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "影子",
+"reading": "jing2 zi2",
+"gloss": "shadow",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "沙漠",
+"reading": "saa1 mok6",
+"gloss": "desert",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "地心吸力",
+"reading": "dei6 sam1 kap1 lik6",
+"gloss": "gravity",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "墳墓",
+"reading": "fan4 mou6",
+"gloss": "grave",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "尊敬",
+"reading": "zyun1 ging3",
+"gloss": "respect",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "陌生人",
+"reading": "mak6 sang1 jan4",
+"gloss": "stranger",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "火焰",
+"reading": "fo2 jim6",
+"gloss": "flame",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "天堂",
+"reading": "tin1 tong4",
+"gloss": "heaven",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "小偷",
+"reading": "siu2 tau1",
+"gloss": "thief",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "孖仔",
+"reading": "maa1 zai2",
+"gloss": "twins",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "城堡",
+"reading": "sing4 bou2",
+"gloss": "castle",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "山丘",
+"reading": "saan1 jau1",
+"gloss": "hill",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "田",
+"reading": "tin4",
+"gloss": "field",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "諗法",
+"reading": "nam2 faat3",
+"gloss": "idea",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "社會",
+"reading": "se5 wui2",
+"gloss": "society",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "大自然",
+"reading": "daai6 zi6 jin4",
+"gloss": "nature",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "蜜蜂",
+"reading": "mat6 fung1",
+"gloss": "bee",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "恐懼",
+"reading": "hung2 geoi6",
+"gloss": "fear",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "武器",
+"reading": "mou5 hei3",
+"gloss": "weapon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "全部",
+"reading": "cyun4 bou6",
+"gloss": "whole",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "關係",
+"reading": "gwaan1 hai6",
+"gloss": "relationship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "聲音",
+"reading": "sing1 jam1",
+"gloss": "sound",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "市民",
+"reading": "si5 man4",
+"gloss": "citizen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "蝙蝠",
+"reading": "pin1 fuk1",
+"gloss": "bat",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "孫仔",
+"reading": "syun1 zai2",
+"gloss": "grandchild",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "人工智能",
+"reading": "jan4 gung1 zi3 nang4",
+"gloss": "artificial intelligence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "太空",
+"reading": "taai3 hung1",
+"gloss": "space",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "意外",
+"reading": "ji3 ngoi6",
+"gloss": "accident",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "蚊子",
+"reading": "man1 zi2",
+"gloss": "mosquito",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "法官",
+"reading": "faat3 gun1",
+"gloss": "judge",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "法律",
+"reading": "faat3 leot6",
+"gloss": "law",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "重量",
+"reading": "cung5 loeng6",
+"gloss": "weight",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "木頭",
+"reading": "muk6 tau4",
+"gloss": "wood",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "自由",
+"reading": "zi6 jau4",
+"gloss": "freedom",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "資料",
+"reading": "zi1 liu2",
+"gloss": "data",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "烏蠅",
+"reading": "wu1 jing1",
+"gloss": "fly (insect)",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "過去",
+"reading": "gwo3 heoi3",
+"gloss": "past",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "山窿",
+"reading": "saan1 lung1",
+"gloss": "cave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "環境",
+"reading": "waan4 ging2",
+"gloss": "environment",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "沉默",
+"reading": "cam4 mak6",
+"gloss": "silence",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "勇氣",
+"reading": "jung5 hei3",
+"gloss": "courage",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "驕傲",
+"reading": "giu1 ngou6",
+"gloss": "pride",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "角",
+"reading": "gok3",
+"gloss": "horn",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "塔",
+"reading": "taap3",
+"gloss": "tower",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "黃金",
+"reading": "wong4 gam1",
+"gloss": "gold",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "距離",
+"reading": "keoi5 lei4",
+"gloss": "distance",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "方向",
+"reading": "fong1 hoeng3",
+"gloss": "direction",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "翼",
+"reading": "jik6",
+"gloss": "wing",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "意見",
+"reading": "ji3 gin3",
+"gloss": "opinion",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "手槍",
+"reading": "sau2 coeng1",
+"gloss": "gun",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "理由",
+"reading": "lei5 jau4",
+"gloss": "reason",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "布料",
+"reading": "bou3 liu2",
+"gloss": "cloth",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "死神",
+"reading": "sei2 san4",
+"gloss": "death",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "情緒",
+"reading": "cing4 seoi5",
+"gloss": "emotion",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "地方",
+"reading": "dei6 fong1",
+"gloss": "place",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "稅",
+"reading": "seoi3",
+"gloss": "tax",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "身高",
+"reading": "san1 gou1",
+"gloss": "height",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "數量",
+"reading": "sou3 loeng6",
+"gloss": "quantity",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "阿姨",
+"reading": "aa3 ji1",
+"gloss": "aunt",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "詛咒",
+"reading": "zo3 zau3",
+"gloss": "curse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "悲傷",
+"reading": "bei1 soeng1",
+"gloss": "sadness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "瀑布",
+"reading": "buk6 bou3",
+"gloss": "waterfall",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "大細",
+"reading": "daai6 sai3",
+"gloss": "size",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "螞蟻",
+"reading": "maa5 ngai5",
+"gloss": "ant",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "掂到",
+"reading": "dim6 dou3",
+"gloss": "touch",
+"level": 5,
+"topic": "Actions"
+},
+{
+"word": "盾牌",
+"reading": "teon5 paai4",
+"gloss": "shield",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "阿叔",
+"reading": "aa3 suk1",
+"gloss": "uncle",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "青春",
+"reading": "cing1 ceon1",
+"gloss": "youth",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "軟件",
+"reading": "jyun5 gin2",
+"gloss": "software",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "幸福",
+"reading": "hang6 fuk1",
+"gloss": "happiness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "魔法",
+"reading": "mo1 faat3",
+"gloss": "magic",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "閘門",
+"reading": "zaap6 mun4",
+"gloss": "gate",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "救人",
+"reading": "gau3 jan4",
+"gloss": "rescue",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "山谷",
+"reading": "saan1 guk1",
+"gloss": "valley",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "囡囡",
+"reading": "neoi4 neoi1",
+"gloss": "daughter",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "表弟",
+"reading": "biu2 dai6",
+"gloss": "cousin",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "地獄",
+"reading": "dei6 juk6",
+"gloss": "hell",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "分別",
+"reading": "fan1 bit6",
+"gloss": "difference",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "發現",
+"reading": "faat3 jin6",
+"gloss": "discovery",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "海浪",
+"reading": "hoi2 long6",
+"gloss": "wave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "圓圈",
+"reading": "jyun4 hyun1",
+"gloss": "circle",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "友情",
+"reading": "jau5 cing4",
+"gloss": "friendship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "智慧",
+"reading": "zi3 wai3",
+"gloss": "wisdom",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "鹿",
+"reading": "luk6",
+"gloss": "deer",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "垃圾",
+"reading": "laap6 saap3",
+"gloss": "rubbish",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "塑膠",
+"reading": "sou3 gaau1",
+"gloss": "plastic",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "失敗",
+"reading": "sat1 baai6",
+"gloss": "defeat",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "實驗",
+"reading": "sat6 jim6",
+"gloss": "experiment",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "義務",
+"reading": "ji6 mou6",
+"gloss": "duty",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "勝利",
+"reading": "sing3 lei6",
+"gloss": "victory",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "政治",
+"reading": "zing3 zi6",
+"gloss": "politics",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "羽毛",
+"reading": "jyu5 mou4",
+"gloss": "feather",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "噪音",
+"reading": "cou3 jam1",
+"gloss": "noise",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "玻璃",
+"reading": "bo1 lei1",
+"gloss": "glass",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "責任",
+"reading": "zaak3 jam6",
+"gloss": "responsibility",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "螢幕",
+"reading": "jing4 mok6",
+"gloss": "screen",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "童年",
+"reading": "tung4 nin4",
+"gloss": "childhood",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "女王",
+"reading": "neoi5 wong4",
+"gloss": "queen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "松鼠",
+"reading": "cung4 syu2",
+"gloss": "squirrel",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "兩公婆",
+"reading": "loeng5 gung1 po2",
+"gloss": "couple",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "鬼魂",
+"reading": "gwai2 wan4",
+"gloss": "ghost",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "證據",
+"reading": "zing3 geoi3",
+"gloss": "evidence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "火山",
+"reading": "fo2 saan1",
+"gloss": "volcano",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "研究",
+"reading": "jin4 gau3",
+"gloss": "research",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "總統",
+"reading": "zung2 tung2",
+"gloss": "president",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "銀",
+"reading": "ngan4",
+"gloss": "silver",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "根",
+"reading": "gan1",
+"gloss": "root",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "櫻花",
+"reading": "jing1 faa1",
+"gloss": "cherry blossom",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "海邊",
+"reading": "hoi2 bin1",
+"gloss": "beach",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "盟友",
+"reading": "mang4 jau5",
+"gloss": "ally",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "當下",
+"reading": "dong1 haa6",
+"gloss": "present (now)",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "一剎那",
+"reading": "jat1 saat3 naa5",
+"gloss": "moment",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "烏鴉",
+"reading": "wu1 aa1",
+"gloss": "crow",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "好彩",
+"reading": "hou2 coi2",
+"gloss": "luck",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "鯊魚",
+"reading": "saa1 jyu2",
+"gloss": "shark",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "螃蟹",
+"reading": "pong4 haai5",
+"gloss": "crab",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "敵人",
+"reading": "dik6 jan4",
+"gloss": "enemy",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "線",
+"reading": "sin3",
+"gloss": "thread",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "努力",
+"reading": "nou5 lik6",
+"gloss": "effort",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "針",
+"reading": "zam1",
+"gloss": "needle",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "發明",
+"reading": "faat3 ming4",
+"gloss": "invention",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "味道",
+"reading": "mei6 dou6",
+"gloss": "taste",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "經驗",
+"reading": "ging1 jim6",
+"gloss": "experience",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "能源",
+"reading": "nang4 jyun4",
+"gloss": "energy",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "貓頭鷹",
+"reading": "maau1 tau4 jing1",
+"gloss": "owl",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "力量",
+"reading": "lik6 loeng6",
+"gloss": "power",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "中心",
+"reading": "zung1 sam1",
+"gloss": "centre",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "經濟",
+"reading": "ging1 zai3",
+"gloss": "economy",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "性格",
+"reading": "sing3 gaak3",
+"gloss": "personality",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "八爪魚",
+"reading": "baat3 zaau2 jyu4",
+"gloss": "octopus",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "例子",
+"reading": "lai6 zi2",
+"gloss": "example",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "生命",
+"reading": "sang1 ming6",
+"gloss": "life",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "形狀",
+"reading": "jing4 zong6",
+"gloss": "shape",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "污染",
+"reading": "wu1 jim5",
+"gloss": "pollution",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "仔仔",
+"reading": "zai4 zai2",
+"gloss": "son",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "水準",
+"reading": "seoi2 zeon2",
+"gloss": "level",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "目標",
+"reading": "muk6 biu1",
+"gloss": "goal",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "光線",
+"reading": "gwong1 sin3",
+"gloss": "light",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "真相",
+"reading": "zan1 soeng3",
+"gloss": "truth",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "種類",
+"reading": "zung2 leoi6",
+"gloss": "kind, sort",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "長度",
+"reading": "coeng4 dou6",
+"gloss": "length",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "黑漆漆",
+"reading": "haak1 cat1 cat1",
+"gloss": "darkness",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "時代",
+"reading": "si4 doi6",
+"gloss": "period",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "機械人",
+"reading": "gei1 haai6 jan4",
+"gloss": "robot",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "骷髏骨",
+"reading": "fu1 lou4 gwat1",
+"gloss": "skeleton",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "長頸鹿",
+"reading": "coeng4 geng2 luk2",
+"gloss": "giraffe",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "邊緣",
+"reading": "bin1 jyun4",
+"gloss": "edge",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "資訊",
+"reading": "zi1 seon3",
+"gloss": "information",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "魔鬼",
+"reading": "mo1 gwai2",
+"gloss": "demon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "竹樹",
+"reading": "zuk1 syu6",
+"gloss": "bamboo",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "原因",
+"reading": "jyun4 jan1",
+"gloss": "cause",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "熊貓",
+"reading": "hung4 maau1",
+"gloss": "panda",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "回音",
+"reading": "wui4 jam1",
+"gloss": "echo",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "成功",
+"reading": "sing4 gung1",
+"gloss": "success",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "直線",
+"reading": "zik6 sin3",
+"gloss": "line",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "雀巢",
+"reading": "zoek3 caau4",
+"gloss": "nest",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "和平",
+"reading": "wo4 ping4",
+"gloss": "peace",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "海豚",
+"reading": "hoi2 tyun4",
+"gloss": "dolphin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "工具",
+"reading": "gung1 geoi6",
+"gloss": "tool",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "人客",
+"reading": "jan4 haak3",
+"gloss": "guest",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "爪子",
+"reading": "zaau2 zi2",
+"gloss": "claw",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "正義",
+"reading": "zing3 ji6",
+"gloss": "justice",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "蝦",
+"reading": "haa1",
+"gloss": "shrimp",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "年齡",
+"reading": "nin4 ling4",
+"gloss": "age",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "種子",
+"reading": "zung2 zi2",
+"gloss": "seed",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "命運",
+"reading": "ming6 wan6",
+"gloss": "fate",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "劍",
+"reading": "gim3",
+"gloss": "sword",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "憤怒",
+"reading": "fan5 nou6",
+"gloss": "anger",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "地球",
+"reading": "dei6 kau4",
+"gloss": "earth (planet)",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "人口",
+"reading": "jan4 hau2",
+"gloss": "population",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "戰爭",
+"reading": "zin3 zang1",
+"gloss": "war",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "心情",
+"reading": "sam1 cing4",
+"gloss": "feeling",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "鎚仔",
+"reading": "ceoi4 zai2",
+"gloss": "hammer",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "知識",
+"reading": "zi3 sik1",
+"gloss": "knowledge",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "企鵝",
+"reading": "kei5 ngo2",
+"gloss": "penguin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "陣味",
+"reading": "zan6 mei6",
+"gloss": "smell",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "樹枝",
+"reading": "syu6 zi1",
+"gloss": "branch",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "聲",
+"reading": "seng1",
+"gloss": "voice",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "繩",
+"reading": "sing2",
+"gloss": "rope",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "空氣",
+"reading": "hung1 hei3",
+"gloss": "air",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "巫婆",
+"reading": "mou4 po4",
+"gloss": "witch",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "回憶",
+"reading": "wui4 jik1",
+"gloss": "memory",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "美貌",
+"reading": "mei5 maau6",
+"gloss": "beauty",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "尾",
+"reading": "mei5",
+"gloss": "tail",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "玫瑰",
+"reading": "mui4 gwai3",
+"gloss": "rose",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "麻鷹",
+"reading": "maa4 jing1",
+"gloss": "eagle",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "走佬",
+"reading": "zau2 lou2",
+"gloss": "escape",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "軍隊",
+"reading": "gwan1 deoi2",
+"gloss": "army",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "海洋",
+"reading": "hoi2 joeng4",
+"gloss": "ocean",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "部分",
+"reading": "bou6 fan6",
+"gloss": "part",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "英雄",
+"reading": "jing1 hung4",
+"gloss": "hero",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "政府",
+"reading": "zing3 fu2",
+"gloss": "government",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "機會",
+"reading": "gei1 wui6",
+"gloss": "chance",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "規則",
+"reading": "kwai1 zak1",
+"gloss": "rule",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "國王",
+"reading": "gwok3 wong4",
+"gloss": "king",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "屍體",
+"reading": "si1 tai2",
+"gloss": "corpse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "權利",
+"reading": "kyun4 lei6",
+"gloss": "right (to do)",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "科技",
+"reading": "fo1 gei6",
+"gloss": "technology",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "計劃",
+"reading": "gai3 waak6",
+"gloss": "plan",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "恐龍",
+"reading": "hung2 lung4",
+"gloss": "dragon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "世紀",
+"reading": "sai3 gei2",
+"gloss": "century",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "難題",
+"reading": "naan4 tai4",
+"gloss": "problem",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "信任",
+"reading": "seon3 jam6",
+"gloss": "trust",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "寶藏",
+"reading": "bou2 zong6",
+"gloss": "treasure",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "鯨魚",
+"reading": "king4 jyu4",
+"gloss": "whale",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "肥佬",
+"reading": "fei4 lou2",
+"gloss": "fail",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "眼淚",
+"reading": "ngaan5 leoi6",
+"gloss": "tears",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "讚人",
+"reading": "zaan3 jan4",
+"gloss": "praise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "檢查",
+"reading": "gim2 caa4",
+"gloss": "check",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "胃",
+"reading": "wai6",
+"gloss": "stomach",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "美國",
+"reading": "mei5 gwok3",
+"gloss": "America",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "畢業",
+"reading": "bat1 jip6",
+"gloss": "graduation",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "隧道",
+"reading": "seoi6 dou6",
+"gloss": "tunnel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "眼眉",
+"reading": "ngaan5 mei4",
+"gloss": "eyebrow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "運動場",
+"reading": "wan6 dung6 coeng4",
+"gloss": "stadium",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "外國",
+"reading": "ngoi6 gwok3",
+"gloss": "foreign country",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "恭喜",
+"reading": "gung1 hei2",
+"gloss": "congratulate",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "試吓",
+"reading": "si3 haa5",
+"gloss": "try",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "唞氣",
+"reading": "tau2 hei3",
+"gloss": "breath",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "期待",
+"reading": "kei4 doi6",
+"gloss": "expect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "手腕",
+"reading": "sau2 wun2",
+"gloss": "wrist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "保護",
+"reading": "bou2 wu6",
+"gloss": "protect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "溫泉",
+"reading": "wan1 cyun4",
+"gloss": "hot spring",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "減價",
+"reading": "gaam2 gaa3",
+"gloss": "sale",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "印刷",
+"reading": "jan3 caat3",
+"gloss": "print",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "滑雪",
+"reading": "waat6 syut3",
+"gloss": "skiing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "決定",
+"reading": "kyut3 ding6",
+"gloss": "decide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "冠軍",
+"reading": "gun3 gwan1",
+"gloss": "champion",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "禁止",
+"reading": "gam3 zi2",
+"gloss": "forbid",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "高速公路",
+"reading": "gou1 cuk1 gung1 lou6",
+"gloss": "motorway",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "跟住",
+"reading": "gan1 zyu6",
+"gloss": "follow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "解放",
+"reading": "gaai2 fong3",
+"gloss": "free (release)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "打獵",
+"reading": "daa2 lip6",
+"gloss": "hunting",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "行業",
+"reading": "hong4 jip6",
+"gloss": "industry",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "批准",
+"reading": "pai1 zeon2",
+"gloss": "permit",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "溜冰",
+"reading": "lau4 bing1",
+"gloss": "skating",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "撈埋",
+"reading": "lou1 maai4",
+"gloss": "mix",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "謎題",
+"reading": "mai4 tai4",
+"gloss": "mystery",
+"level": 6,
+"topic": "Society & ideas"
+},
+{
+"word": "比賽",
+"reading": "bei2 coi3",
+"gloss": "match",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "原諒",
+"reading": "jyun4 loeng6",
+"gloss": "forgive",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "面珠",
+"reading": "min6 zyu1",
+"gloss": "cheek",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "信用卡",
+"reading": "seon3 jung6 kaat1",
+"gloss": "credit card",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "起樓",
+"reading": "hei2 lau2",
+"gloss": "build",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "日本",
+"reading": "jat6 bun2",
+"gloss": "Japan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "入口",
+"reading": "jap6 hau2",
+"gloss": "entrance",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "建議",
+"reading": "gin3 ji5",
+"gloss": "advise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "感激",
+"reading": "gam2 gik1",
+"gloss": "thank",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "鄉下",
+"reading": "hoeng1 haa2",
+"gloss": "countryside",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "維他命",
+"reading": "wai4 taa1 ming6",
+"gloss": "vitamin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "傳說",
+"reading": "cyun4 syut3",
+"gloss": "legend",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "比較",
+"reading": "bei2 gaau3",
+"gloss": "compare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "大學",
+"reading": "daai6 hok6",
+"gloss": "university",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "練習",
+"reading": "lin6 zaap6",
+"gloss": "practise",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "出版",
+"reading": "ceot1 baan2",
+"gloss": "publish",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "撕爛",
+"reading": "si1 laan6",
+"gloss": "tear",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "收據",
+"reading": "sau1 geoi3",
+"gloss": "receipt",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "錫錫",
+"reading": "sek3 sek3",
+"gloss": "kiss",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "工廠",
+"reading": "gung1 cong2",
+"gloss": "factory",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "停車場",
+"reading": "ting4 ce1 coeng4",
+"gloss": "car park",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "發生",
+"reading": "faat3 sang1",
+"gloss": "happen",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "預測",
+"reading": "jyu6 caak1",
+"gloss": "predict",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "出汗",
+"reading": "ceot1 hon6",
+"gloss": "sweat",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "減少",
+"reading": "gaam2 siu2",
+"gloss": "decrease",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "人工",
+"reading": "jan4 gung1",
+"gloss": "salary",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "度吓",
+"reading": "dou6 haa2",
+"gloss": "measure",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "物理",
+"reading": "mat6 lei5",
+"gloss": "physics",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "腳眼",
+"reading": "goek3 ngaan5",
+"gloss": "ankle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "降低",
+"reading": "gong3 dai1",
+"gloss": "lower",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "外國人",
+"reading": "ngoi6 gwok3 jan4",
+"gloss": "foreigner",
+"level": 6,
+"topic": "People & family"
+},
+{
+"word": "流動",
+"reading": "lau4 dung6",
+"gloss": "flow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "延期",
+"reading": "jin4 kei4",
+"gloss": "postpone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "打鼓",
+"reading": "daa2 gu2",
+"gloss": "drum",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "準備",
+"reading": "zeon2 bei6",
+"gloss": "prepare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "解釋",
+"reading": "gaai2 sik1",
+"gloss": "explain",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "追趕",
+"reading": "zeoi1 gon2",
+"gloss": "chase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "腳趾",
+"reading": "goek3 zi2",
+"gloss": "toe",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "車轆",
+"reading": "ce1 luk1",
+"gloss": "wheel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "肌肉",
+"reading": "gei1 juk6",
+"gloss": "muscle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "保險",
+"reading": "bou2 him2",
+"gloss": "insurance",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "演唱會",
+"reading": "jin2 coeng3 wui2",
+"gloss": "concert",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "參加",
+"reading": "caam1 gaa1",
+"gloss": "join",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "懲罰",
+"reading": "cing4 fat6",
+"gloss": "punishment",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "減肥",
+"reading": "gaam2 fei4",
+"gloss": "diet",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "首都",
+"reading": "sau2 dou1",
+"gloss": "capital city",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "獎品",
+"reading": "zoeng2 ban2",
+"gloss": "prize",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "紀錄",
+"reading": "gei2 luk6",
+"gloss": "record",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "文學",
+"reading": "man4 hok6",
+"gloss": "literature",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "管理",
+"reading": "gun2 lei5",
+"gloss": "manage",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "燒着",
+"reading": "siu1 zoek6",
+"gloss": "burn",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "進口",
+"reading": "zeon3 hau2",
+"gloss": "import",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "十字路口",
+"reading": "sap6 zi6 lou6 hau2",
+"gloss": "crossroads",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "雕像",
+"reading": "diu1 zoeng6",
+"gloss": "sculpture",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "地理",
+"reading": "dei6 lei5",
+"gloss": "geography",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "顧客",
+"reading": "gu3 haak3",
+"gloss": "customer",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "單位",
+"reading": "daan1 wai2",
+"gloss": "apartment",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "抵抗",
+"reading": "dai2 kong3",
+"gloss": "resist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "銀包",
+"reading": "ngan4 baau1",
+"gloss": "wallet",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "服從",
+"reading": "fuk6 cung4",
+"gloss": "obey",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "取消",
+"reading": "ceoi2 siu1",
+"gloss": "cancel",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "簽名",
+"reading": "cim1 meng2",
+"gloss": "signature",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "犧牲",
+"reading": "hei1 sang1",
+"gloss": "sacrifice",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "消失",
+"reading": "siu1 sat1",
+"gloss": "disappear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "邊境",
+"reading": "bin1 ging2",
+"gloss": "border",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "泳池",
+"reading": "wing6 ci4",
+"gloss": "swimming pool",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "現代",
+"reading": "jin6 doi6",
+"gloss": "modern",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "行山",
+"reading": "haang4 saan1",
+"gloss": "mountain climbing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "廣告",
+"reading": "gwong2 gou3",
+"gloss": "advertisement",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "發光",
+"reading": "faat3 gwong1",
+"gloss": "shine",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "農場",
+"reading": "nung4 coeng4",
+"gloss": "farm",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "釣魚",
+"reading": "diu3 jyu2",
+"gloss": "fishing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "韓國",
+"reading": "hon4 gwok3",
+"gloss": "Korea",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "細細聲",
+"reading": "sai3 sai3 seng1",
+"gloss": "whisper",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "地區",
+"reading": "dei6 keoi1",
+"gloss": "region",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "煲滾",
+"reading": "bou1 gwan2",
+"gloss": "boil",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "還返",
+"reading": "waan4 faan2",
+"gloss": "return (a thing)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "防守",
+"reading": "fong4 sau2",
+"gloss": "defend",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "生存",
+"reading": "sang1 cyun4",
+"gloss": "survive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "綁住",
+"reading": "bong2 zyu6",
+"gloss": "tie",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "翻譯",
+"reading": "faan1 jik6",
+"gloss": "translate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "話劇",
+"reading": "waa2 kek6",
+"gloss": "play (theatre)",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "化學",
+"reading": "faa3 hok6",
+"gloss": "chemistry",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "硬幣",
+"reading": "ngaang6 bai6",
+"gloss": "coin",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "排隊",
+"reading": "paai4 deoi2",
+"gloss": "queue",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "戲院",
+"reading": "hei3 jyun2",
+"gloss": "theatre",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "包住",
+"reading": "baau1 zyu6",
+"gloss": "wrap",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "怪責",
+"reading": "gwaai3 zaak3",
+"gloss": "blame",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "嗌人",
+"reading": "aai3 jan4",
+"gloss": "call",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "做運動",
+"reading": "zou6 wan6 dung6",
+"gloss": "exercise",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "沉",
+"reading": "cam4",
+"gloss": "sink",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "幼稚園",
+"reading": "jau3 zi6 jyun2",
+"gloss": "kindergarten",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "控制",
+"reading": "hung3 zai3",
+"gloss": "control",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "塞車",
+"reading": "sak1 ce1",
+"gloss": "traffic jam",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "心理學",
+"reading": "sam1 lei5 hok6",
+"gloss": "psychology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "帶領",
+"reading": "daai3 ling5",
+"gloss": "lead",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "樂器",
+"reading": "ngok6 hei3",
+"gloss": "instrument",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "裝滿",
+"reading": "zong1 mun5",
+"gloss": "fill",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "醫學",
+"reading": "ji1 hok6",
+"gloss": "medicine (science)",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "下爬",
+"reading": "haa6 paa4",
+"gloss": "chin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "爆炸",
+"reading": "baau3 zaa3",
+"gloss": "explode",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "大個",
+"reading": "daai6 go3",
+"gloss": "grow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "摺埋",
+"reading": "zip3 maai4",
+"gloss": "fold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "出口",
+"reading": "ceot1 hau2",
+"gloss": "export",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "腰",
+"reading": "jiu1",
+"gloss": "waist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "請人",
+"reading": "ceng2 jan4",
+"gloss": "hire",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "摧毀",
+"reading": "ceoi1 wai2",
+"gloss": "destroy",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "數數",
+"reading": "sou3 sou3",
+"gloss": "count",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "攻擊",
+"reading": "gung1 gik1",
+"gloss": "attack",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "大廈",
+"reading": "daai6 haa6",
+"gloss": "building",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "獎牌",
+"reading": "zoeng2 paai4",
+"gloss": "medal",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "連接",
+"reading": "lin4 zip3",
+"gloss": "connect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "收集",
+"reading": "sau1 zaap6",
+"gloss": "gather",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "生產",
+"reading": "sang1 caan2",
+"gloss": "produce",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "舉高",
+"reading": "geoi2 gou1",
+"gloss": "raise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "額頭",
+"reading": "ngaak6 tau4",
+"gloss": "forehead",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "電油",
+"reading": "din6 jau4",
+"gloss": "petrol",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "台灣",
+"reading": "toi4 waan1",
+"gloss": "Taiwan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "嘴唇",
+"reading": "zeoi2 seon4",
+"gloss": "lip",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "搖晃",
+"reading": "jiu4 fong2",
+"gloss": "shake",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "野餐",
+"reading": "je5 caan1",
+"gloss": "picnic",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "投訴",
+"reading": "tau4 sou3",
+"gloss": "complain",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "敏感",
+"reading": "man5 gam2",
+"gloss": "allergy",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "神經",
+"reading": "san4 ging1",
+"gloss": "nerve",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "偷嘢",
+"reading": "tau1 je5",
+"gloss": "steal",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "馬拉松",
+"reading": "maa5 laai1 cung4",
+"gloss": "marathon",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "出現",
+"reading": "ceot1 jin6",
+"gloss": "appear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "辭職",
+"reading": "ci4 zik1",
+"gloss": "quit",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "亞洲",
+"reading": "aa3 zau1",
+"gloss": "Asia",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "搵錢",
+"reading": "wan2 cin2",
+"gloss": "earn",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "法國",
+"reading": "faat3 gwok3",
+"gloss": "France",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "笛子",
+"reading": "dek6 zi2",
+"gloss": "flute",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "大腦",
+"reading": "daai6 nou5",
+"gloss": "brain",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "想像",
+"reading": "soeng2 zoeng6",
+"gloss": "imagine",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "空",
+"reading": "hung1",
+"gloss": "empty",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "揸住",
+"reading": "zaa1 zyu6",
+"gloss": "hold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "忍耐",
+"reading": "jan2 noi6",
+"gloss": "endure",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "腳踭",
+"reading": "goek3 zaang1",
+"gloss": "heel",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "獎勵",
+"reading": "zoeng2 lai6",
+"gloss": "reward",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "歐洲",
+"reading": "au1 zau1",
+"gloss": "Europe",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "大嗌",
+"reading": "daai6 aai3",
+"gloss": "shout",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "生物",
+"reading": "sang1 mat6",
+"gloss": "biology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "打折",
+"reading": "daa2 zit3",
+"gloss": "discount",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "道歉",
+"reading": "dou6 hip3",
+"gloss": "apologise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "分開",
+"reading": "fan1 hoi1",
+"gloss": "divide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "冚住",
+"reading": "kam2 zyu6",
+"gloss": "cover",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "報仇",
+"reading": "bou3 sau4",
+"gloss": "revenge",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "安全門",
+"reading": "on1 cyun4 mun4",
+"gloss": "exit",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "拳擊",
+"reading": "kyun4 gik1",
+"gloss": "boxing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "哲學",
+"reading": "zit3 hok6",
+"gloss": "philosophy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "拒絕",
+"reading": "keoi5 zyut6",
+"gloss": "refuse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "存在",
+"reading": "cyun4 zoi6",
+"gloss": "exist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "德國",
+"reading": "dak1 gwok3",
+"gloss": "Germany",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "嘥嘢",
+"reading": "saai1 je5",
+"gloss": "waste",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "合約",
+"reading": "hap6 joek3",
+"gloss": "contract",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "相信",
+"reading": "soeng1 seon3",
+"gloss": "believe",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "同意",
+"reading": "tung4 ji3",
+"gloss": "agree",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "手踭",
+"reading": "sau2 zaang1",
+"gloss": "elbow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "教育",
+"reading": "gaau3 juk6",
+"gloss": "education",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "反對",
+"reading": "faan2 deoi3",
+"gloss": "oppose",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "改善",
+"reading": "goi2 sin6",
+"gloss": "improve",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "警告",
+"reading": "ging2 gou3",
+"gloss": "warn",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "生意",
+"reading": "saang1 ji3",
+"gloss": "business",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "非洲",
+"reading": "fei1 zau1",
+"gloss": "Africa",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "抄寫",
+"reading": "caau1 se2",
+"gloss": "copy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "冒險",
+"reading": "mou6 him2",
+"gloss": "adventure",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "行人路",
+"reading": "hang4 jan4 lou6",
+"gloss": "pavement",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "隊伍",
+"reading": "deoi6 ng5",
+"gloss": "team",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "展覽",
+"reading": "zin2 laam5",
+"gloss": "exhibition",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "競爭",
+"reading": "ging3 zang1",
+"gloss": "compete",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "冧咗",
+"reading": "lam1 zo2",
+"gloss": "collapse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "預約",
+"reading": "jyu6 joek3",
+"gloss": "reserve",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "合作",
+"reading": "hap6 zok3",
+"gloss": "cooperate",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "受苦",
+"reading": "sau6 fu2",
+"gloss": "suffer",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "溶",
+"reading": "jung4",
+"gloss": "melt",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "鬍鬚",
+"reading": "wu4 sou1",
+"gloss": "beard",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "浮起",
+"reading": "fau4 hei2",
+"gloss": "float",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "攬住",
+"reading": "laam5 zyu6",
+"gloss": "hug",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "請求",
+"reading": "cing2 kau4",
+"gloss": "request",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "農業",
+"reading": "nung4 jip6",
+"gloss": "agriculture",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "計數",
+"reading": "gai3 sou3",
+"gloss": "calculate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "國際",
+"reading": "gwok3 zai3",
+"gloss": "international",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "引擎",
+"reading": "jan5 king4",
+"gloss": "engine",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "銀紙",
+"reading": "ngan4 zi2",
+"gloss": "banknote",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "交換",
+"reading": "gaau1 wun6",
+"gloss": "exchange",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "懷疑",
+"reading": "waai4 ji4",
+"gloss": "doubt",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "結冰",
+"reading": "git3 bing1",
+"gloss": "freeze",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "命令",
+"reading": "ming6 ling6",
+"gloss": "order",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "背叛",
+"reading": "bui3 bun6",
+"gloss": "betray",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "貿易",
+"reading": "mau6 jik6",
+"gloss": "trade",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "小提琴",
+"reading": "siu2 tai4 kam4",
+"gloss": "violin",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "英國",
+"reading": "jing1 gwok3",
+"gloss": "England",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "產品",
+"reading": "caan2 ban2",
+"gloss": "product",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "叫醒",
+"reading": "giu3 seng2",
+"gloss": "wake someone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "叫嘢食",
+"reading": "giu3 je5 sik6",
+"gloss": "order (food)",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "肺",
+"reading": "fai3",
+"gloss": "lung",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "傾偈",
+"reading": "king1 gai2",
+"gloss": "discuss",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "增加",
+"reading": "zang1 gaa1",
+"gloss": "increase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "心口",
+"reading": "sam1 hau2",
+"gloss": "chest",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "呃人",
+"reading": "ngaak1 jan4",
+"gloss": "deceive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "接待處",
+"reading": "zip3 doi6 cyu5",
+"gloss": "reception",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "露營",
+"reading": "lou6 jing4",
+"gloss": "camping",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "古代",
+"reading": "gu2 doi6",
+"gloss": "ancient times",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "剎掣",
+"reading": "saat3 zai3",
+"gloss": "brake",
+"level": 6,
+"topic": "Places & travel"
+}
+]
+}

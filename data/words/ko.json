@@ -1,0 +1,8151 @@
+{
+"code": "ko",
+"native": "한국어",
+"name": "Korean",
+"lookalikes": [
+"나너",
+"바파",
+"다타",
+"하허",
+"사시",
+"람랑",
+"고그",
+"우오",
+"머마",
+"리디",
+"아어",
+"이의",
+"노느",
+"구국",
+"과와",
+"방빵",
+"친진",
+"학한",
+"교고",
+"커거",
+"시사",
+"간강",
+"늘를",
+"내네",
+"제재",
+"족죽",
+"음은",
+"전정",
+"화하",
+"양영",
+"동통",
+"차자",
+"장잔",
+"실신",
+"비피",
+"행향",
+"선성",
+"생색",
+"도두",
+"서소",
+"관권",
+"지치",
+"철절"
+],
+"words": [
+{
+"word": "돼지",
+"reading": "dwaeji",
+"gloss": "pig",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "혀",
+"reading": "hyeo",
+"gloss": "tongue",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "느리다",
+"reading": "neurida",
+"gloss": "slow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "코끼리",
+"reading": "kokkiri",
+"gloss": "elephant",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "다리",
+"reading": "dari",
+"gloss": "leg",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "형",
+"reading": "hyeong",
+"gloss": "older brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "서다",
+"reading": "seoda",
+"gloss": "stand",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "가다",
+"reading": "gada",
+"gloss": "go",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "날다",
+"reading": "nalda",
+"gloss": "fly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "짧다",
+"reading": "jjalda",
+"gloss": "short (length)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "나비",
+"reading": "nabi",
+"gloss": "butterfly",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "갈색",
+"reading": "galsaek",
+"gloss": "brown",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "이름",
+"reading": "ireum",
+"gloss": "name",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "닫다",
+"reading": "datda",
+"gloss": "close",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "아기",
+"reading": "agi",
+"gloss": "baby",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "꽃",
+"reading": "kkot",
+"gloss": "flower",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "팔",
+"reading": "pal",
+"gloss": "arm",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "듣다",
+"reading": "deutda",
+"gloss": "hear",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "돌",
+"reading": "dol",
+"gloss": "stone",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "나",
+"reading": "na",
+"gloss": "I, me",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "어둡다",
+"reading": "eodupda",
+"gloss": "dark",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "양",
+"reading": "yang",
+"gloss": "sheep",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "해",
+"reading": "hae",
+"gloss": "sun",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "영",
+"reading": "yeong",
+"gloss": "zero",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "밝다",
+"reading": "bakda",
+"gloss": "bright",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "배",
+"reading": "bae",
+"gloss": "belly",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "어디",
+"reading": "eodi",
+"gloss": "where",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "말",
+"reading": "mal",
+"gloss": "horse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "사다",
+"reading": "sada",
+"gloss": "buy",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "할머니",
+"reading": "halmeoni",
+"gloss": "grandmother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "열다",
+"reading": "yeolda",
+"gloss": "open",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "여덟",
+"reading": "yeodeol",
+"gloss": "eight",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "무릎",
+"reading": "mureup",
+"gloss": "knee",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "셋",
+"reading": "set",
+"gloss": "three",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "남자",
+"reading": "namja",
+"gloss": "man",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "그것",
+"reading": "geugeot",
+"gloss": "that",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "모래",
+"reading": "morae",
+"gloss": "sand",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "수영하다",
+"reading": "suyeonghada",
+"gloss": "swim",
+"level": 1,
+"topic": "Sport, art & fun"
+},
+{
+"word": "먹다",
+"reading": "meokda",
+"gloss": "eat",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "고마워",
+"reading": "gomawo",
+"gloss": "thank you",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "열",
+"reading": "yeol",
+"gloss": "ten",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "나쁘다",
+"reading": "nappeuda",
+"gloss": "bad",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "눈",
+"reading": "nun",
+"gloss": "snow",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "개구리",
+"reading": "gaeguri",
+"gloss": "frog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "낮다",
+"reading": "natda",
+"gloss": "low",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "할아버지",
+"reading": "harabeoji",
+"gloss": "grandfather",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "가족",
+"reading": "gajok",
+"gloss": "family",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "손",
+"reading": "son",
+"gloss": "hand",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "잎",
+"reading": "ip",
+"gloss": "leaf",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "길다",
+"reading": "gilda",
+"gloss": "long",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "백",
+"reading": "baek",
+"gloss": "hundred",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "좋은아침",
+"reading": "joeunachim",
+"gloss": "good morning",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "일어나다",
+"reading": "ireonada",
+"gloss": "wake up",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "모두",
+"reading": "modu",
+"gloss": "everyone",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "읽다",
+"reading": "ikda",
+"gloss": "read",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "뛰다",
+"reading": "ttwida",
+"gloss": "run",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "친구",
+"reading": "chingu",
+"gloss": "friend",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "쥐",
+"reading": "jwi",
+"gloss": "mouse",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "동물",
+"reading": "dongmul",
+"gloss": "animal",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "어느",
+"reading": "eoneu",
+"gloss": "which",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "노란색",
+"reading": "noransaek",
+"gloss": "yellow",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "바다",
+"reading": "bada",
+"gloss": "sea",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "벌레",
+"reading": "beolle",
+"gloss": "insect",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "팔다",
+"reading": "palda",
+"gloss": "sell",
+"level": 1,
+"topic": "Work & money"
+},
+{
+"word": "얼음",
+"reading": "eoreum",
+"gloss": "ice",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "남편",
+"reading": "nampyeon",
+"gloss": "husband",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "만",
+"reading": "man",
+"gloss": "ten thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "아니요",
+"reading": "aniyo",
+"gloss": "no",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "구름",
+"reading": "gureum",
+"gloss": "cloud",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "미안해",
+"reading": "mianhae",
+"gloss": "sorry",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "머리",
+"reading": "meori",
+"gloss": "head",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "바람",
+"reading": "baram",
+"gloss": "wind",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "목",
+"reading": "mok",
+"gloss": "neck",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "산",
+"reading": "san",
+"gloss": "mountain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "작다",
+"reading": "jakda",
+"gloss": "small",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "일곱",
+"reading": "ilgop",
+"gloss": "seven",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "남동생",
+"reading": "namdongsaeng",
+"gloss": "younger brother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "오리",
+"reading": "ori",
+"gloss": "duck",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "색깔",
+"reading": "saekkkal",
+"gloss": "colour",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "늑대",
+"reading": "neukdae",
+"gloss": "wolf",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "검은색",
+"reading": "geomeunsaek",
+"gloss": "black",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "여자",
+"reading": "yeoja",
+"gloss": "woman",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "아버지",
+"reading": "abeoji",
+"gloss": "father",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "크다",
+"reading": "keuda",
+"gloss": "big",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "뱀",
+"reading": "baem",
+"gloss": "snake",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "고양이",
+"reading": "goyangi",
+"gloss": "cat",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "물",
+"reading": "mul",
+"gloss": "water",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "여섯",
+"reading": "yeoseot",
+"gloss": "six",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "거미",
+"reading": "geomi",
+"gloss": "spider",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "넷",
+"reading": "net",
+"gloss": "four",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "마시다",
+"reading": "masida",
+"gloss": "drink",
+"level": 1,
+"topic": "Food & drink"
+},
+{
+"word": "잘자요",
+"reading": "jaljayo",
+"gloss": "good night",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "별",
+"reading": "byeol",
+"gloss": "star",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "달",
+"reading": "dal",
+"gloss": "moon",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "번호",
+"reading": "beonho",
+"gloss": "number",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "여우",
+"reading": "yeou",
+"gloss": "fox",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "강",
+"reading": "gang",
+"gloss": "river",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "나무",
+"reading": "namu",
+"gloss": "tree",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "천",
+"reading": "cheon",
+"gloss": "thousand",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "우리",
+"reading": "uri",
+"gloss": "we",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "누구",
+"reading": "nugu",
+"gloss": "who",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "개",
+"reading": "gae",
+"gloss": "dog",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "무엇",
+"reading": "mueot",
+"gloss": "what",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "보라색",
+"reading": "borasaek",
+"gloss": "purple",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "거북이",
+"reading": "geobugi",
+"gloss": "turtle",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "입",
+"reading": "ip",
+"gloss": "mouth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "손가락",
+"reading": "songarak",
+"gloss": "finger",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "사람",
+"reading": "saram",
+"gloss": "person",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "새",
+"reading": "sae",
+"gloss": "bird",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "왜",
+"reading": "wae",
+"gloss": "why",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "얼마",
+"reading": "eolma",
+"gloss": "how much",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "덥다",
+"reading": "deopda",
+"gloss": "hot (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "누나",
+"reading": "nuna",
+"gloss": "older sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "호수",
+"reading": "hosu",
+"gloss": "lake",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "여기",
+"reading": "yeogi",
+"gloss": "here",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "불",
+"reading": "bul",
+"gloss": "fire",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "비",
+"reading": "bi",
+"gloss": "rain",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "이",
+"reading": "i",
+"gloss": "tooth",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "피부",
+"reading": "pibu",
+"gloss": "skin",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "좋다",
+"reading": "jota",
+"gloss": "good",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "적다",
+"reading": "jeokda",
+"gloss": "few",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "다섯",
+"reading": "daseot",
+"gloss": "five",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "안녕히",
+"reading": "annyeonghi",
+"gloss": "goodbye",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "물고기",
+"reading": "mulgogi",
+"gloss": "fish",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "가볍다",
+"reading": "gabyeopda",
+"gloss": "light (weight)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "숲",
+"reading": "sup",
+"gloss": "forest",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "새롭다",
+"reading": "saeropda",
+"gloss": "new",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "귀",
+"reading": "gwi",
+"gloss": "ear",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "반",
+"reading": "ban",
+"gloss": "half",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "소",
+"reading": "so",
+"gloss": "cow",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "회색",
+"reading": "hoesaek",
+"gloss": "grey",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "약하다",
+"reading": "yakada",
+"gloss": "weak",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "흰색",
+"reading": "huinsaek",
+"gloss": "white",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "걷다",
+"reading": "geotda",
+"gloss": "walk",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "자다",
+"reading": "jada",
+"gloss": "sleep",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "그녀",
+"reading": "geunyeo",
+"gloss": "she",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "안녕",
+"reading": "annyeong",
+"gloss": "hello",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "당신",
+"reading": "dangsin",
+"gloss": "you",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "둘",
+"reading": "dul",
+"gloss": "two",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "아내",
+"reading": "anae",
+"gloss": "wife",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "사자",
+"reading": "saja",
+"gloss": "lion",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "원숭이",
+"reading": "wonsungi",
+"gloss": "monkey",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "쓰다",
+"reading": "sseuda",
+"gloss": "write",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "언제",
+"reading": "eonje",
+"gloss": "when",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "호랑이",
+"reading": "horangi",
+"gloss": "tiger",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "빠르다",
+"reading": "ppareuda",
+"gloss": "fast",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "닭",
+"reading": "dak",
+"gloss": "chicken",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "춥다",
+"reading": "chupda",
+"gloss": "cold (weather)",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "그",
+"reading": "geu",
+"gloss": "he",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "빨간색",
+"reading": "ppalgansaek",
+"gloss": "red",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "많다",
+"reading": "manta",
+"gloss": "many",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "어머니",
+"reading": "eomeoni",
+"gloss": "mother",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "곰",
+"reading": "gom",
+"gloss": "bear",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "얼굴",
+"reading": "eolgul",
+"gloss": "face",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "무겁다",
+"reading": "mugeopda",
+"gloss": "heavy",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "하나",
+"reading": "hana",
+"gloss": "one",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "눈동자",
+"reading": "nundongja",
+"gloss": "eye",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "하늘",
+"reading": "haneul",
+"gloss": "sky",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "어깨",
+"reading": "eokkae",
+"gloss": "shoulder",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "돌아가다",
+"reading": "doragada",
+"gloss": "return home",
+"level": 1,
+"topic": "Home & clothes"
+},
+{
+"word": "아이",
+"reading": "ai",
+"gloss": "child",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "섬",
+"reading": "seom",
+"gloss": "island",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "코",
+"reading": "ko",
+"gloss": "nose",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "머리카락",
+"reading": "meorikarak",
+"gloss": "hair",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "아홉",
+"reading": "ahop",
+"gloss": "nine",
+"level": 1,
+"topic": "Time & numbers"
+},
+{
+"word": "토끼",
+"reading": "tokki",
+"gloss": "rabbit",
+"level": 1,
+"topic": "Animals"
+},
+{
+"word": "말하다",
+"reading": "malhada",
+"gloss": "speak",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "오다",
+"reading": "oda",
+"gloss": "come",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "마음",
+"reading": "maeum",
+"gloss": "heart",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "풀",
+"reading": "pul",
+"gloss": "grass",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "몸",
+"reading": "mom",
+"gloss": "body",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "분홍색",
+"reading": "bunhongsaek",
+"gloss": "pink",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "높다",
+"reading": "nopda",
+"gloss": "tall, high",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "강하다",
+"reading": "ganghada",
+"gloss": "strong",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "부모님",
+"reading": "bumonim",
+"gloss": "parents",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "시원하다",
+"reading": "siwonhada",
+"gloss": "cool",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "보다",
+"reading": "boda",
+"gloss": "see",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "뼈",
+"reading": "ppyeo",
+"gloss": "bone",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "초록색",
+"reading": "choroksaek",
+"gloss": "green",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "어떻게",
+"reading": "eotteoke",
+"gloss": "how",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "저기",
+"reading": "jeogi",
+"gloss": "there",
+"level": 1,
+"topic": "Places & travel"
+},
+{
+"word": "파란색",
+"reading": "paransaek",
+"gloss": "blue",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "피",
+"reading": "pi",
+"gloss": "blood",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "네",
+"reading": "ne",
+"gloss": "yes",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "오래되다",
+"reading": "oraedoeda",
+"gloss": "old (things)",
+"level": 1,
+"topic": "Colours & describing"
+},
+{
+"word": "앉다",
+"reading": "anda",
+"gloss": "sit",
+"level": 1,
+"topic": "Actions"
+},
+{
+"word": "여동생",
+"reading": "yeodongsaeng",
+"gloss": "younger sister",
+"level": 1,
+"topic": "People & family"
+},
+{
+"word": "등",
+"reading": "deung",
+"gloss": "back (body)",
+"level": 1,
+"topic": "Body & health"
+},
+{
+"word": "따뜻하다",
+"reading": "ttatteutada",
+"gloss": "warm",
+"level": 1,
+"topic": "Nature & weather"
+},
+{
+"word": "이것",
+"reading": "igeot",
+"gloss": "this",
+"level": 1,
+"topic": "School & language"
+},
+{
+"word": "기름",
+"reading": "gireum",
+"gloss": "oil",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "돼지고기",
+"reading": "dwaejigogi",
+"gloss": "pork",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "밤",
+"reading": "bam",
+"gloss": "night",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "소금",
+"reading": "sogeum",
+"gloss": "salt",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "절대로",
+"reading": "jeoldaero",
+"gloss": "never",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "과자",
+"reading": "gwaja",
+"gloss": "biscuit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "짜다",
+"reading": "jjada",
+"gloss": "salty",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "옥수수",
+"reading": "oksusu",
+"gloss": "corn",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "수요일",
+"reading": "suyoil",
+"gloss": "Wednesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "입다",
+"reading": "ipda",
+"gloss": "wear",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "복숭아",
+"reading": "boksunga",
+"gloss": "peach",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "점심밥",
+"reading": "jeomsimbap",
+"gloss": "lunch",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "포도",
+"reading": "podo",
+"gloss": "grape",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "바나나",
+"reading": "banana",
+"gloss": "banana",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "콩",
+"reading": "kong",
+"gloss": "bean",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "숟가락",
+"reading": "sutgarak",
+"gloss": "spoon",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "창문",
+"reading": "changmun",
+"gloss": "window",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "케이크",
+"reading": "keikeu",
+"gloss": "cake",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "집",
+"reading": "jip",
+"gloss": "house",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "가을",
+"reading": "gaeul",
+"gloss": "autumn",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "이르다",
+"reading": "ireuda",
+"gloss": "early",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "지붕",
+"reading": "jibung",
+"gloss": "roof",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "배고프다",
+"reading": "baegopeuda",
+"gloss": "hungry",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "초콜릿",
+"reading": "chokollit",
+"gloss": "chocolate",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "레몬",
+"reading": "remon",
+"gloss": "lemon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "부엌",
+"reading": "bueok",
+"gloss": "kitchen",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "지금",
+"reading": "jigeum",
+"gloss": "now",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "배나무",
+"reading": "baenamu",
+"gloss": "pear",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "여름",
+"reading": "yeoreum",
+"gloss": "summer",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "베개",
+"reading": "begae",
+"gloss": "pillow",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "촛불",
+"reading": "chotbul",
+"gloss": "candle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "주스",
+"reading": "juseu",
+"gloss": "juice",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "올해",
+"reading": "olhae",
+"gloss": "year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "저녁밥",
+"reading": "jeonyeokbap",
+"gloss": "dinner",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "책상",
+"reading": "chaeksang",
+"gloss": "desk",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "계란",
+"reading": "gyeran",
+"gloss": "egg",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "치마",
+"reading": "chima",
+"gloss": "skirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "초",
+"reading": "cho",
+"gloss": "second (time)",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "냉장고",
+"reading": "naengjanggo",
+"gloss": "refrigerator",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "저녁",
+"reading": "jeonyeok",
+"gloss": "evening",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "수박",
+"reading": "subak",
+"gloss": "watermelon",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "야채",
+"reading": "yachae",
+"gloss": "vegetable",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "휴일",
+"reading": "hyuil",
+"gloss": "holiday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "안경",
+"reading": "angyeong",
+"gloss": "glasses",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "전에",
+"reading": "jeone",
+"gloss": "before",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "드레스",
+"reading": "deureseu",
+"gloss": "dress",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "열쇠",
+"reading": "yeolsoe",
+"gloss": "key",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "주머니",
+"reading": "jumeoni",
+"gloss": "pocket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "맥주",
+"reading": "maekju",
+"gloss": "beer",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "꿀",
+"reading": "kkul",
+"gloss": "honey",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "옷",
+"reading": "ot",
+"gloss": "clothes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "한시간",
+"reading": "hansigan",
+"gloss": "hour",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "양배추",
+"reading": "yangbaechu",
+"gloss": "cabbage",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "오늘",
+"reading": "oneul",
+"gloss": "today",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "칫솔",
+"reading": "chitsol",
+"gloss": "toothbrush",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "감자",
+"reading": "gamja",
+"gloss": "potato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "다시",
+"reading": "dasi",
+"gloss": "again",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "소고기",
+"reading": "sogogi",
+"gloss": "beef",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "벽",
+"reading": "byeok",
+"gloss": "wall",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "후추",
+"reading": "huchu",
+"gloss": "pepper",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "벗다",
+"reading": "beotda",
+"gloss": "take off",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "샐러드",
+"reading": "saelleodeu",
+"gloss": "salad",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "달다",
+"reading": "dalda",
+"gloss": "sweet",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "거울",
+"reading": "geoul",
+"gloss": "mirror",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "시다",
+"reading": "sida",
+"gloss": "sour",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "승강기",
+"reading": "seungganggi",
+"gloss": "elevator",
+"level": 2,
+"topic": "Places & travel"
+},
+{
+"word": "딸기",
+"reading": "ttalgi",
+"gloss": "strawberry",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "바닥",
+"reading": "badak",
+"gloss": "floor",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "국",
+"reading": "guk",
+"gloss": "soup",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "매일",
+"reading": "maeil",
+"gloss": "every day",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "코트",
+"reading": "koteu",
+"gloss": "coat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "항상",
+"reading": "hangsang",
+"gloss": "always",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "설탕",
+"reading": "seoltang",
+"gloss": "sugar",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "의자",
+"reading": "uija",
+"gloss": "chair",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "맵다",
+"reading": "maepda",
+"gloss": "spicy",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "목마르다",
+"reading": "mongmareuda",
+"gloss": "thirsty",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "접시",
+"reading": "jeopsi",
+"gloss": "plate",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "마늘",
+"reading": "maneul",
+"gloss": "garlic",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "침대",
+"reading": "chimdae",
+"gloss": "bed",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "오렌지",
+"reading": "orenji",
+"gloss": "orange",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "담요",
+"reading": "damyo",
+"gloss": "blanket",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "작년",
+"reading": "jangnyeon",
+"gloss": "last year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "문",
+"reading": "mun",
+"gloss": "door",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "분",
+"reading": "bun",
+"gloss": "minute",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "와인",
+"reading": "wain",
+"gloss": "wine",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "램프",
+"reading": "raempeu",
+"gloss": "lamp",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "아침",
+"reading": "achim",
+"gloss": "morning",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "세탁기",
+"reading": "setakgi",
+"gloss": "washing machine",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "빵",
+"reading": "ppang",
+"gloss": "bread",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "토마토",
+"reading": "tomato",
+"gloss": "tomato",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "차",
+"reading": "cha",
+"gloss": "tea",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "월요일",
+"reading": "woryoil",
+"gloss": "Monday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "컵",
+"reading": "keop",
+"gloss": "cup",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "욕실",
+"reading": "yoksil",
+"gloss": "bathroom",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "젓가락",
+"reading": "jeotgarak",
+"gloss": "chopsticks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "그릇",
+"reading": "geureut",
+"gloss": "bowl",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "곧",
+"reading": "got",
+"gloss": "soon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "상자",
+"reading": "sangja",
+"gloss": "box",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "냄비",
+"reading": "naembi",
+"gloss": "pot",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "과일",
+"reading": "gwail",
+"gloss": "fruit",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "맛있다",
+"reading": "masitda",
+"gloss": "delicious",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "밥",
+"reading": "bap",
+"gloss": "rice (cooked)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "국수",
+"reading": "guksu",
+"gloss": "noodles",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "방",
+"reading": "bang",
+"gloss": "room",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "버섯",
+"reading": "beoseot",
+"gloss": "mushroom",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "셔츠",
+"reading": "syeocheu",
+"gloss": "shirt",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "신발",
+"reading": "sinbal",
+"gloss": "shoes",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "아침밥",
+"reading": "achimbap",
+"gloss": "breakfast",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "주말",
+"reading": "jumal",
+"gloss": "weekend",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "양말",
+"reading": "yangmal",
+"gloss": "socks",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "아직",
+"reading": "ajik",
+"gloss": "still",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "가끔",
+"reading": "gakkeum",
+"gloss": "sometimes",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "비누",
+"reading": "binu",
+"gloss": "soap",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "우유",
+"reading": "uyu",
+"gloss": "milk",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "아이스크림",
+"reading": "aiseukeurim",
+"gloss": "ice cream",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "화요일",
+"reading": "hwayoil",
+"gloss": "Tuesday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "닭고기",
+"reading": "dakgogi",
+"gloss": "chicken (meat)",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "소파",
+"reading": "sopa",
+"gloss": "sofa",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "쓰디쓰다",
+"reading": "sseudisseuda",
+"gloss": "bitter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "정원",
+"reading": "jeongwon",
+"gloss": "garden",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "양파",
+"reading": "yangpa",
+"gloss": "onion",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "생일",
+"reading": "saengil",
+"gloss": "birthday",
+"level": 2,
+"topic": "People & family"
+},
+{
+"word": "겨울",
+"reading": "gyeoul",
+"gloss": "winter",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "목요일",
+"reading": "mogyoil",
+"gloss": "Thursday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "모자",
+"reading": "moja",
+"gloss": "hat",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "이번달",
+"reading": "ibeondal",
+"gloss": "month",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "자주",
+"reading": "jaju",
+"gloss": "often",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "단추",
+"reading": "danchu",
+"gloss": "button",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "자정",
+"reading": "jajeong",
+"gloss": "midnight",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "가방",
+"reading": "gabang",
+"gloss": "bag",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "사과",
+"reading": "sagwa",
+"gloss": "apple",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "내년",
+"reading": "naenyeon",
+"gloss": "next year",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "후에",
+"reading": "hue",
+"gloss": "after",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "화장실",
+"reading": "hwajangsil",
+"gloss": "toilet",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "벌써",
+"reading": "beolsseo",
+"gloss": "already",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "병",
+"reading": "byeong",
+"gloss": "bottle",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "두부",
+"reading": "dubu",
+"gloss": "tofu",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "금요일",
+"reading": "geumyoil",
+"gloss": "Friday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "칼",
+"reading": "kal",
+"gloss": "knife",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "반지",
+"reading": "banji",
+"gloss": "ring",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "간장",
+"reading": "ganjang",
+"gloss": "soy sauce",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "씻다",
+"reading": "ssitda",
+"gloss": "wash",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "수건",
+"reading": "sugeon",
+"gloss": "towel",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "일요일",
+"reading": "iryoil",
+"gloss": "Sunday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "장갑",
+"reading": "janggap",
+"gloss": "gloves",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "봄",
+"reading": "bom",
+"gloss": "spring",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "점심",
+"reading": "jeomsim",
+"gloss": "noon",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "쓰레기통",
+"reading": "sseuregitong",
+"gloss": "bin",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "당근",
+"reading": "danggeun",
+"gloss": "carrot",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "버터",
+"reading": "beoteo",
+"gloss": "butter",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "고기",
+"reading": "gogi",
+"gloss": "meat",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "바지",
+"reading": "baji",
+"gloss": "trousers",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "우산",
+"reading": "usan",
+"gloss": "umbrella",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "천장",
+"reading": "cheonjang",
+"gloss": "ceiling",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "스웨터",
+"reading": "seuweteo",
+"gloss": "sweater",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "내일",
+"reading": "naeil",
+"gloss": "tomorrow",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "커피",
+"reading": "keopi",
+"gloss": "coffee",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "배부르다",
+"reading": "baebureuda",
+"gloss": "full (stomach)",
+"level": 2,
+"topic": "Body & health"
+},
+{
+"word": "일주일",
+"reading": "iljuil",
+"gloss": "week",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "토요일",
+"reading": "toyoil",
+"gloss": "Saturday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "계단",
+"reading": "gyedan",
+"gloss": "stairs",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "파인애플",
+"reading": "painaepeul",
+"gloss": "pineapple",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "포크",
+"reading": "pokeu",
+"gloss": "fork",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "시계",
+"reading": "sigye",
+"gloss": "clock",
+"level": 2,
+"topic": "Home & clothes"
+},
+{
+"word": "어제",
+"reading": "eoje",
+"gloss": "yesterday",
+"level": 2,
+"topic": "Time & numbers"
+},
+{
+"word": "치즈",
+"reading": "chijeu",
+"gloss": "cheese",
+"level": 2,
+"topic": "Food & drink"
+},
+{
+"word": "피아노",
+"reading": "piano",
+"gloss": "piano",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "동물원",
+"reading": "dongmurwon",
+"gloss": "zoo",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "비행기",
+"reading": "bihaenggi",
+"gloss": "aeroplane",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "회사",
+"reading": "hoesa",
+"gloss": "company",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "묻다",
+"reading": "mutda",
+"gloss": "ask",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "일",
+"reading": "il",
+"gloss": "work",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "사이",
+"reading": "sai",
+"gloss": "between",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "의사",
+"reading": "uisa",
+"gloss": "doctor",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "중국어",
+"reading": "junggugeo",
+"gloss": "Chinese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "농부",
+"reading": "nongbu",
+"gloss": "farmer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "세계",
+"reading": "segye",
+"gloss": "world",
+"level": 3,
+"topic": "Nature & weather"
+},
+{
+"word": "아래",
+"reading": "arae",
+"gloss": "below",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "음악",
+"reading": "eumak",
+"gloss": "music",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "회의",
+"reading": "hoeui",
+"gloss": "meeting",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "카메라",
+"reading": "kamera",
+"gloss": "camera",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "공부",
+"reading": "gongbu",
+"gloss": "study",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "생각하다",
+"reading": "saenggakada",
+"gloss": "think",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "타다",
+"reading": "tada",
+"gloss": "ride",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "서점",
+"reading": "seojeom",
+"gloss": "bookshop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "알다",
+"reading": "alda",
+"gloss": "know",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "교실",
+"reading": "gyosil",
+"gloss": "classroom",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "지우개",
+"reading": "jiugae",
+"gloss": "eraser",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "숙제",
+"reading": "sukje",
+"gloss": "homework",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "공항",
+"reading": "gonghang",
+"gloss": "airport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "출발",
+"reading": "chulbal",
+"gloss": "depart",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "뒤",
+"reading": "dwi",
+"gloss": "behind",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "기억하다",
+"reading": "gieokada",
+"gloss": "remember",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "간호사",
+"reading": "ganhosa",
+"gloss": "nurse",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "주소",
+"reading": "juso",
+"gloss": "address",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "슈퍼마켓",
+"reading": "syupeomaket",
+"gloss": "supermarket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "역사",
+"reading": "yeoksa",
+"gloss": "history",
+"level": 3,
+"topic": "Time & numbers"
+},
+{
+"word": "약국",
+"reading": "yakguk",
+"gloss": "pharmacy",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "과학자",
+"reading": "gwahakja",
+"gloss": "scientist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "직업",
+"reading": "jigeop",
+"gloss": "job",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "공책",
+"reading": "gongchaek",
+"gloss": "notebook",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "역",
+"reading": "yeok",
+"gloss": "station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "가깝다",
+"reading": "gakkapda",
+"gloss": "near",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "식당",
+"reading": "sikdang",
+"gloss": "restaurant",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "질문",
+"reading": "jilmun",
+"gloss": "question",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "미술",
+"reading": "misul",
+"gloss": "art",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "학교",
+"reading": "hakgyo",
+"gloss": "school",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "사전",
+"reading": "sajeon",
+"gloss": "dictionary",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "전화",
+"reading": "jeonhwa",
+"gloss": "telephone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "노래하다",
+"reading": "noraehada",
+"gloss": "sing",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "휴대폰",
+"reading": "hyudaepon",
+"gloss": "mobile phone",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "그림",
+"reading": "geurim",
+"gloss": "picture",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "정류장",
+"reading": "jeongnyujang",
+"gloss": "bus stop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "여행",
+"reading": "yeohaeng",
+"gloss": "travel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "게임",
+"reading": "geim",
+"gloss": "game",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "병원",
+"reading": "byeongwon",
+"gloss": "hospital",
+"level": 3,
+"topic": "Body & health"
+},
+{
+"word": "언어",
+"reading": "eoneo",
+"gloss": "language",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "공원",
+"reading": "gongwon",
+"gloss": "park",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "상사",
+"reading": "sangsa",
+"gloss": "boss",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "경찰",
+"reading": "gyeongchal",
+"gloss": "police officer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "은행",
+"reading": "eunhaeng",
+"gloss": "bank",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "농구",
+"reading": "nonggu",
+"gloss": "basketball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "안",
+"reading": "an",
+"gloss": "inside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "도시",
+"reading": "dosi",
+"gloss": "city",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "군인",
+"reading": "gunin",
+"gloss": "soldier",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "모퉁이",
+"reading": "motungi",
+"gloss": "street corner",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "컴퓨터",
+"reading": "keompyuteo",
+"gloss": "computer",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "의미",
+"reading": "uimi",
+"gloss": "meaning",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "북쪽",
+"reading": "bukjjok",
+"gloss": "north",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "변호사",
+"reading": "byeonhosa",
+"gloss": "lawyer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "전기",
+"reading": "jeongi",
+"gloss": "electricity",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "사무실",
+"reading": "samusil",
+"gloss": "office",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "배편",
+"reading": "baepyeon",
+"gloss": "ship",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "버스",
+"reading": "beoseu",
+"gloss": "bus",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "문법",
+"reading": "munbeop",
+"gloss": "grammar",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "수학",
+"reading": "suhak",
+"gloss": "mathematics",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "신호등",
+"reading": "sinhodeung",
+"gloss": "traffic light",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "일본어",
+"reading": "ilboneo",
+"gloss": "Japanese",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "이해하다",
+"reading": "ihaehada",
+"gloss": "understand",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "운전사",
+"reading": "unjeonsa",
+"gloss": "driver",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "영어",
+"reading": "yeongeo",
+"gloss": "English",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "발음",
+"reading": "bareum",
+"gloss": "pronunciation",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "지도",
+"reading": "jido",
+"gloss": "map",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "옆",
+"reading": "yeop",
+"gloss": "beside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "항구",
+"reading": "hanggu",
+"gloss": "harbour",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "연필",
+"reading": "yeonpil",
+"gloss": "pencil",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "기계",
+"reading": "gigye",
+"gloss": "machine",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "춤추다",
+"reading": "chumchuda",
+"gloss": "dance",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "스포츠",
+"reading": "seupocheu",
+"gloss": "sport",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "신문",
+"reading": "sinmun",
+"gloss": "newspaper",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "나라",
+"reading": "nara",
+"gloss": "country",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "잊다",
+"reading": "itda",
+"gloss": "forget",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "이기다",
+"reading": "igida",
+"gloss": "win",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "편지",
+"reading": "pyeonji",
+"gloss": "letter (mail)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "영화",
+"reading": "yeonghwa",
+"gloss": "film",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "시장",
+"reading": "sijang",
+"gloss": "market",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "도착하다",
+"reading": "dochakada",
+"gloss": "arrive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "인터넷",
+"reading": "inteonet",
+"gloss": "internet",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "교회",
+"reading": "gyohoe",
+"gloss": "church",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "요리사",
+"reading": "yorisa",
+"gloss": "cook",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "길",
+"reading": "gil",
+"gloss": "road",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "기술자",
+"reading": "gisulja",
+"gloss": "engineer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "남쪽",
+"reading": "namjjok",
+"gloss": "south",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "지다",
+"reading": "jida",
+"gloss": "lose (a match)",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "화가",
+"reading": "hwaga",
+"gloss": "artist",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "과학",
+"reading": "gwahak",
+"gloss": "science",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "책",
+"reading": "chaek",
+"gloss": "book",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "작가",
+"reading": "jakga",
+"gloss": "writer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "테니스",
+"reading": "teniseu",
+"gloss": "tennis",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "가게",
+"reading": "gage",
+"gloss": "shop",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "밖",
+"reading": "bak",
+"gloss": "outside",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "오토바이",
+"reading": "otobai",
+"gloss": "motorcycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "문장",
+"reading": "munjang",
+"gloss": "sentence",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "돈",
+"reading": "don",
+"gloss": "money",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "기타",
+"reading": "gita",
+"gloss": "guitar",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "소방관",
+"reading": "sobanggwan",
+"gloss": "firefighter",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "호텔",
+"reading": "hotel",
+"gloss": "hotel",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "우표",
+"reading": "upyo",
+"gloss": "stamp",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "건전지",
+"reading": "geonjeonji",
+"gloss": "battery",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "잡지",
+"reading": "japji",
+"gloss": "magazine",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "박물관",
+"reading": "bangmulgwan",
+"gloss": "museum",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "다리밑",
+"reading": "darimit",
+"gloss": "bridge",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "이메일",
+"reading": "imeil",
+"gloss": "email",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "여권",
+"reading": "yeogwon",
+"gloss": "passport",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "우체국",
+"reading": "ucheguk",
+"gloss": "post office",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "뉴스",
+"reading": "nyuseu",
+"gloss": "news",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "배우",
+"reading": "baeu",
+"gloss": "actor",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "마을",
+"reading": "maeul",
+"gloss": "village",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "시험",
+"reading": "siheom",
+"gloss": "exam",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "가수",
+"reading": "gasu",
+"gloss": "singer",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "텔레비전",
+"reading": "tellebijeon",
+"gloss": "television",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "선생님",
+"reading": "seonsaengnim",
+"gloss": "teacher",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "지하철",
+"reading": "jihacheol",
+"gloss": "underground",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "야구",
+"reading": "yagu",
+"gloss": "baseball",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "택시",
+"reading": "taeksi",
+"gloss": "taxi",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "그리다",
+"reading": "geurida",
+"gloss": "draw",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "백화점",
+"reading": "baekhwajeom",
+"gloss": "department store",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "내리다",
+"reading": "naerida",
+"gloss": "get off",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "노래",
+"reading": "norae",
+"gloss": "song",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "똑바로",
+"reading": "ttokbaro",
+"gloss": "straight ahead",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "표",
+"reading": "pyo",
+"gloss": "ticket",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "학생",
+"reading": "haksaeng",
+"gloss": "student",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "짐",
+"reading": "jim",
+"gloss": "luggage",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "멀다",
+"reading": "meolda",
+"gloss": "far",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "라디오",
+"reading": "radio",
+"gloss": "radio",
+"level": 3,
+"topic": "Society & ideas"
+},
+{
+"word": "대답",
+"reading": "daedap",
+"gloss": "answer",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "글자",
+"reading": "geulja",
+"gloss": "letter (character)",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "기다리다",
+"reading": "gidarida",
+"gloss": "wait",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "위",
+"reading": "wi",
+"gloss": "above",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "서두르다",
+"reading": "seodureuda",
+"gloss": "hurry",
+"level": 3,
+"topic": "Actions"
+},
+{
+"word": "운전",
+"reading": "unjeon",
+"gloss": "drive",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "가르치다",
+"reading": "gareuchida",
+"gloss": "teach",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "가위",
+"reading": "gawi",
+"gloss": "scissors",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "경찰서",
+"reading": "gyeongchalseo",
+"gloss": "police station",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "축구",
+"reading": "chukgu",
+"gloss": "football",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "왼쪽",
+"reading": "oenjjok",
+"gloss": "left",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "사진",
+"reading": "sajin",
+"gloss": "photograph",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "놀다",
+"reading": "nolda",
+"gloss": "play",
+"level": 3,
+"topic": "Sport, art & fun"
+},
+{
+"word": "장난감",
+"reading": "jangnangam",
+"gloss": "toy",
+"level": 3,
+"topic": "Home & clothes"
+},
+{
+"word": "단어",
+"reading": "daneo",
+"gloss": "word",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "자전거",
+"reading": "jajeongeo",
+"gloss": "bicycle",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "기차",
+"reading": "gicha",
+"gloss": "train",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "수업",
+"reading": "sueop",
+"gloss": "lesson",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "자동차",
+"reading": "jadongcha",
+"gloss": "car",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "동쪽",
+"reading": "dongjjok",
+"gloss": "east",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "카페",
+"reading": "kape",
+"gloss": "café",
+"level": 3,
+"topic": "Food & drink"
+},
+{
+"word": "앞",
+"reading": "ap",
+"gloss": "front",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "종이",
+"reading": "jongi",
+"gloss": "paper",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "서쪽",
+"reading": "seojjok",
+"gloss": "west",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "동료",
+"reading": "dongnyo",
+"gloss": "colleague",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "배우다",
+"reading": "baeuda",
+"gloss": "learn",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "펜",
+"reading": "pen",
+"gloss": "pen",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "도서관",
+"reading": "doseogwan",
+"gloss": "library",
+"level": 3,
+"topic": "School & language"
+},
+{
+"word": "절",
+"reading": "jeol",
+"gloss": "temple",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "오른쪽",
+"reading": "oreunjjok",
+"gloss": "right",
+"level": 3,
+"topic": "Places & travel"
+},
+{
+"word": "가격",
+"reading": "gagyeok",
+"gloss": "price",
+"level": 3,
+"topic": "Work & money"
+},
+{
+"word": "얇다",
+"reading": "yalda",
+"gloss": "thin",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "고르다",
+"reading": "goreuda",
+"gloss": "choose",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "저금",
+"reading": "jeogeum",
+"gloss": "save (money)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "부상",
+"reading": "busang",
+"gloss": "injury",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "신",
+"reading": "sin",
+"gloss": "god",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "두통",
+"reading": "dutong",
+"gloss": "headache",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "지루하다",
+"reading": "jiruhada",
+"gloss": "bored",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "부자",
+"reading": "buja",
+"gloss": "rich",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "취미",
+"reading": "chwimi",
+"gloss": "hobby",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "잡다",
+"reading": "japda",
+"gloss": "take",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "거짓말",
+"reading": "geojinmal",
+"gloss": "lie",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "시",
+"reading": "si",
+"gloss": "poem",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "지진",
+"reading": "jijin",
+"gloss": "earthquake",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "들어가다",
+"reading": "deureogada",
+"gloss": "enter",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "친절하다",
+"reading": "chinjeolhada",
+"gloss": "kind",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "방문",
+"reading": "bangmun",
+"gloss": "visit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "미소",
+"reading": "miso",
+"gloss": "smile",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "좁다",
+"reading": "jopda",
+"gloss": "narrow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "받다",
+"reading": "batda",
+"gloss": "receive",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "맑다",
+"reading": "makda",
+"gloss": "clear weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "넘어지다",
+"reading": "neomeojida",
+"gloss": "fall over",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "돌다",
+"reading": "dolda",
+"gloss": "turn",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "숨기다",
+"reading": "sumgida",
+"gloss": "hide",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "선물",
+"reading": "seonmul",
+"gloss": "present, gift",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "빌리다",
+"reading": "billida",
+"gloss": "borrow",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "마르다",
+"reading": "mareuda",
+"gloss": "dry",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "폭풍",
+"reading": "pokpung",
+"gloss": "storm",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "귀엽다",
+"reading": "gwiyeopda",
+"gloss": "cute",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "살다",
+"reading": "salda",
+"gloss": "live",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "홍수",
+"reading": "hongsu",
+"gloss": "flood",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "죽다",
+"reading": "jukda",
+"gloss": "die",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "자르다",
+"reading": "jareuda",
+"gloss": "cut",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "안전하다",
+"reading": "anjeonhada",
+"gloss": "safe",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "이혼",
+"reading": "ihon",
+"gloss": "divorce",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "떨어지다",
+"reading": "tteoreojida",
+"gloss": "fall",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "깨끗하다",
+"reading": "kkaekkeutada",
+"gloss": "clean",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "나르다",
+"reading": "nareuda",
+"gloss": "carry",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "나가다",
+"reading": "nagada",
+"gloss": "leave",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "멈추다",
+"reading": "meomchuda",
+"gloss": "stop",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "다르다",
+"reading": "dareuda",
+"gloss": "different",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "유명하다",
+"reading": "yumyeonghada",
+"gloss": "famous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "딱딱하다",
+"reading": "ttakttakada",
+"gloss": "hard",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "피곤하다",
+"reading": "pigonhada",
+"gloss": "tired",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "졸리다",
+"reading": "jollida",
+"gloss": "sleepy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "빌려주다",
+"reading": "billyeojuda",
+"gloss": "lend",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "이상하다",
+"reading": "isanghada",
+"gloss": "strange",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "비싸다",
+"reading": "bissada",
+"gloss": "expensive",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "쉬다",
+"reading": "swida",
+"gloss": "rest",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "계속하다",
+"reading": "gyesokada",
+"gloss": "continue",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "쉽다",
+"reading": "swipda",
+"gloss": "easy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "시끄럽다",
+"reading": "sikkeureopda",
+"gloss": "noisy",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "결혼식",
+"reading": "gyeolhonsik",
+"gloss": "wedding",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "흐리다",
+"reading": "heurida",
+"gloss": "cloudy",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "안개",
+"reading": "angae",
+"gloss": "fog",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "찾다",
+"reading": "chatda",
+"gloss": "find",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "원하다",
+"reading": "wonhada",
+"gloss": "want",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "맞다",
+"reading": "matda",
+"gloss": "correct",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "수술",
+"reading": "susul",
+"gloss": "operation",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "감기",
+"reading": "gamgi",
+"gloss": "a cold",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "아프다",
+"reading": "apeuda",
+"gloss": "ill",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "외롭다",
+"reading": "oeropda",
+"gloss": "lonely",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "틀리다",
+"reading": "teullida",
+"gloss": "wrong",
+"level": 4,
+"topic": "School & language"
+},
+{
+"word": "얕다",
+"reading": "yatda",
+"gloss": "shallow",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "바쁘다",
+"reading": "bappeuda",
+"gloss": "busy",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "습관",
+"reading": "seupgwan",
+"gloss": "custom",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "즐겁다",
+"reading": "jeulgeopda",
+"gloss": "fun",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "부드럽다",
+"reading": "budeureopda",
+"gloss": "soft",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "오르다",
+"reading": "oreuda",
+"gloss": "climb",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "아픔",
+"reading": "apeum",
+"gloss": "pain",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "축제",
+"reading": "chukje",
+"gloss": "festival",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "늙다",
+"reading": "neukda",
+"gloss": "old (people)",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "무지개",
+"reading": "mujigae",
+"gloss": "rainbow",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "건강하다",
+"reading": "geonganghada",
+"gloss": "healthy",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "더럽다",
+"reading": "deoreopda",
+"gloss": "dirty",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "멍청하다",
+"reading": "meongcheonghada",
+"gloss": "stupid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "천둥",
+"reading": "cheondung",
+"gloss": "thunder",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "날씨",
+"reading": "nalssi",
+"gloss": "weather",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "멋있다",
+"reading": "meositda",
+"gloss": "handsome",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "기침",
+"reading": "gichim",
+"gloss": "cough",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "게으르다",
+"reading": "geeureuda",
+"gloss": "lazy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "만나다",
+"reading": "mannada",
+"gloss": "meet",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "주사",
+"reading": "jusa",
+"gloss": "injection",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "사랑",
+"reading": "sarang",
+"gloss": "love",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "젖다",
+"reading": "jeotda",
+"gloss": "wet",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "약속",
+"reading": "yaksok",
+"gloss": "promise",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "연기",
+"reading": "yeongi",
+"gloss": "smoke",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "날카롭다",
+"reading": "nalkaropda",
+"gloss": "sharp",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "결혼",
+"reading": "gyeolhon",
+"gloss": "marry",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "공손하다",
+"reading": "gongsonhada",
+"gloss": "polite",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "부수다",
+"reading": "busuda",
+"gloss": "break",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "상처",
+"reading": "sangcheo",
+"gloss": "wound",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "초대",
+"reading": "chodae",
+"gloss": "invite",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "성실하다",
+"reading": "seongsilhada",
+"gloss": "diligent",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "기쁘다",
+"reading": "gippeuda",
+"gloss": "happy",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "한가하다",
+"reading": "hangahada",
+"gloss": "free (time)",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "밀다",
+"reading": "milda",
+"gloss": "push",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "이야기",
+"reading": "iyagi",
+"gloss": "story",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "종교",
+"reading": "jonggyo",
+"gloss": "religion",
+"level": 4,
+"topic": "Society & ideas"
+},
+{
+"word": "보여주다",
+"reading": "boyeojuda",
+"gloss": "show",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "어렵다",
+"reading": "eoryeopda",
+"gloss": "difficult",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "보내다",
+"reading": "bonaeda",
+"gloss": "send",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "깊다",
+"reading": "gipda",
+"gloss": "deep",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "시작하다",
+"reading": "sijakada",
+"gloss": "begin",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "중요하다",
+"reading": "jungyohada",
+"gloss": "important",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "슬프다",
+"reading": "seulpeuda",
+"gloss": "sad",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "소설",
+"reading": "soseol",
+"gloss": "novel",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "버릇",
+"reading": "beoreut",
+"gloss": "habit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "온도",
+"reading": "ondo",
+"gloss": "temperature",
+"level": 4,
+"topic": "Nature & weather"
+},
+{
+"word": "편리하다",
+"reading": "pyeollihada",
+"gloss": "convenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "부끄럽다",
+"reading": "bukkeureopda",
+"gloss": "embarrassed",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "울다",
+"reading": "ulda",
+"gloss": "cry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "가져오다",
+"reading": "gajyeooda",
+"gloss": "bring",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "싸다",
+"reading": "ssada",
+"gloss": "cheap",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "불편하다",
+"reading": "bulpyeonhada",
+"gloss": "inconvenient",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "필요하다",
+"reading": "piryohada",
+"gloss": "necessary",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "희망",
+"reading": "huimang",
+"gloss": "hope",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "찾아보다",
+"reading": "chajaboda",
+"gloss": "search",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "던지다",
+"reading": "deonjida",
+"gloss": "throw",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "걱정",
+"reading": "geokjeong",
+"gloss": "worried",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "꿈",
+"reading": "kkum",
+"gloss": "dream",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "무섭다",
+"reading": "museopda",
+"gloss": "afraid",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "특별하다",
+"reading": "teukbyeolhada",
+"gloss": "special",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "전통",
+"reading": "jeontong",
+"gloss": "tradition",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "정직하다",
+"reading": "jeongjikada",
+"gloss": "honest",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "인기",
+"reading": "ingi",
+"gloss": "popular",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "좋아하다",
+"reading": "joahada",
+"gloss": "like",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "죽이다",
+"reading": "jugida",
+"gloss": "kill",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "조용하다",
+"reading": "joyonghada",
+"gloss": "quiet",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "파티",
+"reading": "pati",
+"gloss": "party",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "약",
+"reading": "yak",
+"gloss": "medicine",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "당기다",
+"reading": "danggida",
+"gloss": "pull",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "비밀",
+"reading": "bimil",
+"gloss": "secret",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "열나다",
+"reading": "yeollada",
+"gloss": "fever",
+"level": 4,
+"topic": "Body & health"
+},
+{
+"word": "문화",
+"reading": "munhwa",
+"gloss": "culture",
+"level": 4,
+"topic": "Sport, art & fun"
+},
+{
+"word": "싸우다",
+"reading": "ssauda",
+"gloss": "fight",
+"level": 4,
+"topic": "Myth & battle"
+},
+{
+"word": "붙잡다",
+"reading": "butjapda",
+"gloss": "catch",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "끝나다",
+"reading": "kkeunnada",
+"gloss": "end",
+"level": 4,
+"topic": "Time & numbers"
+},
+{
+"word": "놓다",
+"reading": "nota",
+"gloss": "put",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "때리다",
+"reading": "ttaerida",
+"gloss": "hit",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "요리하다",
+"reading": "yorihada",
+"gloss": "cook (verb)",
+"level": 4,
+"topic": "Food & drink"
+},
+{
+"word": "똑똑하다",
+"reading": "ttokttokada",
+"gloss": "clever",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "웃다",
+"reading": "utda",
+"gloss": "laugh",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "놀라다",
+"reading": "nollada",
+"gloss": "surprised",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "점프하다",
+"reading": "jeompeuhada",
+"gloss": "jump",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "용감하다",
+"reading": "yonggamhada",
+"gloss": "brave",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "싫어하다",
+"reading": "sireohada",
+"gloss": "hate",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "화나다",
+"reading": "hwanada",
+"gloss": "angry",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "주다",
+"reading": "juda",
+"gloss": "give",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "차다",
+"reading": "chada",
+"gloss": "kick",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "아름답다",
+"reading": "areumdapda",
+"gloss": "beautiful",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "넓다",
+"reading": "neolda",
+"gloss": "wide",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "사용하다",
+"reading": "sayonghada",
+"gloss": "use",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "지불하다",
+"reading": "jibulhada",
+"gloss": "pay",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "청소",
+"reading": "cheongso",
+"gloss": "clean up",
+"level": 4,
+"topic": "Home & clothes"
+},
+{
+"word": "가난하다",
+"reading": "gananhada",
+"gloss": "poor",
+"level": 4,
+"topic": "Work & money"
+},
+{
+"word": "재미있다",
+"reading": "jaemiitda",
+"gloss": "interesting",
+"level": 4,
+"topic": "Feelings & character"
+},
+{
+"word": "위험하다",
+"reading": "wiheomhada",
+"gloss": "dangerous",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "가능하다",
+"reading": "ganeunghada",
+"gloss": "possible",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "둥글다",
+"reading": "dunggeulda",
+"gloss": "round",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "두껍다",
+"reading": "dukkeopda",
+"gloss": "thick",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "잃다",
+"reading": "ilta",
+"gloss": "lose (a thing)",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "젊다",
+"reading": "jeomda",
+"gloss": "young",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "바꾸다",
+"reading": "bakkuda",
+"gloss": "change",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "네모",
+"reading": "nemo",
+"gloss": "square",
+"level": 4,
+"topic": "Places & travel"
+},
+{
+"word": "만들다",
+"reading": "mandeulda",
+"gloss": "make",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "하다",
+"reading": "hada",
+"gloss": "do",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "돕다",
+"reading": "dopda",
+"gloss": "help",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "고치다",
+"reading": "gochida",
+"gloss": "repair",
+"level": 4,
+"topic": "Actions"
+},
+{
+"word": "같다",
+"reading": "gatda",
+"gloss": "same",
+"level": 4,
+"topic": "Colours & describing"
+},
+{
+"word": "태어나다",
+"reading": "taeeonada",
+"gloss": "be born",
+"level": 4,
+"topic": "People & family"
+},
+{
+"word": "성공",
+"reading": "seonggong",
+"gloss": "success",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "중심",
+"reading": "jungsim",
+"gloss": "centre",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "인간",
+"reading": "ingan",
+"gloss": "human being",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "부엉이",
+"reading": "bueongi",
+"gloss": "owl",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "폭포",
+"reading": "pokpo",
+"gloss": "waterfall",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "삼촌",
+"reading": "samchon",
+"gloss": "uncle",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "신뢰",
+"reading": "silloe",
+"gloss": "trust",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "증거",
+"reading": "jeunggeo",
+"gloss": "evidence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "행복",
+"reading": "haengbok",
+"gloss": "happiness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "금",
+"reading": "geum",
+"gloss": "gold",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "실험",
+"reading": "silheom",
+"gloss": "experiment",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "자연",
+"reading": "jayeon",
+"gloss": "nature",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "문제",
+"reading": "munje",
+"gloss": "problem",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "왕",
+"reading": "wang",
+"gloss": "king",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "정부",
+"reading": "jeongbu",
+"gloss": "government",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "기술",
+"reading": "gisul",
+"gloss": "technology",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "원",
+"reading": "won",
+"gloss": "circle",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "순간",
+"reading": "sungan",
+"gloss": "moment",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "만지다",
+"reading": "manjida",
+"gloss": "touch",
+"level": 5,
+"topic": "Actions"
+},
+{
+"word": "사막",
+"reading": "samak",
+"gloss": "desert",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "기회",
+"reading": "gihoe",
+"gloss": "chance",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "계획",
+"reading": "gyehoek",
+"gloss": "plan",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "계곡",
+"reading": "gyegok",
+"gloss": "valley",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "보물",
+"reading": "bomul",
+"gloss": "treasure",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "노력",
+"reading": "noryeok",
+"gloss": "effort",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "선거",
+"reading": "seongeo",
+"gloss": "election",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "소리",
+"reading": "sori",
+"gloss": "sound",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "날개",
+"reading": "nalgae",
+"gloss": "wing",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "씨앗",
+"reading": "ssiat",
+"gloss": "seed",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "화산",
+"reading": "hwasan",
+"gloss": "volcano",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "불꽃",
+"reading": "bulkkot",
+"gloss": "flame",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "지구",
+"reading": "jigu",
+"gloss": "earth (planet)",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "영웅",
+"reading": "yeongung",
+"gloss": "hero",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "행성",
+"reading": "haengseong",
+"gloss": "planet",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "부분",
+"reading": "bubun",
+"gloss": "part",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "악마",
+"reading": "angma",
+"gloss": "demon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "승리",
+"reading": "seungni",
+"gloss": "victory",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "패배",
+"reading": "paebae",
+"gloss": "defeat",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "목재",
+"reading": "mokjae",
+"gloss": "wood",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "유령",
+"reading": "yuryeong",
+"gloss": "ghost",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "유리",
+"reading": "yuri",
+"gloss": "glass",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "목소리",
+"reading": "moksori",
+"gloss": "voice",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "의견",
+"reading": "uigyeon",
+"gloss": "opinion",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "총",
+"reading": "chong",
+"gloss": "gun",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "용",
+"reading": "yong",
+"gloss": "dragon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "쌍둥이",
+"reading": "ssangdungi",
+"gloss": "twins",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "오염",
+"reading": "oyeom",
+"gloss": "pollution",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "돌고래",
+"reading": "dolgorae",
+"gloss": "dolphin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "딸",
+"reading": "ttal",
+"gloss": "daughter",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "시체",
+"reading": "siche",
+"gloss": "corpse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "발견",
+"reading": "balgyeon",
+"gloss": "discovery",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "의무",
+"reading": "uimu",
+"gloss": "duty",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "대문",
+"reading": "daemun",
+"gloss": "gate",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "나이",
+"reading": "nai",
+"gloss": "age",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "검",
+"reading": "geom",
+"gloss": "sword",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "언덕",
+"reading": "eondeok",
+"gloss": "hill",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "청춘",
+"reading": "cheongchun",
+"gloss": "youth",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "발톱",
+"reading": "baltop",
+"gloss": "claw",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "천국",
+"reading": "cheonguk",
+"gloss": "heaven",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "공기",
+"reading": "gonggi",
+"gloss": "air",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "품질",
+"reading": "pumjil",
+"gloss": "quality",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "발명",
+"reading": "balmyeong",
+"gloss": "invention",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "은",
+"reading": "eun",
+"gloss": "silver",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "밭",
+"reading": "bat",
+"gloss": "field",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "전체",
+"reading": "jeonche",
+"gloss": "whole",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "인구",
+"reading": "ingu",
+"gloss": "population",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "대나무",
+"reading": "daenamu",
+"gloss": "bamboo",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "공포",
+"reading": "gongpo",
+"gloss": "fear",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "냄새",
+"reading": "naemsae",
+"gloss": "smell",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "길이",
+"reading": "giri",
+"gloss": "length",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "분노",
+"reading": "bunno",
+"gloss": "anger",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "해변",
+"reading": "haebyeon",
+"gloss": "beach",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "소음",
+"reading": "soeum",
+"gloss": "noise",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "플라스틱",
+"reading": "peullaseutik",
+"gloss": "plastic",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "가장자리",
+"reading": "gajangjari",
+"gloss": "edge",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "모기",
+"reading": "mogi",
+"gloss": "mosquito",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "성",
+"reading": "seong",
+"gloss": "castle",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "범죄",
+"reading": "beomjoe",
+"gloss": "crime",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "관계",
+"reading": "gwangye",
+"gloss": "relationship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "쓰레기",
+"reading": "sseuregi",
+"gloss": "rubbish",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "정보",
+"reading": "jeongbo",
+"gloss": "information",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "정의",
+"reading": "jeongui",
+"gloss": "justice",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "빛",
+"reading": "bit",
+"gloss": "light",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "경제",
+"reading": "gyeongje",
+"gloss": "economy",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "침묵",
+"reading": "chimmuk",
+"gloss": "silence",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "이모",
+"reading": "imo",
+"gloss": "aunt",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "적",
+"reading": "jeok",
+"gloss": "enemy",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "장소",
+"reading": "jangso",
+"gloss": "place",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "상어",
+"reading": "sangeo",
+"gloss": "shark",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "자존심",
+"reading": "jajonsim",
+"gloss": "pride",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "거리",
+"reading": "geori",
+"gloss": "distance",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "도둑",
+"reading": "doduk",
+"gloss": "thief",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "마녀",
+"reading": "manyeo",
+"gloss": "witch",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "자료",
+"reading": "jaryo",
+"gloss": "data",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "부부",
+"reading": "bubu",
+"gloss": "couple",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "영혼",
+"reading": "yeonghon",
+"gloss": "soul",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "철",
+"reading": "cheol",
+"gloss": "iron",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "감옥",
+"reading": "gamok",
+"gloss": "prison",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "운명",
+"reading": "unmyeong",
+"gloss": "fate",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "우정",
+"reading": "ujeong",
+"gloss": "friendship",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "사촌",
+"reading": "sachon",
+"gloss": "cousin",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "나뭇가지",
+"reading": "namutgaji",
+"gloss": "branch",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "아이디어",
+"reading": "aidieo",
+"gloss": "idea",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "저주",
+"reading": "jeoju",
+"gloss": "curse",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "기분",
+"reading": "gibun",
+"gloss": "feeling",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "화면",
+"reading": "hwamyeon",
+"gloss": "screen",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "파리",
+"reading": "pari",
+"gloss": "fly (insect)",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "맛",
+"reading": "mat",
+"gloss": "taste",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "에너지",
+"reading": "eneoji",
+"gloss": "energy",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "규칙",
+"reading": "gyuchik",
+"gloss": "rule",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "크기",
+"reading": "keugi",
+"gloss": "size",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "망치",
+"reading": "mangchi",
+"gloss": "hammer",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "대양",
+"reading": "daeyang",
+"gloss": "ocean",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "소프트웨어",
+"reading": "sopeuteuweeo",
+"gloss": "software",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "아름다움",
+"reading": "areumdaum",
+"gloss": "beauty",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "사고",
+"reading": "sago",
+"gloss": "accident",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "여왕",
+"reading": "yeowang",
+"gloss": "queen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "지옥",
+"reading": "jiok",
+"gloss": "hell",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "군대",
+"reading": "gundae",
+"gloss": "army",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "어린시절",
+"reading": "eorinsijeol",
+"gloss": "childhood",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "아들",
+"reading": "adeul",
+"gloss": "son",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "손자",
+"reading": "sonja",
+"gloss": "grandchild",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "무게",
+"reading": "muge",
+"gloss": "weight",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "바늘",
+"reading": "baneul",
+"gloss": "needle",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "과거",
+"reading": "gwageo",
+"gloss": "past",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "생명",
+"reading": "saengmyeong",
+"gloss": "life",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "모양",
+"reading": "moyang",
+"gloss": "shape",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "천사",
+"reading": "cheonsa",
+"gloss": "angel",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "동굴",
+"reading": "donggul",
+"gloss": "cave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "인공지능",
+"reading": "ingongjineung",
+"gloss": "artificial intelligence",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "개미",
+"reading": "gaemi",
+"gloss": "ant",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "흙",
+"reading": "heuk",
+"gloss": "soil",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "판사",
+"reading": "pansa",
+"gloss": "judge",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "밀림",
+"reading": "millim",
+"gloss": "jungle",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "권리",
+"reading": "gwolli",
+"gloss": "right (to do)",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "용기",
+"reading": "yonggi",
+"gloss": "courage",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "기린",
+"reading": "girin",
+"gloss": "giraffe",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "마법",
+"reading": "mabeop",
+"gloss": "magic",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "어른",
+"reading": "eoreun",
+"gloss": "adult",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "방패",
+"reading": "bangpae",
+"gloss": "shield",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "시대",
+"reading": "sidae",
+"gloss": "period",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "둥지",
+"reading": "dungji",
+"gloss": "nest",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "비밀번호",
+"reading": "bimilbeonho",
+"gloss": "password",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "속도",
+"reading": "sokdo",
+"gloss": "speed",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "세기",
+"reading": "segi",
+"gloss": "century",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "박쥐",
+"reading": "bakjwi",
+"gloss": "bat",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "꼬리",
+"reading": "kkori",
+"gloss": "tail",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "차이",
+"reading": "chai",
+"gloss": "difference",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "정치",
+"reading": "jeongchi",
+"gloss": "politics",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "독수리",
+"reading": "doksuri",
+"gloss": "eagle",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "원인",
+"reading": "wonin",
+"gloss": "cause",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "판다",
+"reading": "panda",
+"gloss": "panda",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "낯선사람",
+"reading": "natseonsaram",
+"gloss": "stranger",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "방향",
+"reading": "banghyang",
+"gloss": "direction",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "환경",
+"reading": "hwangyeong",
+"gloss": "environment",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "기억",
+"reading": "gieok",
+"gloss": "memory",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "미래",
+"reading": "mirae",
+"gloss": "future",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "어둠",
+"reading": "eodum",
+"gloss": "darkness",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "지혜",
+"reading": "jihye",
+"gloss": "wisdom",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "손님",
+"reading": "sonnim",
+"gloss": "guest",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "줄",
+"reading": "jul",
+"gloss": "line",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "그림자",
+"reading": "geurimja",
+"gloss": "shadow",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "책임",
+"reading": "chaegim",
+"gloss": "responsibility",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "실",
+"reading": "sil",
+"gloss": "thread",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "무덤",
+"reading": "mudeom",
+"gloss": "grave",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "사슴",
+"reading": "saseum",
+"gloss": "deer",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "종류",
+"reading": "jongnyu",
+"gloss": "kind, sort",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "지식",
+"reading": "jisik",
+"gloss": "knowledge",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "도망치다",
+"reading": "domangchida",
+"gloss": "escape",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "장미",
+"reading": "jangmi",
+"gloss": "rose",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "이유",
+"reading": "iyu",
+"gloss": "reason",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "펭귄",
+"reading": "penggwin",
+"gloss": "penguin",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "키",
+"reading": "ki",
+"gloss": "height",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "목표",
+"reading": "mokpyo",
+"gloss": "goal",
+"level": 5,
+"topic": "Sport, art & fun"
+},
+{
+"word": "수준",
+"reading": "sujun",
+"gloss": "level",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "깃털",
+"reading": "gitteol",
+"gloss": "feather",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "전쟁",
+"reading": "jeonjaeng",
+"gloss": "war",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "고래",
+"reading": "gorae",
+"gloss": "whale",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "밧줄",
+"reading": "batjul",
+"gloss": "rope",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "이웃",
+"reading": "iut",
+"gloss": "neighbour",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "뿔",
+"reading": "ppul",
+"gloss": "horn",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "진실",
+"reading": "jinsil",
+"gloss": "truth",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "게",
+"reading": "ge",
+"gloss": "crab",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "죽음",
+"reading": "jugeum",
+"gloss": "death",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "뿌리",
+"reading": "ppuri",
+"gloss": "root",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "운",
+"reading": "un",
+"gloss": "luck",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "무기",
+"reading": "mugi",
+"gloss": "weapon",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "슬픔",
+"reading": "seulpeum",
+"gloss": "sadness",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "우주",
+"reading": "uju",
+"gloss": "space",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "시민",
+"reading": "simin",
+"gloss": "citizen",
+"level": 5,
+"topic": "People & family"
+},
+{
+"word": "세금",
+"reading": "segeum",
+"gloss": "tax",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "성격",
+"reading": "seonggyeok",
+"gloss": "personality",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "도구",
+"reading": "dogu",
+"gloss": "tool",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "연구",
+"reading": "yeongu",
+"gloss": "research",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "메아리",
+"reading": "meari",
+"gloss": "echo",
+"level": 5,
+"topic": "Colours & describing"
+},
+{
+"word": "벌",
+"reading": "beol",
+"gloss": "bee",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "천조각",
+"reading": "cheonjogak",
+"gloss": "cloth",
+"level": 5,
+"topic": "Home & clothes"
+},
+{
+"word": "중력",
+"reading": "jungnyeok",
+"gloss": "gravity",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "괴물",
+"reading": "goemul",
+"gloss": "monster",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "감정",
+"reading": "gamjeong",
+"gloss": "emotion",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "힘",
+"reading": "him",
+"gloss": "power",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "다람쥐",
+"reading": "daramjwi",
+"gloss": "squirrel",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "벚꽃",
+"reading": "beotkkot",
+"gloss": "cherry blossom",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "까마귀",
+"reading": "kkamagwi",
+"gloss": "crow",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "구조",
+"reading": "gujo",
+"gloss": "rescue",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "평화",
+"reading": "pyeonghwa",
+"gloss": "peace",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "파도",
+"reading": "pado",
+"gloss": "wave",
+"level": 5,
+"topic": "Nature & weather"
+},
+{
+"word": "예",
+"reading": "ye",
+"gloss": "example",
+"level": 5,
+"topic": "School & language"
+},
+{
+"word": "아군",
+"reading": "agun",
+"gloss": "ally",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "사회",
+"reading": "sahoe",
+"gloss": "society",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "경험",
+"reading": "gyeongheom",
+"gloss": "experience",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "법",
+"reading": "beop",
+"gloss": "law",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "수량",
+"reading": "suryang",
+"gloss": "quantity",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "대통령",
+"reading": "daetongnyeong",
+"gloss": "president",
+"level": 5,
+"topic": "Work & money"
+},
+{
+"word": "해골",
+"reading": "haegol",
+"gloss": "skeleton",
+"level": 5,
+"topic": "Myth & battle"
+},
+{
+"word": "자유",
+"reading": "jayu",
+"gloss": "freedom",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "로봇",
+"reading": "robot",
+"gloss": "robot",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "해결",
+"reading": "haegyeol",
+"gloss": "solution",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "문어",
+"reading": "muneo",
+"gloss": "octopus",
+"level": 5,
+"topic": "Animals"
+},
+{
+"word": "현재",
+"reading": "hyeonjae",
+"gloss": "present (now)",
+"level": 5,
+"topic": "Time & numbers"
+},
+{
+"word": "결과",
+"reading": "gyeolgwa",
+"gloss": "result",
+"level": 5,
+"topic": "Society & ideas"
+},
+{
+"word": "존경",
+"reading": "jongyeong",
+"gloss": "respect",
+"level": 5,
+"topic": "Feelings & character"
+},
+{
+"word": "탑",
+"reading": "tap",
+"gloss": "tower",
+"level": 5,
+"topic": "Places & travel"
+},
+{
+"word": "새우",
+"reading": "saeu",
+"gloss": "shrimp",
+"level": 5,
+"topic": "Food & drink"
+},
+{
+"word": "터널",
+"reading": "teoneol",
+"gloss": "tunnel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "낚시",
+"reading": "naksi",
+"gloss": "fishing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "무역",
+"reading": "muyeok",
+"gloss": "trade",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "보상",
+"reading": "bosang",
+"gloss": "reward",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "턱",
+"reading": "teok",
+"gloss": "chin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "지배",
+"reading": "jibae",
+"gloss": "control",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "깨우다",
+"reading": "kkaeuda",
+"gloss": "wake someone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "모으다",
+"reading": "moeuda",
+"gloss": "gather",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "땀",
+"reading": "ttam",
+"gloss": "sweat",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "존재",
+"reading": "jonjae",
+"gloss": "exist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "줄다",
+"reading": "julda",
+"gloss": "decrease",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "숨",
+"reading": "sum",
+"gloss": "breath",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "수수께끼",
+"reading": "susukkekki",
+"gloss": "mystery",
+"level": 6,
+"topic": "Society & ideas"
+},
+{
+"word": "비교하다",
+"reading": "bigyohada",
+"gloss": "compare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "해보다",
+"reading": "haeboda",
+"gloss": "try",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "발목",
+"reading": "balmok",
+"gloss": "ankle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "낮추다",
+"reading": "natchuda",
+"gloss": "lower",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "세일",
+"reading": "seil",
+"gloss": "sale",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "고용하다",
+"reading": "goyonghada",
+"gloss": "hire",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "아파트",
+"reading": "apateu",
+"gloss": "apartment",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "비타민",
+"reading": "bitamin",
+"gloss": "vitamin",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "캠핑",
+"reading": "kaemping",
+"gloss": "camping",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "탓하다",
+"reading": "tatada",
+"gloss": "blame",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "산업",
+"reading": "saneop",
+"gloss": "industry",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "허리",
+"reading": "heori",
+"gloss": "waist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "외국",
+"reading": "oeguk",
+"gloss": "foreign country",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "줄서기",
+"reading": "julseogi",
+"gloss": "queue",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "위장",
+"reading": "wijang",
+"gloss": "stomach",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "늘다",
+"reading": "neulda",
+"gloss": "increase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "들다",
+"reading": "deulda",
+"gloss": "hold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "스케이트",
+"reading": "seukeiteu",
+"gloss": "skating",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "입구",
+"reading": "ipgu",
+"gloss": "entrance",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "우승",
+"reading": "useung",
+"gloss": "champion",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "따르다",
+"reading": "ttareuda",
+"gloss": "follow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "사과하다",
+"reading": "sagwahada",
+"gloss": "apologise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "경기",
+"reading": "gyeonggi",
+"gloss": "match",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "눈썹",
+"reading": "nunsseop",
+"gloss": "eyebrow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "볼",
+"reading": "bol",
+"gloss": "cheek",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "살아남다",
+"reading": "saranamda",
+"gloss": "survive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "영수증",
+"reading": "yeongsujeung",
+"gloss": "receipt",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "상",
+"reading": "sang",
+"gloss": "prize",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "이끌다",
+"reading": "ikkeulda",
+"gloss": "lead",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "뜨다",
+"reading": "tteuda",
+"gloss": "float",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "축하하다",
+"reading": "chukahada",
+"gloss": "congratulate",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "해방",
+"reading": "haebang",
+"gloss": "free (release)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "경기장",
+"reading": "gyeonggijang",
+"gloss": "stadium",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "올리다",
+"reading": "ollida",
+"gloss": "raise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "대학교",
+"reading": "daehakgyo",
+"gloss": "university",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "공장",
+"reading": "gongjang",
+"gloss": "factory",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "용서하다",
+"reading": "yongseohada",
+"gloss": "forgive",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "고객",
+"reading": "gogaek",
+"gloss": "customer",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "발생하다",
+"reading": "balsaenghada",
+"gloss": "happen",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "월급",
+"reading": "wolgeup",
+"gloss": "salary",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "출판",
+"reading": "chulpan",
+"gloss": "publish",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "조각",
+"reading": "jogak",
+"gloss": "sculpture",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "거절하다",
+"reading": "geojeolhada",
+"gloss": "refuse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "나타나다",
+"reading": "natanada",
+"gloss": "appear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "물리학",
+"reading": "mullihak",
+"gloss": "physics",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "영국",
+"reading": "yeongguk",
+"gloss": "England",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "실패",
+"reading": "silpae",
+"gloss": "fail",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "괴로워하다",
+"reading": "goerowohada",
+"gloss": "suffer",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "배신하다",
+"reading": "baesinhada",
+"gloss": "betray",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "지갑",
+"reading": "jigap",
+"gloss": "wallet",
+"level": 6,
+"topic": "Home & clothes"
+},
+{
+"word": "속삭이다",
+"reading": "soksagida",
+"gloss": "whisper",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "싸매다",
+"reading": "ssamaeda",
+"gloss": "wrap",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "재다",
+"reading": "jaeda",
+"gloss": "measure",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "발가락",
+"reading": "balgarak",
+"gloss": "toe",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "채우다",
+"reading": "chaeuda",
+"gloss": "fill",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "예측",
+"reading": "yecheuk",
+"gloss": "predict",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "신용카드",
+"reading": "sinyongkadeu",
+"gloss": "credit card",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "근육",
+"reading": "geunyuk",
+"gloss": "muscle",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "한국",
+"reading": "hanguk",
+"gloss": "Korea",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "음악회",
+"reading": "eumakhoe",
+"gloss": "concert",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "확인",
+"reading": "hwagin",
+"gloss": "check",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "벌칙",
+"reading": "beolchik",
+"gloss": "punishment",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "시골",
+"reading": "sigol",
+"gloss": "countryside",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "보험",
+"reading": "boheom",
+"gloss": "insurance",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "다이어트",
+"reading": "daieoteu",
+"gloss": "diet",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "생산",
+"reading": "saengsan",
+"gloss": "produce",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "흐르다",
+"reading": "heureuda",
+"gloss": "flow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "운동",
+"reading": "undong",
+"gloss": "exercise",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "문학",
+"reading": "munhak",
+"gloss": "literature",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "조언",
+"reading": "joeon",
+"gloss": "advise",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "극장",
+"reading": "geukjang",
+"gloss": "theatre",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "스키",
+"reading": "seuki",
+"gloss": "skiing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "저항",
+"reading": "jeohang",
+"gloss": "resist",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "일본",
+"reading": "ilbon",
+"gloss": "Japan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "벌다",
+"reading": "beolda",
+"gloss": "earn",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "그만두다",
+"reading": "geumanduda",
+"gloss": "quit",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "고대",
+"reading": "godae",
+"gloss": "ancient times",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "지리",
+"reading": "jiri",
+"gloss": "geography",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "기대",
+"reading": "gidae",
+"gloss": "expect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "고속도로",
+"reading": "gosokdoro",
+"gloss": "motorway",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "복종",
+"reading": "bokjong",
+"gloss": "obey",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "교차로",
+"reading": "gyocharo",
+"gloss": "crossroads",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "바퀴",
+"reading": "bakwi",
+"gloss": "wheel",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "수영장",
+"reading": "suyeongjang",
+"gloss": "swimming pool",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "대만",
+"reading": "daeman",
+"gloss": "Taiwan",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "희생",
+"reading": "huisaeng",
+"gloss": "sacrifice",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "국경",
+"reading": "gukgyeong",
+"gloss": "border",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "현대",
+"reading": "hyeondae",
+"gloss": "modern",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "가라앉다",
+"reading": "garaanda",
+"gloss": "sink",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "등산",
+"reading": "deungsan",
+"gloss": "mountain climbing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "안다",
+"reading": "anda",
+"gloss": "hug",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "짓다",
+"reading": "jitda",
+"gloss": "build",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "접수처",
+"reading": "jeopsucheo",
+"gloss": "reception",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "농장",
+"reading": "nongjang",
+"gloss": "farm",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "브레이크",
+"reading": "beureikeu",
+"gloss": "brake",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "경쟁",
+"reading": "gyeongjaeng",
+"gloss": "compete",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "빛나다",
+"reading": "binnada",
+"gloss": "shine",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "연극",
+"reading": "yeongeuk",
+"gloss": "play (theatre)",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "화학",
+"reading": "hwahak",
+"gloss": "chemistry",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "서명",
+"reading": "seomyeong",
+"gloss": "signature",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "온천",
+"reading": "oncheon",
+"gloss": "hot spring",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "가슴",
+"reading": "gaseum",
+"gloss": "chest",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "섞다",
+"reading": "seokda",
+"gloss": "mix",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "참다",
+"reading": "chamda",
+"gloss": "endure",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "녹다",
+"reading": "nokda",
+"gloss": "melt",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "결정하다",
+"reading": "gyeoljeonghada",
+"gloss": "decide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "허락",
+"reading": "heorak",
+"gloss": "permit",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "보호",
+"reading": "boho",
+"gloss": "protect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "준비",
+"reading": "junbi",
+"gloss": "prepare",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "지키다",
+"reading": "jikida",
+"gloss": "defend",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "의학",
+"reading": "uihak",
+"gloss": "medicine (science)",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "유치원",
+"reading": "yuchiwon",
+"gloss": "kindergarten",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "교통체증",
+"reading": "gyotongchejeung",
+"gloss": "traffic jam",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "계산",
+"reading": "gyesan",
+"gloss": "calculate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "악기",
+"reading": "akgi",
+"gloss": "instrument",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "타오르다",
+"reading": "taoreuda",
+"gloss": "burn",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "부르다",
+"reading": "bureuda",
+"gloss": "call",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "수염",
+"reading": "suyeom",
+"gloss": "beard",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "쫓다",
+"reading": "jjotda",
+"gloss": "chase",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "연결하다",
+"reading": "yeongyeolhada",
+"gloss": "connect",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "외국인",
+"reading": "oegugin",
+"gloss": "foreigner",
+"level": 6,
+"topic": "People & family"
+},
+{
+"word": "흔들리다",
+"reading": "heundeullida",
+"gloss": "shake",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "의심하다",
+"reading": "uisimhada",
+"gloss": "doubt",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "교환",
+"reading": "gyohwan",
+"gloss": "exchange",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "덮다",
+"reading": "deopda",
+"gloss": "cover",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "휘발유",
+"reading": "hwibaryu",
+"gloss": "petrol",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "참가",
+"reading": "chamga",
+"gloss": "join",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "졸업",
+"reading": "joreop",
+"gloss": "graduation",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "수입",
+"reading": "suip",
+"gloss": "import",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "협력",
+"reading": "hyeomnyeok",
+"gloss": "cooperate",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "건물",
+"reading": "geonmul",
+"gloss": "building",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "메달",
+"reading": "medal",
+"gloss": "medal",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "접다",
+"reading": "jeopda",
+"gloss": "fold",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "손목",
+"reading": "sonmok",
+"gloss": "wrist",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "찢다",
+"reading": "jjitda",
+"gloss": "tear",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "취소",
+"reading": "chwiso",
+"gloss": "cancel",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "번역",
+"reading": "beonyeok",
+"gloss": "translate",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "비다",
+"reading": "bida",
+"gloss": "empty",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "예약",
+"reading": "yeyak",
+"gloss": "reserve",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "사라지다",
+"reading": "sarajida",
+"gloss": "disappear",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "입술",
+"reading": "ipsul",
+"gloss": "lip",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "파괴",
+"reading": "pagoe",
+"gloss": "destroy",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "소풍",
+"reading": "sopung",
+"gloss": "picnic",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "알레르기",
+"reading": "allereugi",
+"gloss": "allergy",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "신경",
+"reading": "singyeong",
+"gloss": "nerve",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "지역",
+"reading": "jiyeok",
+"gloss": "region",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "마라톤",
+"reading": "maraton",
+"gloss": "marathon",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "무너지다",
+"reading": "muneojida",
+"gloss": "collapse",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "상담",
+"reading": "sangdam",
+"gloss": "discuss",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "주문",
+"reading": "jumun",
+"gloss": "order (food)",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "북",
+"reading": "buk",
+"gloss": "drum",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "불평",
+"reading": "bulpyeong",
+"gloss": "complain",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "프랑스",
+"reading": "peurangseu",
+"gloss": "France",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "피리",
+"reading": "piri",
+"gloss": "flute",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "주차장",
+"reading": "juchajang",
+"gloss": "car park",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "아시아",
+"reading": "asia",
+"gloss": "Asia",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "상상",
+"reading": "sangsang",
+"gloss": "imagine",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "외치다",
+"reading": "oechida",
+"gloss": "shout",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "폐",
+"reading": "pye",
+"gloss": "lung",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "공격",
+"reading": "gonggyeok",
+"gloss": "attack",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "발뒤꿈치",
+"reading": "baldwikkumchi",
+"gloss": "heel",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "뽀뽀",
+"reading": "ppoppo",
+"gloss": "kiss",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "동전",
+"reading": "dongjeon",
+"gloss": "coin",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "유럽",
+"reading": "yureop",
+"gloss": "Europe",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "반대",
+"reading": "bandae",
+"gloss": "oppose",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "생물학",
+"reading": "saengmulhak",
+"gloss": "biology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "할인",
+"reading": "harin",
+"gloss": "discount",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "연습",
+"reading": "yeonseup",
+"gloss": "practise",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "묶다",
+"reading": "mukda",
+"gloss": "tie",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "인쇄",
+"reading": "inswae",
+"gloss": "print",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "복수",
+"reading": "boksu",
+"gloss": "revenge",
+"level": 6,
+"topic": "Myth & battle"
+},
+{
+"word": "광고",
+"reading": "gwanggo",
+"gloss": "advertisement",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "권투",
+"reading": "gwontu",
+"gloss": "boxing",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "철학",
+"reading": "cheolhak",
+"gloss": "philosophy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "칭찬하다",
+"reading": "chingchanhada",
+"gloss": "praise",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "감사",
+"reading": "gamsa",
+"gloss": "thank",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "독일",
+"reading": "dogil",
+"gloss": "Germany",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "수도",
+"reading": "sudo",
+"gloss": "capital city",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "계약",
+"reading": "gyeyak",
+"gloss": "contract",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "개선",
+"reading": "gaeseon",
+"gloss": "improve",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "경고",
+"reading": "gyeonggo",
+"gloss": "warn",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "팔꿈치",
+"reading": "palkkumchi",
+"gloss": "elbow",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "교육",
+"reading": "gyoyuk",
+"gloss": "education",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "찬성",
+"reading": "chanseong",
+"gloss": "agree",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "나누다",
+"reading": "nanuda",
+"gloss": "divide",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "부탁하다",
+"reading": "butakada",
+"gloss": "request",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "장사",
+"reading": "jangsa",
+"gloss": "business",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "아프리카",
+"reading": "apeurika",
+"gloss": "Africa",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "관리",
+"reading": "gwalli",
+"gloss": "manage",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "모험",
+"reading": "moheom",
+"gloss": "adventure",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "인도",
+"reading": "indo",
+"gloss": "pavement",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "팀",
+"reading": "tim",
+"gloss": "team",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "전시회",
+"reading": "jeonsihoe",
+"gloss": "exhibition",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "베끼다",
+"reading": "bekkida",
+"gloss": "copy",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "폭발",
+"reading": "pokbal",
+"gloss": "explode",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "눈물",
+"reading": "nunmul",
+"gloss": "tears",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "기록",
+"reading": "girok",
+"gloss": "record",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "얼다",
+"reading": "eolda",
+"gloss": "freeze",
+"level": 6,
+"topic": "Nature & weather"
+},
+{
+"word": "낭비",
+"reading": "nangbi",
+"gloss": "waste",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "명령",
+"reading": "myeongnyeong",
+"gloss": "order",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "농업",
+"reading": "nongeop",
+"gloss": "agriculture",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "세다",
+"reading": "seda",
+"gloss": "count",
+"level": 6,
+"topic": "Time & numbers"
+},
+{
+"word": "국제",
+"reading": "gukje",
+"gloss": "international",
+"level": 6,
+"topic": "Colours & describing"
+},
+{
+"word": "심리학",
+"reading": "simnihak",
+"gloss": "psychology",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "지폐",
+"reading": "jipye",
+"gloss": "banknote",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "연기하다",
+"reading": "yeongihada",
+"gloss": "postpone",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "믿다",
+"reading": "mitda",
+"gloss": "believe",
+"level": 6,
+"topic": "Feelings & character"
+},
+{
+"word": "끓이다",
+"reading": "kkeurida",
+"gloss": "boil",
+"level": 6,
+"topic": "Food & drink"
+},
+{
+"word": "금지",
+"reading": "geumji",
+"gloss": "forbid",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "속이다",
+"reading": "sogida",
+"gloss": "deceive",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "수출",
+"reading": "suchul",
+"gloss": "export",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "바이올린",
+"reading": "baiollin",
+"gloss": "violin",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "미국",
+"reading": "miguk",
+"gloss": "America",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "제품",
+"reading": "jepum",
+"gloss": "product",
+"level": 6,
+"topic": "Work & money"
+},
+{
+"word": "돌려주다",
+"reading": "dollyeojuda",
+"gloss": "return (a thing)",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "뇌",
+"reading": "noe",
+"gloss": "brain",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "설명",
+"reading": "seolmyeong",
+"gloss": "explain",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "자라다",
+"reading": "jarada",
+"gloss": "grow",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "이마",
+"reading": "ima",
+"gloss": "forehead",
+"level": 6,
+"topic": "Body & health"
+},
+{
+"word": "훔치다",
+"reading": "humchida",
+"gloss": "steal",
+"level": 6,
+"topic": "Actions"
+},
+{
+"word": "출구",
+"reading": "chulgu",
+"gloss": "exit",
+"level": 6,
+"topic": "Places & travel"
+},
+{
+"word": "사냥",
+"reading": "sanyang",
+"gloss": "hunting",
+"level": 6,
+"topic": "Sport, art & fun"
+},
+{
+"word": "전설",
+"reading": "jeonseol",
+"gloss": "legend",
+"level": 6,
+"topic": "School & language"
+},
+{
+"word": "엔진",
+"reading": "enjin",
+"gloss": "engine",
+"level": 6,
+"topic": "Places & travel"
+}
+]
+}
