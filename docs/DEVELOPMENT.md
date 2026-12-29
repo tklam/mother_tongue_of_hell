@@ -13,6 +13,10 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 * The journal's revision rounds (listen, recall, match; `scripts/revision.gd`) restore HP and MP, less for words just revised.
 * At most six new words arrive per chapter (`PER_CHAPTER` in `scripts/learner.gd`).
 * Strong demons take several words: blocks on the card count them down, the next two are shown, and each word knocks them back.
+* Quiet practice (`scripts/quiet_room.gd`, on each language's menu) asks questions until the player stops, with a summary every 20
+  (`scripts/quiet.gd`, on top of `revision.gd`): at most 5 new words in 20, a missed word returns after 3 questions, and some words are spelled
+  on a small board. It gives no HP or MP and seals no chapter words, but counts for the memory page. Above, `party.gd` and `dancer.gd` move the
+  player, two friends and four demons to the beat given in `data/dances.json`. Pieces are shuffled and each plays at least 80 seconds.
 * The journal sorts words by topic (`data/topics.txt`), by first sound or weakest first, eight to a page; each group can be revised on its own.
 * Reviews are spaced over real days (`scripts/learner.gd`): 1, 3, 7, 16, 35, 90. A word due today is "fading" and comes up first; after a slip
   it returns tomorrow. Known by heart = remembered on three later days. Daily revision is on each language's menu.
@@ -49,6 +53,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Phrases | `data/phrases.txt` | `tools/make_phrases.py`, `tools/make_fonts.py` |
 | Journal topics | `data/topics.txt` | `tools/make_words.py` |
 | The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
+| 100 pieces for quiet practice | `tools/make_dances.py [first last]` | |
 | Sounds, music, gothic models | `tools/make_sounds.py`, `make_music.py`, `make_gothic.py` | |
 
 Chapter goals: `hunt`, `words`, `survive`, `reach`, `rift`, `deliver`, `race`.
@@ -73,6 +78,7 @@ godot --headless --path . --fixed-fps 60 -s tests/guide_check.gd                
 godot --headless --path . --fixed-fps 60 -s tests/obstacle_check.gd -- 1 6 11    # it goes around cars and other things in its way
 godot --headless --path . --fixed-fps 60 -s tests/music_check.gd                 # the right piece of music in every place and fight
 GUIDED=1 godot --headless --path . --fixed-fps 60 -s tests/campaign.gd -- ja 1 1  # a chapter on the guided path
+godot --headless --path . --fixed-fps 60 -s tests/quiet_check.gd -- ja           # quiet practice; ja, ko, zht or yue
 godot --headless --path . --fixed-fps 60 -s tests/practice_check.gd              # echoes, chests, friends, chapter ends
 godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs
 godot --headless --path . --fixed-fps 60 -s tests/errand_check.gd                # deliveries: nobody shares a name

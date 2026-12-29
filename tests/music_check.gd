@@ -21,6 +21,7 @@ func part() -> void:
 func _initialize() -> void:
 	Learner.save_path = "user://music.json"
 	load("res://scripts/main.gd").settings_path = "user://music.cfg"
+	DirAccess.remove_absolute("user://music.cfg")     # an earlier run left the music off
 	g = load("res://main.tscn").instantiate()
 	root.add_child(g)
 	await seconds(1)

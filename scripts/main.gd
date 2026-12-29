@@ -1,7 +1,7 @@
 extends Node3D
 ## Runs the game: explore the city, meet demons, spell their words, carry on.
 
-enum Mode { MENU, EXPLORE, FIGHT, DEAD, PAUSED, STORY, MAP }
+enum Mode { MENU, EXPLORE, FIGHT, DEAD, PAUSED, STORY, MAP, QUIET }
 const ENGAGE := 19.0             # a hunting demon this close starts a fight, with time to study the board
 const HINT_AFTER := 18.0
 const TRIAL_HELP := 30.0          # a memory check leaves more time before help comes
@@ -27,6 +27,7 @@ var player: Player
 var horde := Horde.new()
 var stones := {}                 # chunk -> {node, entry}
 const WET := {"suburb": 1.0, "industrial": 1.0, "downtown": .55, "graveyard": .5, "forest": .35}   # puddles
+var quiet_room: QuietRoom         # while practising in quiet
 var being_read: Array = []       # stones already taken that stand a moment longer: [node, seconds left]
 var taken := {}
 var broken := {}                 # chunk -> Broken, mended ones too
@@ -1000,9 +1001,42 @@ func choose_mode(code: String) -> void:
 		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), set_out.bind(play_chapter.bind(code, mini(l.story, total - 1)))],
 		["Chapters  (%d/%d)" % [mini(l.story, total), total], choose_chapter.bind(code)],
 		["Endless  (best %d)" % l.best, set_out.bind(start.bind(code))],
+		["Quiet practice, with music", practise_quietly.bind(code)],
 		["Daily revision  (%d fading)" % l.fading().size(), daily.bind(code) if Revision.ready_for(l) else null],
 		["Train weak words  (%d)" % l.weakest().size(), train.bind(code) if l.weakest().size() > 0 else null],
 		["Back", show_menu]])
+
+## Practice without a story: scripts/quiet_room.gd. The town is not drawn meanwhile.
+func practise_quietly(code: String) -> void:
+	learner = Learner.new(code)
+	font = load("res://assets/fonts/noto_%s.otf" % code)
+	mode = Mode.QUIET
+	menu.visible = false
+	to_say.clear()
+	get_viewport().disable_3d = true
+	quiet_room = QuietRoom.new()
+	ui.add_child(quiet_room)
+	quiet_room.left.connect(leave_quiet)
+	quiet_room.open(self)
+
+func leave_quiet() -> void:
+	if quiet_room == null:
+		return
+	learner.save()
+	to_say.clear()
+	speaker.stop()
+	get_viewport().disable_3d = false
+	quiet_room.queue_free()
+	quiet_room = null
+	mode = Mode.MENU
+	choose_mode(learner.code)
+
+## Remembers a setting.
+func keep(part: String, name: String, value: Variant) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(settings_path)
+	cfg.set_value(part, name, value)
+	cfg.save(settings_path)
 
 ## Endless mode with nothing but the words that give trouble.
 func train(code: String) -> void:
@@ -1993,6 +2027,8 @@ func show_talker(dt: float) -> void:
 
 ## What to play now. A new fight takes the next piece; one that goes on keeps its own.
 func song() -> String:
+	if mode == Mode.QUIET:
+		return ""                     # it has its own
 	if foes.is_empty() or foes[0] is Broken:
 		return "explore" if mode == Mode.MENU else WALKS.get(city.theme_name, "explore")
 	if foes.any(func(d): return is_instance_valid(d) and d.giant()):
@@ -2075,7 +2111,9 @@ func pace_frames(dt: float) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var playing := mode == Mode.EXPLORE or mode == Mode.FIGHT
-	Engine.max_fps = 30 if saver or not (playing or book.busy() or book.turning >= 0) else 60
+	# In quiet practice the tiles still have to follow the finger.
+	var dragging := quiet_room != null and quiet_room.quiz.board_view != null and quiet_room.quiz.board_view.dragging
+	Engine.max_fps = 30 if saver or not (playing or dragging or book.busy() or book.turning >= 0) else 60
 	if not playing or not OS.has_feature("mobile"):
 		slow_for = 0
 		return
@@ -2113,6 +2151,7 @@ func quit_to_menu() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		leave_quiet()
 		pause()
 	elif what == NOTIFICATION_APPLICATION_PAUSED and learner:
 		learner.save()
@@ -2127,6 +2166,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_ESCAPE:
 		if mode == Mode.MAP:
 			toggle_map()
+		elif mode == Mode.QUIET:
+			leave_quiet()
 		else:
 			pause()
 	elif e is InputEventKey and e.pressed and not e.echo and e.physical_keycode == KEY_M:
@@ -2733,7 +2774,7 @@ func die(title := "YOU DIED") -> void:
 
 ## Paused, on the map or reading: demons, fireballs, lifts and the player all hold still.
 func freeze() -> void:
-	var still := mode in [Mode.PAUSED, Mode.MAP, Mode.STORY]
+	var still := mode in [Mode.PAUSED, Mode.MAP, Mode.STORY, Mode.QUIET]
 	horde.process_mode = Node.PROCESS_MODE_DISABLED if still else Node.PROCESS_MODE_INHERIT
 	if scare:
 		scare.process_mode = horde.process_mode
@@ -2769,7 +2810,7 @@ func _process(dt: float) -> void:
 	place_cards()
 	if mode == Mode.EXPLORE or mode == Mode.FIGHT:
 		seep(dt)
-	var playing := mode != Mode.MENU and mode != Mode.DEAD
+	var playing := mode != Mode.MENU and mode != Mode.DEAD and mode != Mode.QUIET
 	hp_bar.visible = playing and mode != Mode.MAP
 	hp_bar.max_value = max_hp()
 	hp_bar.value = hp

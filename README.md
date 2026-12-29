@@ -31,6 +31,7 @@ Every word comes with its reading and its English meaning. For Android and PC.
 ## Your vocabulary journal
 * Browse the words you have met by topic, by first sound or weakest first, and tap one to hear it.
 * Revise any group with quick listening, recall and matching questions.
+* **Quiet practice, with music:** no fights and no clock. New words a few at a time, questions and spelling for as long as you like, while you, your friends and the demons dance to 100 pieces of music.
 * Do a daily revision of the words that are due, without playing a chapter.
 * See how many words you have learnt, and how many you know by heart.
 
