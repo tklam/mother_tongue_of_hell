@@ -7,6 +7,7 @@ const FINGERS := ["thumb", "index", "middle", "ring", "pinky"]
 
 var amount := 0.0                 # 0 leaves the body's own motion alone, 1 is a full seal
 var want := 0.0
+var pace := 1.0                   # how fast this person's hands are
 var fore := .27                   # metres in front of the chest
 var pose: Array = []              # as in Hands.SEALS
 var now: Array = []               # for each hand: place, turn, curls
@@ -53,6 +54,7 @@ func _process_modification_with_delta(dt: float) -> void:
 		return
 	if _frame.is_empty():
 		measure(s)
+	dt *= pace
 	amount = move_toward(amount, want, dt * 4)
 	parted = move_toward(parted, 0, dt * 5)
 	if amount <= 0:

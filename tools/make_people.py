@@ -27,11 +27,11 @@ def look(gender, age, muscle, weight, height, race, **more):
 TEEN = look(0, .32, .45, .42, .75, ASIA); TEEN.update(cupsize=0.0, firmness=.5)
 BOY = look(1, .33, .5, .42, .85, ASIA)
 # Rounder, younger faces with the large eyes of a comic.
-FACE = {"eye-scale-incr": 1.45, "eye-height1-incr": .7, "eye-height2-incr": 1.0, "eye-height3-incr": .7, "mouth-scale-horiz-decr": .6, "mouth-lowerlip-volume-decr": .5, "mouth-upperlip-volume-decr": .4, "head-round": .35, "chin-triangle": .4, "chin-bones-decr": .5, "nose-scale-horiz-decr": .5, "nose-scale-vert-decr": .3, "nose-volume-decr": .6, "head-age-decr": .7}
-# Softer still for the girls: a small chin and jaw, a fine nose, light arched brows.
+FACE = {"eye-scale-incr": .8, "eye-height1-incr": .7, "eye-height2-incr": 1.0, "eye-height3-incr": .7, "mouth-scale-horiz-decr": .6, "mouth-lowerlip-volume-decr": .5, "mouth-upperlip-volume-decr": .4, "head-round": .35, "chin-triangle": .4, "chin-bones-decr": .5, "nose-scale-horiz-decr": .5, "nose-scale-vert-decr": .3, "nose-volume-decr": .6, "head-age-decr": .7}
+# Softer still for the girls: a small chin and jaw, a fine nose.
 SOFT = {"chin-width-decr": .7, "chin-bones-decr": .8, "chin-height-decr": .4, "chin-triangle": .6, "head-oval": .3, "nose-scale-horiz-decr": .4, "nose-scale-vert-decr": .2, "nose-scale-depth-decr": .25,
         "nose-width1-decr": .2, "nose-width2-decr": .2, "nose-width3-decr": .3, "nose-hump-decr": .3, "eyebrows-trans-up": .8, "mouth-scale-horiz-decr": .6, "mouth-angles-up": .5, "mouth-scale-vert-decr": .5, "mouth-lowerlip-volume-decr": .9, "mouth-upperlip-volume-decr": .6,
-        "eye-scale-incr": 1.7, "eye-height1-incr": 1.2, "eye-height2-incr": 1.6, "eye-height3-incr": 1.2}
+        "eye-scale-incr": 1.05, "eye-height1-incr": .6, "eye-height2-incr": .8, "eye-height3-incr": .6}
 CAST = {
     "Mage": dict(brows=(.07, .05, .1), body=TEEN, skin="young_asian_female", hair="cortu_straight_bangs", tall=1.68, uniform="cheungsam", badge="samtaegeuk", iris=(.2, .13, .5), clothes=["shoes04"], book="both", moves=CALM),
     "Rogue": dict(brows=(.3, .15, .07), body=TEEN, skin="young_asian_female", hair="toigo_curled_under_bob_with_bangs", tall=1.64, uniform="sailor", badge="chrysanthemum", iris=(.1, .42, .3), clothes=["shoes04"],
@@ -70,8 +70,6 @@ CAST.update({
     "engineer": citizen(look(1, .58, .45, .45, .55, ASIA), "middleage_asian_male", "short04", 1.73, ["male_casualsuit01", "shoes03"]),
     "scientist": citizen(look(0, .8, .35, .45, .5, EURO), "old_caucasian_female", "toigo_curled_under_bob", 1.65, ["toigo_female_suit_2", "shoes04"], GREY, (.25, .4, .55), grey=["toigo_female_suit_2", "toigo_curled_under_bob"], dye={"toigo_female_suit_2": (1.3, 1.36, 1.36), "toigo_curled_under_bob": (2.4, 2.4, 2.4)}),
 })
-SHUT = {0: 1.15, 1: 1.8}          # how far the closing shape goes, for boys and for girls
-LID = 1.0                         # half the width of an eye, in eyeballs
 FACES = {"body": 6400, "hair": 2600, "cloth": 2600, "prop": 500}
 BONES = {"pelvis": "hips", "spine_01": "spine.001", "spine_02": "spine.002", "spine_03": "spine.003", "neck_01": "neck", "head": "head"}
 for s in "lr":
@@ -130,23 +128,25 @@ def plain(o, name, image, size, dye=None, grey=False, cut=False, glow=None, filt
     o.data.materials.clear(); o.data.materials.append(m)
     for f in o.data.polygons: f.material_index = 0
 
+IRIS = .145                       # its radius, in widths of the picture; more leaves hardly any white
 def comic_eyes(name, iris):
     """A picture for the eyeballs: a big iris, light at the bottom, with two highlights."""
     import numpy as np
     n = 512; y, x = np.mgrid[0:n, 0:n] / n; y = 1 - y           # y down, as in the original picture
-    p = np.ones((n, n, 4), dtype=np.float32); p[..., :3] = (.93, .94, .97)
+    p = np.ones((n, n, 4), dtype=np.float32); p[..., :3] = (.88, .87, .87)
     c = np.array(iris)
     for cx, cy in ((211 / 300, 89 / 300), (87 / 300, 212 / 300)):
-        d = np.hypot(x - cx, y - cy) / .19; low = np.clip((y - cy) / .19 * .5 + .5, 0, 1)[..., None]
-        col = c * (.35 + 1.5 * low ** 1.5) + .12 * low
+        d = np.hypot(x - cx, y - cy) / IRIS; low = np.clip((y - cy) / IRIS * .5 + .5, 0, 1)[..., None]
+        col = c * (.4 + .95 * low ** 1.5) + .05 * low
         p[d < 1, :3] = col[d < 1]
         p[(d > .86) & (d < 1), :3] = c * .18
-        p[np.hypot(x - cx, (y - cy) * .85) / .19 < .4, :3] = c * .08
-        p[np.hypot(x - cx + .055, y - cy + .065) < .045, :3] = 1
-        p[np.hypot(x - cx - .06, y - cy - .06) < .02, :3] = 1
+        p[np.hypot(x - cx, (y - cy) * .85) / IRIS < .4, :3] = c * .08
+        p[np.hypot(x - cx + IRIS * .29, y - cy + IRIS * .34) < IRIS * .17, :3] = .97
+        p[np.hypot(x - cx - IRIS * .32, y - cy - IRIS * .32) < IRIS * .07, :3] = .8
     i = bpy.data.images.new(name, n, n); i.pixels.foreach_set(np.clip(p, 0, 1)[::1].ravel()); i.update(); i.pack(); return i
 
-def finish(o, faces):
+def finish(o, faces, eyes=None):
+    """eyes: where the mesh keeps every corner, so that the lids can close."""
     only(o)
     if o.data.shape_keys: bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
     for mod in list(o.modifiers):
@@ -156,8 +156,15 @@ def finish(o, faces):
     n = sum(len(p.vertices) - 2 for p in o.data.polygons)
     if n > faces:
         d = o.modifiers.new("less", "DECIMATE"); d.ratio = faces / n
+        if eyes:
+            g = o.vertex_groups.new(name="keep"); g.add([v.index for v in o.data.vertices if any((v.co - c).length < far * 1.9 for c, far in eyes)], 1, "REPLACE")
+            near = {v.index for v in o.data.vertices if any(x.group == g.index for x in v.groups)}
+            kept = sum(len(p.vertices) - 2 for p in o.data.polygons if near.issuperset(p.vertices))
+            d.ratio = min(1, (faces + kept * (1 - faces / n)) / n)      # on top, not at the cost of the mouth
+            d.vertex_group = "keep"; d.invert_vertex_group = True; d.vertex_group_factor = 1000
         while o.modifiers[0] != d: bpy.ops.object.modifier_move_up(modifier="less")
         bpy.ops.object.modifier_apply(modifier="less")
+        if eyes: o.vertex_groups.remove(o.vertex_groups["keep"])
     bpy.ops.object.shade_smooth()
 
 def only_fringe(o, rig):
@@ -170,12 +177,45 @@ def only_fringe(o, rig):
         bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=co, plane_no=no, clear_outer=True)
     b.to_mesh(o.data); b.free(); print("FRINGE", len(o.data.polygons))
 
-def trim_fringe(o, eyes):
-    """Lifts the front hair that hangs over the eyes."""
-    if o.data.shape_keys: only(o); bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
-    front = min(v.co.y for v in o.data.vertices)
-    for v in o.data.vertices:
-        if abs(v.co.x) < .056 and v.co.y < front + .06 and v.co.z > eyes - .045: v.co.z = max(v.co.z, eyes + .016 + (v.co.z - eyes) * .1)
+def cut_fringe(o, eyes, seed):
+    """Cuts the front hair into soft locks of uneven length, a little longer towards the temples."""
+    import bmesh, random
+    rng = random.Random(seed); half = .058; front = min(v.co.y for v in o.data.vertices)
+    def near(f): c = f.calc_center_median(); return c.y < front + .06 and c.z > eyes - .2
+    line = [(-half, eyes)]                                  # the edge: locks that lean, few of them parted
+    while line[-1][0] < half - .012:
+        x = line[-1][0]; wide = min(rng.choice((.009, .014, .02, .028)) * rng.uniform(.85, 1.15), half - x); mid = x + wide / 2
+        low = eyes + .0125 - .013 * (abs(mid) / half) ** 2.2 + rng.uniform(-.0035, .0035); lean = rng.uniform(.002, .005) * (1 if mid > 0 else -1)
+        ends = (low + .002 - lean / 2, low + .002 + lean / 2)[::1 if mid < 0 else -1]
+        line += [(x + .001, ends[0]), (x + wide * .25, ends[0] - .0022), (x + wide * .7, ends[1] - .0022), (x + wide - .001, ends[1])]
+        line.append((x + wide, ends[1] + (rng.uniform(.006, .014) if rng.random() < .35 else .0015)))
+    line[-1] = (half, line[-2][1])
+    b = bmesh.new(); b.from_mesh(o.data)
+    for x, _ in line:
+        fs = [f for f in b.faces if near(f) and min(v.co.x for v in f.verts) < x < max(v.co.x for v in f.verts)]
+        bmesh.ops.bisect_plane(b, geom=list({g for f in fs for g in (*f.verts, *f.edges, f)}), plane_co=(x, 0, 0), plane_no=(1, 0, 0))
+    for (x0, z0), (x1, z1) in zip(line, line[1:]):
+        def mine(): return [f for f in b.faces if near(f) and x0 < f.calc_center_median().x < x1]
+        bmesh.ops.bisect_plane(b, geom=list({g for f in mine() for g in (*f.verts, *f.edges, f)}), plane_co=(x0, 0, z0), plane_no=(z1 - z0, 0, x0 - x1))
+        low = [f for f in mine() if (c := f.calc_center_median()).z < z0 + (z1 - z0) * (c.x - x0) / (x1 - x0)]
+        bmesh.ops.delete(b, geom=low, context="FACES")
+    bmesh.ops.triangulate(b, faces=[f for f in b.faces if len(f.verts) > 4])
+    b.to_mesh(o.data); b.free(); print("LOCKS", len(line) // 5, len(o.data.polygons))
+
+SOCKET = {1: .0055, 0: .005}       # how far the eyes lie back under the brow, for girls and boys
+def sockets(body, girl):
+    """Sets the eyes, their lids and what lies around them deeper into the face."""
+    now = body.shape_key_add(name="now", from_mix=True); at = [v.co.copy() for v in now.data]; body.shape_key_remove(now)
+    key = body.shape_key_add(name="sockets", from_mix=False); key.value = 1
+    for side in "lr":
+        g = body.vertex_groups[f"helper-{side}-eye"].index
+        eye = [at[v.index] for v in body.data.vertices if any(x.group == g for x in v.groups)]
+        c = sum(eye, Vector()) / len(eye); far = max((v - c).length for v in eye)
+        for i, q in enumerate(at):
+            if q.y > c.y + far * 1.5 or (q.x > 0) != (c.x > 0): continue
+            d = math.hypot((q.x - c.x) / (far * 1.1), (q.z - c.z) / (far * (.95 if q.z > c.z else 1.05)))
+            t = min(1, max(0, (1.6 - d) / .6)); key.data[i].co.y += SOCKET[girl] * t * t * (3 - 2 * t)
+        print("SOCKET", side, len(eye), round(far, 4))
 
 def upper_lashes(o):
     """Takes the lower lashes off: they look like shadows under the eyes."""
@@ -186,33 +226,48 @@ def upper_lashes(o):
     bmesh.ops.delete(b, geom=[f for f in b.faces if f.calc_center_median().z < middle], context="FACES")
     b.to_mesh(o.data); b.free(); print("LASHES", len(o.data.polygons))
 
-def lid_shapes(body, eyes):
-    """How the skin around the eyes moves when they close: the resting mesh, and where each corner goes."""
+def lid_shapes(body, eyes, thick=1):
+    """How the skin around the eyes moves when they close: the resting mesh, and where each corner goes.
+    The opening is measured, and both lids meet on one line near its lower edge."""
     from mathutils.bvhtree import BVHTree
-    keys = body.data.shape_keys
-    def mixed():
-        k = body.shape_key_add(name="now", from_mix=True); at = [v.co.copy() for v in k.data]; body.shape_key_remove(k); return at
-    was = mixed(); made = []
-    for side in ("left", "right"):
-        T.load_target(body, os.path.join(os.path.dirname(T.target_full_path("eyebrows-trans-up")), "..", "expression", "units", "asian", f"eye-{side}-closure.target.gz"), weight=1, name=f"shut-{side}")
-        key = body.data.shape_keys.key_blocks[f"shut-{side}"]; key.slider_max = 3; key.value = SHUT[body.get("girl", 0)]; made.append(key)
-    shut = mixed()
-    for key in made: body.shape_key_remove(key)
-    balls = []
+    k = body.shape_key_add(name="now", from_mix=True); was = [v.co.copy() for v in k.data]; body.shape_key_remove(k)
+    faces = [tuple(f.vertices) for f in body.data.polygons]; tree = BVHTree.FromPolygons(was, faces)
+    skin = BVHTree.FromPolygons(was, [f for f in faces if max(f) < 13380]); ahead = Vector((0, 1, 0)); balls, opens = [], []
+    globe = BVHTree.FromPolygons([v.co for v in eyes.vertices], [tuple(f.vertices) for f in eyes.polygons])
     for s in (1, -1):
-        vs = [v.co for v in eyes.vertices if v.co.x * s > 0]
-        c = sum(vs, Vector()) / len(vs); balls.append((c, max((v - c).length for v in vs)))
-    for i, q in enumerate(shut):                 # over the eyeball, not through it
-        if (q - was[i]).length < 1e-5: continue
-        for c, far in balls:
-            d = q - c
-            if d.length < far * 1.03 and d.y < 0: shut[i] = c + d.normalized() * far * 1.03
-    edge = []                                    # how far the edge of each upper lid comes down and forward
-    for c, far in balls:
-        d = min((b - a for a, b in zip(was, shut) if (a - c).length < far * 1.5), key=lambda d: d.z); edge.append((d.y, d.z))
-    faces = [tuple(f.vertices) for f in body.data.polygons]
-    print("LIDS", [(round(f, 4), [round(q, 4) for q in m]) for (_, f), m in zip(balls, edge)])
-    return dict(edge=edge, tree=BVHTree.FromPolygons(was, faces), faces=faces, was=was, shut=shut, balls=balls)
+        vs = [v.co for v in eyes.vertices if v.co.x * s > 0]; c = sum(vs, Vector()) / len(vs); far = max((v - c).length for v in vs); balls.append((c, far))
+        cols = []
+        for n in range(-40, 41):                     # from the front, where is the eyeball and not the skin?
+            x = c.x + n / 40 * far * 1.1; seen = []
+            for m in range(-60, 61):
+                z = c.z + m / 60 * far; ball = globe.ray_cast(Vector((x, c.y - .1, z)), ahead)[0]; hit = skin.ray_cast(Vector((x, c.y - .1, z)), ahead)[0]
+                if ball and (hit is None or hit.y > ball.y): seen.append(z)
+            if seen: cols.append((x, max(seen), min(seen)))
+        step = far * 1.1 / 40; ends = [(a[0] + k * step, (a[1] + a[2]) / 2, (a[1] + a[2]) / 2) for a, k in ((cols[0], -2), (cols[-1], 2))]
+        opens.append([ends[0]] + cols + [ends[1]])
+    lids = dict(tree=tree, faces=faces, was=was, balls=balls, opens=opens, globe=globe, thick=thick); shut = [q.copy() for q in was]
+    for i, q in enumerate(was[:13380]):
+        (c, far) = balls[q.x < 0]
+        if (q - c).length > far * 2.2 or q.y > c.y: continue
+        up, low = opening(lids, q); high = up - low
+        if high < 1e-5: continue
+        if q.z > (up + low) / 2: d = -high * 1.04 * max(0, 1 - max(0, q.z - up) / (far * .6)) ** 1.5
+        else: d = high * .16 * max(0, 1 - max(0, low - q.z) / (far * .5)) ** 1.5
+        if abs(d) < 1e-6: continue
+        to = q + Vector((0, 0, d)); hit = skin.ray_cast(Vector((q.x, c.y - .1, q.z)), ahead)[0]
+        ball = globe.ray_cast(Vector((to.x, c.y - .1, to.z)), ahead)[0]          # over the eyeball, not through it
+        if ball: to.y = min(to.y, ball.y - ((.0013 if d < 0 else .0006) * thick if hit is not None and abs(hit.y - q.y) < .0008 else .0004))
+        shut[i] = to
+    print("LIDS", [(len(o), round(max(a - b for _, a, b in o), 4)) for o in opens])
+    return dict(lids, shut=shut)
+
+def opening(lids, at):
+    """The upper and lower edge of the open eye at this x; the same height twice beyond its corners."""
+    cols = lids["opens"][at.x < 0]
+    if at.x <= cols[0][0] or at.x >= cols[-1][0]: z = sum(cols[0 if at.x <= cols[0][0] else -1][1:]) / 2; return z, z
+    for a, b in zip(cols, cols[1:]):
+        if a[0] <= at.x <= b[0]:
+            k = (at.x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k
 
 def shift(lids, at):
     """Where a point on or near the skin goes when the eyes close."""
@@ -222,11 +277,12 @@ def shift(lids, at):
     return sum(((lids["shut"][i] - lids["was"][i]) * x for i, x in zip(ids, w)), Vector())
 
 def ride(lids, at):
-    """Where a lash goes: it stays on the edge of the lid, which moves most in the middle."""
-    (c, far), (y, z) = lids["balls"][at.x < 0], lids["edge"][at.x < 0]
-    k = max(0, 1 - ((at.x - c.x) / (far * LID)) ** 2); to = at + Vector((0, y, z)) * k * .83
-    d = to - c
-    return (c + d.normalized() * max(d.length, far * 1.05) if d.y < 0 and k else to) - at
+    """Where a lash goes: onto the line where the lids meet, turned down a little."""
+    c, far = lids["balls"][at.x < 0]; up, low = opening(lids, at)
+    to = Vector((at.x, at.y, low + (up - low) * .02 - (at.z - up) * .3))
+    ball = lids["globe"].ray_cast(Vector((to.x, c.y - .1, to.z)), Vector((0, 1, 0)))[0]
+    if ball: to.y = min(to.y, ball.y - .0018 * lids["thick"])
+    return to - at
 
 def blinks(o, lids, move=shift):
     """Gives a finished mesh the shape "blink"."""
@@ -237,29 +293,90 @@ def blinks(o, lids, move=shift):
         if d.length > 1e-5: k.data[v.index].co = v.co + d; n += 1
     k.value = 0; print("BLINK", o.name, n)
 
+def calm_skin(img, body, lids, much):
+    """The photographed skin has dark rings around the eyes, which look ill next to drawn eyes: evens the face out."""
+    import numpy as np
+    i = img.copy(); i.scale(512, 512); n = 512
+    p = np.empty(n * n * 4, dtype=np.float32); i.pixels.foreach_get(p); p = p.reshape(n, n, 4)
+    maps = np.zeros((3, n, n), dtype=np.float32)              # around the eyes, the face, the mouth
+    (c, far), was = lids["balls"][0], lids["was"]; uv = body.data.uv_layers[0].data
+    def step(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+    def weights(q):
+        if q.z < c.z - .16 or q.y > c.y + .07: return (0, 0, 0)
+        x = abs(q.x)
+        return (step((2.6 - math.hypot((x - c.x) / far, (q.z - c.z) / (far * .9))) / 1.1), step((c.y + .07 - q.y) / .05), step((c.z - .035 - q.z) / .015) * step((.04 - x) / .01))
+    for f in body.data.polygons:
+        if max(f.vertices) >= 13380: continue
+        w = [weights(was[v]) for v in f.vertices]
+        if not any(map(any, w)): continue
+        t = [np.array(uv[l].uv) * n - .5 for l in f.loop_indices]
+        for a, b, d in [(0, k, k + 1) for k in range(1, len(t) - 1)]:
+            A, B, D = t[a], t[b], t[d]; lo = np.floor(np.minimum(np.minimum(A, B), D)).astype(int) - 1; hi = np.ceil(np.maximum(np.maximum(A, B), D)).astype(int) + 2
+            area = (B[0] - A[0]) * (D[1] - A[1]) - (B[1] - A[1]) * (D[0] - A[0])
+            if abs(area) < 1e-6: continue
+            y, x = np.mgrid[max(lo[1], 0):min(hi[1], n), max(lo[0], 0):min(hi[0], n)]
+            v = ((x - A[0]) * (D[1] - A[1]) - (y - A[1]) * (D[0] - A[0])) / area; u = ((B[0] - A[0]) * (y - A[1]) - (B[1] - A[1]) * (x - A[0])) / area
+            slack = min(.5, 1 / abs(area) ** .5); inside = (v > -slack) & (u > -slack) & (v + u < 1 + slack); v, u = np.clip(v, 0, 1), np.clip(u, 0, 1)
+            for m in range(3):
+                old = maps[m][y, x]; new = np.clip(w[a][m] * (1 - v - u) + w[b][m] * v + w[d][m] * u, 0, 1)
+                maps[m][y, x] = np.where(inside, np.maximum(old, new), old)
+    eye, face, mouth = maps
+    clear = (face > .9) & (eye < .05) & (mouth < .05); tone = np.median(p[clear][:, :3], axis=0)
+    lips = np.clip(((p[..., 0] - p[..., 1]) - (tone[0] - tone[1])) / .1, 0, 1) * mouth
+    k = np.maximum(eye * (.5 + .4 * much), face * .45 * much * (1 - lips))[..., None]
+    p[..., :3] += (tone - p[..., :3]) * k
+    soft = (lips * .3 * much)[..., None]; p[..., :3] += (tone * np.array((1, .86, .84)) - p[..., :3]) * soft
+    i.pixels.foreach_set(p.ravel()); i.update(); i.pack(); print("SKIN", int(clear.sum()), int((eye > .5).sum()), tone.round(2)); return i
+
 def lash_line(o, lids, keep):
     """Turns see-through lashes, too fine for a phone, into a clear line on the edge of the lid."""
     for v in o.data.vertices:
         hit, no, _, _ = lids["tree"].find_nearest(v.co)
         v.co = hit + (v.co - hit) * keep + no * .0006
 
-def friendly_brows(o, lids, up, turn):
-    """Lifts the brows and turns their inner ends up, following the forehead."""
-    xs = [abs(v.co.x) for v in o.data.vertices]; mid = (min(xs) + max(xs)) / 2
-    for v in o.data.vertices:
-        at = v.co + Vector((0, 0, up + (mid - abs(v.co.x)) * turn))
-        hit, no, _, _ = lids["tree"].find_nearest(at)
-        v.co = Vector((at.x, hit.y, at.z)) + Vector((0, -.0012, 0))
+# The brows of Korean actors and singers: a soft front, almost straight, highest two thirds along, and a
+# short tail that never falls below the front. Heights and widths are parts of the length.
+#            rise at the peak, at the tail, half the width, room above the lashes
+BROW = {1: (.075, .05, .088, .0035), 0: (.12, .09, .1, .0035)}      # girls, boys
 
-def brow_picture(img, colour, name, wide):
-    """The hairs of a brow run together into one soft shape."""
+def draw_brows(o, lids, eyes, girl):
+    """Lays a strip over each eye, on the skin. eyes: the corners of the lashes, which give place and length."""
+    from mathutils.bvhtree import BVHTree
+    skin = BVHTree.FromPolygons(lids["was"], [f for f in lids["faces"] if max(f) < 13380])   # no helpers
+    peak, tail, wide, room = BROW[girl]; n, rows = 14, 4; vs, fs, uv = [], [], []
+    for side in (1, -1):
+        mine = [v for v in eyes if v.x * side > 0]
+        inner, outer, top = min(abs(v.x) for v in mine), max(abs(v.x) for v in mine), max(v.z for v in mine)
+        start = inner - .001; long = outer + .001 - start; base = len(vs)
+        for i in range(n + 1):
+            t = i / n; up = t / .66 if t < .66 else (1 - t) / .34
+            up = up * up * (3 - 2 * up) if t >= .66 else math.sin(up * math.pi / 2) ** 1.3
+            z = peak * up if t < .66 else tail + (peak - tail) * up
+            half = wide * (min(1, .82 + t) if t < .45 else 1 - .8 * ((t - .45) / .55) ** 1.4)
+            for j in range(rows + 1):
+                k = j / rows; at = Vector((side * (start + long * t), 0, top + room + long * (wide + z + half * (2 * k - 1))))
+                hit, no, _, _ = skin.ray_cast(Vector((at.x, -1, at.z)), Vector((0, 1, 0)))
+                vs.append(hit + no * .0013); uv.append((t, k))
+        for i in range(n):
+            for j in range(rows):
+                q = [base + i * (rows + 1) + j, base + (i + 1) * (rows + 1) + j, base + (i + 1) * (rows + 1) + j + 1, base + i * (rows + 1) + j + 1]
+                fs.append(q if side > 0 else q[::-1])
+    m = bpy.data.meshes.new("brows"); m.from_pydata(vs, [], fs); l = m.uv_layers.new()
+    for c in m.loops: l.data[c.index].uv = uv[c.vertex_index]
+    o.data = m; o.vertex_groups.clear(); o.vertex_groups.new(name="head").add(range(len(vs)), 1, "REPLACE")
+    for mod in list(o.modifiers):
+        if mod.type != "ARMATURE": o.modifiers.remove(mod)
+    print("BROWS", len(vs), round(long, 4))
+
+def brow_picture(colour, name, girl):
+    """One brow, front at the left: soft edges, a front that fades in, and a hint of hairs."""
     import numpy as np
-    i = img.copy(); i.name = name; i.scale(256, 256)
-    p = np.empty(256 * 256 * 4, dtype=np.float32); i.pixels.foreach_get(p); p = p.reshape(256, 256, 4); a = p[..., 3]
-    k = np.exp(-(np.arange(-12, 13) / wide) ** 2 / 2); k /= k.sum()
-    for axis in (0, 1): a = np.apply_along_axis(lambda v: np.convolve(v, k, "same"), axis, a)
-    p[..., 3] = np.clip(a / a.max() * 2.6, 0, 1); p[..., :3] = colour
-    i.pixels.foreach_set(p.ravel()); i.update(); i.pack(); return i
+    w, h = 256, 64; v, u = np.mgrid[0:h, 0:w]; u, v = (u + .5) / w, (v + .5) / h
+    edge = np.clip((1 - np.abs(2 * v - 1)) / .42, 0, 1); front = np.clip((u + .03 - .05 * np.abs(2 * v - 1)) / .2, 0, 1)
+    hairs = .5 + .5 * np.sin((u * 46 - v * (5 - 4 * u)) * 2 * math.pi)
+    a = edge ** 1.2 * front ** .8 * np.clip((1 - u) / .06, 0, 1) * (1 - .22 * hairs * (1 - .5 * u))
+    p = np.ones((h, w, 4), dtype=np.float32); p[..., :3] = np.array(colour) * (1.15 if girl else 1) + (.03 if girl else .015); p[..., 3] = a * (.96 if girl else 1)
+    i = bpy.data.images.new(name, w, h, alpha=True); i.pixels.foreach_set(p.ravel()); i.update(); i.pack(); return i
 
 def shorten(o, rig):
     """Ends a long skirt just below the knee."""
@@ -450,13 +567,14 @@ def build(name, c):
     if c.get("uniform"):
         girl = c["body"]["gender"] < .5
         for k, x in (dict(FACE, **SOFT) if girl else FACE).items():
-            if c["body"]["gender"] > .5 and not k.startswith("eye"): x *= .5
+            if c["body"]["gender"] > .5 and not k.startswith("eye"): x *= .8 if k.startswith("mouth") else .5
             for full in ([f"l-{k}", f"r-{k}"] if k.startswith("eye-") else [k]):
                 if not os.path.exists(T.target_full_path(full) or ""): print("NO TARGET", full)
                 else:
                     T.load_target(body, T.target_full_path(full), weight=min(x, 1), name=full)
                     if girl and x > 1:      # Blender stops at 1 unless told otherwise
                         key = body.data.shape_keys.key_blocks[full]; key.slider_max = 3; key.value = x
+    if not c.get("eyes"): sockets(body, int(c["body"]["gender"] < .5))
     rig = H.add_builtin_rig(body, "game_engine")
     H.set_character_skin(find("skins", c["skin"], "mhmat"), body, skin_type="GAMEENGINE")
     parts = []
@@ -477,7 +595,9 @@ def build(name, c):
     body["girl"] = int(c["body"]["gender"] < .5)
     e = parts[0][0].evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     eyes_top = max(v.co.z for v in e.vertices) + .004
-    lids = lid_shapes(body, e) if not c.get("eyes") else None
+    lids = lid_shapes(body, e, 2.2 if town else 1) if not c.get("eyes") else None
+    lashes = [v.co.copy() for o, _, item, _ in parts if item == "eyelashes01" for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices]
+    if lids: skin = calm_skin(skin, body, lids, .5 if town else 1)
     for o, what, item, k in parts:
         img = comic_eyes(f"{name}_eyes", c["iris"]) if what == "eyes" and c.get("iris") else picture(o)
         if item in c.get("knee", []):
@@ -486,26 +606,31 @@ def build(name, c):
                 if mod.type == "MASK" and "helper" not in mod.name.lower() and "skirt" in (mod.name + mod.vertex_group).lower(): body.modifiers.remove(mod)
         if item == c.get("fringe"): only_fringe(o, rig)
         if what == "hair" and c.get("uniform") and c["body"]["gender"] < .5:
-            if item == c.get("fringe") or not c.get("fringe"): trim_fringe(o, eyes_top)
+            locks = item == c.get("fringe") or not c.get("fringe")
+        else: locks = False
         if item == "eyelashes01": upper_lashes(o)
         if what == "brow":
             if o.data.shape_keys: only(o); bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
-            if item == "eyelashes01": lash_line(o, lids, .3 if body["girl"] else .16)
+            if item == "eyelashes01": lash_line(o, lids, .13 if body["girl"] else .07)
             else:
-                friendly_brows(o, lids, *((.002, .4) if body["girl"] else (.005, .22)))
-                img = brow_picture(img, c["brows"], f"{name}_brows", 1.6 if body["girl"] else 2.6)
+                draw_brows(o, lids, lashes, body["girl"])
+                img = brow_picture(c["brows"], f"{name}_brows", body["girl"])
         if item == "toigo_fisherman_sweater":          # loose, so that nothing shows through the knit
             only(o)
             if o.data.shape_keys: bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
             for v in o.data.vertices: v.co += v.normal * .012
         finish(o, int({"cloth": FACES["cloth"], "hair": FACES["hair"], "prop": FACES["prop"]}.get(what, 400 / less) * less))
+        if locks: cut_fringe(o, eyes_top, name)
         plain(o, f"{name}_{item}", None if what == "eyes" and c.get("eyes") else img, (256 if town else 512) if what in ("cloth", "hair") else 256,
               dye.get(item), item in grey, what in ("hair", "brow"), c.get("eyes") if what == "eyes" else None)
+        if item == "eyebrow001":                       # soft edges, not cut out
+            t = o.data.materials[0].node_tree; b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+            t.links.new(next(n for n in t.nodes if n.type == "TEX_IMAGE").outputs["Alpha"], b.inputs["Alpha"])
         if item == "eyelashes01":
             m = o.data.materials[0]; b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
             for k in ("Base Color", "Alpha"):
                 for l in list(b.inputs[k].links): m.node_tree.links.remove(l)
-            b.inputs["Base Color"].default_value = (*[x * .35 for x in c["brows"]], 1); b.inputs["Alpha"].default_value = 1
+            b.inputs["Base Color"].default_value = (*[x * .5 + .012 for x in c["brows"]], 1); b.inputs["Alpha"].default_value = 1
         if item == "eyelashes01": blinks(o, lids, ride)
         if item in c.get("flat", {}):
             m = o.data.materials[0]; b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -518,7 +643,7 @@ def build(name, c):
             if mod.type == "MASK": bpy.ops.object.modifier_apply(modifier=mod.name)
         uniforms.sew(c["uniform"], body, rig, c["body"]["gender"] > .5, c["badge"])
     print("MASKS", [(m.name, m.vertex_group) for m in body.modifiers if m.type == "MASK"])
-    finish(body, int(FACES["body"] * less)); plain(body, f"{name}_skin", skin, 512, c.get("pale"), bool(c.get("pale")), filth=bool(c.get("pale")))
+    finish(body, int(FACES["body"] * less), lids and lids["balls"]); plain(body, f"{name}_skin", skin, 512, c.get("pale"), bool(c.get("pale")), filth=bool(c.get("pale")))
     if lids: blinks(body, lids)
     if c.get("ribbon"): ribbon(rig, c["ribbon"])
     book = c.get("book")

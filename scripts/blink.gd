@@ -21,6 +21,12 @@ static func teach(model: Node) -> void:
 		b.lids = found
 		model.add_child(b)
 
+## The next blink of this model comes after so many seconds: for a camera that is close only for a moment.
+static func soon(model: Node, after: float) -> void:
+	for b in model.get_children():
+		if b is Blink:
+			b.wait = after
+
 func _process(dt: float) -> void:
 	if at < 0:
 		wait -= dt

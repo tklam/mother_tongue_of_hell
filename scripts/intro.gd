@@ -22,6 +22,8 @@ var shake := 0.0
 var girl: Node3D
 var body: AnimationPlayer
 var sealer := Sealer.new()
+var manner: Manner
+var manners: Array = []                      # of the friends; nothing for a model with other bones
 var glow: MeshInstance3D
 var hand_light := OmniLight3D.new()
 var letters: Array[Label3D] = []
@@ -120,6 +122,7 @@ func build_street() -> void:
 	body = girl.find_children("*", "AnimationPlayer", true, false)[0]
 	body.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 	body.play("idle")
+	manner = Manner.give(girl, "Player")
 	var bones := girl.find_children("*", "Skeleton3D", true, false)
 	if not bones.is_empty() and Sealer.fits(bones[0]):      # a player's own model may have other bones
 		bones[0].add_child(sealer)
@@ -285,8 +288,12 @@ func bring(who: Array) -> Node3D:
 	var a: AnimationPlayer = n.find_children("*", "AnimationPlayer", true, false)[0]
 	a.get_animation("idle").loop_mode = Animation.LOOP_LINEAR
 	a.play("idle")
-	a.seek(randf())
+	a.seek(randf() * a.get_animation("idle").length)
+	var m := Manner.give(n, who[0])
+	manners.append(m)
 	var s := Sealer.new()
+	s.pace = .7 + .1 * [3, 1, 0, 7][friends.size() % 4]
+	s.fore = [.29, .25, .24, .28][friends.size() % 4]
 	var bones := n.find_children("*", "Skeleton3D", true, false)
 	(bones[0] if not bones.is_empty() and Sealer.fits(bones[0]) else n).add_child(s)
 	friends.append(n)
@@ -302,6 +309,7 @@ func free_hands(n: Node3D) -> void:
 func gather() -> void:
 	shot(Vector3(.5, .7, -2.3), Vector3(0, 1.35, 4.4), Vector3(0, .95, -1.5), Vector3(0, 1.25, 4.4), 2.6)
 	sealer.rest()
+	Blink.soon(girl, 1.6)
 	play("growl", .5)
 	await wait(.5)
 	for i in FRIENDS.size():
@@ -310,31 +318,45 @@ func gather() -> void:
 		var place: Vector3 = FRIENDS[i][1]
 		var n := bring(FRIENDS[i])
 		n.position = place + Vector3(signf(place.x) * 2.2, 3.6, 1.8)
+		var secs: float = [.4, .33, .44, .27][i]          # heavy or light, high or low
+		n.position.y = [3.2, 3.6, 4.3, 2.7][i]
+		n.rotation.y = PI + [.5, -.4, .2, -.9][i]
 		var t := n.create_tween().set_parallel()
-		t.tween_property(n, "position:x", place.x, .34)
-		t.tween_property(n, "position:z", place.z, .34)
-		t.tween_property(n, "position:y", 0.0, .34).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		t.chain().tween_callback(func():
+		t.tween_property(n, "position:x", place.x, secs)
+		t.tween_property(n, "position:z", place.z, secs)
+		t.tween_property(n, "rotation:y", PI, secs + .12)
+		t.tween_property(n, "position:y", 0.0, secs).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		t.tween_callback(func():
+			if manners[i]:
+				manners[i].hit([3.4, 2.4, 1.8, 4.2][i])
 			Effects.blast(self, place + Vector3.UP * .1, .45, GOLD)
 			play("boom", 1.5)
-			shake = maxf(shake, .4))
-		await wait(.26)
+			shake = maxf(shake, .4)).set_delay(secs)
+		await wait([.34, .2, .3, .2][i])
 	await wait(.5)
 	await badges()
 	if titled:
 		return
 	shot(Vector3(0, 1.0, -1.7), Vector3(0, 1.25, 4.4), Vector3(0, .95, -1.4), Vector3(0, 1.25, 4.4), 1.2)
+	for i in friends.size():
+		Blink.soon(friends[i], .3 + .13 * i)
+	Blink.soon(girl, .45)
 	await wait(.15)
 	# Five people, one seal each.
 	if titled:
 		return
 	sealer.take("spear")
-	for i in seals_of.size():
+	play("ding", .8)
+	for x in [[3, .07], [1, .16], [0, .09], [2, .2]]:       # who, and how long after the one before
+		await wait(x[1])
+		if titled:
+			return
+		var i: int = x[0]
 		seals_of[i].take(FRIENDS[i][2])
 		free_hands(friends[i])
 		Effects.blast(self, FRIENDS[i][1] + Vector3(0, 1.15, -.3), .25, GOLD)
-	play("ding", .8)
-	await wait(.75)
+		play("ding", .85 + .08 * i)
+	await wait(.5)
 
 ## Where the school badge is: on the left of the chest, a hand below the neck.
 func badge_of(n: Node3D, down: float) -> Vector3:
@@ -407,11 +429,15 @@ func together() -> void:
 		return
 	shot(Vector3(.2, 1.6, 12.2), Vector3(0, 2.6, -8), Vector3(0, 1.9, 11.4), Vector3(0, 3.0, -10), 2.6)
 	giant.words_left = FRIENDS.size() + 1
+	for i in friends.size():               # each turns to the giant in their own time
+		friends[i].create_tween().tween_property(friends[i], "rotation:y", PI + [-.1, .16, -.26, .3][i], [.7, .4, .9, .3][i]).set_trans(Tween.TRANS_SINE)
 	await wait(.35)
 	for i in FRIENDS.size():
 		if titled:
 			return
 		seals_of[i].open_palms()
+		if manners[i]:
+			manners[i].hit([-1.6, -2.2, -1.2, -2.8][i])
 		var l := Label3D.new()
 		l.text = LAST[1]               # the word on its card
 		l.font = fonts[LAST[0]]
@@ -437,7 +463,7 @@ func together() -> void:
 			giant.hurt()
 			if cards.has(giant):
 				cards[giant].show_entry({"word": LAST[1], "reading": LAST[2], "gloss": LAST[3]}, 0, false, giant.words_left, 5))
-		await wait(.24)
+		await wait([.3, .15, .32, .2][i])
 	await wait(.35)
 	await linger(.3, .5)
 	await wait(.5)
@@ -465,6 +491,7 @@ func film() -> void:
 			shot(Vector3(2.1, 1.25, 2.2), Vector3(0, 1.0, 4), Vector3(1.5, 1.2, 1.7), Vector3(0, 1.0, 4), 1.5)
 		else:
 			shot(Vector3(-1.5, 1.35, 1.9), Vector3(0, 1.2, 4), Vector3(-.9, 1.3, 1.6), Vector3(0, 1.2, 4), 1.4)
+		Blink.soon(girl, [.7, .35, .3][n])       # while her face is seen
 		var word: String = WORDS[n][1]
 		for i in word.length():
 			sealer.take(seals[n][i])
@@ -669,8 +696,11 @@ func show_title() -> void:
 		n.queue_free()                # some may still be in the air
 	friends.clear()
 	seals_of.clear()
-	for f in FRIENDS:
-		free_hands(bring(f))
+	manners.clear()
+	for i in FRIENDS.size():
+		var n := bring(FRIENDS[i])
+		n.rotation.y = PI + [-.1, .16, -.26, .3][i]
+		free_hands(n)
 	sealer.take("spear")
 	for i in seals_of.size():
 		seals_of[i].take(FRIENDS[i][2])
