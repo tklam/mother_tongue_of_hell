@@ -13,6 +13,9 @@ var stick_id := -1
 var look_id := -1
 var stick_from := Vector2.ZERO
 var stick := Vector2.ZERO
+var guided := false              # led along a path: any finger looks around
+var lead := Vector3.ZERO         # which way, on the map; its length is the pace
+var looked := 99.0               # seconds since a finger or the mouse turned the view
 var bob := 0.0
 var kick := 0.0
 var shake := 0.0
@@ -44,13 +47,14 @@ func stop() -> void:
 	stick_id = -1
 	look_id = -1
 	stick = Vector2.ZERO
+	lead = Vector3.ZERO
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not active:
 		return
 	var size := get_viewport().get_visible_rect().size
 	if e is InputEventScreenTouch:
-		if e.pressed and e.position.x < size.x / 2 and stick_id < 0:
+		if e.pressed and e.position.x < size.x / 2 and stick_id < 0 and not guided:
 			stick_id = e.index
 			stick_from = e.position
 			stick = Vector2.ZERO
@@ -70,6 +74,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		turn(e.relative * .0028)
 
 func turn(d: Vector2) -> void:
+	looked = 0
 	if zoom:
 		d *= .3
 	yaw -= d.x
@@ -90,6 +95,9 @@ func _physics_process(dt: float) -> void:
 	if active:
 		want = (keys() + stick).limit_length()
 	var dir := Basis(Vector3.UP, yaw) * Vector3(want.x, 0, want.y)
+	looked += dt
+	if active and guided and want == Vector2.ZERO:
+		dir = lead
 	var fall := 0.0 if is_on_floor() else velocity.y - 22 * dt
 	velocity.y = 0
 	velocity = velocity.lerp(dir * SPEED * pace * (.4 if zoom else 1.0), minf(1, dt * 12))

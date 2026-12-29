@@ -84,6 +84,10 @@ func run(code: String, first: int, last: int) -> void:
 					g.pause()       # long enough: on by the pause menu
 					press(g)
 					continue
+				if OS.has_environment("GUIDED"):
+					g.set_guided(true) if not g.guided else null
+					was = 1
+					continue
 				if not g.in_reach().is_empty():
 					g.toggle_board()
 					continue

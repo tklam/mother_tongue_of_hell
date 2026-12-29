@@ -233,6 +233,11 @@ func paint(b: Button, good: bool) -> void:
 	if not b.text.begins_with("✓") and not b.text.begins_with("×"):
 		b.text = ("✓ " if good else "× ") + b.text
 
+## What sort of answer this is, for the record of what is remembered. Pairing says too little.
+func kind_now() -> String:
+	var k: String = queue[asked - 1][0] if asked > 0 and asked <= queue.size() else ""
+	return "" if k == "match" else k
+
 func settle(w: Dictionary, good: bool, share := 1.0) -> void:
 	game.play("pickup" if good else "wrong", 1.1 if good else .9)
 	if good:
@@ -241,7 +246,7 @@ func settle(w: Dictionary, good: bool, share := 1.0) -> void:
 		gained += got
 		game.heal(got.x)
 		game.recharge(got.y)
-	learner.revised(w.word, good)
+	learner.revised(w.word, good, kind_now())
 
 func pairs(four: Array) -> void:
 	open_word = ""

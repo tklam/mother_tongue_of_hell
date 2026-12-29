@@ -257,10 +257,22 @@ static func road_id(t: Vector2i) -> int:
 	return (1 << 40) + ((t.x + 32768) << 16) + t.y + 32768
 
 ## Points to walk through to get from a to b. Empty if there is no way.
-func route(a: Vector3, b: Vector3) -> PackedVector3Array:
+## `by_stairs` leaves the lifts out.
+func route(a: Vector3, b: Vector3, by_stairs := false) -> PackedVector3Array:
 	if map.get_point_count() == 0:
 		return PackedVector3Array()
-	return map.get_point_path(near(a), near(b))
+	var shut: Array = []
+	if by_stairs:
+		for t in towers.values():
+			for i in t.shaft_spots:
+				if map.has_point(t.first_id + i) and not map.is_point_disabled(t.first_id + i):
+					shut.append(t.first_id + i)
+	for i in shut:
+		map.set_point_disabled(i)
+	var way := map.get_point_path(near(a), near(b))
+	for i in shut:
+		map.set_point_disabled(i, false)
+	return way
 
 ## Closest map point, strongly preferring the same floor.
 func near(p: Vector3) -> int:

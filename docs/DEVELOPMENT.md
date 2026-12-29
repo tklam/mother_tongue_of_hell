@@ -68,6 +68,9 @@ godot --headless --path . --fixed-fps 60 -s tests/footfall_check.gd             
 godot --headless --path . --fixed-fps 60 -s tests/listen_check.gd                # questions by ear
 godot --headless --path . --fixed-fps 60 -s tests/seal_check.gd                  # the words of a chapter, staying or going on, medals
 godot --headless --path . --fixed-fps 60 -s tests/trapped_check.gd -- 6         # nobody stuck in walls or objects in chapter 6; several chapters can run side by side
+godot --headless --path . --fixed-fps 60 -s tests/memory_check.gd                # words asked from memory on a later day
+godot --headless --path . --fixed-fps 60 -s tests/guide_check.gd                 # the guided path and its controls
+GUIDED=1 godot --headless --path . --fixed-fps 60 -s tests/campaign.gd -- ja 1 1  # a chapter on the guided path
 godot --headless --path . --fixed-fps 60 -s tests/practice_check.gd              # echoes, chests, friends, chapter ends
 godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs
 godot --headless --path . --fixed-fps 60 -s tests/errand_check.gd                # deliveries: nobody shares a name

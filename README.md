@@ -37,8 +37,10 @@ Every word comes with its reading and its English meaning. For Android and PC.
 ## Why a game?
 Vocabulary needs a lot of repetition, and a game gives you a reason to come back for it.
 * **Learn it well, or move on:** every chapter has 8 words of its own, and each seals after two good answers. At the goal you see which are still open. Stay and practise, or go on: it is your choice. What you leave behind opens the next chapter, and sealing all 8 earns gold and a present.
+* **Your way, or one-handed:** explore freely, or choose the guided path. You are led to each goal, the board comes up when there is a word to spell, and one thumb is enough. Switch any time in the pause menu.
+* **Do you still know it?** A word from another day sometimes returns *from memory*: only its meaning, no help. The journal shows how many you still remember after days, a week and a month.
 * **Practice comes to you:** every third fight, chests, friends and the end of each chapter ask a few quick questions about your weakest words. You can skip them or switch them off.
-* **Train your ear:** some demons only say their word and show its meaning, while its tiles light up on the board. Questions ask you to hear a word and pick its meaning or its writing, or to pick the right recording among words that sound alike, always with a hint: the meaning or the syllables. The journal has a round of listening only.
+* **Train your ear:** some demons only say their word and show its meaning, while its tiles light up on the board, fewer as you learn it. Questions ask you to hear a word and pick its meaning or its writing, or to pick the right recording among words that sound alike, always with a hint: the meaning or the syllables. The journal has a round of listening only.
 * **Find your way:** inside buildings each wing has its own colour and pattern, named on the wall in the language you learn, and the map shows the same colours.
 * **Mend the world:** wrecked cars and fallen trees have lost their names. Spell the name and they stand up again, with no demon rushing you.
 * **Save the townspeople:** 20 of them were turned to stone. Say who they were, and they thank you and run home. The doctor heals you, the teacher restores your magic, the driver blocks a hit. Each new face makes you a little stronger for good, and every five bring a present.

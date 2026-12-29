@@ -58,18 +58,19 @@ func glow(talking: bool, loud: float, dt: float) -> void:
 	box.shadow_color = Color(1, .6, .1, .6 * lit)
 	box.shadow_size = int(18 * lit)
 
-func show_entry(e: Dictionary, stage: int, hinted: bool, left := 1, all := 1, next: Array = [], by_ear := false) -> void:
+func show_entry(e: Dictionary, stage: int, hinted: bool, left := 1, all := 1, next: Array = [], by_ear := false, trial := false) -> void:
 	var full := (stage == 0 or hinted) and not by_ear
 	word.text = Learner.tiles(e.word if full else Learner.mask(e.word, stage))
 	word.add_theme_color_override("font_color", Color(.55, .8, 1) if hinted else Color(1, .93, .8))
 	if by_ear:
 		word.text = Learner.tiles(Learner.mask(e.word, 2))
-	reading.text = e.reading
-	reading.visible = full
+	reading.text = "forgot? tap here" if trial else e.reading
+	reading.visible = full or trial
 	gloss.text = "♪ ▶  " + e.gloss if by_ear else e.gloss    # sounds alone are too hard to tell apart
 	life.visible = all > 1
 	life.text = "■".repeat(left) + "□".repeat(maxi(0, all - left))
 	after.visible = not next.is_empty()
 	after.text = "→ " + "   ".join(next)
-	badge.visible = fresh > 0
+	badge.text = "FROM MEMORY" if trial else "★ NEW ★"
+	badge.visible = fresh > 0 or trial
 	reset_size()

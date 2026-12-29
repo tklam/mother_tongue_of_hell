@@ -4,6 +4,8 @@ extends Node3D
 enum Mode { MENU, EXPLORE, FIGHT, DEAD, PAUSED, STORY, MAP }
 const ENGAGE := 19.0             # a hunting demon this close starts a fight, with time to study the board
 const HINT_AFTER := 18.0
+const TRIAL_HELP := 30.0          # a memory check leaves more time before help comes
+const TRIAL := .65                # how often a word due today is one
 const MEND_GIFT := 5              # every fifth thing mended holds something
 const ECHO_EVERY := 3             # fights between two practice breaks
 const FREE_STROKE := 20            # the most MP a word spelled in one stroke gives back
@@ -107,6 +109,10 @@ var joined := 0
 var hands := Hands.new()          # they form a seal with every swap
 var board_live := false           # the board still fits the demons being faced
 var sword_button := Button.new()
+var walk_button := Button.new()  # guided path: stop and go
+var guided := false              # led along a path instead of walking freely
+var asked_guided := false        # the player has been asked which
+var guide := Guide.new(self)
 var talker: Demon = null          # the demon speaking now
 
 var ui := CanvasLayer.new()
@@ -179,6 +185,8 @@ func _ready() -> void:
 		music_on = cfg.get_value("audio", "music", true)
 		tile_hints = cfg.get_value("play", "tile_hints", true)
 		saver = cfg.get_value("play", "saver", false)
+		asked_guided = cfg.has_section_key("play", "guided")
+		guided = cfg.get_value("play", "guided", false)
 	apply_graphics()
 	tale = JSON.parse_string(FileAccess.get_file_as_string("res://data/story.json"))
 	teachings = JSON.parse_string(FileAccess.get_file_as_string("res://data/heroes.json"))
@@ -592,6 +600,22 @@ func run_home(dt: float) -> void:
 				r.queue_free()
 
 ## Everyone turned back so far, and gaps for those still stone.
+## What is still known after days away, and how sure that is.
+func memory_page(before: int) -> void:
+	blank_menu("MEMORY")
+	menu_inner.add_child(note_label("Now and then a word from another day comes FROM MEMORY: only its meaning, no help. Only the first try of a day counts."))
+	for part in [["Spelled from the meaning", true], ["Picked from a few answers\n(some are lucky guesses)", false]]:
+		var head := note_label(part[0])
+		head.add_theme_color_override("font_color", Color(1, .6, .2))
+		menu_inner.add_child(head)
+		for span in Learner.SPANS:
+			var r := learner.retention(span[0], span[1], part[1])
+			var much := "nothing yet" if r[1] == 0 else "%d of %d words%s" % [r[0], r[1], "   %d%%" % roundi(100.0 * r[0] / r[1]) if r[1] >= Learner.ENOUGH else "   too few to judge"]
+			var l := note_label("%s:   %s" % [span[2], much])
+			l.modulate.a = .5 if r[1] == 0 else 1.0
+			menu_inner.add_child(l)
+	menu_box.add_child(row_of_buttons([["Back", journal.bind(before), false]]))
+
 func town_page(before: int, page := 0) -> void:
 	var many: int = learner.rescued.size()
 	blank_menu("TOWNSPEOPLE")
@@ -739,6 +763,11 @@ func build_ui() -> void:
 	sword_button.flat = true
 	sword_button.draw.connect(draw_swords)
 	ui.add_child(sword_button)
+	walk_button.focus_mode = Control.FOCUS_NONE
+	walk_button.flat = true
+	walk_button.pressed.connect(func(): guide.walking = not guide.walking)
+	walk_button.draw.connect(draw_walk)
+	ui.add_child(walk_button)
 	# Order matters: marks over the scope, buttons over both.
 	map.game = self
 	map.tapped.connect(toggle_map)
@@ -954,9 +983,9 @@ func choose_mode(code: String) -> void:
 	var l := Learner.new(code)
 	var total: int = tale.chapters.size()
 	open_menu(l.info.name.to_upper(), "Close the gate to LLM Hell,\nor see how long you last.%s" % fading_note(l), [
-		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), play_chapter.bind(code, mini(l.story, total - 1))],
+		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), set_out.bind(play_chapter.bind(code, mini(l.story, total - 1)))],
 		["Chapters  (%d/%d)" % [mini(l.story, total), total], choose_chapter.bind(code)],
-		["Endless  (best %d)" % l.best, start.bind(code)],
+		["Endless  (best %d)" % l.best, set_out.bind(start.bind(code))],
 		["Daily revision  (%d fading)" % l.fading().size(), daily.bind(code) if Revision.ready_for(l) else null],
 		["Train weak words  (%d)" % l.weakest().size(), train.bind(code) if l.weakest().size() > 0 else null],
 		["Back", show_menu]])
@@ -1000,6 +1029,7 @@ func journal(before: int) -> void:
 			"The same, but only by ear." if voices_on else "Voices are off. Switch them on in the pause menu."],
 		["Words", word_list.bind(before)],
 		["Phrases  (%d/%d)" % [WordBook.phrases(learner).size(), WordBook.phrase_count(learner)], phrase_page.bind(before, 0)],
+		["Memory", memory_page.bind(before)],
 		["Townspeople  (%d/%d)" % [learner.rescued.size(), Petrified.PEOPLE.size()], town_page.bind(before)],
 		["Story", chapter_notes.bind(before)],
 		["Back", pause_menu.bind(before)]])
@@ -1046,6 +1076,7 @@ func word_page(before: int, by: String, group: String, page: int) -> void:
 		["Revise these", revise.bind(here, met.map(func(w): return w.word)) if can else null, false]]))
 
 func word_row(w: Dictionary) -> HBoxContainer:
+	learner.saw(w.word)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	var b := small_button(w.word, speak.bind(w.word), 24)
@@ -1088,6 +1119,7 @@ func flip_phrases(before: int, page: int, forward: bool) -> void:
 
 ## Each word has one colour in both languages; what only joins them is grey.
 func phrase_row(p: Dictionary) -> HBoxContainer:
+	p.words.map(learner.saw)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	var b := small_button("♪", say_phrase.bind(p), 26)
@@ -1383,6 +1415,10 @@ func layout() -> void:
 	else:
 		sword_button.position = Vector2(16 + i.x, free_area().end.y - 84 - (0.0 if tall else i.w))
 	sword_button.queue_redraw()
+	walk_button.visible = guided and mode == Mode.EXPLORE and not facing
+	walk_button.size = Vector2(124, 124)
+	walk_button.position = Vector2(right - 142, maxf(s.y * (.66 if tall else .7) - 40, s.y * .5 + 136))
+	walk_button.queue_redraw()
 	eye_button.visible = mode == Mode.EXPLORE and wears("binoculars")
 	eye_button.position = Vector2(right - 262, 64 + top)
 	clock_label.position = Vector2(0, (64 if tall else 12) + top)
@@ -1434,6 +1470,8 @@ func start(code: String, story := false) -> void:
 	if race:
 		race.queue_free()
 		race = null
+	guide.reset()
+	player.guided = guided
 	staying = false
 	honoured = false
 	seals_lit = 0
@@ -1863,6 +1901,8 @@ func toggle_music(before: int) -> void:
 	cfg.set_value("audio", "voices", voices_on)
 	cfg.set_value("play", "scares", scares_on)
 	cfg.set_value("play", "practice", practice_on)
+	if asked_guided:
+		cfg.set_value("play", "guided", guided)
 	cfg.save(settings_path)
 	pause_menu(before)
 
@@ -1871,7 +1911,7 @@ func toggle_voices(before: int) -> void:
 	for d in foes:
 		if d.by_ear:
 			d.by_ear = false
-			show_card(d, 0 if d.hinted else learner.stage(d.entry.word), d.hinted)
+			show_card(d, shown_stage(d), d.hinted)
 	music_on = not music_on           # toggle_music flips it back and saves both
 	toggle_music(before)
 
@@ -1898,7 +1938,7 @@ func speak(word: String, by: Demon = null) -> void:
 
 ## A demon says its word unless the player is meant to recall it.
 func growl_word(d: Demon) -> void:
-	if learner.stage(d.entry.word) < 2 or d.hinted or d.by_ear:
+	if shown_stage(d) < 2 or d.by_ear:
 		speak(d.entry.word, null if d is Broken else d)
 
 func run_voices(dt: float) -> void:
@@ -1951,6 +1991,34 @@ func mix_music(dt: float) -> void:
 		if not wanted_now and p.volume_db <= SILENT and p.playing:
 			p.stop()
 
+func toggle_guided(before: int) -> void:
+	set_guided(not guided)
+	music_on = not music_on
+	toggle_music(before)
+
+func set_guided(on: bool) -> void:
+	guided = on
+	asked_guided = true
+	guide.reset()
+	player.guided = on
+	player.lead = Vector3.ZERO
+
+## The first time, the player chooses how to get about; afterwards the pause menu changes it.
+func set_out(go: Callable) -> void:
+	if asked_guided:
+		go.call()
+		return
+	var choose := func(on: bool):
+		set_guided(on)
+		var cfg := ConfigFile.new()
+		cfg.load(settings_path)
+		cfg.set_value("play", "guided", on)
+		cfg.save(settings_path)
+		go.call()
+	open_menu("HOW WILL YOU GO?", "You can change this at any time in the pause menu.", [
+		["Explore freely", choose.bind(false), "Walk where you like, with two thumbs or a keyboard."],
+		["Guided path", choose.bind(true), "You are led along, and only spell. One hand is enough."]])
+
 func toggle_practice(before: int) -> void:
 	practice_on = not practice_on
 	music_on = not music_on
@@ -1998,13 +2066,13 @@ func guides() -> Array:
 	if not tile_hints:
 		return []
 	return foes.filter(func(d): return not d.entry.is_empty()).map(func(d):
-		var seen := Learner.tiles(Learner.mask(d.entry.word, 0 if d.hinted or d.by_ear else learner.stage(d.entry.word)))
+		var seen := Learner.tiles(Learner.mask(d.entry.word, lit_stage(d)))
 		return [Learner.tiles(d.entry.word), range(seen.length()).filter(func(k): return seen[k] != "＿"), d.hue])
 
 func pause_menu(before: int) -> void:
 	open_menu("PAUSED", "%d of %d words learnt" % [learner.mastered(), learner.words.size()], [
 		["Continue", resume.bind(before)]] + ([["Go on to the next chapter", leave]] if staying and not won and calm(before) else []) + [
-		["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
+		["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Walking: " + ("guided path" if guided else "free"), toggle_guided.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
 
 func resume(before: int) -> void:
 	if before == Mode.EXPLORE:
@@ -2137,7 +2205,7 @@ func greet(d: Demon) -> void:
 		assign(d)
 	elif not prompts.has(d):
 		add_card(d)
-		show_card(d, 0 if d.hinted else learner.stage(d.entry.word), d.hinted)
+		show_card(d, shown_stage(d), d.hinted)
 
 func add_card(d: Demon) -> void:
 	var taken := foes.filter(func(f): return f != d and prompts.has(f)).map(func(f): return f.hue)
@@ -2146,7 +2214,7 @@ func add_card(d: Demon) -> void:
 			d.hue = h
 			break
 	prompts[d] = Prompt.new(font)
-	prompts[d].tapped.connect(growl_word.bind(d))
+	prompts[d].tapped.connect(tap_card.bind(d))
 	cards.add_child(prompts[d])
 
 # ---------------------------------------------------------------- the standoff
@@ -2167,6 +2235,7 @@ func toggle_board() -> void:
 			there.sort_custom(func(a, b): return a.position.distance_squared_to(player.position) < b.position.distance_squared_to(player.position))
 			begin_fight(there)
 	elif mode == Mode.FIGHT and not foes.is_empty() and foes[0] is Broken and not view.dragging:
+		guide.pass_by(foes[0])
 		foes.clear()
 		board_live = false
 		explore()
@@ -2224,6 +2293,17 @@ func standoff(dt: float, close: Array) -> void:
 			hit_player(int(d.stats.damage))
 			if mode != Mode.EXPLORE:
 				return
+
+func draw_walk() -> void:
+	var c := walk_button.size / 2
+	walk_button.draw_circle(c, c.x - 2, Color(.05, .02, .03, .62))
+	walk_button.draw_arc(c, c.x - 4, 0, TAU, 40, Color(1, .8, .5, .5), 4, true)
+	var tint := Color(1, .85, .6)
+	if guide.walking:
+		for x in [-13, 13]:
+			walk_button.draw_rect(Rect2(c + Vector2(x - 7, -24), Vector2(14, 48)), tint)
+	else:
+		walk_button.draw_colored_polygon([c + Vector2(-17, -27), c + Vector2(28, 0), c + Vector2(-17, 27)], tint)
 
 func draw_swords() -> void:
 	var c := sword_button.size / 2
@@ -2350,7 +2430,8 @@ func assign(d: Demon) -> void:
 	if not prompts.has(d):
 		add_card(d)
 	var w: String = d.entry.word
-	d.by_ear = can_listen(d) and randf() < BY_EAR
+	d.trial = learner.can_test(w) and not foes.any(func(f): return f != d and f.trial) and randf() < TRIAL
+	d.by_ear = not d.trial and can_listen(d) and randf() < BY_EAR
 	if not learner.memory.has(w) and not greeted.has(w):
 		# Never met: the world nearly stops while a clear voice says it.
 		greeted[w] = true
@@ -2360,7 +2441,7 @@ func assign(d: Demon) -> void:
 		speak(w)
 	else:
 		prompts[d].fresh = 0
-		show_card(d, learner.stage(w), false)
+		show_card(d, shown_stage(d), false)
 		growl_word(d)
 	repeat_in = 5.0 if d.by_ear else 8.0
 
@@ -2368,8 +2449,35 @@ func assign(d: Demon) -> void:
 func can_listen(d: Demon) -> bool:
 	return voices_on and learner.stage(d.entry.word) > 0 and voice_of(d.entry.word) != null and not foes.any(func(f): return f != d and f.by_ear)
 
+## How much of its word may be seen: 0 all, 1 half, 2 nothing.
+func shown_stage(d: Demon) -> int:
+	return 0 if d.hinted else (2 if d.trial else learner.stage(d.entry.word))
+
+## The tiles lit for it. A word that is only spoken lights them all at first, half of them once
+## it is learnt, and none when it is known by heart.
+func lit_stage(d: Demon) -> int:
+	if d.hinted or not d.by_ear:
+		return shown_stage(d)
+	var s := learner.stage(d.entry.word)
+	return 2 if s == 2 and learner.level(d.entry.word) >= Learner.HEART else maxi(0, s - 1)
+
+## A tap on a card says the word again, or owns up to having forgotten it.
+func tap_card(d: Demon) -> void:
+	if d.trial and mode == Mode.FIGHT:
+		help(d)
+	else:
+		growl_word(d)
+
+func help(d: Demon) -> void:
+	if d.trial:
+		learner.tested(d.entry.word, "spell", false)
+		d.trial = false
+	d.hinted = true
+	show_card(d, 0, true)
+	growl_word(d)
+
 func show_card(d: Demon, stage: int, hinted: bool) -> void:
-	prompts[d].show_entry(d.entry, stage, hinted, d.words_left, d.words_all, d.queue.map(func(e): return Learner.mask(e.word, learner.stage(e.word))), d.by_ear and not hinted)
+	prompts[d].show_entry(d.entry, stage, hinted, d.words_left, d.words_all, d.queue.map(func(e): return Learner.mask(e.word, 2 if learner.can_test(e.word) else learner.stage(e.word))), d.by_ear and not hinted, d.trial)
 
 ## At the foot of the free part of the screen, just above the board.
 func show_hands(dt: float) -> void:
@@ -2441,10 +2549,18 @@ func on_release() -> void:
 		speak(d.entry.word)
 	var said: Array = []
 	var before := wanted()
+	var recalled := 0
 	for d in hits:
+		if d.trial:
+			recalled = maxi(recalled, learner.tested(d.entry.word, "spell", true))
 		said.append("%s  %s  %s" % [d.entry.word, d.entry.reading, d.entry.gloss])
 		strike(d, hits.size(), 1.5 if one else 1.0)
-	say(("ONE STROKE!   " if one else "") + ("" if not hits.any(func(d): return d is Broken) else ("FREE!   " if hits[0] is Petrified else "MENDED!   ")) + ("%d WORDS!   " % hits.size() if hits.size() > 1 else "") + "   ·   ".join(said))
+	for f in foes:
+		if f.trial and f not in hits:
+			f.word_age = 0            # its time starts when the others are dealt with
+	if recalled > 0:
+		recharge(6)
+	say(("REMEMBERED AFTER %s!   " % ("A DAY" if recalled == 1 else "%d DAYS" % recalled) if recalled > 0 else "") + ("ONE STROKE!   " if one else "") + ("" if not hits.any(func(d): return d is Broken) else ("FREE!   " if hits[0] is Petrified else "MENDED!   ")) + ("%d WORDS!   " % hits.size() if hits.size() > 1 else "") + "   ·   ".join(said))
 	view.drop(board.clear(used, wanted()))
 	board.add_words(wanted(), wanted().filter(func(w): return w not in before), difficulty())
 	view.wanted = wanted()
@@ -2470,7 +2586,9 @@ func strike(d: Demon, together: int, bonus := 1.0) -> void:
 	combo += 1
 	var points: float = 50.0 * e.word.length() * (learner.stage(e.word) + 1) * (1 + .1 * mini(combo - 1, 20)) * together * bonus
 	score += int(points * (.5 if d.hinted else 1.0))
-	learner.correct(e.word, d.hinted, d.word_age)
+	var lit := tile_hints and lit_stage(d) < 2
+	learner.correct(e.word, d.hinted, minf(d.word_age, 20) if d.trial else d.word_age, lit or (shown_stage(d) < 2 and not d.by_ear))
+	d.trial = false
 	if clock_left != INF:
 		clock_left += 3
 	var chest := d.global_position + Vector3.UP * d.height() * .6
@@ -2563,6 +2681,8 @@ func shoot(at: Vector3) -> void:
 func take_damage(d: Demon) -> void:
 	if not hit_player(int(d.stats.damage)) or mode != Mode.FIGHT:
 		return
+	if d.trial:
+		return                    # a blow is not forgetting
 	learner.missed(d.entry.word)
 	d.word_age = 0
 	d.hinted = false
@@ -2815,6 +2935,8 @@ func _physics_process(dt: float) -> void:
 			return
 	if mode == Mode.EXPLORE or mode == Mode.FIGHT:
 		footfall.listen(horde.roamers + foes.filter(func(d): return d not in horde.roamers) + heroes + runners + ([recipient] if recipient else []), dt, player.camera.global_position, speaker.playing)
+	if mode == Mode.EXPLORE and guided:
+		guide.step(dt)
 	if mode == Mode.EXPLORE:
 		use_lifts()
 		standoff(dt * slowness(), horde.step(dt * slowness(), player.position, 0.0 if foes.is_empty() else 4.2))
@@ -2844,6 +2966,7 @@ func look_around(dt: float) -> void:
 			n.queue_free()
 			stones.erase(c)
 			play("pickup")
+			learner.saw(e.word)
 			speak(e.word)
 			say(("Learned" if is_new else "Remember") + "  %s  ·  %s  ·  %s" % [e.word, e.reading, e.gloss], 3.5)
 	var hunters := horde.roamers.filter(func(d): return d.hunting).size()
@@ -2918,10 +3041,8 @@ func fight(dt: float) -> void:
 			take_damage(d)
 			if mode != Mode.FIGHT:
 				return
-		if not d.hinted and d.word_age > (HINT_AFTER / 2 if wears("lexicon") else HINT_AFTER) and learner.stage(d.entry.word) > 0:
-			d.hinted = true
-			show_card(d, 0, true)
-			growl_word(d)
+		if not d.hinted and d.word_age > (TRIAL_HELP if d.trial else (HINT_AFTER / 2 if wears("lexicon") else HINT_AFTER)) and learner.stage(d.entry.word) > 0:
+			help(d)
 
 func aim_camera(dt: float) -> void:
 	var s := get_viewport().get_visible_rect().size

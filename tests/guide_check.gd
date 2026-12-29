@@ -1,0 +1,145 @@
+extends SceneTree
+## The guided path: asked once, walks by itself, stops for words, and one button or finger is enough.
+## Run: godot --headless --path . --fixed-fps 60 -s tests/guide_check.gd [-- <folder>]
+var g: Node
+var bad := 0
+func check(ok: bool, what: String) -> void:
+	bad += 0 if ok else 1
+	print("ok    " if ok else "FAIL  ", what)
+func frames(n: int) -> void:
+	for i in n: await physics_frame
+func snap(name: String) -> void:
+	if not OS.get_cmdline_user_args().is_empty():
+		await create_timer(.3).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0] + "/" + name + ".png")
+func press(text: String) -> bool:
+	for b in g.menu_box.find_children("*", "Button", true, false):
+		if b.text.begins_with(text) and not b.is_queued_for_deletion():
+			b.pressed.emit()
+			return true
+	return false
+func quiet() -> void:
+	g.explore()
+	g.horde.clear()
+	g.horde.crowd = -99
+	for h in g.heroes: h.queue_free()
+	g.heroes.clear()
+	for b in g.broken.values(): b.queue_free()
+	g.broken.clear()
+	g.guide.reset()
+func finger(at: Vector2, down: bool, id := 0) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = id
+	e.position = at
+	e.pressed = down
+	g.player._unhandled_input(e)
+func _initialize() -> void:
+	Learner.save_path = "user://guide.json"
+	load("res://scripts/main.gd").settings_path = "user://guide.cfg"
+	DirAccess.remove_absolute(Learner.save_path)
+	DirAccess.remove_absolute("user://guide.cfg")
+	seed(6)
+	g = load("res://main.tscn").instantiate()
+	root.add_child(g)
+	await process_frame
+	g.choose_mode("ja")
+	press("Begin")
+	check(g.menu_box.get_child(0).text == "HOW WILL YOU GO?", "the first time the player is asked")
+	await snap("ask")
+	press("Guided")
+	check(g.guided and g.player.guided and g.in_story, "and the choice starts the chapter")
+	var cfg := ConfigFile.new()
+	cfg.load("user://guide.cfg")
+	check(cfg.get_value("play", "guided", false), "it is remembered")
+	g.play_chapter("ja", 7)
+	quiet()
+	await frames(5)
+	var from: Vector3 = g.player.position
+	var gap := from.distance_to(g.rift.position)
+	await frames(240)
+	check(g.player.position.distance_to(from) > 12, "it walks by itself (%.0f m in 4 s)" % g.player.position.distance_to(from))
+	await snap("walk")
+	check(g.walk_button.visible and not g.sword_button.visible, "with a button to stop")
+	g.walk_button.pressed.emit()
+	await frames(40)
+	from = g.player.position
+	await frames(60)
+	check(g.player.position.distance_to(from) < .1, "which stops it")
+	g.walk_button.pressed.emit()
+	finger(Vector2(50, 500), true)
+	check(g.player.stick_id < 0 and g.player.look_id == 0, "a finger on the left looks around, too")
+	var yaw: float = g.player.yaw
+	var e := InputEventScreenDrag.new()
+	e.index = 0
+	e.relative = Vector2(200, 0)
+	g.player._unhandled_input(e)
+	from = g.player.position
+	await frames(30)
+	check(absf(angle_difference(g.player.yaw, yaw)) > .8 and g.player.position.distance_to(from) > 1, "looking aside does not change the way")
+	finger(Vector2(50, 500), false)
+	await frames(300)
+	var way: Vector3 = g.player.velocity
+	check(absf(angle_difference(g.player.yaw, atan2(-way.x, -way.z))) < 1, "and the eyes come back to the path")
+	# Something to spell.
+	g.add_broken(Vector2i(99, 99), g.city.clear(g.player.position + g.player.velocity.normalized() * 9))
+	var b: Broken = g.broken.values()[-1]
+	for i in 600:
+		await physics_frame
+		if g.mode == 2: break
+	check(g.mode == 2 and g.foes == [b], "a broken thing nearby: the board comes up by itself")
+	g.toggle_board()
+	for i in 300:
+		await physics_frame
+		if g.mode == 2: break
+	check(g.mode == 1 and g.player.position.distance_to(b.position) > 6, "closing the board passes it by")
+	var d: Demon = g.horde.spawn("bones", g.city.clear(g.city.settle(g.player.position + g.player.velocity.normalized() * 14)))
+	d.rising = 0
+	d.hunting = true
+	d.sworn = true
+	for i in 600:
+		await physics_frame
+		if g.mode == 2: break
+	check(g.mode == 2 and d in g.foes, "a demon: the board comes up by itself")
+	g.explore()
+	g.foes.clear()
+	g.horde.clear()
+	# Someone to talk to, and a demon that hunts but cannot come: no standing about for ever.
+	quiet()
+	var far: Demon = g.horde.spawn("bones", g.city.settle(g.open_spot(22, 30)))
+	far.rising = 0
+	far.sworn = true                  # never gives up by itself
+	far.hunting = true
+	far.stats = far.stats.duplicate()
+	far.stats.run = 0.0
+	var fixed := far.position
+	g.add_hero(g.player.position + Vector3(1, 0, 1))
+	var h: Hero = g.heroes[-1]
+	h.position = g.player.position + Vector3(1, 0, 1)
+	var began: Vector3 = g.player.position
+	var away := 0.0
+	var talked := false
+	for i in 60 * 40:
+		await physics_frame
+		if g.mode != 1: break
+		far.hunting = true
+		far.position = fixed
+		talked = talked or h.met
+		away = maxf(away, g.player.position.distance_to(began))
+	check(not talked and (away > 8 or g.mode == 2), "a demon that does not come holds nothing up (went %.0f m, mode %d)" % [away, g.mode])
+	g.explore()
+	quiet()
+	g.pause()
+	await frames(2)
+	press("Walking")
+	press("Continue")
+	await frames(40)
+	from = g.player.position
+	await frames(60)
+	check(not g.guided and g.player.position.distance_to(from) < .1 and not g.walk_button.visible, "the pause menu gives the feet back")
+	g.choose_mode("ja")
+	press("Begin")
+	check(g.menu_box.get_child(0).text != "HOW WILL YOU GO?", "and nobody is asked twice")
+	DirAccess.remove_absolute(Learner.save_path)
+	DirAccess.remove_absolute("user://guide.cfg")
+	quit(1 if bad else 0)

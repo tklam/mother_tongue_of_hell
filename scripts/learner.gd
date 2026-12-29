@@ -29,6 +29,7 @@ var lesson: Array = []            # the words of this chapter
 var stamps := {}                  # lesson word -> [good answers in a row, turn of the last]
 var carry: Array = []             # lesson words left behind: they open the next chapter
 var medals := {}                  # chapter title -> "gold" or "bronze"
+var checks: Array = []            # memory checks: [word, days since last seen, kind, 1 or 0, day]
 var rescued: Array = []           # townspeople turned back from stone, by their English name
 var friends: Array = []           # survivors who have told how they kept their words
 
@@ -60,6 +61,7 @@ func _init(lang: String) -> void:
 	rescued = saved.get("rescued", [])
 	carry = saved.get("carry", []).filter(func(w): return known.has(w))
 	medals = saved.get("medals", {})
+	checks = saved.get("checks", [])
 	# Words written differently since the last visit keep what was learnt.
 	var renamed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/renamed.json")).get(lang, {})
 	for w in renamed:
@@ -83,7 +85,7 @@ static func _read_all() -> Dictionary:
 
 func save() -> void:
 	var all := _read_all()
-	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends, "rescued": rescued, "carry": carry, "medals": medals}
+	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends, "rescued": rescued, "carry": carry, "medals": medals, "checks": checks}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(all))
@@ -165,6 +167,44 @@ func slipped(word: String) -> void:
 		m["level"] = level(word) / 2
 	m["next"] = today() + 1
 	note(word, false)
+
+# ---------------------------------------------------------------- is it still remembered?
+# Only the first answer of a day counts, after at least a night away from the word, and only
+# without help. "spell": from its meaning, letter by letter. The other kinds are picked from a few answers.
+
+const SPANS := [[1, 4, "After a day or more"], [5, 13, "After a week"], [14, 29, "After two weeks"], [30, 99999, "After a month"]]
+const ENOUGH := 10                # fewer words than this say too little for a percentage
+const KEEP := 4000
+
+## Days since the word was last seen, 0 if today or not known.
+func away(word: String) -> int:
+	return maxi(0, today() - int(memory[word].seen)) if memory.has(word) and memory[word].has("seen") else 0
+
+## Seen anywhere, the journal too: no fair test any more today.
+func saw(word: String) -> void:
+	if memory.has(word):
+		memory[word]["seen"] = today()
+
+func can_test(word: String) -> bool:
+	return away(word) > 0 and is_fading(word) and stage(word) > 0
+
+## Writes down a check. Returns the days it bridged, 0 if it did not count.
+func tested(word: String, kind: String, good: bool) -> int:
+	var days := away(word)
+	if days > 0:
+		checks.append([word, days, kind, int(good), today()])
+		if checks.size() > KEEP:
+			checks = checks.slice(-KEEP)
+	saw(word)
+	return days
+
+## [remembered, tested] words for a span of days: the latest check of each word.
+func retention(from: int, to: int, spelled: bool) -> Array:
+	var last := {}
+	for c in checks:
+		if int(c[1]) >= from and int(c[1]) <= to and (c[2] == "spell") == spelled:
+			last[c[0]] = int(c[3])
+	return [last.values().count(1), last.size()]
 
 func note(word: String, is_new: bool) -> void:
 	if not log.has(word):
@@ -298,11 +338,12 @@ func stamp(word: String, good: bool) -> void:
 func introduce(word: String) -> void:
 	if not memory.has(word) and known.has(word):
 		budget -= 1
-		memory[word] = {"stage": 0, "streak": 0, "due": turn, "level": 0, "next": today() + 1}
+		memory[word] = {"stage": 0, "streak": 0, "due": turn, "level": 0, "next": today() + 1, "seen": today()}
 		note(word, true)
 
 ## `seconds` is how long the answer took; slow ones count as a little trouble.
-func correct(word: String, hinted: bool, seconds := 0.0) -> void:
+## `aided`: some of its letters were on show, which proves no more than picking it from a list.
+func correct(word: String, hinted: bool, seconds := 0.0, aided := false) -> void:
 	introduce(word)
 	turn += 1
 	if not memory.has(word):
@@ -314,6 +355,7 @@ func correct(word: String, hinted: bool, seconds := 0.0) -> void:
 		trouble(word, .3)
 	else:
 		m["weak"] = weakness(word) * .55
+	saw(word)
 	stamp(word, not hinted)
 	if hinted:
 		slipped(word)
@@ -321,7 +363,7 @@ func correct(word: String, hinted: bool, seconds := 0.0) -> void:
 		m.streak = 0
 		m.due = turn + 3
 		return
-	kept(word, true)
+	kept(word, not aided)
 	m.streak = int(m.streak) + 1
 	if m.streak >= PROMOTE_AFTER and m.stage < LAST_STAGE:
 		m.stage = int(m.stage) + 1
@@ -335,6 +377,7 @@ func missed(word: String) -> void:
 	trouble(word, 1.0)
 	slipped(word)
 	turn += 1
+	saw(word)
 	stamp(word, false)
 	var m: Dictionary = memory[word]
 	m.stage = maxi(0, int(m.stage) - 1)
@@ -342,9 +385,12 @@ func missed(word: String) -> void:
 	m.due = turn + 2
 
 ## From the revision rounds. Picking an answer is easier than spelling, so it can uncover less.
-func revised(word: String, good: bool) -> void:
+func revised(word: String, good: bool, kind := "") -> void:
 	if not memory.has(word):
 		return
+	if kind != "":
+		tested(word, kind, good)
+	saw(word)
 	var m: Dictionary = memory[word]
 	m["revised"] = Time.get_unix_time_from_system()
 	turn += 1

@@ -40,6 +40,7 @@ var push := Vector3.ZERO          # knocked back by a word
 var by_ear := false                # only says its word; the card gives the meaning, not the writing
 var word_age := 0.0
 var hinted := false
+var trial := false                 # a memory check: only the meaning, no help unless asked for
 var awake := false                 # in a fight
 var hunting := false
 var stalking := false              # face to face with a player who has not raised the board: slower
