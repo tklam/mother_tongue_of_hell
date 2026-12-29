@@ -111,7 +111,7 @@ func run(code: String) -> void:
 	check(g.kills == 2, "both beaten with %d real drags" % t)
 	check(g.view.teach == false, "the ghost hand has gone")
 	await wait(2.4)
-	check(g.mode == 1 and heard() == ["explore"], "back to exploring, calm music")
+	check(g.mode == 1 and heard() == [g.WALKS.get(g.city.theme_name, "explore")], "back to exploring, calm music")
 	g.pause()
 	check(g.mode == 4, "pause")
 	g.toggle_voices(1)

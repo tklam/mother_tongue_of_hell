@@ -355,7 +355,7 @@ func touching(p: Vector3, room := .55) -> Array:
 		for z in range(-1, 2):
 			for b in blocks.get(chunk_of(p) + Vector2i(x, z), []):
 				var l: Vector3 = b.turn * p
-				if absf(l.x) < b.half.x + room and absf(l.z) < b.half.z + room and l.y < b.half.y * 2 and l.y > -1.7:
+				if absf(l.x) < b.half.x + room and absf(l.z) < b.half.z + room and l.y < b.half.y * 2 and l.y > -2.0:
 					found.append(b)
 	return found
 

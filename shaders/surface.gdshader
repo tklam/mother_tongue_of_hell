@@ -11,8 +11,11 @@ uniform int low = 1;                      // land: the ground. building: its wal
 uniform int high = 2;                     // land: the road. building: a flat roof or floor
 uniform bool wild = false;                // trees and rocks: toy colours become natural ones
 uniform float strength = 1.0;
+uniform float wet = 0.0;                  // 0 dry, 1 after hours of rain: puddles that mirror the sky
 // Repeats per metre, in the order of tools/make_surfaces.py.
 const float SIZE[10] = { 0.35, 0.5, 0.35, 0.25, 0.3, 0.6, 0.35, 0.6, 0.7, 0.6 };
+uniform vec3 sky_low : source_color = vec3(0.0);     // what puddles mirror: near the horizon and above
+uniform vec3 sky_high : source_color = vec3(0.0);
 varying vec3 place;
 varying vec3 facing;
 
@@ -48,6 +51,32 @@ void fragment() {
 	vec2 at = up > 0.7 ? place.xz : (n.x > n.z ? place.zy * vec2(1.0, -1.0) : place.xy * vec2(1.0, -1.0));
 	float p = texture(pattern, vec3(at * SIZE[layer], float(layer))).r;
 	ALBEDO = c * mix(1.0, p * 2.0, much);
-	ROUGHNESS = 0.92;
-	SPECULAR = 0.25;
+	// The pattern stands out a little: the light finds its edges. No more pictures are read for it.
+	vec3 dx = dFdx(VERTEX);
+	vec3 dy = dFdy(VERTEX);
+	vec3 rx = cross(dy, NORMAL);
+	vec3 ry = cross(NORMAL, dx);
+	float det = dot(dx, rx);
+	float close_by = 1.0 - smoothstep(6.0, 22.0, -VERTEX.z);
+	vec3 slope = sign(det) * (dFdx(p) * rx + dFdy(p) * ry) * 0.035 * much * close_by;
+	vec3 bumpy = normalize(abs(det) * NORMAL - slope + NORMAL * 1e-7);
+	ROUGHNESS = 0.98 - 0.3 * p;
+	SPECULAR = 0.3;
+	if (kind == 1 && much < strength * 0.5) {
+		ROUGHNESS = 0.12;              // glass
+		SPECULAR = 0.7;
+	} else if (wet > 0.0 && up > 0.9 && (kind == 3 || kind == 0)) {
+		float deep = texture(pattern, vec3(place.xz * 0.032, 4.0)).r + (p - 0.5) * 0.07;
+		float pool = (1.0 - smoothstep(0.41 + 0.05 * wet, 0.45 + 0.05 * wet, deep)) * (kind == 0 && COLOR.a > 0.5 ? 0.3 : 1.0);
+		float damp = wet * 0.5 + pool * 0.5;
+		ALBEDO *= 1.0 - 0.4 * damp;
+		ROUGHNESS = mix(ROUGHNESS, 0.06, max(pool, wet * 0.45));
+		SPECULAR = mix(0.3, 1.0, pool);
+		bumpy = mix(bumpy, NORMAL, pool);
+		// Skies here are so dark that a true mirror hardly shows: a stronger one, most at a low angle.
+		float steep = clamp(dot(normalize(VIEW), NORMAL), 0.0, 1.0);
+		float mirror = 0.12 + 0.88 * pow(1.0 - steep, 3.0);
+		EMISSION = mix(sky_low, sky_high, smoothstep(0.05, 0.75, steep)) * mirror * (pool + 0.15 * wet) * 1.6;
+	}
+	NORMAL = normalize(bumpy);
 }

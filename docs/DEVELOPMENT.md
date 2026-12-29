@@ -42,7 +42,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | People and the undead | `tools/make_people.py` (CAST) | needs a folder with `blender/` (a Blender profile holding the MPFB extension), `data/` (unpacked MakeHuman asset packs, CC0 ones only) and `ual/` (Universal Animation Library) |
 | Uniforms, `.blend` originals | `tools/uniforms.py`, `tools/keep_blend.py` | run by `make_people.py` and `make_demons.py`; the badges come from `tools/badges/draw.py` and the clouds from `tools/make_clouds.py`, the journal cover from `tools/badges/cover.py`; the originals go to `mods/blend/` (needs `zstd`) |
 | The player's hands | `scripts/hands.gd` (SEALS), `tools/make_hands.py`, `tests/seal_shots.gd` | |
-| Surfaces | `scripts/surface.gd`, `shaders/surface.gdshader`, `tools/make_surfaces.py` | |
+| Surfaces, puddles | `scripts/surface.gd`, `shaders/surface.gdshader`, `tools/make_surfaces.py` | |
 | Gear | `scripts/gear.gd` and where `wears("…")` is asked in `scripts/main.gd` | |
 | Jump scares: how many, how often | MOST, FIRST, GAP in `scripts/scare.gd` | `tests/scare_check.gd` |
 | Tile friction | STICK, PULL, REACH in `scripts/board_view.gd` | `tests/drag_check.gd` |
@@ -70,6 +70,8 @@ godot --headless --path . --fixed-fps 60 -s tests/seal_check.gd                 
 godot --headless --path . --fixed-fps 60 -s tests/trapped_check.gd -- 6         # nobody stuck in walls or objects in chapter 6; several chapters can run side by side
 godot --headless --path . --fixed-fps 60 -s tests/memory_check.gd                # words asked from memory on a later day
 godot --headless --path . --fixed-fps 60 -s tests/guide_check.gd                 # the guided path and its controls
+godot --headless --path . --fixed-fps 60 -s tests/obstacle_check.gd -- 1 6 11    # it goes around cars and other things in its way
+godot --headless --path . --fixed-fps 60 -s tests/music_check.gd                 # the right piece of music in every place and fight
 GUIDED=1 godot --headless --path . --fixed-fps 60 -s tests/campaign.gd -- ja 1 1  # a chapter on the guided path
 godot --headless --path . --fixed-fps 60 -s tests/practice_check.gd              # echoes, chests, friends, chapter ends
 godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs

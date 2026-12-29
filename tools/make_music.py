@@ -1,4 +1,5 @@
-"""Composes the two music loops from scratch. Run: python3 tools/make_music.py (needs numpy, ffmpeg)
+"""Composes the music loops from scratch. Run: python3 tools/make_music.py [name ...] (needs numpy, ffmpeg)
+Walking: explore, lullaby, wastes, frost. Fighting: battle, hunt, siege, and titan for the giants.
 Everything is written into a circular buffer, filters and reverb included, so the loops have no seam."""
 import numpy as np, os, subprocess, wave, tempfile
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "music"); os.makedirs(OUT, exist_ok=True)
@@ -38,7 +39,7 @@ def string(f, d, mute, seed):
             x += np.sin(np.pi * k * .13) / k * np.sin(2 * np.pi * f * k * (1 + .00006 * k * k) * t + g.uniform(0, .6)) * np.exp(-t * ((9 + 2.2 * k) if mute else (1.1 + .25 * k)))
         cache[key] = fade(x)
     return cache[key]
-def guitar(n, notes, seed, cents):
+def guitar(n, notes, seed, cents, S16=S16, E2=40):
     dry = np.zeros(n); det = 2 ** (cents / 1200)
     for at, dur, m, mute, chord in notes:
         d = dur * S16 * (.98 if not mute else .95)
@@ -136,6 +137,174 @@ def explore():
     for d in dry: put(d, x, 24.5, .35)
     a, b = (out[i] + .45 * dry[i] + 1.1 * reverb(dry[i], 4.5, 3500) for i in (0, 1))
     save("explore", a, b, 2)
+# ------------------------------------------------------------------ shared by the later pieces
+norm = lambda x: x / np.sqrt((x ** 2).mean() + 1e-12)
+def drum(kind, f=100):
+    if kind == "kick": t = T(.28); return np.sin(2 * np.pi * np.cumsum(48 + 130 * np.exp(-t * 45)) / R) * np.exp(-t * 13) + .5 * rng.normal(size=len(t)) * np.exp(-t * 400)
+    if kind == "snare": t = T(.3); return filt(rng.normal(size=len(t)), 900, 9000) * np.exp(-t * 17) + .9 * np.sin(2 * np.pi * np.cumsum(185 + 90 * np.exp(-t * 60)) / R) * np.exp(-t * 20)
+    if kind == "hat": t = T(.07); return filt(rng.normal(size=len(t)), 7000) * np.exp(-t * 70)
+    if kind == "crash": t = T(1.8); return filt(rng.normal(size=len(t)), 3500, 14000) * np.exp(-t * 2.6)
+    if kind == "tom": t = T(.35); return np.sin(2 * np.pi * np.cumsum(f + f * .8 * np.exp(-t * 30)) / R) * np.exp(-t * 10)
+    if kind == "taiko": t = T(1.1); return fade(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f + f * .9 * np.exp(-t * 22)) / R) * np.exp(-t * 5)) + .3 * filt(rng.normal(size=len(t)), 200, 2500) * np.exp(-t * 40))
+    if kind == "anvil": t = T(1.2); return fade(sum(np.sin(2 * np.pi * 410 * r * t + r) * np.exp(-t * d) * g for r, d, g in ((1, 5, .6), (2.76, 6, 1), (5.4, 8, .8), (8.93, 11, .6))))
+def tone(m, d, a, r, harmonics=8, soft=1.0, vib=.004, voices=(-7, 0, 8)):
+    """Bowed strings or voices: several players, a little apart, with a slow swell."""
+    t = T(d); x = np.zeros(len(t))
+    for c in voices:
+        p = 2 * np.pi * hz(m) * 2 ** (c / 1200) * (t + vib / 33 * np.sin(2 * np.pi * (5.2 + c * .03) * t + c)) + rng.uniform(0, 6)
+        x += sum(np.sin(p * h) / h ** soft for h in range(1, harmonics + 1) if hz(m) * h < 9000)
+    return fade(x / len(voices), a, r)
+CHOIR = [(650, .3, 9), (1080, .25, 7), (2650, .25, 3)]
+def bell(m, d, hard=1.0):
+    t = T(d); f = hz(m); return fade(sum(np.sin(2 * np.pi * f * r * t) * np.exp(-t * k) * g for r, k, g in ((1, 1.6, 1), (2.0, 2.2, .45 * hard), (3.01, 4, .3 * hard), (5.43, 8, .16 * hard))), .002, .2)
+def piano(m, d):
+    t = T(d); f = hz(m); return fade(sum(np.sin(2 * np.pi * f * h * (1 + .0004 * h * h) * t) / h ** 1.5 * np.exp(-t * (.7 + .45 * h) * (f / 260) ** .4) for h in range(1, 11) if f * h < 9000), .003, .3)
+def stereo(n): return [np.zeros(n), np.zeros(n)]
+def pan(bufs, x, at, gain, p): put(bufs[0], x, at, gain * np.cos(p * np.pi / 2)); put(bufs[1], x, at, gain * np.sin(p * np.pi / 2))
+
+def band(name, bpm, root, song, beat, extra=None, q=3):
+    """Two guitars, bass and drums. song: a riff for every bar; beat(b) -> (kicks, snares, hats, crash, fill) in sixteenths."""
+    s16 = 60 / bpm / 4; n = int(round(len(song) * 16 * s16 * R))
+    notes = [(b * 16 + s, d, root + p, m, c) for b, bar in enumerate(song) for s, d, p, m, c in bar]
+    gl, gr = norm(guitar(n, notes, 11, -5, s16, root)), norm(guitar(n, notes, 77, 6, s16, root))
+    bass = np.zeros(n)
+    for at, d, m, mute, _ in notes: put(bass, string(hz(m - 12), d * s16, False, 5), at * s16, .75 if mute else 1)
+    bass = norm(filt(np.tanh(bass * 3), 38, 1400, [(90, .5, 3), (800, .5, 4)]))
+    k, s, c = np.zeros(n), np.zeros(n), np.zeros(n); kick, snare, hat, crash = map(drum, ("kick", "snare", "hat", "crash"))
+    for b in range(len(song)):
+        ks, ss, hs, cr, fill = beat(b); at = lambda x: (b * 16 + x) * s16; cut = 8 if fill else 16
+        for x in ks:
+            if x < cut: put(k, kick, at(x), 1 if x % 4 == 0 else .75)
+        for x in ss:
+            if x < cut: put(s, snare, at(x))
+        for x in hs: put(c, hat, at(x), .8 if x % 4 == 0 else .5)
+        if cr: put(c, crash, at(0), .55)
+        if fill:
+            for i in range(8): put(s, drum("tom", [200, 160, 160, 200, 130, 130, 95, 95][i]), at(8 + i), 1.1); put(s, snare, at(8 + i), .3)
+    top = stereo(n)
+    if extra: extra(top, s16)
+    mid = .5 * bass + k * 2.4 + s * 2.6 + reverb(s + .3 * c, .9, 7000) * .7 + c * .9
+    out = [mid + g * 1.45 + o * .35 + .45 * w + .6 * reverb(w, 2.5, 4500) for g, o, w in ((gl, gr, top[0]), (gr, gl, top[1]))]
+    save(name, *out, q)
+
+# ------------------------------------------------------------------ hunt: D minor at a gallop, 172 bpm
+def hunt():
+    def gallop(*chords):              # four beats: one long, two short; the chord changes on given beats
+        bar = []
+        for i, p in enumerate(chords): bar += [(i * 4, 2, p, 0, 1), (i * 4 + 2, 1, 0 if p == 0 else p, 1, 0), (i * 4 + 3, 1, 0 if p == 0 else p, 1, 0)]
+        return bar
+    a = [gallop(0, 0, 0, 3), gallop(0, 0, 5, 3), gallop(0, 0, 0, 3), gallop(8, 8, 7, 7)]
+    b = [gallop(8, 8, 8, 8), gallop(10, 10, 10, 10), gallop(0, 0, 0, 0), gallop(0, 0, 3, 1)]
+    c = [[(0, 3, 0, 0, 1), (3, 3, 1, 0, 1), (6, 2, 0, 1, 0), (8, 3, 6, 0, 1), (11, 3, 5, 0, 1), (14, 2, 1, 0, 1)]] * 3 + [[(i, 1, i // 4, 1, 0) for i in range(16)]]
+    song = a * 2 + b * 2 + c * 2 + a[:2] + b[2:] + b
+    def beat(i):
+        if 16 <= i < 24: return [0, 3, 6, 8, 11, 14], [4, 12], range(0, 16, 4), i % 2 == 0, i % 8 == 7
+        return [0, 2, 3, 6, 7, 8, 10, 11, 14, 15], [4, 12], range(0, 16, 2), i % 4 == 0, i % 8 == 7
+    def lead(top, s):
+        # A tune over the second part and the end, two players a third apart.
+        for start in (8, 12, 28):
+            for q, d, m in ((0, 6, 77), (6, 2, 76), (8, 8, 74), (16, 6, 76), (22, 2, 77), (24, 8, 79), (32, 12, 81), (44, 4, 79), (48, 6, 77), (54, 2, 76), (56, 8, 73)):
+                for off, p in ((0, .25), (-3 if m in (77, 81, 74) else -4, .75)):
+                    x = tone(m + off, d * s * 1.05, .02, .06, 7, .8, .008, (0,)); pan(top, filt(np.tanh(x * 2.5), 350, 4200), (start * 16 + q) * s, .55, p)
+    band("hunt", 172, 38, song, beat, lead)
+
+# ------------------------------------------------------------------ siege: a slow machine in C sharp, 116 bpm
+def siege():
+    a = [(0, 3, 0, 0, 1), (3, 1, 0, 1, 0), (4, 1, 0, 1, 0), (6, 2, 0, 0, 1), (9, 1, 0, 1, 0), (10, 2, 3, 0, 1), (12, 1, 0, 1, 0), (13, 1, 0, 1, 0), (14, 2, 1, 0, 1)]
+    a2 = a[:5] + [(10, 2, 6, 0, 1), (12, 4, 5, 0, 1)]
+    b = [(0, 8, 0, 0, 1), (8, 6, 1, 0, 1), (14, 2, 0, 1, 0)]; b2 = [(0, 8, 8, 0, 1), (8, 8, 7, 0, 1)]
+    c = [(x, 1, 0, 1, 0) for x in (0, 1, 3, 4, 6, 7, 9, 10, 12, 13)] + [(14, 1, 12, 0, 0), (15, 1, 13, 0, 0)]
+    song = [a, a2] * 3 + [b, b2] * 2 + [c, c, c, a2] + [a, a2]
+    def beat(i):
+        if 6 <= i < 10: return [0, 6, 8, 11], [8], range(0, 16, 4), True, i == 9
+        if 10 <= i < 14: return [0, 1, 3, 4, 6, 7, 9, 10, 12, 13], [4, 12], range(0, 16, 2), i == 10, i == 13
+        return [0, 3, 6, 9, 10, 14], [4, 12], range(0, 16, 2), i % 4 == 0, i == 15
+    def works(top, s):
+        an = drum("anvil"); hiss = T(.5); hiss = filt(rng.normal(size=len(hiss)), 3000, 9000) * np.sin(np.pi * hiss / .5) ** 2
+        for b in range(16):
+            for x, p in ((4, .15), (11, .85)): pan(top, an, (b * 16 + x) * s, .30, p)
+            if b % 2: pan(top, hiss, (b * 16 + 14) * s, .5, .5 + .4 * (-1) ** (b // 2))
+        for b, ms in ((6, (61, 68, 73)), (7, (57, 64, 69)), (8, (61, 68, 73)), (9, (56, 63, 68))):
+            for i, m in enumerate(ms): pan(top, filt(tone(m, 16 * s * 1.05, .12, .3, 12), 250, 4000, CHOIR), b * 16 * s, .35, .2 + .3 * i)
+        for b in (10, 12):                 # an alarm, far off
+            for i in range(4): pan(top, tone(80 if i % 2 else 79, 8 * s, .05, .1, 4, 1, .0, (0, 6)), (b * 16 + i * 8) * s, .22, .5)
+    band("siege", 116, 37, song, beat, works)
+
+# ------------------------------------------------------------------ titan: drums and choir for the giants, C minor, 88 bpm
+def titan():
+    bpm = 88; beat = 60 / bpm; bars = 16; n = int(round(bars * 4 * beat * R)); low, high = stereo(n), stereo(n)
+    chords = [(48, 0), (48, 0), (44, 0), (43, 1), (48, 0), (51, 1), (49, 1), (43, 1)] * 2      # root, 0 minor / 1 major; 44 is played major
+    for b, (r, major) in enumerate(chords):
+        third = 4 if major or r == 44 else 3; at = b * 4 * beat; loud = .75 if b < 8 else 1.0
+        for i, m in enumerate((r + 12, r + 12 + third, r + 19, r + 24)):
+            pan(high, filt(tone(m, 4 * beat * 1.06, .10, .35, 14), 220, 4500, CHOIR), at, .42 * loud, .15 + .23 * i)
+        for x in (0, 1.5, 3):                 # brass and basses together
+            for m in (r - 12, r, r + 7): pan(low, np.tanh(2.2 * tone(m, beat * (1.4 if x < 3 else .95), .03, .15, 14, .9, .001)), at + x * beat, .5 * loud, .5)
+        if b >= 8:                             # violins running over it
+            for i in range(16):
+                m = r + 24 + (0, third, 7, 12, 7, third, 0, third)[i % 8]; pan(high, tone(m, beat / 4 * .95, .01, .03, 9, 1, .0), at + i * beat / 4, .26, .7 if i % 2 else .3)
+        for x, f, g in ((0, 58, 1.2), (.75, 74, .6), (1.5, 58, 1), (2, 66, .8), (2.5, 74, .6), (3, 58, 1), (3.5, 74, .7), (3.75, 82, .6)):
+            if b >= 4 or x in (0, 1.5, 3): pan(low, drum("taiko", f), at + x * beat, 1.7 * g, .5 + (f - 66) / 60)
+        if b % 4 == 0: pan(low, drum("crash"), at, .8, .5)
+        if b % 8 == 7:
+            for i in range(8): pan(low, drum("taiko", 90 - i * 4), at + (2 + i / 4) * beat, 1.1 + i * .08, .2 + i * .08)
+    for start, notes in ((4, ((0, 3, 72), (3, 1, 74), (4, 3, 75), (7, 1, 77), (8, 4, 77), (12, 4, 74))), (12, ((0, 3, 79), (3, 1, 77), (4, 3, 75), (7, 1, 79), (8, 4, 80), (12, 4, 79)))):
+        for x, d, m in notes: pan(high, filt(np.tanh(1.8 * tone(m - 12, d * beat * 1.03, .06, .15, 12, .9)), 150, 3500), (start * 4 + x) * beat, .75, .45)
+    save("titan", *[l * .9 + h + .8 * reverb(l * .4 + h, 2.8, 4500) for l, h in zip(low, high)], 3)
+
+# ------------------------------------------------------------------ lullaby: a music box in an empty street, D minor
+def lullaby():
+    beat = .95; bars = 16; n = int(round(bars * 3 * beat * R)); dry, soft = stereo(n), stereo(n)
+    chords = [(38, 3), (38, 3), (34, 4), (33, 4), (38, 3), (41, 4), (43, 3), (33, 4)] * 2
+    tune = [(0, 2, 74), (2, 1, 77), (3, 2, 76), (5, 1, 74), (6, 2, 70), (8, 1, 74), (9, 3, 73), (12, 2, 74), (14, 1, 81), (15, 2, 79), (17, 1, 77), (18, 2, 74), (20, 1, 70), (21, 3, 69)]
+    for b, (r, third) in enumerate(chords):
+        at = b * 3 * beat
+        for i, m in enumerate((r + 12, r + 12 + third, r + 19)):
+            pan(soft, tone(m, 3 * beat * 1.15, .9, 1.1, 5, 1.3), at, .30, .2 + .3 * i)
+        pan(dry, piano(r, 4), at, .8, .45)
+        for i, m in enumerate((r + 19, r + 24)): pan(dry, piano(m, 2.5), at + (i + 1) * beat + rng.uniform(0, .02), .28, .55)
+    for again in (0, 24):
+        for x, d, m in tune:
+            if again and x in (5, 17): continue        # the box misses a tooth
+            late = rng.uniform(0, .035); bent = -1 if again and x == 9 else 0
+            pan(dry, bell(m + 12, 3.2, .8), (again + x) * beat + late, .5, .62)
+            if again: pan(dry, bell(m + 24, 2, .5), (again + x) * beat + late + .015, .12, .3)
+            if bent: pan(dry, bell(m + 11, 3, .8), (again + x) * beat + .06, .15, .7)
+    wind = filt(rng.normal(size=n), 200, 800, [(430, .25, 9)]) * (.5 + .5 * np.sin(2 * np.pi * 2 * np.arange(n) / n)) ** 2
+    save("lullaby", *[d + s + .25 * wind + 1.0 * reverb(d + .5 * s, 3.8, 3800) for d, s in zip(dry, soft)], 2)
+
+# ------------------------------------------------------------------ wastes: footsteps of machines under a wide sky, E phrygian
+def wastes():
+    beat = 60 / 72; bars = 16; n = int(round(bars * 4 * beat * R)); dry, soft = stereo(n), stereo(n)
+    line = [28, 28, 29, 28, 28, 33, 31, 29] * 2
+    for b, r in enumerate(line):
+        at = b * 4 * beat
+        pan(soft, filt(np.tanh(2 * tone(r, 4 * beat * 1.1, .4, .6, 10, 1.0, .001)), 30, 500), at, .6, .5)
+        for i, m in enumerate((r + 24, r + 31)): pan(soft, tone(m, 4 * beat * 1.2, 1.2, 1.3, 4, 1.4), at, .16, .25 + .5 * i)
+        for x, g in ((0, 1), (2.5, .55)): pan(dry, drum("taiko", 50), at + x * beat, .8 * g, .5)
+        for x in range(8):                      # a dry tick, never quite the same
+            t = T(.05); pan(dry, filt(rng.normal(size=len(t)), 2500, 8000) * np.exp(-t * 90), at + x * beat / 2, .30 if x % 2 else .16, .3 + .4 * (x % 4) / 3)
+        if b % 4 == 2: pan(dry, drum("anvil"), at + 3 * beat, .10, .85)
+    # A plucked string, bent in the desert way: E F G sharp A B C D.
+    for start, notes in ((2, ((0, 64), (1, 65), (1.5, 68), (2, 69), (4, 68), (5, 65), (6, 64))), (6, ((0, 71), (1.5, 72), (2, 71), (3, 69), (4, 68), (5.5, 65), (6, 64))), (10, ((0, 76), (1, 77), (1.5, 76), (2, 74), (3, 72), (4, 71), (6, 68))), (13, ((0, 69), (1, 68), (2, 65), (4, 64)))):
+        for x, m in notes:
+            pan(dry, string(hz(m), 2.6, False, 31 + m), (start * 4 + x) * beat + rng.uniform(0, .02), .34, .4); pan(dry, string(hz(m) * 1.003, 2.6, False, 90 + m), (start * 4 + x) * beat + .012, .22, .7)
+    t = np.arange(n) / n; wind = filt(rng.normal(size=n), 150, 1200, [(600, .25, 10)]) * (.45 + .45 * np.sin(2 * np.pi * (3 * t + .2))) ** 2
+    save("wastes", *[d + s * .8 + .35 * w + .8 * reverb(d + .3 * s, 3.2, 3500) for d, s, w in zip(dry, soft, (wind, np.roll(wind, R // 3)))], 2)
+
+# ------------------------------------------------------------------ frost: glass and far voices, A minor with a raised fourth
+def frost():
+    bar = 4.5; bars = 12; n = int(round(bars * bar * R)); dry, soft = stereo(n), stereo(n)
+    chords = [(45, 52, 60, 64), (41, 48, 57, 64), (50, 57, 60, 65), (40, 52, 56, 63), (45, 52, 59, 64), (43, 50, 59, 62)] * 2
+    for b, ms in enumerate(chords):
+        for i, m in enumerate(ms):
+            x = tone(m, bar * 1.35, 1.6, 1.8, 6 if i else 4, 1.2); pan(soft, filt(x, 60, 3500, CHOIR if i > 1 else ()), b * bar, .30, .15 + .23 * i)
+        order = (3, 1, 2, 3, 2) if b % 2 else (1, 2, 3, 2, 3)
+        for i, k in enumerate(order): pan(dry, bell(ms[k] + 24, 3.5, .5), b * bar + i * bar / 6 + rng.uniform(0, .05), .20 - .02 * i, .15 + .7 * (i % 3) / 2)
+    for start, notes in ((1, ((0, 76), (2.2, 75), (4.5, 72), (7, 71))), (5, ((0, 71), (2.2, 74), (4.5, 76), (8, 81))), (9, ((0, 80), (2.2, 77), (4.5, 76), (6.7, 72), (9, 71)))):
+        for x, m in notes: pan(soft, tone(m, 3.4, .5, 1.3, 3, 1.5, .007, (-4, 5)), start * bar + x, .30, .5)     # one voice, humming
+    t = np.arange(n) / n; wind = filt(rng.normal(size=n), 500, 3000, [(1100, .2, 10)]) * (.4 + .4 * np.sin(2 * np.pi * (4 * t + .1))) ** 2
+    save("frost", *[d + s + .16 * w + 1.1 * reverb(d + .5 * s, 4.2, 5000) for d, s, w in zip(dry, soft, (wind, np.roll(wind, R // 2)))], 2)
 if __name__ == "__main__":
     import sys
-    for name in sys.argv[1:] or ["battle", "explore"]: globals()[name]()
+    for name in sys.argv[1:] or ["battle", "explore", "hunt", "siege", "titan", "lullaby", "wastes", "frost"]: globals()[name]()

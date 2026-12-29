@@ -10,7 +10,10 @@ const MEND_GIFT := 5              # every fifth thing mended holds something
 const ECHO_EVERY := 3             # fights between two practice breaks
 const FREE_STROKE := 20            # the most MP a word spelled in one stroke gives back
 const LANGS := ["ja", "ko", "zht", "yue"]
-const MUSIC := {"explore": -5.0, "battle": -11.0}   # playing volume in dB
+# Playing volume in dB: all walks sound equally loud, and all fights.
+const MUSIC := {"explore": -5.0, "lullaby": -8.5, "wastes": -7.0, "frost": -8.0, "battle": -11.0, "hunt": -11.3, "siege": -10.7, "titan": -9.5}
+const WALKS := {"suburb": "lullaby", "graveyard": "lullaby", "industrial": "wastes", "outpost": "wastes", "desert": "wastes", "forest": "frost", "snow": "frost"}   # elsewhere "explore"
+const FIGHTS := ["battle", "hunt", "siege"]   # in turn; "titan" is for the giants
 const SILENT := -60.0
 static var settings_path := "user://settings.cfg"
 const LANES := {1: [0.0], 2: [-1.6, 1.6], 3: [-2.1, 0.0, 2.1]}
@@ -23,6 +26,8 @@ var city: City
 var player: Player
 var horde := Horde.new()
 var stones := {}                 # chunk -> {node, entry}
+const WET := {"suburb": 1.0, "industrial": 1.0, "downtown": .55, "graveyard": .5, "forest": .35}   # puddles
+var being_read: Array = []       # stones already taken that stand a moment longer: [node, seconds left]
 var taken := {}
 var broken := {}                 # chunk -> Broken, mended ones too
 var beside: Broken               # the one the player stands at
@@ -88,6 +93,7 @@ var heading := Vector3.FORWARD    # from the player towards the pack, fixed for 
 var sounds := {}
 var music := {}                  # name -> AudioStreamPlayer
 var music_on := true
+var fight_song := "siege"        # the last one played
 var saver := false                # graphics that spare the battery
 var slow_for := 0.0               # seconds the phone has not kept up
 var sharp := 1.0                  # how finely the world is drawn, lowered when it can't
@@ -220,7 +226,8 @@ func build_world() -> void:
 	env = Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_sky_contribution = .35
 	env.ambient_light_color = Color(.55, .38, .45)
 	env.ambient_light_energy = .75
 	env.fog_enabled = true
@@ -228,7 +235,10 @@ func build_world() -> void:
 	env.fog_density = .016
 	env.fog_sky_affect = .25
 	env.glow_enabled = true
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.75
+	env.adjustment_enabled = true
+	env.adjustment_saturation = .95
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -262,6 +272,9 @@ func new_city() -> void:
 	for c in stones.keys():
 		stones[c].node.queue_free()
 	stones.clear()
+	for s in being_read:
+		s[0].queue_free()
+	being_read.clear()
 	for b in broken.values():
 		if is_instance_valid(b):
 			b.queue_free()
@@ -323,6 +336,7 @@ func paint_sky(look: Dictionary) -> void:
 	env.fog_light_color = look.fog[0]
 	env.fog_density = look.fog[1]
 	env.ambient_light_color = look.ambient
+	Surface.rain(WET.get(city.theme_name, 0.0), look.sky)
 	sun.light_color = look.sun[0]
 	sun.light_energy = look.sun[1]
 	if weather:
@@ -1977,15 +1991,25 @@ func show_talker(dt: float) -> void:
 			d.talk = lerpf(d.talk, loud if on else 0.0, minf(1, dt * 22))
 			prompts[d].glow(on, loud, dt)
 
-## Fades between the two loops. A silent loop stops, so each fight starts its riff from the top.
+## What to play now. A new fight takes the next piece; one that goes on keeps its own.
+func song() -> String:
+	if foes.is_empty() or foes[0] is Broken:
+		return "explore" if mode == Mode.MENU else WALKS.get(city.theme_name, "explore")
+	if foes.any(func(d): return is_instance_valid(d) and d.giant()):
+		return "titan"
+	if not music[fight_song].playing:
+		fight_song = FIGHTS[(FIGHTS.find(fight_song) + 1) % FIGHTS.size()]
+	return fight_song
+
+## Fades between the pieces. A silent one stops, so each fight starts its riff from the top.
 func mix_music(dt: float) -> void:
-	var battle := not foes.is_empty() and not foes[0] is Broken
+	var now := song() if music_on else ""
 	for s in music:
 		var p: AudioStreamPlayer = music[s]
-		var wanted_now: bool = music_on and (s == "battle") == battle
+		var wanted_now: bool = s == now
 		var goal: float = MUSIC[s] - (8.0 if mode == Mode.PAUSED else 0.0) - (5.0 if speaker.playing else 0.0) if wanted_now else SILENT
 		if wanted_now and not p.playing:
-			p.volume_db = goal if s == "battle" else -35.0
+			p.volume_db = goal if s not in WALKS.values() and s != "explore" else -35.0
 			p.play()
 		p.volume_db = move_toward(p.volume_db, goal, dt * (45 if wanted_now else 28))
 		if not wanted_now and p.volume_db <= SILENT and p.playing:
@@ -2781,6 +2805,7 @@ func feel(dt: float) -> void:
 	env.fog_light_color = env.fog_light_color.lerp(Color(.35, .05, .05) if sick else look.fog[0], k)
 	env.fog_density = lerpf(env.fog_density, look.fog[1] * (.25 if inside else 1.0) * (1.25 if sick else 1.0) * (.2 if player.zoom else 1.0), k)
 	weather.position = Vector3(player.position.x, player.position.y + Effects.HEIGHT[look.weather], player.position.z)
+	env.ambient_light_sky_contribution = lerpf(env.ambient_light_sky_contribution, 0.0 if inside else .35, k)
 	weather.visible = not inside and not player.zoom
 	sun.light_energy = lerpf(sun.light_energy, look.sun[1], minf(1, dt * 7))
 	if out or mode == Mode.MENU:
@@ -2949,11 +2974,20 @@ func look_around(dt: float) -> void:
 		story_step(dt)
 		if mode != Mode.EXPLORE:
 			return
+	for s in being_read.duplicate():
+		s[0].get_child(0).rotate_y(.03)
+		# On the guided path it stands for as long as the walk waits.
+		if guide.sight != s[0]:
+			s[1] -= dt
+		if s[1] <= 0:
+			s[0].queue_free()
+			being_read.erase(s)
 	for c in stones.keys():
 		var n: Node3D = stones[c].node
 		n.get_child(0).rotate_y(.03)
 		n.visible = n.position.distance_to(player.position) < 70
-		if n.position.distance_to(player.position) < 2.2:
+		# On the guided path from a little farther, where the whole word can be seen.
+		if n.position.distance_to(player.position) < (3.4 if guided else 2.2):
 			var e: Dictionary = stones[c].entry
 			var is_new: bool = not learner.memory.has(e.word)
 			learner.introduce(e.word)
@@ -2963,8 +2997,10 @@ func look_around(dt: float) -> void:
 			taken[c] = true
 			if in_story and this_chapter().goal == "words":
 				done += 1
-			n.queue_free()
+			being_read.append([n, .3 if guided and race == null else Guide.READ])
 			stones.erase(c)
+			if guided:
+				guide.regard(n)
 			play("pickup")
 			learner.saw(e.word)
 			speak(e.word)

@@ -49,6 +49,14 @@ static func specks(tint: Color, size: float, strength := 2.0) -> SphereMesh:
 	m.material = Rift.glow(tint, strength)
 	return m
 
+## The look of falling things: their colour plus their glow, and gone right before the eye.
+static func fleck(tint: Color, strength: float) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/fleck.gdshader")
+	var c := tint.srgb_to_linear() * (.35 + strength)
+	m.set_shader_parameter("tint", Vector3(c.r, c.g, c.b))
+	return m
+
 static func trail(on: Node3D, tint: Color) -> void:
 	var p := CPUParticles3D.new()
 	p.mesh = sprite(light_mat("halo", tint, 1.3), .75)
@@ -150,11 +158,12 @@ static func weather(kind: String) -> CPUParticles3D:
 	if kind == "rain":
 		var m := BoxMesh.new()
 		m.size = Vector3(.012, .55, .012)
-		m.material = Rift.glow(look[0], look[2])
+		m.material = fleck(look[0], look[2])
 		p.mesh = m
 		p.spread = 1
 	else:
 		p.mesh = specks(look[0], look[1], look[2])
+		p.mesh.material = fleck(look[0], look[2])
 	p.amount = look[3] / (2 if OS.has_feature("mobile") else 1)
 	p.lifetime = look[4]
 	p.preprocess = look[4]

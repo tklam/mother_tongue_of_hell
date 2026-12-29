@@ -9,6 +9,8 @@ const GROUND := {"graveyard": [GRASS, DIRT], "forest": [GRASS, DIRT], "outpost":
 static var _pattern: Texture2DArray
 static var _made := {}
 static var _open: Shader
+static var _wet := 0.0
+static var _sky := [Color.BLACK, Color.BLACK]     # above, and at the horizon
 
 static func pattern() -> Texture2DArray:
 	if _pattern == null:
@@ -35,7 +37,20 @@ static func mat(kind: int, low: int, high: int, strength := 1.0) -> ShaderMateri
 	m.set_shader_parameter("low", low)
 	m.set_shader_parameter("high", high)
 	m.set_shader_parameter("strength", strength)
+	_moisten(m)
 	return m
+
+static func _moisten(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("wet", _wet)
+	m.set_shader_parameter("sky_high", _sky[0])
+	m.set_shader_parameter("sky_low", _sky[1])
+
+## How wet the roads are, everywhere, and the sky in the puddles.
+static func rain(wet: float, sky: Array) -> void:
+	_wet = wet
+	_sky = sky
+	for m in _made.values():
+		_moisten(m)
 
 static func land(theme: String) -> ShaderMaterial:
 	var key := "land " + theme
@@ -59,6 +74,15 @@ static func tower() -> ShaderMaterial:
 
 ## Gives a model's meshes their surface; they are shared, so once is enough.
 static func dress(model: String, n: Node) -> void:
+	if model.contains("/car_"):
+		# Paint and windows that mirror the sky.
+		for m in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []):
+			for i in m.mesh.get_surface_count():
+				var paint: Material = m.mesh.surface_get_material(i)
+				if paint is StandardMaterial3D:
+					paint.roughness = .22
+					paint.metallic = .25
+					paint.metallic_specular = .7
 	if model.contains("/car_") or model.contains("chest") or model.contains("spacetruck"):
 		return                        # paint and gold are smooth
 	var kind := 2

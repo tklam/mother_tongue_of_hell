@@ -81,6 +81,31 @@ func _initialize() -> void:
 	await frames(300)
 	var way: Vector3 = g.player.velocity
 	check(absf(angle_difference(g.player.yaw, atan2(-way.x, -way.z))) < 1, "and the eyes come back to the path")
+	# A word stone: time to read it.
+	quiet()
+	await frames(60)
+	for c in g.stones: g.stones[c].node.queue_free()
+	g.stones.clear()
+	g.add_stone(Vector3i(99, 99, 0), g.city.clear(g.player.position + g.player.velocity.normalized() * 8))
+	var stone: Node3D = g.stones[Vector3i(99, 99, 0)].node
+	for i in 600:
+		await physics_frame
+		if not g.being_read.is_empty(): break
+	check(not g.being_read.is_empty() and g.being_read[0][0] == stone, "a word stone nearby is gone to")
+	await frames(60)
+	await snap("stone")
+	var still := 0
+	var seen := 0
+	from = g.player.position
+	for i in 400:
+		await physics_frame
+		if not is_instance_valid(stone) or g.player.position.distance_to(from) > .6: break
+		still += 1
+		if g.player.camera.is_position_in_frustum(stone.position + Vector3.UP * 2.35): seen += 1
+	check(still >= 50 and still < 200 and seen >= 50, "the walk stops there with the word in view (%d and %d more frames after the first second)" % [still, seen])
+	from = g.player.position
+	await frames(180)
+	check(not is_instance_valid(stone) and g.player.position.distance_to(from) > 3, "then the stone is gone and the walk goes on")
 	# Something to spell.
 	g.add_broken(Vector2i(99, 99), g.city.clear(g.player.position + g.player.velocity.normalized() * 9))
 	var b: Broken = g.broken.values()[-1]
