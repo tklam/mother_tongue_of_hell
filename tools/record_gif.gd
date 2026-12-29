@@ -6,8 +6,10 @@ var finger := Control.new()
 var at := Vector2.ZERO
 var down := false
 var shot := 0
+var screen: Viewport               # where the game runs, and the touches go
 
 func _initialize() -> void:
+	screen = root
 	Learner.save_path = "user://gif.json"
 	load("res://scripts/main.gd").settings_path = "user://gif.cfg"
 	DirAccess.remove_absolute(Learner.save_path)
@@ -26,7 +28,7 @@ func press(pressed: bool) -> void:
 	t.index = 0
 	t.pressed = pressed
 	t.position = at
-	root.push_input(t, true)
+	screen.push_input(t, true)
 	if g.mode == 1 and at.x < 360:
 		return                        # the walking thumb; a PC would grab the mouse here
 	var e := InputEventMouseButton.new()
@@ -35,7 +37,7 @@ func press(pressed: bool) -> void:
 	e.pressed = pressed
 	e.position = at
 	e.global_position = at
-	root.push_input(e, true)
+	screen.push_input(e, true)
 
 func move_to(p: Vector2, speed: float) -> void:
 	while at.distance_to(p) > 1:
@@ -46,13 +48,13 @@ func move_to(p: Vector2, speed: float) -> void:
 			t.index = 0
 			t.position = at
 			t.relative = at - was
-			root.push_input(t, true)
+			screen.push_input(t, true)
 			var e := InputEventMouseMotion.new()
 			e.position = at
 			e.global_position = at
 			e.relative = at - was
 			e.button_mask = MOUSE_BUTTON_MASK_LEFT
-			root.push_input(e, true)
+			screen.push_input(e, true)
 		await process_frame
 
 func tap(b: Control) -> void:

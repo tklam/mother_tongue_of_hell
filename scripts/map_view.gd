@@ -7,10 +7,10 @@ extends Control
 signal tapped
 
 const TINT := {"goal": Color(.3, 1, .5), "danger": Color(1, .45, .15), "stone": Color(.4, .75, 1), "hero": Color(.6, 1, .6),
-	"chest": Color(1, .8, .3), "key": Color(1, .55, .95), "demon": Color(1, .3, .2), "exit": Color(1, 1, 1),
+	"chest": Color(1, .8, .3), "key": Color(1, .55, .95), "demon": Color(1, .3, .2), "exit": Color(1, 1, 1), "broken": Color(.75, .55, 1), "person": Color(.8, .8, .85),
 	"stairs": Color(.6, .75, 1), "lift": Color(.95, .8, .35), "flag": Color(1, .9, .4), "rival": Color(1, .4, .2)}
 const LEGEND := [["you", "you"], ["goal", "goal"], ["stone", "word stone"], ["hero", "survivor"], ["chest", "chest"], ["key", "key item"],
-	["exit", "way out"], ["stairs", "stairs"], ["lift", "lift"], ["demon", "demon"]]
+	["person", "turned to stone"], ["broken", "lost its name"], ["exit", "way out"], ["stairs", "stairs"], ["lift", "lift"], ["demon", "demon"]]
 const MINI := [.45, .7, 1.0, 1.5, 2.2]
 
 var game: Node
@@ -187,6 +187,9 @@ func things() -> Array:
 	var out := []
 	for s in game.stones.values():
 		out.append(["stone", s.node.position, false])
+	for b in game.broken.values():
+		if is_instance_valid(b) and not b.dead:
+			out.append(["person" if b is Petrified else "broken", b.position, false])
 	for h in game.heroes:
 		out.append(["hero", h.position, false])
 	for p in game.pickups:
@@ -318,6 +321,8 @@ static func shape(on: Control, kind: String, q: Vector2, r: float, strength: flo
 				for i in 16:
 					pts.append(Vector2.UP.rotated(TAU * i / 16) * (1.25 if i % 2 == 0 else .75))
 		"stone": pts = [Vector2(0, -1.1), Vector2(.75, 0), Vector2(0, 1.1), Vector2(-.75, 0)]
+		"person": pts = [Vector2(-.35, -1.15), Vector2(.35, -1.15), Vector2(.35, -.5), Vector2(.8, -.35), Vector2(.8, 1.1), Vector2(-.8, 1.1), Vector2(-.8, -.35), Vector2(-.35, -.5)]
+		"broken": pts = [Vector2(-.9, -.9), Vector2(.1, -.9), Vector2(-.25, -.1), Vector2(.35, -.3), Vector2(.9, -.8), Vector2(.9, .9), Vector2(-.9, .9)]
 		"key": pts = [Vector2(0, -1.05), Vector2(1, .8), Vector2(-1, .8)]
 		"chest": pts = [Vector2(-1, -.75), Vector2(1, -.75), Vector2(1, .8), Vector2(-1, .8)]
 		"hero": pts = [Vector2(-.35, -1), Vector2(.35, -1), Vector2(.35, -.35), Vector2(1, -.35), Vector2(1, .35), Vector2(.35, .35), Vector2(.35, 1), Vector2(-.35, 1), Vector2(-.35, .35), Vector2(-1, .35), Vector2(-1, -.35), Vector2(-.35, -.35)]
@@ -349,9 +354,12 @@ static func shape(on: Control, kind: String, q: Vector2, r: float, strength: flo
 
 func plan(t: Tower, f: int, k: float) -> void:
 	var o := t.global_position
-	block(o - Vector3(16, 0, 16), 32, Color(.16, .15, .18))
-	block(o + Tower.cell(3, 0, 3) - Vector3(2, 0, 2), 8, Color(.27, .33, .45))
-	block(o + Tower.cell(Tower.SHAFT.x, 0, Tower.SHAFT.y) - Vector3(2, 0, 2), 4, Color(.4, .34, .15))
+	for n in 4 if f < t.floors else 0:          # the colours of the walls in there
+		block(o + Vector3(-16 if n % 2 == 0 else 0, 0, -16 if n < 2 else 0), 16, Tower.WINGS[n][1].darkened(.5))
+	if f >= t.floors:
+		block(o - Vector3(16, 0, 16), 32, Color(.16, .15, .18))
+	block(o + Tower.cell(3, 0, 3) - Vector3(2, 0, 2), 8, Color(.42, .42, .44))
+	block(o + Tower.cell(Tower.SHAFT.x, 0, Tower.SHAFT.y) - Vector3(2, 0, 2), 4, Color(.3, .28, .3))
 	for w in t.plans.get(f, []):
 		var a := at(o + Vector3(w[0].x, 0, w[0].y))
 		var b := at(o + Vector3(w[1].x, 0, w[1].y))

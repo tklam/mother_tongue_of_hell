@@ -3,9 +3,9 @@ class_name Wardrobe
 ## that character. Made with mods/to_game.py or any other program (see mods/README.md).
 
 const HEROES := ["Player", "Mage", "Rogue", "Barbarian", "Knight"]
-const DEMONS := ["imp", "hound", "bones", "rogue", "wraith", "gazer", "witch", "knight", "brute", "boss"]
+const DEMONS := ["imp", "hound", "bones", "rogue", "wraith", "gazer", "witch", "knight", "brute", "titan", "boss"]
 const LABELS := {"Player": "You", "Mage": "Odile", "Rogue": "Yuna", "Barbarian": "Bram", "Knight": "Tomas",
-	"bones": "Skeleton", "rogue": "Dead rogue", "knight": "Dead knight", "witch": "Witch, necromancer", "brute": "Brute, titan", "boss": "Legion"}
+	"bones": "Skeleton", "rogue": "Dead rogue", "knight": "Dead knight", "witch": "Witch, necromancer", "brute": "Brute", "titan": "Titan", "boss": "Legion"}
 const MOVES := {"heroes": ["idle", "cheer", "talk", "walk"], "demons": ["idle", "walk", "run", "attack", "hit", "death"]}
 const BIGGEST := 64 * 1024 * 1024  # bytes
 
@@ -35,7 +35,9 @@ static func original(who: String) -> Node3D:
 static func model(who: String) -> Node3D:
 	if not _made.has(who):
 		_made[who] = read(path_of(who), who) if own(who) else null
-	return _made[who].instantiate() if _made[who] else original(who)
+	var made: Node3D = _made[who].instantiate() if _made[who] else original(who)
+	Blink.teach(made)
+	return made
 
 static func forget(who: String) -> void:
 	_made.erase(who)

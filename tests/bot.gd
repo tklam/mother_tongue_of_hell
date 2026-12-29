@@ -29,14 +29,18 @@ static func revise(g) -> int:
 	var was: int = g.mp
 	g.pause()
 	g.revise(g.explore)
-	var r: Revision = g.menu_inner.get_child(0)
-	while is_instance_valid(r) and r.asked <= r.queue.size() and g.menu_inner.get_child(0) == r:
+	answer_round(g, g.menu_inner.get_child(0))
+	g.explore()
+	return g.mp - was
+
+static func answer_round(g, r: Revision) -> void:
+	for i in r.queue.size() - r.asked + 1:         # and no more: the last next() ends the round
+		if not is_instance_valid(r) or g.menu_inner.get_child(0) != r:
+			return
 		var q: Array = r.queue[r.asked - 1]
 		for w in q[1]:
 			r.settle(w, randf() > .2, .5 if q[0] == "match" else 1.0)
 		r.next()
-	g.explore()
-	return g.mp - was
 
 static func target(g) -> Vector3:
 	if g.race and g.race.running():

@@ -123,7 +123,7 @@ func drop() -> void:
 func behind() -> void:
 	var t := act()
 	for i in 5:
-		t.tween_callback(func(): sound.call("step", .55))
+		t.tween_callback(func(): sound.call("tread", .7))
 		t.tween_interval(.5)
 	t.tween_callback(func():
 		var from := player.yaw

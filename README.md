@@ -36,10 +36,15 @@ Every word comes with its reading and its English meaning. For Android and PC.
 
 ## Why a game?
 Vocabulary needs a lot of repetition, and a game gives you a reason to come back for it.
+* **Practice comes to you:** every third fight, chests, friends and the end of each chapter ask a few quick questions about your weakest words. You can skip them or switch them off.
+* **Train your ear:** some demons only say their word. Questions ask you to hear a word and pick its meaning or its writing, or to pick the right recording among words that sound alike. The journal has a round of listening only.
+* **Find your way:** inside buildings each wing has its own colour and pattern, named on the wall in the language you learn, and the map shows the same colours.
+* **Mend the world:** wrecked cars and fallen trees have lost their names. Spell the name and they stand up again, with no demon rushing you.
+* **Save the townspeople:** 20 of them were turned to stone. Say who they were, and they thank you and run home. The doctor heals you, the teacher restores your magic, the driver blocks a hit. Each new face makes you a little stronger for good, and every five bring a present.
 * **Studying makes you stronger:** revision restores health and magic, and knowing more words gives you more magic.
 * **Go at your own pace:** read a demon's word while you back away, and raise the board when you are ready. Tiles are tinted to match
   their word until you switch that off.
-* **Think before you move:** a tile swaps with every neighbour you drag it past, and each swap costs magic and forms a hand seal.
+* **Think before you move:** a tile swaps with every neighbour you drag it past, and each swap costs magic and forms a hand seal. Take as many strokes as you like, but a word spelled in one stroke gives its magic back and scores more.
 * **Plenty to explore:** 23 chapters and an endless mode, with free exploration, races, deliveries and other survivors who teach you tricks.
 
 The game has cartoon horror and a few jump scares.

@@ -4,6 +4,7 @@ extends SceneTree
 const Bot := preload("res://tests/bot.gd")
 var THINK := int(OS.get_environment("THINK")) if OS.has_environment("THINK") else 210   # frames per word
 var bad := 0
+var breaks := 0                  # practice breaks along the way
 
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
@@ -13,6 +14,10 @@ func _initialize() -> void:
 	run(a[0], int(a[1]) - 1, int(a[2]) - 1)
 
 func press(g) -> void:
+	if g.menu_inner.get_child_count() > 0 and g.menu_inner.get_child(0) is Revision:
+		breaks += 1
+		Bot.answer_round(g, g.menu_inner.get_child(0))
+		return
 	var rows: Array = g.menu_box.find_children("*", "Button", true, false)
 	if not g.errand.is_empty() and g.recipient and g.recipient.position.distance_to(g.player.position) < 3.5:
 		for b in rows:
@@ -35,6 +40,7 @@ func run(code: String, first: int, last: int) -> void:
 		g.play_chapter(code, n)
 		var bot := Bot.new()
 		var frames := 0
+		breaks = 0
 		var busy := 0
 		var hurt := 0
 		var fights := 0
@@ -89,6 +95,6 @@ func run(code: String, first: int, last: int) -> void:
 		if result != "ok":
 			bad += 1
 			print("   at %s, target %s, held %d, done %s, still %d, trail %s" % [g.player.position, Bot.target(g), g.held, g.done, bot.still, bot.trail.slice(0, 2)])
-		print("%s  %d. %s: %d s, %d fights, %d kills, %d health lost, lowest MP %d, %d revisions, %d words known%s" % ["ok   " if result == "ok" else "FAIL ", n + 1, g.this_chapter().title, frames / 60, fights, g.kills, hurt + g.max_hp() - g.hp, low, rounds, g.learner.memory.size(), "" if result == "ok" else "  -> " + result])
+		print("%s  %d. %s: %d s, %d fights, %d kills, %d health lost, lowest MP %d, %d revisions, %d breaks, %d words known%s" % ["ok   " if result == "ok" else "FAIL ", n + 1, g.this_chapter().title, frames / 60, fights, g.kills, hurt + g.max_hp() - g.hp, low, rounds, breaks, g.learner.memory.size(), "" if result == "ok" else "  -> " + result])
 	DirAccess.remove_absolute(Learner.save_path)
 	quit(1 if bad else 0)

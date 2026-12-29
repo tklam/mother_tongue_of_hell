@@ -19,7 +19,7 @@ On a phone, copy the `.glb` to the phone first. *Use the original* undoes it.
 | `Player` | you, in the opening | idle |
 | `Mage`, `Rogue`, `Barbarian`, `Knight` | Odile, Yuna, Bram, Tomas | idle, cheer, talk, walk |
 | `bones`, `dead_rogue`, `dead_knight`, `witch` | the undead; `witch` is also the necromancer | idle, walk, run, attack, hit, death |
-| `imp`, `hound`, `wraith`, `gazer`, `brute`, `boss` | demons; `brute` is also the titan, `boss` is Legion | none needed |
+| `imp`, `hound`, `wraith`, `gazer`, `brute`, `titan`, `boss` | demons; `titan` is the ten-metre machine, `boss` is Legion | none needed |
 
 ## Good to know
 * The model stands on the ground at the middle of the scene and faces -Y in Blender (+Z in the `.glb`).

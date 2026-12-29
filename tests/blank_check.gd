@@ -11,6 +11,7 @@ func _initialize() -> void:
 	var tag := "_".join(OS.get_cmdline_user_args().slice(1))
 	Learner.save_path = "user://blank%s.json" % tag
 	load("res://scripts/main.gd").settings_path = "user://blank%s.cfg" % tag
+	DirAccess.remove_absolute(Learner.save_path)     # known words may be spoken only, which hides the tiles
 	run()
 
 func frames(n: int) -> void:

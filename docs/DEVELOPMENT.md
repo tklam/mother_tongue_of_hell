@@ -7,7 +7,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 * Demons say their word aloud, except when you are meant to recall it. Tap a card to hear it again.
 * Misses, hints, slow answers and wrong deliveries mark a word as weak. Weak words come up more, lie on word stones, and
   bring more look-alike tiles; new words wait while there are six or more. "Train weak words" uses nothing else.
-* Every swap costs 1 MP, so it pays to plan. Spelling a word in close to the fewest swaps gives MP back. Below 10 MP, one comes back every 8 s. At 0 MP a word only
+* Every swap costs 1 MP, so it pays to plan. Spelling a word in close to the fewest swaps gives MP back. A word spelled in one stroke also refunds that stroke's MP (up to 20) and scores 1.5 times. Below 10 MP, one comes back every 8 s. At 0 MP a word only
   cracks a demon, and a second one is needed. A demon shows its word from about 19 m away while you can still walk;
   the swords button raises the board, and lowering it keeps the tiles. Get 34 m away and it gives up, unless it guards something.
 * The journal's revision rounds (listen, recall, match; `scripts/revision.gd`) restore HP and MP, less for words just revised.
@@ -62,6 +62,11 @@ godot --headless --path . --fixed-fps 60 -s tests/standoff_check.gd             
 godot --headless --path . --fixed-fps 60 -s tests/learn_check.gd                 # reviews over days, first meetings, recap
 godot --headless --path . --fixed-fps 60 -s tests/blank_check.gd                 # one-character words
 godot --headless --path . --fixed-fps 60 -s tests/compass_check.gd               # what the compass points to, chapter by chapter
+godot --headless --path . --fixed-fps 60 -s tests/blink_check.gd                 # eyes close now and then, not while paused
+godot --headless --path . --fixed-fps 60 -s tests/mend_check.gd                  # broken things, stone townspeople and their thanks
+godot --headless --path . --fixed-fps 60 -s tests/footfall_check.gd              # who is heard walking
+godot --headless --path . --fixed-fps 60 -s tests/listen_check.gd                # questions by ear
+godot --headless --path . --fixed-fps 60 -s tests/practice_check.gd              # echoes, chests, friends, chapter ends
 godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs
 godot --headless --path . --fixed-fps 60 -s tests/errand_check.gd                # deliveries: nobody shares a name
 godot --headless --path . --fixed-fps 60 -s tests/hands_check.gd                 # hand seals

@@ -19,6 +19,13 @@ func frames(n: int) -> void:
 		g.hp = g.max_hp()
 		g.mp = 60
 
+## Waits for something to happen, at most 20 s: a demon's new word slows time for a while.
+func until(what: Callable) -> void:
+	for i in 1200:
+		if what.call():
+			return
+		await frames(1)
+
 func snap(n: String) -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.is_empty():
@@ -62,10 +69,10 @@ func run() -> void:
 	await snap("pair")
 	spell(two[1])
 	check(g.foes.size() == 1 and g.rites.graves.size() == 1, "the other demon falls")
-	await frames(420)
+	await until(func(): return not g.rites.now.is_empty())
 	check(not g.rites.now.is_empty() and g.rites.now.entry.word == word, "the necromancer calls it back")
 	await snap("rite")
-	await frames(360)
+	await until(func(): return g.foes.size() == 2)
 	check(g.foes.size() == 2 and g.foes[1].entry.word == word and g.foes[1].raised, "it stands again with the same word")
 	check(g.board.missing(g.wanted()).is_empty(), "and its tiles are on the board")
 	await snap("back")
@@ -75,7 +82,7 @@ func run() -> void:
 	# Broken off.
 	two = await start()
 	spell(two[1])
-	await frames(420)
+	await until(func(): return not g.rites.now.is_empty())
 	check(not g.rites.now.is_empty(), "a second rite")
 	spell(two[0])
 	check(g.rites.now.is_empty() and g.foes.size() == 1, "a word breaks it")

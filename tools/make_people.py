@@ -30,16 +30,16 @@ BOY = look(1, .33, .5, .42, .85, ASIA)
 FACE = {"eye-scale-incr": 1.45, "eye-height1-incr": .7, "eye-height2-incr": 1.0, "eye-height3-incr": .7, "mouth-scale-horiz-decr": .6, "mouth-lowerlip-volume-decr": .5, "mouth-upperlip-volume-decr": .4, "head-round": .35, "chin-triangle": .4, "chin-bones-decr": .5, "nose-scale-horiz-decr": .5, "nose-scale-vert-decr": .3, "nose-volume-decr": .6, "head-age-decr": .7}
 # Softer still for the girls: a small chin and jaw, a fine nose, light arched brows.
 SOFT = {"chin-width-decr": .7, "chin-bones-decr": .8, "chin-height-decr": .4, "chin-triangle": .6, "head-oval": .3, "nose-scale-horiz-decr": .4, "nose-scale-vert-decr": .2, "nose-scale-depth-decr": .25,
-        "nose-width1-decr": .2, "nose-width2-decr": .2, "nose-width3-decr": .3, "nose-hump-decr": .3, "eyebrows-trans-up": .8, "eyebrows-angle-down": .7, "mouth-scale-horiz-decr": .6, "mouth-angles-up": .5, "mouth-scale-vert-decr": .5, "mouth-lowerlip-volume-decr": .9, "mouth-upperlip-volume-decr": .6,
+        "nose-width1-decr": .2, "nose-width2-decr": .2, "nose-width3-decr": .3, "nose-hump-decr": .3, "eyebrows-trans-up": .8, "mouth-scale-horiz-decr": .6, "mouth-angles-up": .5, "mouth-scale-vert-decr": .5, "mouth-lowerlip-volume-decr": .9, "mouth-upperlip-volume-decr": .6,
         "eye-scale-incr": 1.7, "eye-height1-incr": 1.2, "eye-height2-incr": 1.6, "eye-height3-incr": 1.2}
 CAST = {
-    "Mage": dict(body=TEEN, skin="young_asian_female", hair="cortu_straight_bangs", tall=1.68, uniform="cheungsam", badge="samtaegeuk", iris=(.2, .13, .5), clothes=["shoes04"], book="both", moves=CALM),
-    "Rogue": dict(body=TEEN, skin="young_asian_female", hair="toigo_curled_under_bob_with_bangs", tall=1.64, uniform="sailor", badge="chrysanthemum", iris=(.1, .42, .3), clothes=["shoes04"],
+    "Mage": dict(brows=(.07, .05, .1), body=TEEN, skin="young_asian_female", hair="cortu_straight_bangs", tall=1.68, uniform="cheungsam", badge="samtaegeuk", iris=(.2, .13, .5), clothes=["shoes04"], book="both", moves=CALM),
+    "Rogue": dict(brows=(.3, .15, .07), body=TEEN, skin="young_asian_female", hair="toigo_curled_under_bob_with_bangs", tall=1.64, uniform="sailor", badge="chrysanthemum", iris=(.1, .42, .3), clothes=["shoes04"],
         dye={"toigo_curled_under_bob_with_bangs": (.85, .6, .42)}, book="upright", moves=CALM),
-    "Player": dict(body=TEEN, skin="young_asian_female", hair="ponytail01", tall=1.66, uniform="uk", badge="lion_dragon", iris=(.45, .22, .06), clothes=["shoes04"],
+    "Player": dict(brows=(.17, .07, .04), body=TEEN, skin="young_asian_female", hair="ponytail01", tall=1.66, uniform="uk", badge="lion_dragon", iris=(.45, .22, .06), clothes=["shoes04"],
         fringe="toigo_blunt_bob_with_bangs", dye={"ponytail01": (.75, .6, .55), "toigo_blunt_bob_with_bangs": (.72, .52, .46)}, moves={"Idle_Loop": "idle", "Spell_Simple_Shoot": "cast", "Walk_Loop": "walk"}),
-    "Barbarian": dict(body=dict(BOY, muscle=.65, weight=.55), skin="young_asian_male", hair="short02", tall=1.84, uniform="gakuran", badge="cherry", iris=(.4, .2, .08), clothes=["shoes03"], book="side", moves=CALM),
-    "Knight": dict(body=BOY, skin="young_asian_male", hair="short04", tall=1.78, uniform="uk", badge="sharon", iris=(.14, .3, .5), clothes=["shoes03"], book="open", moves=CALM),
+    "Barbarian": dict(brows=(.1, .07, .045), body=dict(BOY, muscle=.65, weight=.55), skin="young_asian_male", hair="short02", tall=1.84, uniform="gakuran", badge="cherry", iris=(.4, .2, .08), clothes=["shoes03"], book="side", moves=CALM),
+    "Knight": dict(brows=(.035, .033, .035), body=BOY, skin="young_asian_male", hair="short04", tall=1.78, uniform="uk", badge="sharon", iris=(.14, .3, .5), clothes=["shoes03"], book="open", moves=CALM),
     "bones": dict(body=look(1, .85, .25, .05, .5, EURO), skin="old_caucasian_male", tall=2.0, pale=DEAD,
         clothes=["rehmanpolanski_viking_pants", "o4saken_dagger"], dye={"rehmanpolanski_viking_pants": (.6, .55, .5)}, moves=FIERCE, eyes=(1, .25, .05)),
     "rogue": dict(body=look(1, .7, .45, .1, .55, EURO), skin="old_african_male", tall=2.05, pale=(1.7, 1.75, 1.6),
@@ -49,6 +49,29 @@ CAST = {
     "witch": dict(body=look(0, .85, .3, .1, .6, EURO), skin="old_caucasian_female", hair="long01", tall=2.25, pale=DEAD,
         clothes=["donitz_monk_robe", "donitz_monk_robe_hood", "culturalibre_magic_sceptre"], dye={"donitz_monk_robe": (.8, .7, 1.2), "donitz_monk_robe_hood": (.8, .7, 1.2), "long01": (2.6, 2.6, 2.6)}, moves=CASTER, eyes=(.4, .6, 1)),
 }
+# The townspeople, turned to stone until someone says who they are. Grown-ups of every age.
+AFRO = {"asian": 0.0, "caucasian": 0.0, "african": 1.0}
+FLED = {"Idle_Loop": "idle", "Idle_Talking_Loop": "talk", "Jog_Fwd_Loop": "run"}
+def citizen(body, skin, hair, tall, clothes, brows=(.05, .04, .035), iris=(.25, .14, .06), **more):
+    body.update(cupsize=0.0)
+    return dict(body=body, skin=skin, hair=hair, tall=tall, clothes=clothes, brows=brows, iris=iris, moves=FLED, town=True, **more)
+GREY = (.5, .5, .5)
+CAST.update({
+    "granny": citizen(look(0, .92, .3, .6, .3, ASIA), "old_asian_female", "rehmanpolanski_hair_bun_brown", 1.54, ["toigo_fisherman_sweater", "toigo_long_full_skirt", "shoes04"], GREY, grey=["rehmanpolanski_hair_bun_brown"], dye={"rehmanpolanski_hair_bun_brown": (3, 3, 3.1), "toigo_fisherman_sweater": (.75, .8, 1.3)}),
+    "grandpa": citizen(look(1, .92, .35, .5, .4, ASIA), "old_asian_male", "short01", 1.64, ["male_casualsuit03", "shoes03", "fedora01"], GREY, grey=["short01"], dye={"short01": (3, 3, 3)}),
+    "boss": citizen(look(1, .68, .45, .8, .55, EURO), "middleage_caucasian_male", "short03", 1.76, ["toigo_male_double-breasted_suit", "shoes03"], (.2, .12, .07), (.2, .35, .5)),
+    "teacher": citizen(look(0, .6, .4, .45, .55, ASIA), "middleage_asian_female", "toigo_blunt_bob", 1.64, ["toigo_female_suit_2", "shoes04"], grey=["toigo_female_suit_2"], dye={"toigo_female_suit_2": (.75, .3, .38), "toigo_blunt_bob": (.3, .24, .22)}),
+    "singer": citizen(look(1, .5, .55, .4, .7, AFRO), "young_african_male", "short04", 1.82, ["toigo_suit_with_jacket_and_bowtie", "shoes03"]),
+    "farmer": citizen(look(1, .65, .7, .6, .6, AFRO), "middleage_african_male", None, 1.78, ["male_worksuit01", "shoes03", "fedora01"], dye={"fedora01": (1.7, 1.45, .9)}),
+    "doctor": citizen(look(1, .62, .45, .5, .55, ASIA), "middleage_asian_male", "short02", 1.74, ["toigo_male_suit_3", "shoes03"], grey=["toigo_male_suit_3"], dye={"toigo_male_suit_3": (3.6, 3.8, 3.8)}),
+    "mother": citizen(look(0, .58, .4, .55, .5, AFRO), "middleage_african_female", "braid01", 1.66, ["toigo_fisherman_sweater", "toigo_long_full_skirt", "shoes04"], dye={"toigo_fisherman_sweater": (1.25, 2.6, .6), "braid01": (.4, .35, .3)}),
+    "driver": citizen(look(1, .55, .6, .6, .6, EURO), "middleage_caucasian_male", "cortu_short_messy_hair", 1.8, ["male_casualsuit05", "shoes03"], (.3, .18, .08), (.2, .4, .3), dye={"cortu_short_messy_hair": (.65, .45, .3)}),
+    "artist": citizen(look(0, .52, .4, .4, .6, EURO), "young_caucasian_female", "long01", 1.7, ["female_sportsuit01", "shoes04"], (.35, .16, .07), (.2, .45, .35), dye={"long01": (1.5, .8, .5)}),
+    "engineer": citizen(look(1, .58, .45, .45, .55, ASIA), "middleage_asian_male", "short04", 1.73, ["male_casualsuit01", "shoes03"]),
+    "scientist": citizen(look(0, .8, .35, .45, .5, EURO), "old_caucasian_female", "toigo_curled_under_bob", 1.65, ["toigo_female_suit_2", "shoes04"], GREY, (.25, .4, .55), grey=["toigo_female_suit_2", "toigo_curled_under_bob"], dye={"toigo_female_suit_2": (1.3, 1.36, 1.36), "toigo_curled_under_bob": (2.4, 2.4, 2.4)}),
+})
+SHUT = {0: 1.15, 1: 1.8}          # how far the closing shape goes, for boys and for girls
+LID = 1.0                         # half the width of an eye, in eyeballs
 FACES = {"body": 6400, "hair": 2600, "cloth": 2600, "prop": 500}
 BONES = {"pelvis": "hips", "spine_01": "spine.001", "spine_02": "spine.002", "spine_03": "spine.003", "neck_01": "neck", "head": "head"}
 for s in "lr":
@@ -114,11 +137,11 @@ def comic_eyes(name, iris):
     p = np.ones((n, n, 4), dtype=np.float32); p[..., :3] = (.93, .94, .97)
     c = np.array(iris)
     for cx, cy in ((211 / 300, 89 / 300), (87 / 300, 212 / 300)):
-        d = np.hypot(x - cx, y - cy) / .165; low = np.clip((y - cy) / .165 * .5 + .5, 0, 1)[..., None]
+        d = np.hypot(x - cx, y - cy) / .19; low = np.clip((y - cy) / .19 * .5 + .5, 0, 1)[..., None]
         col = c * (.35 + 1.5 * low ** 1.5) + .12 * low
         p[d < 1, :3] = col[d < 1]
         p[(d > .86) & (d < 1), :3] = c * .18
-        p[np.hypot(x - cx, (y - cy) * .85) / .165 < .4, :3] = c * .08
+        p[np.hypot(x - cx, (y - cy) * .85) / .19 < .4, :3] = c * .08
         p[np.hypot(x - cx + .055, y - cy + .065) < .045, :3] = 1
         p[np.hypot(x - cx - .06, y - cy - .06) < .02, :3] = 1
     i = bpy.data.images.new(name, n, n); i.pixels.foreach_set(np.clip(p, 0, 1)[::1].ravel()); i.update(); i.pack(); return i
@@ -152,7 +175,7 @@ def trim_fringe(o, eyes):
     if o.data.shape_keys: only(o); bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
     front = min(v.co.y for v in o.data.vertices)
     for v in o.data.vertices:
-        if abs(v.co.x) < .056 and v.co.y < front + .06 and v.co.z > eyes - .045: v.co.z = max(v.co.z, eyes)
+        if abs(v.co.x) < .056 and v.co.y < front + .06 and v.co.z > eyes - .045: v.co.z = max(v.co.z, eyes + .016 + (v.co.z - eyes) * .1)
 
 def upper_lashes(o):
     """Takes the lower lashes off: they look like shadows under the eyes."""
@@ -162,6 +185,81 @@ def upper_lashes(o):
     b = bmesh.new(); b.from_mesh(o.data)
     bmesh.ops.delete(b, geom=[f for f in b.faces if f.calc_center_median().z < middle], context="FACES")
     b.to_mesh(o.data); b.free(); print("LASHES", len(o.data.polygons))
+
+def lid_shapes(body, eyes):
+    """How the skin around the eyes moves when they close: the resting mesh, and where each corner goes."""
+    from mathutils.bvhtree import BVHTree
+    keys = body.data.shape_keys
+    def mixed():
+        k = body.shape_key_add(name="now", from_mix=True); at = [v.co.copy() for v in k.data]; body.shape_key_remove(k); return at
+    was = mixed(); made = []
+    for side in ("left", "right"):
+        T.load_target(body, os.path.join(os.path.dirname(T.target_full_path("eyebrows-trans-up")), "..", "expression", "units", "asian", f"eye-{side}-closure.target.gz"), weight=1, name=f"shut-{side}")
+        key = body.data.shape_keys.key_blocks[f"shut-{side}"]; key.slider_max = 3; key.value = SHUT[body.get("girl", 0)]; made.append(key)
+    shut = mixed()
+    for key in made: body.shape_key_remove(key)
+    balls = []
+    for s in (1, -1):
+        vs = [v.co for v in eyes.vertices if v.co.x * s > 0]
+        c = sum(vs, Vector()) / len(vs); balls.append((c, max((v - c).length for v in vs)))
+    for i, q in enumerate(shut):                 # over the eyeball, not through it
+        if (q - was[i]).length < 1e-5: continue
+        for c, far in balls:
+            d = q - c
+            if d.length < far * 1.03 and d.y < 0: shut[i] = c + d.normalized() * far * 1.03
+    edge = []                                    # how far the edge of each upper lid comes down and forward
+    for c, far in balls:
+        d = min((b - a for a, b in zip(was, shut) if (a - c).length < far * 1.5), key=lambda d: d.z); edge.append((d.y, d.z))
+    faces = [tuple(f.vertices) for f in body.data.polygons]
+    print("LIDS", [(round(f, 4), [round(q, 4) for q in m]) for (_, f), m in zip(balls, edge)])
+    return dict(edge=edge, tree=BVHTree.FromPolygons(was, faces), faces=faces, was=was, shut=shut, balls=balls)
+
+def shift(lids, at):
+    """Where a point on or near the skin goes when the eyes close."""
+    from mathutils.interpolate import poly_3d_calc
+    hit, _, f, _ = lids["tree"].find_nearest(at)
+    ids = lids["faces"][f]; w = poly_3d_calc([lids["was"][i] for i in ids], hit)
+    return sum(((lids["shut"][i] - lids["was"][i]) * x for i, x in zip(ids, w)), Vector())
+
+def ride(lids, at):
+    """Where a lash goes: it stays on the edge of the lid, which moves most in the middle."""
+    (c, far), (y, z) = lids["balls"][at.x < 0], lids["edge"][at.x < 0]
+    k = max(0, 1 - ((at.x - c.x) / (far * LID)) ** 2); to = at + Vector((0, y, z)) * k * .83
+    d = to - c
+    return (c + d.normalized() * max(d.length, far * 1.05) if d.y < 0 and k else to) - at
+
+def blinks(o, lids, move=shift):
+    """Gives a finished mesh the shape "blink"."""
+    o.shape_key_add(name="Basis"); k = o.shape_key_add(name="blink"); n = 0
+    for v in o.data.vertices:
+        if min((v.co - c).length for c, _ in lids["balls"]) > .05: continue
+        d = move(lids, v.co)
+        if d.length > 1e-5: k.data[v.index].co = v.co + d; n += 1
+    k.value = 0; print("BLINK", o.name, n)
+
+def lash_line(o, lids, keep):
+    """Turns see-through lashes, too fine for a phone, into a clear line on the edge of the lid."""
+    for v in o.data.vertices:
+        hit, no, _, _ = lids["tree"].find_nearest(v.co)
+        v.co = hit + (v.co - hit) * keep + no * .0006
+
+def friendly_brows(o, lids, up, turn):
+    """Lifts the brows and turns their inner ends up, following the forehead."""
+    xs = [abs(v.co.x) for v in o.data.vertices]; mid = (min(xs) + max(xs)) / 2
+    for v in o.data.vertices:
+        at = v.co + Vector((0, 0, up + (mid - abs(v.co.x)) * turn))
+        hit, no, _, _ = lids["tree"].find_nearest(at)
+        v.co = Vector((at.x, hit.y, at.z)) + Vector((0, -.0012, 0))
+
+def brow_picture(img, colour, name, wide):
+    """The hairs of a brow run together into one soft shape."""
+    import numpy as np
+    i = img.copy(); i.name = name; i.scale(256, 256)
+    p = np.empty(256 * 256 * 4, dtype=np.float32); i.pixels.foreach_get(p); p = p.reshape(256, 256, 4); a = p[..., 3]
+    k = np.exp(-(np.arange(-12, 13) / wide) ** 2 / 2); k /= k.sum()
+    for axis in (0, 1): a = np.apply_along_axis(lambda v: np.convolve(v, k, "same"), axis, a)
+    p[..., 3] = np.clip(a / a.max() * 2.6, 0, 1); p[..., :3] = colour
+    i.pixels.foreach_set(p.ravel()); i.update(); i.pack(); return i
 
 def shorten(o, rig):
     """Ends a long skirt just below the knee."""
@@ -225,7 +323,7 @@ def hold(rig, way):
     if way == "both":              # low in front, a hand on each side
         arms, ends = {}, {}
         for side, x in (("l", 1), ("r", -1)):
-            more, ends[side] = reach(rig, side, V((x * .118 * k, neck.y - .23 * k, neck.z - .475 * k)), V((x, .6, 0)), V((-x * .2, -.25, -1)), V((-x, 0, .1)))
+            more, ends[side] = reach(rig, side, V((x * .118 * k, neck.y - .26 * k, neck.z - .475 * k)), V((x, .6, 0)), V((-x * .2, -.25, -1)), V((-x, 0, .1)))
             arms.update(more)
         low = (ends["l"] + ends["r"]) / 2
         return dict(arms=arms, side="l", wrist=ends["l"], curl={"l": 12, "r": 12}, open=False, turn=turn(-.2, 3, "X"), at=low + V((0, -.05 * k, -.19 * k)))
@@ -342,9 +440,13 @@ def motions(rig, moves, book=None):
         t = rig.animation_data.nla_tracks.new(); t.name = a.name; t.strips.new(a.name, 0, a)
 
 def build(name, c):
+    town = c.get("town"); less = .55 if town else 1
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     for a in list(bpy.data.actions): bpy.data.actions.remove(a)
     body = H.create_human(macro_detail_dict=c["body"])
+    if c.get("town"):               # the same comic eyes, on grown-up faces
+        for k, x in {"eye-scale-incr": .9, "eye-height1-incr": .5, "eye-height2-incr": .7, "eye-height3-incr": .5}.items():
+            for full in (f"l-{k}", f"r-{k}"): T.load_target(body, T.target_full_path(full), weight=x, name=full)
     if c.get("uniform"):
         girl = c["body"]["gender"] < .5
         for k, x in (dict(FACE, **SOFT) if girl else FACE).items():
@@ -362,8 +464,8 @@ def build(name, c):
         o = H.add_mhclo_asset(find(kind, item, "mhclo"), body, asset_type=kind.capitalize(), subdiv_levels=0, material_type="GAMEENGINE")
         o.name = item; parts.append((o, what, item, k)); return o
     wear("eyes", "low-poly", "eyes")
-    if not c.get("eyes"): wear("eyebrows", "eyebrow001" if c["body"]["gender"] else c.get("brow", "eyebrow006"), "brow")
-    if not c.get("eyes") and not c["body"]["gender"]: wear("eyelashes", "eyelashes01", "brow")
+    if not c.get("eyes"): wear("eyebrows", "eyebrow001", "brow")
+    if not c.get("eyes"): wear("eyelashes", "eyelashes01", "brow")
     if c.get("hair"): wear("hair", c["hair"], "hair")
     if c.get("fringe"): wear("hair", c["fringe"], "hair")
     props = ("hammer", "sword", "dagger", "sceptre")
@@ -372,8 +474,10 @@ def build(name, c):
         if i == 0: o["is_top"] = True
     dye, grey = c.get("dye", {}), c.get("grey", [])
     skin = picture(body)
+    body["girl"] = int(c["body"]["gender"] < .5)
     e = parts[0][0].evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     eyes_top = max(v.co.z for v in e.vertices) + .004
+    lids = lid_shapes(body, e) if not c.get("eyes") else None
     for o, what, item, k in parts:
         img = comic_eyes(f"{name}_eyes", c["iris"]) if what == "eyes" and c.get("iris") else picture(o)
         if item in c.get("knee", []):
@@ -382,12 +486,27 @@ def build(name, c):
                 if mod.type == "MASK" and "helper" not in mod.name.lower() and "skirt" in (mod.name + mod.vertex_group).lower(): body.modifiers.remove(mod)
         if item == c.get("fringe"): only_fringe(o, rig)
         if what == "hair" and c.get("uniform") and c["body"]["gender"] < .5:
-            if item != c.get("fringe") and c.get("fringe"): pass
-            else: trim_fringe(o, eyes_top)
+            if item == c.get("fringe") or not c.get("fringe"): trim_fringe(o, eyes_top)
         if item == "eyelashes01": upper_lashes(o)
-        finish(o, {"cloth": FACES["cloth"], "hair": FACES["hair"], "prop": FACES["prop"]}.get(what, 400))
-        plain(o, f"{name}_{item}", None if what == "eyes" and c.get("eyes") else img, 512 if what in ("cloth", "hair") else 256,
+        if what == "brow":
+            if o.data.shape_keys: only(o); bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+            if item == "eyelashes01": lash_line(o, lids, .3 if body["girl"] else .16)
+            else:
+                friendly_brows(o, lids, *((.002, .4) if body["girl"] else (.005, .22)))
+                img = brow_picture(img, c["brows"], f"{name}_brows", 1.6 if body["girl"] else 2.6)
+        if item == "toigo_fisherman_sweater":          # loose, so that nothing shows through the knit
+            only(o)
+            if o.data.shape_keys: bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
+            for v in o.data.vertices: v.co += v.normal * .012
+        finish(o, int({"cloth": FACES["cloth"], "hair": FACES["hair"], "prop": FACES["prop"]}.get(what, 400 / less) * less))
+        plain(o, f"{name}_{item}", None if what == "eyes" and c.get("eyes") else img, (256 if town else 512) if what in ("cloth", "hair") else 256,
               dye.get(item), item in grey, what in ("hair", "brow"), c.get("eyes") if what == "eyes" else None)
+        if item == "eyelashes01":
+            m = o.data.materials[0]; b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            for k in ("Base Color", "Alpha"):
+                for l in list(b.inputs[k].links): m.node_tree.links.remove(l)
+            b.inputs["Base Color"].default_value = (*[x * .35 for x in c["brows"]], 1); b.inputs["Alpha"].default_value = 1
+        if item == "eyelashes01": blinks(o, lids, ride)
         if item in c.get("flat", {}):
             m = o.data.materials[0]; b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
             for l in list(b.inputs["Base Color"].links): m.node_tree.links.remove(l)
@@ -399,18 +518,19 @@ def build(name, c):
             if mod.type == "MASK": bpy.ops.object.modifier_apply(modifier=mod.name)
         uniforms.sew(c["uniform"], body, rig, c["body"]["gender"] > .5, c["badge"])
     print("MASKS", [(m.name, m.vertex_group) for m in body.modifiers if m.type == "MASK"])
-    finish(body, FACES["body"]); plain(body, f"{name}_skin", skin, 512, c.get("pale"), bool(c.get("pale")), filth=bool(c.get("pale")))
+    finish(body, int(FACES["body"] * less)); plain(body, f"{name}_skin", skin, 512, c.get("pale"), bool(c.get("pale")), filth=bool(c.get("pale")))
+    if lids: blinks(body, lids)
     if c.get("ribbon"): ribbon(rig, c["ribbon"])
     book = c.get("book")
     if book: journal(rig, book)
     motions(rig, c["moves"], book)
     top = max((o.matrix_world @ v.co).z for o in [body] for v in o.data.vertices)
     rig.scale *= c["tall"] / top
-    folder = os.path.join(ROOT, "heroes" if name[0].isupper() else "demons")
+    folder = os.path.join(ROOT, "town" if town else "heroes" if name[0].isupper() else "demons")
     path = f"{folder}/{name}.glb"
     bpy.ops.object.select_all(action="DESELECT")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_animation_mode="NLA_TRACKS", export_force_sampling=False, export_image_format="JPEG" if False else "AUTO", export_apply=False)
-    keep(NAMES.get(name, name))
+    if not town: keep(NAMES.get(name, name))
     tris = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons)
     print("PERSON", name, tris, "triangles", len([o for o in bpy.data.objects if o.type == "MESH"]), "pieces", os.path.getsize(path) // 1024, "KB")
 

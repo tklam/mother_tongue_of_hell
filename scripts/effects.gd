@@ -110,6 +110,9 @@ static func blast(at_node: Node, at: Vector3, size: float, tint := Color(1, .5, 
 
 ## The characters of a spelled word tear loose from the demon and fly up.
 static func letters(at_node: Node, at: Vector3, word: String, font: Font) -> void:
+	# Side by side as they are read, from wherever the camera is: overlapping, two characters look like a third.
+	var cam := at_node.get_viewport().get_camera_3d()
+	var right := cam.global_basis.x if cam else Vector3.RIGHT
 	for i in word.length():
 		var l := Label3D.new()
 		l.text = word[i]
@@ -121,10 +124,10 @@ static func letters(at_node: Node, at: Vector3, word: String, font: Font) -> voi
 		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		l.no_depth_test = true
 		at_node.add_child(l)
-		l.global_position = at
-		var a := TAU * i / word.length() + randf()
+		var place := i - (word.length() - 1) / 2.0
+		l.global_position = at + right * place * .86
 		var t := l.create_tween().set_parallel()
-		t.tween_property(l, "global_position", at + Vector3(cos(a) * 1.5, 1.8 + randf(), sin(a) * 1.5), .9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		t.tween_property(l, "global_position", at + right * place * 1.35 + Vector3.UP * (1.8 + randf() * .5), .9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 		t.tween_property(l, "modulate:a", 0.0, .4).set_delay(.5)
 		t.tween_property(l, "outline_modulate:a", 0.0, .4).set_delay(.5)
 		t.chain().tween_callback(l.queue_free)

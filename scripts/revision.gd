@@ -1,11 +1,14 @@
 class_name Revision
 extends VBoxContainer
-## A short round of questions about words already met: listen, match, recall. The world is paused.
+## A short round of questions about words already met. The world is paused.
+## listen: hear it, pick the meaning. spot: hear it, pick how it is written. which: read the meaning,
+## pick the right recording. match: pair four. recall: read the meaning, pick the word.
 ## Right answers give health and magic back, less for a word gone over a moment ago.
 
 signal finished
 
 const ROUND := 5
+const EARS := ["listen", "spot", "which"]
 const FRESH := 240.0              # seconds until a word is worth its full reward again
 const HP := 6
 const MP := 9
@@ -25,18 +28,27 @@ var sure := true                  # no mistake yet in this question
 static func ready_for(l: Learner) -> bool:
 	return l.memory.size() >= 4
 
-func begin(g: Node, only: Array = []) -> void:
+func begin(g: Node, only: Array = [], count := ROUND, ears := false) -> void:
 	game = g
 	learner = g.learner
 	font = g.font
 	add_theme_constant_override("separation", 10)
 	var pool := learner.words.filter(func(w): return learner.memory.has(w.word) and (only.is_empty() or w.word in only))
+	if pool.is_empty():
+		pool = learner.words.filter(func(w): return learner.memory.has(w.word))
 	# The weakest and the longest unseen first, with a little luck.
 	var score := {}
 	for w in pool:
 		score[w.word] = learner.weakness(w.word) * 2 + rest(w.word) * 2 + randf() + (4.0 if learner.is_fading(w.word) else 0.0)
 	pool.sort_custom(func(a, b): return score[a.word] > score[b.word])
-	var kinds := ["listen", "recall", "match", "listen", "recall"]
+	var by_ear := EARS.duplicate()
+	by_ear.shuffle()
+	var kinds := [by_ear[0], by_ear[1], "match", by_ear[2], "recall"]
+	if ears:
+		kinds = by_ear + by_ear
+	elif count < ROUND:
+		kinds = [by_ear[0], by_ear[1] if randf() < .4 else "recall"]
+		kinds.shuffle()
 	for k in kinds:
 		if k == "match" and pool.size() >= 4:
 			var four := []
@@ -50,7 +62,7 @@ func begin(g: Node, only: Array = []) -> void:
 			continue
 		var w: Dictionary = pool.pop_front()
 		pool.append(w)
-		queue.append(["recall" if k == "listen" and not hearable(w) else k if k != "match" else "recall", [w]])
+		queue.append(["recall" if k in EARS and not hearable(w) else k if k != "match" else "recall", [w]])
 	next()
 
 func hearable(w: Dictionary) -> bool:
@@ -78,19 +90,25 @@ func next() -> void:
 	add_child(dots)
 	match q[0]:
 		"listen": choice(q[1][0], true)
+		"spot": choice(q[1][0], true, true)
+		"which": which(q[1][0])
 		"recall": choice(q[1][0], false)
 		"match": pairs(q[1])
 
-## Three wrong answers of a similar length, met before if possible, never with the same meaning.
-func others(w: Dictionary) -> Array:
-	var met := learner.words.filter(func(x): return x.gloss != w.gloss and x.word != w.word and learner.memory.has(x.word))
+## Three wrong answers, met before if possible, never with the same meaning: of a similar length,
+## or for the ear, of a similar sound. Words that sound the same are never set against each other.
+func others(w: Dictionary, by_ear := false) -> Array:
+	var met := learner.words.filter(func(x): return x.gloss != w.gloss and x.word != w.word and x.reading != w.reading and learner.memory.has(x.word))
 	met.shuffle()
 	met.sort_custom(func(a, b): return absi(a.word.length() - w.word.length()) < absi(b.word.length() - w.word.length()))
+	if by_ear:
+		met.sort_custom(func(a, b): return a.reading.similarity(w.reading) > b.reading.similarity(w.reading))
+		met = met.slice(0, 4)
 	met = met.slice(0, 8)
 	met.shuffle()
 	var out := []
 	for x in met + learner.words:
-		if out.size() < 3 and x.word != w.word and x.gloss != w.gloss and out.all(func(o): return o.gloss != x.gloss and o.word != x.word):
+		if out.size() < 3 and x.word != w.word and x.gloss != w.gloss and x.reading != w.reading and (not by_ear or hearable(x)) and out.all(func(o): return o.gloss != x.gloss and o.reading != x.reading and o.word != x.word):
 			out.append(x)
 	return out
 
@@ -112,7 +130,7 @@ func grid() -> GridContainer:
 	g.add_theme_constant_override("v_separation", 10)
 	return g
 
-func choice(w: Dictionary, by_ear: bool) -> void:
+func choice(w: Dictionary, by_ear: bool, written := false) -> void:
 	if by_ear:
 		var ear := button("♪  ▶", 40)
 		ear.custom_minimum_size.y = 96
@@ -130,10 +148,37 @@ func choice(w: Dictionary, by_ear: bool) -> void:
 		add_child(l)
 	var g := grid()
 	add_child(g)
-	var all := others(w) + [w]
+	var all := others(w, by_ear) + [w]
 	all.shuffle()
 	for x in all:
-		var b := button(x.gloss if by_ear else x.word, 24 if by_ear else 32)
+		var b := button(x.gloss if by_ear and not written else x.word, 24 if by_ear and not written else 32)
+		b.set_meta("word", x.word)
+		b.pressed.connect(func(): answer(g, b, w))
+		g.add_child(b)
+
+## Three recordings, one meaning. Each can be played as often as wanted before choosing.
+func which(w: Dictionary) -> void:
+	var l := Label.new()
+	game.label(l, 32, Color(1, .92, .8))
+	l.text = w.gloss
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size.y = 80
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	add_child(l)
+	var g := grid()
+	add_child(g)
+	var all := others(w, true).slice(0, 2) + [w]
+	all.shuffle()
+	for x in all:
+		var ear := button("♪  ▶", 32)
+		ear.set_meta("sound", x.word)
+		ear.pressed.connect(func():
+			game.to_say.clear()
+			game.speaker.stop()
+			game.speak(x.word))
+		g.add_child(ear)
+		var b := button("This one", 24)
 		b.set_meta("word", x.word)
 		b.pressed.connect(func(): answer(g, b, w))
 		g.add_child(b)
@@ -142,7 +187,9 @@ func answer(g: GridContainer, b: Button, w: Dictionary) -> void:
 	var good: bool = b.get_meta("word") == w.word
 	for x in g.get_children():
 		x.disabled = true
-		if x.get_meta("word") == w.word:
+		if x.has_meta("sound"):
+			x.text = x.get_meta("sound")       # what each of them said
+		elif x.get_meta("word") == w.word:
 			paint(x, true)
 	if not good:
 		paint(b, false)

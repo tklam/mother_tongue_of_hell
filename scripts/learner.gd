@@ -25,6 +25,7 @@ var best := 0
 var gear: Array = []              # equipment found
 var worn: Array = []              # equipment in use
 var story := 0                    # next story stage
+var rescued: Array = []           # townspeople turned back from stone, by their English name
 var friends: Array = []           # survivors who have told how they kept their words
 
 func _init(lang: String) -> void:
@@ -52,6 +53,7 @@ func _init(lang: String) -> void:
 	worn = saved.get("worn", [])
 	marks = saved.get("marks", {})
 	friends = saved.get("friends", [])
+	rescued = saved.get("rescued", [])
 	# Words written differently since the last visit keep what was learnt.
 	var renamed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/renamed.json")).get(lang, {})
 	for w in renamed:
@@ -75,7 +77,7 @@ static func _read_all() -> Dictionary:
 
 func save() -> void:
 	var all := _read_all()
-	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends}
+	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends, "rescued": rescued}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(all))

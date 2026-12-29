@@ -190,6 +190,9 @@ func place_cards() -> void:
 		if r.end.x < 0 or r.position.x > wide.x:
 			c.visible = false
 			continue
+		if d == giant:
+			# Beside it: the machine is worth seeing.
+			r.position = cam.unproject_position(d.position + cam.global_basis.x * d.height() * .3 + Vector3.UP * d.height() * .4)
 		r.position.x = clampf(r.position.x, 6, maxf(6, wide.x - r.size.x - 6))
 		r.position.y = maxf(r.position.y, 60)
 		for t in taken:
@@ -205,6 +208,8 @@ func shot(a: Vector3, at: Vector3, b: Vector3, bt: Vector3, secs: float) -> void
 	to = [b, bt]
 	shot_for = secs
 	shot_at = time
+	if cam.is_inside_tree():
+		cam.look_at_from_position(a, at)     # at once, not a frame late
 
 func wait(secs: float) -> void:
 	await get_tree().create_timer(secs).timeout
@@ -506,7 +511,7 @@ func write(ch: String, font: Font, i: int, n: int) -> void:
 	l.outline_modulate = Color(.5, .12, 0)
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	add_child(l)
-	l.position = girl.position + Vector3((i - (n - 1) / 2.0) * -.36, 2.0, -.35)
+	l.position = girl.position + Vector3((i - (n - 1) / 2.0) * -.43, 2.0, -.35)
 	l.scale = Vector3.ONE * .1
 	l.create_tween().tween_property(l, "scale", Vector3.ONE, .25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	letters.append(l)
@@ -519,13 +524,16 @@ func strike(d: Demon, word: String, font: Font, n: int) -> void:
 	# Cut to the street: the word flies, the demon falls.
 	shot(Vector3([-1.6, 1.3, -1.2][n], 1.7, 6.6), Vector3(d.position.x, 1.0, d.position.z), Vector3([-1.2, 1.0, -.9][n], 1.6, 6.0), Vector3(d.position.x, 1.0, d.position.z), 1.2)
 	play("shot")
+	if cards.has(d):
+		cards[d].queue_free()          # the word is in the air now, not on the card
+		cards.erase(d)
 	var chest := d.position + Vector3.UP * d.height() * .6
 	for i in letters.size():
 		var l := letters[i]
 		# Seen from behind now, so the word turns round to be read.
 		l.position.x = (i - (letters.size() - 1) / 2.0) * .36
 		var t := l.create_tween()
-		t.tween_property(l, "position", chest, .28).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		t.tween_property(l, "position", chest + Vector3.RIGHT * l.position.x, .28).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		t.tween_callback(l.queue_free)
 	letters.clear()
 	await wait(.28)

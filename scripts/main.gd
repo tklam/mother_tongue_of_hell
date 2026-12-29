@@ -4,6 +4,9 @@ extends Node3D
 enum Mode { MENU, EXPLORE, FIGHT, DEAD, PAUSED, STORY, MAP }
 const ENGAGE := 19.0             # a hunting demon this close starts a fight, with time to study the board
 const HINT_AFTER := 18.0
+const MEND_GIFT := 5              # every fifth thing mended holds something
+const ECHO_EVERY := 3             # fights between two practice breaks
+const FREE_STROKE := 20            # the most MP a word spelled in one stroke gives back
 const LANGS := ["ja", "ko", "zht", "yue"]
 const MUSIC := {"explore": -5.0, "battle": -11.0}   # playing volume in dB
 const SILENT := -60.0
@@ -19,6 +22,16 @@ var player: Player
 var horde := Horde.new()
 var stones := {}                 # chunk -> {node, entry}
 var taken := {}
+var broken := {}                 # chunk -> Broken, mended ones too
+var beside: Broken               # the one the player stands at
+var mended := 0
+var runners: Array = []          # townspeople on their way home
+var saved_here := 0
+var fading_toast: Tween
+var footfall := Footfall.new()
+var thanks := ""                 # what the last one said
+var town_gift := false
+var mend_gift := false           # the last one had something in it
 var foes: Array = []
 var prompts := {}
 var hp := 100
@@ -29,6 +42,7 @@ var trickle := 0.0
 var gift := 0                     # extra magic for the next chapter, from revising after the last
 var overdrawn := false            # swapped with no magic left: the next strike is weak
 var spent := 0                    # swaps since the board last changed
+var strokes := 0                  # and drags
 var par := {}                     # word -> fewest swaps it needed when the board last changed
 var score := 0
 var combo := 0
@@ -73,12 +87,14 @@ var sharp := 1.0                  # how finely the world is drawn, lowered when 
 var tile_hints := true           # colour the tiles of the words on show
 var voices_on := true
 var scares_on := true
+var practice_on := true           # short questions where the action pauses anyway
+var fights_since := 0             # fights since the last ones
 var scare: Scare = null
 var speaker := AudioStreamPlayer.new()
 var to_say: Array = []            # [word, demon or null] waiting to be spoken
 var repeat_in := 0.0
 const MEET := 3.2                 # seconds of near standstill for a word never met before
-const BY_EAR := .22               # how often a known word is only spoken
+const BY_EAR := .35               # how often a known word is only spoken
 var calm_left := 0.0
 var greeted := {}                 # words shown for the first time this session
 const JOINERS := 4                # wanderers that may join one fight
@@ -127,7 +143,7 @@ func _ready() -> void:
 	get_tree().quit_on_go_back = false
 	build_world()
 	build_ui()
-	for s in ["tick", "shot", "death", "growl", "hurt", "wrong", "pickup", "bolt", "boom", "step", "rise", "ding", "clock", "heart", "unlock", "chest", "thunder", "sizzle", "fail", "horn", "shriek", "page", "book"]:
+	for s in ["tick", "shot", "death", "growl", "hurt", "wrong", "pickup", "bolt", "boom", "step", "tread", "rise", "ding", "clock", "heart", "unlock", "chest", "thunder", "sizzle", "fail", "horn", "shriek", "page", "book"]:
 		var p := AudioStreamPlayer.new()
 		p.stream = load("res://assets/sounds/%s.wav" % s)
 		p.max_polyphony = 4
@@ -154,6 +170,7 @@ func _ready() -> void:
 	if cfg.load(settings_path) == OK:
 		voices_on = cfg.get_value("audio", "voices", true)
 		scares_on = cfg.get_value("play", "scares", true)
+		practice_on = cfg.get_value("play", "practice", true)
 		music_on = cfg.get_value("audio", "music", true)
 		tile_hints = cfg.get_value("play", "tile_hints", true)
 		saver = cfg.get_value("play", "saver", false)
@@ -172,6 +189,7 @@ func _ready() -> void:
 			player.shake = maxf(player.shake, near * .45))
 	add_child(horde)
 	player.stepped.connect(func(): if mode == Mode.EXPLORE and player.is_on_floor(): play("step", randf_range(.85, 1.15)))
+	add_child(footfall)
 	new_city()
 	show_menu()
 
@@ -231,6 +249,16 @@ func new_city() -> void:
 	for c in stones.keys():
 		stones[c].node.queue_free()
 	stones.clear()
+	for b in broken.values():
+		if is_instance_valid(b):
+			b.queue_free()
+	broken.clear()
+	runners.clear()
+	saved_here = 0
+	town_gift = false
+	mend_gift = false
+	thanks = ""
+	beside = null
 	taken.clear()
 	city = City.new()
 	var c := this_chapter()
@@ -251,9 +279,13 @@ func new_city() -> void:
 		city.runes = learner.pool
 		Elevator.font = font
 		Elevator.word = "エレベーター" if learner.code == "ja" else ""     # too long for the board, so not in the list
+		Tower.font = font
+		Tower.words.clear()
 		for w in learner.words:
 			if w.gloss == "elevator":
 				Elevator.word = w.word
+			if w.gloss in ["stairs", "red", "yellow", "blue", "green"] and not Tower.words.has(w.gloss):
+				Tower.words[w.gloss] = w
 	add_child(city)
 	paint_sky(city.theme)
 	horde.city = city
@@ -297,6 +329,8 @@ func fill_chunk(c: Vector2i) -> void:
 		var key := Vector3i(c.x, c.y, i)
 		if not taken.has(key) and (plenty or randf() < .5):
 			add_stone(key, city.spots[c][i])
+	if not (in_story and this_chapter().goal == "race") and not taken.has(Vector3i(c.x, c.y, -7)) and randf() < .4:
+		add_broken(c, city.clear(city.settle(City.chunk_corner(c) + Vector3(City.T * 1.6, 0, 3.0)), 1.3))
 	# One of the cast stays free, to be the friend at the end of an errand.
 	if randf() < (.04 if in_story else .1) and c != Vector2i.ZERO and heroes.size() < teachings.heroes.size() - 1:
 		add_hero(city.settle(City.chunk_corner(c) + Vector3(City.T, 0, 2.6)))
@@ -304,6 +338,11 @@ func fill_chunk(c: Vector2i) -> void:
 		add_pickup("chest", "", city.settle(City.chunk_corner(c) + Vector3(2.6, 0, City.T)))
 
 func drop_chunk(c: Vector2i) -> void:
+	if broken.has(c):
+		if is_instance_valid(broken[c]) and broken[c] not in foes:
+			lose_sight(broken[c])
+			broken[c].queue_free()
+		broken.erase(c)
 	for key in stones.keys():
 		if key.x == c.x and key.y == c.y:
 			stones[key].node.queue_free()
@@ -373,7 +412,8 @@ func meet_heroes(hunters: int) -> bool:
 			learner.save()
 			var hello: String = h.who.hello[randi() % h.who.hello.size()]
 			tell(pages + [[h.who.name, hello + "\n\n" + h.lesson[0] + "\n\n" + h.lesson[1]],
-				[h.who.name, "\"Go on. I'll keep an eye on you.\"\n\nYou feel stronger. %s will block the next hit you take." % covered]], offer_errand.bind(h))
+				[h.who.name, "\"Go on. I'll keep an eye on you.\"\n\nYou feel stronger. %s will block the next hit you take." % covered]],
+				practise.bind(h.who.name, offer_errand.bind(h), 2, h.lesson[2]))
 			return true
 	return false
 
@@ -427,6 +467,140 @@ func hit_player(amount: int) -> bool:
 	return true
 
 ## A glowing stone that teaches a new word before any demon asks for it.
+# ---------------------------------------------------------------- broken things
+
+## Usually wears its own name; once that is well known, a word that needs practice instead.
+func add_broken(c: Vector2i, at: Vector3) -> void:
+	var about: Array = broken.values().filter(func(b): return is_instance_valid(b)).map(func(b): return b.gloss)
+	var best: Array = []
+	var most := -1.0
+	# People and things about equally; those not yet saved first.
+	var folk := randf() < .5
+	for t in Petrified.PEOPLE if folk else Broken.THINGS:
+		if t[0] in about:
+			continue
+		for w in learner.words:
+			if w.gloss == t[0]:
+				var met: bool = learner.memory.has(w.word)
+				var score := randf() + (learner.weakness(w.word) * 2 + (3.0 if learner.is_fading(w.word) else 0.0) if met else (1.5 if learner.budget > 0 else -1.0))
+				if folk and t[0] not in learner.rescued:
+					score += 4
+				if score > most:
+					most = score
+					best = [t, w]
+				break
+	if best.is_empty():
+		return
+	var word: Dictionary = best[1]
+	if most < 1.5 or (folk and most < 5.5 and learner.memory.has(word.word) and randf() < .3):
+		var other := (learner.weakest(3) + learner.fading().slice(0, 3)).filter(func(w): return broken.values().all(func(b): return not is_instance_valid(b) or b.entry.word != w.word))
+		if not other.is_empty():
+			word = other[randi() % other.size()]
+	var b: Broken = Petrified.new() if best[0] in Petrified.PEOPLE else Broken.new()
+	add_child(b)
+	b.become(best[0], word)
+	b.position = at
+	b.rotation.y = randf() * TAU
+	broken[c] = b
+
+## Its word shows while the player stands near and nobody is after them.
+func look_for_broken(hunters: int) -> void:
+	var near: Broken = null
+	if hunters == 0 and foes.is_empty():
+		for b in broken.values():
+			if is_instance_valid(b) and not b.dead and b.position.distance_to(player.position) < 5.0:
+				near = b
+	if near != beside:
+		lose_sight(beside)
+		beside = near
+		if beside:
+			beside.seen = true
+			if not beside.decided:
+				beside.decided = true
+				beside.by_ear = can_listen(beside) and randf() < .5
+			greet(beside)
+			play("ding", .7)
+			growl_word(beside)
+	if beside:
+		tip.text = "Turned to stone. Say who this was." if beside is Petrified and beside.entry.gloss == beside.gloss else ("Turned to stone. Say the word." if beside is Petrified else "It has lost its name.")
+
+func lose_sight(b) -> void:
+	if b != null and is_instance_valid(b):
+		b.seen = false
+		if prompts.has(b):
+			prompts[b].queue_free()
+			prompts.erase(b)
+	if b == beside:
+		beside = null
+
+func mend(b: Broken) -> void:
+	b.hurt()
+	if b is Petrified:
+		saved_someone(b)
+	foes.erase(b)
+	lose_sight(b)
+	taken[Vector3i(City.chunk_of(b.position).x, City.chunk_of(b.position).y, -7)] = true
+	for c in broken:
+		if broken[c] == b:
+			taken[Vector3i(c.x, c.y, -7)] = true
+	if not b is Petrified:
+		mended += 1
+		mend_gift = mended % MEND_GIFT == 0
+	fights_since = -1                 # that was practice too
+	heal(12)
+	recharge(12)
+	play("chest", 1.3)
+
+## Their thanks: something at once, according to who they are, and for each new face a little strength for good.
+func saved_someone(b: Petrified) -> void:
+	b.flee(city, player.position)
+	runners.append(b)
+	saved_here += 1
+	score += 300
+	var line := "\"%s\"" % b.row[2]
+	match b.row[3]:
+		"heal":
+			hp = max_hp()
+		"magic":
+			mp = max_mp()
+		"cover":
+			covered = "The " + b.gloss
+		"calm":
+			calm_left = maxf(calm_left, 40)
+		"score":
+			score += 700
+	line += "\n" + Petrified.THANKS[b.row[3]]
+	if b.gloss not in learner.rescued:
+		learner.rescued.append(b.gloss)
+		hp += 2
+		line += "\nSaved %d of %d  ·  2 more health and 1 more magic, for good" % [learner.rescued.size(), Petrified.PEOPLE.size()]
+		if learner.rescued.size() % 5 == 0:
+			town_gift = true
+	learner.save()
+	thanks = line
+
+func run_home(dt: float) -> void:
+	for r in runners.duplicate():
+		if not is_instance_valid(r) or r.is_queued_for_deletion() or r.run_on(dt, player.position):
+			runners.erase(r)
+			if is_instance_valid(r):
+				r.queue_free()
+
+## Everyone turned back so far, and gaps for those still stone.
+func town_page(before: int, page := 0) -> void:
+	var many: int = learner.rescued.size()
+	blank_menu("TOWNSPEOPLE")
+	menu_inner.add_child(note_label("%d of %d are home.\nThey gave you %d health and %d magic. Every five bring a present." % [many, Petrified.PEOPLE.size(), many * 2, many]))
+	for row in Petrified.PEOPLE.slice(page * PAGE, (page + 1) * PAGE):
+		var found := learner.words.filter(func(w): return w.gloss == row[0])
+		if row[0] in learner.rescued and not found.is_empty():
+			menu_inner.add_child(word_row(found[0]))
+		else:
+			menu_inner.add_child(note_label("?   still stone somewhere"))
+	var pages := ceili(float(Petrified.PEOPLE.size()) / PAGE)
+	menu_box.add_child(row_of_buttons([["<", town_page.bind(before, page - 1), page == 0], ["%d / %d" % [page + 1, pages], town_page.bind(before, page), true], [">", town_page.bind(before, page + 1), page == pages - 1]]))
+	menu_box.add_child(row_of_buttons([["Back", journal.bind(before), false]]))
+
 func add_stone(c: Vector3i, at: Vector3) -> void:
 	var lying: Array = stones.values().map(func(s): return s.entry.word)
 	var weak := learner.weakest().filter(func(w): return w.word not in lying)
@@ -817,8 +991,11 @@ func journal(before: int) -> void:
 	open_menu("JOURNAL", "%d words met, %d learnt, %d by heart.%s" % [learner.memory.size(), learner.mastered(), learner.by_heart(), fading_note(learner)], [
 		["Revise", revise.bind(journal.bind(before)) if ready and quiet else null,
 			"A few questions. Every right answer mends you and brings back magic." if ready and quiet else ("Not with demons watching." if ready else "Meet a few more words first.")],
+		["Listening", revise.bind(journal.bind(before), [], true) if ready and quiet and voices_on else null,
+			"The same, but only by ear." if voices_on else "Voices are off. Switch them on in the pause menu."],
 		["Words", word_list.bind(before)],
 		["Phrases  (%d/%d)" % [WordBook.phrases(learner).size(), WordBook.phrase_count(learner)], phrase_page.bind(before, 0)],
+		["Townspeople  (%d/%d)" % [learner.rescued.size(), Petrified.PEOPLE.size()], town_page.bind(before)],
 		["Story", chapter_notes.bind(before)],
 		["Back", pause_menu.bind(before)]])
 
@@ -1014,8 +1191,8 @@ func row_of_buttons(which: Array) -> HBoxContainer:
 	return row
 
 ## One round of questions, from all words met or `only` some; `back` is where to go afterwards.
-func revise(back: Callable, only: Array = []) -> void:
-	blank_menu("REVISION")
+func revise(back: Callable, only: Array = [], ears := false) -> void:
+	blank_menu("LISTENING" if ears else "REVISION")
 	var round_of := Revision.new()
 	round_of.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_inner.add_child(round_of)
@@ -1030,12 +1207,49 @@ func revise(back: Callable, only: Array = []) -> void:
 	round_of.finished.connect(func():
 		learner.save()
 		play("chest", 1.1)
-		open_menu("REVISION", "%s\n\n%d of %d\n\n+%d HP     +%d MP" % ["★".repeat(round_of.right) + "☆".repeat(round_of.queue.size() - round_of.right), round_of.right, round_of.queue.size(), round_of.gained.x, round_of.gained.y], [
-			["Another round", revise.bind(back, only)], ["Done", back]]))
-	round_of.begin(self, only)
+		open_menu("LISTENING" if ears else "REVISION", "%s\n\n%d of %d\n\n+%d HP     +%d MP" % ["★".repeat(round_of.right) + "☆".repeat(round_of.queue.size() - round_of.right), round_of.right, round_of.queue.size(), round_of.gained.x, round_of.gained.y], [
+			["Another round", revise.bind(back, only, ears)], ["Done", back]]))
+	round_of.begin(self, only, Revision.ROUND, ears)
+
+## A few questions in the middle of the game, then on with it. The weakest and fading words come first.
+func practise(title: String, after: Callable, count := 2, only: Array = []) -> void:
+	if not practice_on or not Revision.ready_for(learner):
+		after.call()
+		return
+	fights_since = 0
+	mode = Mode.STORY
+	player.stop()
+	view.visible = false
+	blank_menu(title)
+	var round_of := Revision.new()
+	round_of.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	menu_inner.add_child(round_of)
+	var on := func():
+		learner.save()
+		after.call()
+		if round_of.right > 0 and not won:
+			play("chest", 1.1)
+			say("%s     +%d HP   +%d MP" % ["★".repeat(round_of.right), round_of.gained.x, round_of.gained.y], 2.5)
+	var skip := Button.new()
+	skip.text = "Skip"
+	skip.focus_mode = Control.FOCUS_NONE
+	skip.custom_minimum_size = Vector2(0, 46)
+	skip.pressed.connect(func():
+		learner.save()
+		after.call())
+	menu_box.add_child(skip)
+	round_of.finished.connect(on)
+	round_of.begin(self, only, count)
+
+## Some of the words a demon swallowed linger where it fell: every third fight, never in a hurry.
+func echo() -> void:
+	fights_since += 1
+	if fights_since < ECHO_EVERY or race or won or clock_left != INF or not errand.is_empty() or horde.roamers.any(func(d): return d.hunting):
+		return
+	practise("AN ECHO", explore)
 
 func max_mp() -> int:
-	return mini(120, 60 + learner.mastered()) if learner else 60
+	return mini(120, 60 + learner.mastered()) + learner.rescued.size() if learner else 60
 
 func recharge(n: int) -> void:
 	if won:
@@ -1066,6 +1280,7 @@ func spend() -> void:
 ## Notes how few swaps each word needs, for on_release to compare with.
 func measure() -> void:
 	spent = 0
+	strokes = 0
 	par.clear()
 	for w in wanted():
 		par[w] = board.effort(w)
@@ -1098,7 +1313,10 @@ func play_chapter(code: String, n: int) -> void:
 func say(text: String, seconds := 2.2) -> void:
 	toast.text = text
 	toast.modulate.a = 1
+	if fading_toast:
+		fading_toast.kill()           # or an older message would take this one with it
 	var t := create_tween()
+	fading_toast = t
 	t.tween_interval(seconds)
 	t.tween_property(toast, "modulate:a", 0.0, .4)
 
@@ -1202,6 +1420,7 @@ func start(code: String, story := false) -> void:
 	covered = ""
 	lessons_left = []
 	calm_left = 0
+	fights_since = 0
 	greeted.clear()
 	clear_foes()
 	if rift and is_instance_valid(rift):
@@ -1288,7 +1507,7 @@ func wears(id: String) -> bool:
 	return learner != null and id in learner.worn
 
 func max_hp() -> int:
-	return 140 if wears("vest") else 100
+	return (140 if wears("vest") else 100) + (learner.rescued.size() * 2 if learner else 0)
 
 func heal(n: int) -> void:
 	hp = mini(max_hp(), hp + n)
@@ -1331,8 +1550,9 @@ func take_pickups() -> void:
 				for t in city.towers.values():
 					t.unlock()
 		else:
-			play("chest")
-			open_chest("A CHEST")
+			practise("A LOCKED CHEST", func():
+				play("chest")
+				open_chest("A CHEST"))
 			return
 
 func open_chest(title: String) -> void:
@@ -1482,7 +1702,8 @@ func finish_chapter() -> void:
 	while mode == Mode.PAUSED:
 		await get_tree().process_frame
 	if won and (mode == Mode.FIGHT or mode == Mode.EXPLORE):
-		tell(this_chapter().after, recap)
+		var words := learner.log.keys().filter(func(w): return learner.log[w].new or learner.log[w].bad > 0)
+		tell(this_chapter().after, practise.bind("BEFORE YOU GO", recap, Revision.ROUND, words))
 
 func chapter_over() -> void:
 	var last: bool = chapter >= tale.chapters.size() - 1
@@ -1564,6 +1785,7 @@ func toggle_music(before: int) -> void:
 	cfg.set_value("play", "saver", saver)
 	cfg.set_value("audio", "voices", voices_on)
 	cfg.set_value("play", "scares", scares_on)
+	cfg.set_value("play", "practice", practice_on)
 	cfg.save(settings_path)
 	pause_menu(before)
 
@@ -1600,7 +1822,7 @@ func speak(word: String, by: Demon = null) -> void:
 ## A demon says its word unless the player is meant to recall it.
 func growl_word(d: Demon) -> void:
 	if learner.stage(d.entry.word) < 2 or d.hinted or d.by_ear:
-		speak(d.entry.word, d)
+		speak(d.entry.word, null if d is Broken else d)
 
 func run_voices(dt: float) -> void:
 	show_talker(dt)
@@ -1640,7 +1862,7 @@ func show_talker(dt: float) -> void:
 
 ## Fades between the two loops. A silent loop stops, so each fight starts its riff from the top.
 func mix_music(dt: float) -> void:
-	var battle := not foes.is_empty()
+	var battle := not foes.is_empty() and not foes[0] is Broken
 	for s in music:
 		var p: AudioStreamPlayer = music[s]
 		var wanted_now: bool = music_on and (s == "battle") == battle
@@ -1651,6 +1873,11 @@ func mix_music(dt: float) -> void:
 		p.volume_db = move_toward(p.volume_db, goal, dt * (45 if wanted_now else 28))
 		if not wanted_now and p.volume_db <= SILENT and p.playing:
 			p.stop()
+
+func toggle_practice(before: int) -> void:
+	practice_on = not practice_on
+	music_on = not music_on
+	toggle_music(before)
 
 func toggle_hints(before: int) -> void:
 	tile_hints = not tile_hints
@@ -1699,7 +1926,7 @@ func guides() -> Array:
 
 func pause_menu(before: int) -> void:
 	open_menu("PAUSED", "%d of %d words learnt" % [learner.mastered(), learner.words.size()], [
-		["Continue", resume.bind(before)], ["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
+		["Continue", resume.bind(before)], ["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
 
 func resume(before: int) -> void:
 	if before == Mode.EXPLORE:
@@ -1803,7 +2030,8 @@ func begin_fight(first: Array, toward := Vector3.ZERO) -> void:
 	view.teach = learner.turn == 0
 	view.visible = true
 	join_in = 4
-	play("growl", .6 if not foes.is_empty() and foes[0].giant() else randf_range(.85, 1.1))
+	if foes.is_empty() or not foes[0] is Broken:
+		play("growl", .6 if not foes.is_empty() and foes[0].giant() else randf_range(.85, 1.1))
 
 ## The lane, or one nearer the middle if a house stands in it.
 func open_lane(d: Demon, lane: float) -> float:
@@ -1850,6 +2078,8 @@ func add_card(d: Demon) -> void:
 
 ## Demons that could be fought from here.
 func in_reach() -> Array:
+	if foes.is_empty() and beside and is_instance_valid(beside):
+		return [beside]
 	return foes.filter(func(d): return is_instance_valid(d) and d.seen and d.rising <= 0 and d.position.distance_to(player.position) < 26 and city.level(d.position, player.position))
 
 func toggle_board() -> void:
@@ -1858,6 +2088,10 @@ func toggle_board() -> void:
 		if not there.is_empty():
 			there.sort_custom(func(a, b): return a.position.distance_squared_to(player.position) < b.position.distance_squared_to(player.position))
 			begin_fight(there)
+	elif mode == Mode.FIGHT and not foes.is_empty() and foes[0] is Broken and not view.dragging:
+		foes.clear()
+		board_live = false
+		explore()
 	elif mode == Mode.FIGHT and not foes.is_empty() and not view.dragging:
 		for d in foes:
 			d.awake = false
@@ -1984,6 +2218,8 @@ func hunted_enough() -> bool:
 
 func reinforce(dt: float, close: Array) -> void:
 	join_in -= dt
+	if foes.any(func(d): return d is Broken):
+		return                        # nobody disturbs a mending
 	if join_in > 0 or foes.size() >= 3 or view.dragging or (foes.is_empty() and reserves.is_empty()):
 		return
 	join_in = 3
@@ -2088,6 +2324,7 @@ func nearest_first() -> Array:
 func on_release() -> void:
 	if mode != Mode.FIGHT:
 		return
+	strokes += 1
 	var used: Array = []
 	var hits: Array = []
 	for d in nearest_first():
@@ -2107,6 +2344,12 @@ func on_release() -> void:
 		recharge(2 + few / 2)
 		play("ding", 1.5)
 		mp_bar.modulate = Color(2, 2, 2)
+	# Gathered without lifting the finger: the stroke was free. A single swap is no feat.
+	var one := strokes == 1 and spent > 1 and not overdrawn
+	if one:
+		recharge(mini(spent, FREE_STROKE))
+		play("ding", 2)
+		mp_bar.modulate = Color(2.4, 2, .8)
 	to_say.clear()
 	speaker.stop()
 	for d in hits:
@@ -2115,8 +2358,8 @@ func on_release() -> void:
 	var before := wanted()
 	for d in hits:
 		said.append("%s  %s  %s" % [d.entry.word, d.entry.reading, d.entry.gloss])
-		strike(d, hits.size())
-	say(("%d WORDS!   " % hits.size() if hits.size() > 1 else "") + "   ·   ".join(said))
+		strike(d, hits.size(), 1.5 if one else 1.0)
+	say(("ONE STROKE!   " if one else "") + ("" if not hits.any(func(d): return d is Broken) else ("FREE!   " if hits[0] is Petrified else "MENDED!   ")) + ("%d WORDS!   " % hits.size() if hits.size() > 1 else "") + "   ·   ".join(said))
 	view.drop(board.clear(used, wanted()))
 	board.add_words(wanted(), wanted().filter(func(w): return w not in before), difficulty())
 	view.wanted = wanted()
@@ -2137,10 +2380,10 @@ func on_release() -> void:
 		else:
 			join_in = minf(join_in, .6)
 
-func strike(d: Demon, together: int) -> void:
+func strike(d: Demon, together: int, bonus := 1.0) -> void:
 	var e := d.entry
 	combo += 1
-	var points: float = 50.0 * e.word.length() * (learner.stage(e.word) + 1) * (1 + .1 * mini(combo - 1, 20)) * together
+	var points: float = 50.0 * e.word.length() * (learner.stage(e.word) + 1) * (1 + .1 * mini(combo - 1, 20)) * together * bonus
 	score += int(points * (.5 if d.hinted else 1.0))
 	learner.correct(e.word, d.hinted, d.word_age)
 	if clock_left != INF:
@@ -2149,6 +2392,9 @@ func strike(d: Demon, together: int) -> void:
 	shoot(chest)
 	Effects.letters(self, chest, e.word, font)
 	Effects.blast(self, chest, .7)
+	if d is Broken:
+		mend(d)
+		return
 	rites.struck(d)
 	if overdrawn and not d.cracked:
 		# No magic behind the word: it only cracks the demon, and takes a second one.
@@ -2194,6 +2440,22 @@ func end_fight() -> void:
 		await get_tree().process_frame
 	if mode == Mode.FIGHT and foes.is_empty():
 		explore()
+		if thanks != "":
+			var line := thanks
+			thanks = ""
+			if learner.rescued.size() == 1 and saved_here == 1:
+				tell([["FLESH AND BLOOD", "The gate wrote down everybody it saw. Whoever it could not name, it left as stone.\n\nYou said the word, and the stone remembered."], ["TOWNSPEOPLE", line + "\n\nThere are more of them out there. Your journal keeps count."]], explore)
+				return
+			say(line, 6)
+		if town_gift:
+			town_gift = false
+			open_chest("A PRESENT FROM THE TOWN")
+			return
+		if mend_gift:
+			mend_gift = false
+			open_chest("SOMETHING INSIDE")
+			return
+		echo()
 
 func shoot(at: Vector3) -> void:
 	play("shot", randf_range(.92, 1.08))
@@ -2415,6 +2677,9 @@ func draw_marks() -> void:
 		things.append([recipient.position + Vector3.UP * 2, recipient.who.name.capitalize(), Color(.5, 1, .6)])
 	for p in pickups:
 		things.append([p.position + Vector3.UP, "chest" if p.kind == "chest" else p.title, Color(1, .8, .3)])
+	for b in broken.values():
+		if is_instance_valid(b) and not b.dead:
+			things.append([b.position + Vector3.UP, "?", Color(.75, .55, 1)])
 	for s in stones.values():
 		things.append([s.node.position + Vector3.UP, "stone", Color(.5, .8, 1)])
 	for it in things:
@@ -2440,6 +2705,8 @@ func _physics_process(dt: float) -> void:
 			clear_foes()
 			finish_chapter()
 			return
+	if mode == Mode.EXPLORE or mode == Mode.FIGHT:
+		footfall.listen(horde.roamers + foes.filter(func(d): return d not in horde.roamers) + heroes + runners + ([recipient] if recipient else []), dt, player.camera.global_position, speaker.playing)
 	if mode == Mode.EXPLORE:
 		use_lifts()
 		standoff(dt * slowness(), horde.step(dt * slowness(), player.position, 0.0 if foes.is_empty() else 4.2))
@@ -2476,9 +2743,11 @@ func look_around(dt: float) -> void:
 	compass.goal = ""
 	compass.spot = Vector3.INF
 	compass.hunters = hunters
+	run_home(dt)
 	take_pickups()
 	if mode != Mode.EXPLORE:
 		return
+	look_for_broken(hunters)
 	if recipient and recipient.position.distance_to(player.position) < 9:
 		recipient.face(player.position)
 		if recipient.position.distance_to(player.position) < 3.4 and hunters == 0:

@@ -177,6 +177,68 @@ def brute():
         hoof = join([tube(f((.31, -.05, 0)), f((.31, -.02, .17)), .18, .12, 10)], bone)
         limb(n, f((.24, 0, 1.15)), [l, hoof])
 
+def titan():
+    """The brute rebuilt ten metres tall: half of it is machine. Same joints, so it moves the same way."""
+    base, dark = (.33, .2, .18), (.1, .04, .04)
+    fur, furd = (.09, .055, .045), (.025, .015, .015)
+    sk = mat("skin", base, vcol=True); fm = mat("fur", fur, .95, vcol=True); bone = mat("bone", (.6, .52, .4), .5)
+    steel = mat("steel", (.13, .14, .165), .5, .3); iron = mat("iron", (.04, .04, .05), .55, .3); brass = mat("brass", (.26, .13, .035), .5, .3)
+    hose = mat("hose", (.035, .035, .04), .8); eye = mat("eye", (1, .08, .02), emit=5); core = mat("core", (.03, .45, 1), emit=2.2); warn = mat("warn", (.42, .2, .015), .7)
+    def ring(p, axis, r, w, m, v=16):
+        a = Vector(axis).normalized() * w / 2; p = Vector(p); return join([tube(p - a, p + a, r, r, v)], m)
+    def plate(p, size, m, rot=(0, 0, 0), bevel=.03):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=p, rotation=rot); o = bpy.context.object; o.scale = size
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        b = o.modifiers.new("b", "BEVEL"); b.width = bevel; b.segments = 1; bpy.ops.object.modifier_apply(modifier="b"); return join([o], m)
+    def pipe(points, r, m): return join([tube(points[i], points[i + 1], r, r, 8) for i in range(len(points) - 1)] + [ball(p, r, sub=1) for p in points[1:-1]], m)
+    def bolts(points, r=.028): return join([ball(p, r, sub=1) for p in points], brass)
+    def piston(a, b, r=.045):
+        a, b = Vector(a), Vector(b); m = a.lerp(b, .55); return [join([tube(a, m, r, r, 10)], iron), join([tube(m, b, r * .55, r * .55, 8)], steel), join([ball(a, r * 1.25, sub=1), ball(b, r * 1.1, sub=1)], brass)]
+    # The trunk: flesh on the left, armour over the chest and the right side, a reactor in the middle.
+    b = flesh([ball((0, 0, 1.85), .52, (1.2, .8, .95)), ball((0, -.04, 1.38), .38, (1.1, .85, 1)), ball((.52, 0, 2.1), .27), ball((-.52, 0, 2.1), .27),
+               ball((.22, -.3, 1.95), .24, (1.1, .6, .85)), ball((0, .15, 2.2), .33, (1.2, .9, .8))], sk, base, dark, voxel=.05, faces=2000, rough=.04, seed=11)
+    bits = [b, join([tube((0, -.02, 1.02), (0, -.02, 1.24), .42, .45, 14)], iron), plate((0, -.44, 1.13), (.26, .1, .2), warn)]
+    bits += [plate((-.27, -.39, 1.98), (.46, .2, .42), steel, (.12, 0, .25), .05), plate((.33, -.42, 2.14), (.3, .1, .16), steel, (.15, 0, -.3)),
+             plate((-.33, -.36, 1.56), (.34, .16, .2), steel, (-.12, 0, .3)), plate((-.3, -.35, 1.36), (.32, .16, .14), iron, (-.15, 0, .3))]
+    bits += [ring((0, -.47, 1.8), (0, 1, .1), .2, .16, iron), ring((0, -.54, 1.8), (0, 1, .1), .165, .06, brass), ring((0, -.56, 1.8), (0, 1, .1), .125, .06, core)]
+    bits += [plate((math.cos(a) * .165, -.585, 1.8 + math.sin(a) * .165), (.04, .05, .09), steel, (0, -a + math.pi / 2, 0), .008) for a in [i * math.pi / 3 for i in range(6)]]
+    bits += [bolts([(-.45, -.45, 2.13), (-.12, -.53, 2.13), (-.45, -.47, 1.84), (-.44, -.42, 1.6), (.24, -.5, 2.17), (.42, -.44, 2.17)])]
+    for s in (1, -1):                            # hoses from the heart, and chimneys on the back
+        bits.append(pipe([(s * .17, -.5, 1.72), (s * .34, -.5, 1.52), (s * .42, -.3, 1.32), (s * .36, 0, 1.16)], .035, hose))
+        bits += [join([tube((s * .24, .38, 1.9), (s * .3, .5, 2.75), .11, .09, 12)], iron), ring((s * .3, .5, 2.72), (.06 * s, .12, .85), .12, .1, brass), ring((s * .301, .503, 2.775), (.06 * s, .12, .85), .075, .02, eye)]
+    bits += [ring((0, .44 - abs(i - 2) * .04, 1.3 + i * .2), (0, .25, 1), .12, .1, steel if i % 2 else iron, 10) for i in range(5)]
+    body = limb("Body", (0, 0, 1.15), bits)
+    # The head: one eye is a lens in a steel half of the face.
+    h = flesh([ball((0, -.32, 2.4), .23, (1, 1.05, 1)), ball((0, -.54, 2.29), .15, (1.05, 1, .8)), ball((0, -.4, 2.5), .17, (1.3, .8, .5))], sk, base, dark, voxel=.03, faces=1100, rough=.02, seed=12)
+    bits = [h, join([ball((.1, -.545, 2.42), .035, (1.2, .6, .7), sub=2)], eye), plate((-.14, -.44, 2.46), (.24, .3, .3), steel, (.1, 0, .15), .06),
+            ring((-.125, -.6, 2.44), (.12, 1, 0), .085, .1, iron), ring((-.13, -.65, 2.44), (.12, 1, 0), .058, .03, eye), plate((0, -.56, 2.17), (.3, .26, .1), iron, (.1, 0, 0), .03),
+            bolts([(-.23, -.57, 2.57), (-.05, -.6, 2.57), (-.24, -.52, 2.33)], .02), pipe([(-.22, -.4, 2.3), (-.32, -.25, 2.2), (-.25, .02, 2.12)], .03, hose)]
+    bits.append(horn([(.17, -.28, 2.52), (.42, -.27, 2.6), (.56, -.36, 2.8), (.5, -.5, 3.0)], .1, bone))
+    bits += [horn([(-.17, -.28, 2.52), (-.42, -.27, 2.6), (-.56, -.36, 2.8), (-.5, -.5, 3.0)], .1, steel), ring((-.4, -.27, 2.595), (-1, 0, .3), .085, .07, brass)]
+    bits += [horn([(s * .09, -.66, 2.2), (s * .11, -.73, 2.36)], .026, bone if s > 0 else steel) for s in (1, -1)]
+    limb("Head", (0, -.15, 2.3), bits, body)
+    # Left arm: flesh in braces. Right arm: all machine, with a pincer.
+    a = flesh([tube((.62, 0, 2.1), (.84, .05, 1.6), .21, .15), ball((.84, .05, 1.6), .17), tube((.84, .05, 1.6), (.86, -.22, 1.12), .18, .13), ball((.86, -.25, 1.03), .19)], sk, base, dark, voxel=.04, faces=900, rough=.025, seed=13)
+    bits = [a, join([tube((.852, -.09, 1.36), (.86, -.21, 1.15), .2, .185, 12)], steel), ring((.73, .025, 1.85), (.22, .05, -.5), .205, .1, iron), plate((.66, 0, 2.3), (.4, .42, .12), steel, (0, .35, 0), .04)]
+    bits += piston((.95, .12, 1.78), (1.0, -.02, 1.38)) + [horn([(.76 + i * .1, -.34, .95), (.76 + i * .1, -.42, .8), (.76 + i * .1, -.38, .68)], .042, bone) for i in range(3)] + [bolts([(.55, -.2, 2.37), (.78, -.2, 2.28)])]
+    limb("ArmL", (.6, 0, 2.1), bits, body)
+    bits = [join([ball((-.6, 0, 2.1), .25, sub=2)], iron), plate((-.68, 0, 2.3), (.5, .54, .16), steel, (0, -.35, 0), .05), plate((-.86, 0, 2.14), (.12, .5, .28), warn, (0, -.2, 0), .03),
+            join([tube((-.64, 0, 2.05), (-.84, .05, 1.62), .12, .1, 10)], steel), join([tube((-1.0, .05, 1.6), (-.68, .05, 1.6), .15, .15, 14)], brass), join([tube((-.85, .02, 1.56), (-.86, -.2, 1.16), .17, .21, 12)], iron),
+            plate((-.86, -.22, 1.36), (.3, .12, .36), steel, (.45, 0, 0), .04), ring((-.86, -.21, 1.13), (0, -.5, -1), .225, .08, brass), ring((-.86, -.08, 1.42), (0, -.5, -1), .2, .05, core)]
+    bits += piston((-.52, -.12, 1.98), (-.74, -.12, 1.62)) + piston((-.98, .12, 1.95), (-1.0, .02, 1.45)) + [pipe([(-.6, .2, 2.0), (-.76, .28, 1.75), (-.84, .2, 1.45)], .03, hose)]
+    for x, y in ((-.72, -.3), (-1.0, -.3), (-.86, -.08)):      # three steel fingers
+        out = Vector((x + .86, y + .22, 0)).normalized(); p = Vector((x, y, 1.08)); k = p + out * .1 + Vector((0, -.05, -.2)); t = k - out * .13 + Vector((0, -.04, -.24))
+        bits += [join([tube(p, k, .06, .055, 8), tube(k, t, .055, .012, 8)], steel), join([ball(k, .065, sub=1)], brass)]
+    limb("ArmR", (-.6, 0, 2.1), bits, body)
+    # Left leg: fur with a brace. Right leg: a strut, two pistons and a steel hoof.
+    l = flesh([tube((.24, 0, 1.15), (.31, -.16, .68), .26, .17), ball((.31, -.16, .68), .18), tube((.31, -.16, .68), (.31, .12, .32), .15, .09), tube((.31, .12, .32), (.31, .0, .12), .1, .12)], fm, fur, furd, voxel=.04, faces=900, rough=.05, seed=14)
+    limb("LegL", (.24, 0, 1.15), [l, join([tube((.31, -.05, 0), (.31, -.02, .17), .18, .12, 10)], bone), plate((.31, -.33, .7), (.26, .1, .26), steel, (.15, 0, 0), .04), ring((.31, .02, .44), (0, .28, -.36), .14, .1, iron)])
+    bits = [join([ball((-.24, 0, 1.12), .22, sub=2)], iron), join([tube((-.24, 0, 1.12), (-.31, -.16, .68), .16, .12, 12)], steel), plate((-.3, -.18, .95), (.34, .14, .36), steel, (-.35, 0, 0), .05),
+            join([tube((-.47, -.16, .68), (-.15, -.16, .68), .13, .13, 14)], brass), join([tube((-.31, -.16, .68), (-.31, .12, .3), .1, .08, 10)], iron), join([ball((-.31, .12, .3), .1, sub=2)], brass),
+            join([tube((-.31, .12, .3), (-.31, 0, .14), .08, .1, 10)], steel), join([tube((-.31, -.05, 0), (-.31, -.02, .18), .22, .14, 8)], iron), plate((-.31, -.2, .08), (.26, .16, .12), steel, (0, 0, 0), .03), ring((-.31, -.3, .68), (0, 1, 0), .06, .05, core)]
+    bits += piston((-.2, .14, 1.02), (-.24, .16, .36)) + piston((-.44, .1, .95), (-.4, .17, .36))
+    limb("LegR", (-.24, 0, 1.15), bits)
+
 def hound():
     """Skinless four-legged runner. Legs are named so the game can gallop them."""
     base, dark = (.42, .07, .05), (.1, .02, .02)
@@ -253,7 +315,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from keep_blend import keep
 ONLY = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-for name, fn in (("imp", imp), ("gazer", gazer), ("brute", brute), ("boss", boss), ("hound", hound), ("wraith", wraith)):
+for name, fn in (("imp", imp), ("gazer", gazer), ("brute", brute), ("titan", titan), ("boss", boss), ("hound", hound), ("wraith", wraith)):
     if ONLY and name not in ONLY: continue
     reset(); fn()
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, name + ".glb"), export_format="GLB", export_yup=True, export_apply=False)

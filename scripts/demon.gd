@@ -15,7 +15,7 @@ const KINDS := {
 	"brute": {"speed": .6, "words": 3, "damage": 20, "height": 3.2, "run": 3.8},
 	"necromancer": {"speed": .7, "words": 2, "damage": 8, "height": 2.35, "run": 4.2, "bolt": 6, "stand": 9.0, "model": "witch", "grow": 1.15},
 	# The giants, ten metres tall. `size` enlarges the model; `height` is the model's own.
-	"titan": {"speed": 1.0, "words": 12, "damage": 18, "height": 3.2, "run": 2.1, "bolt": 9, "stand": 11.0, "model": "brute", "size": 3.1},
+	"titan": {"speed": 1.0, "words": 12, "damage": 18, "height": 3.2, "run": 2.1, "bolt": 9, "stand": 11.0, "size": 3.1},
 	"boss": {"speed": .9, "words": 16, "damage": 15, "height": 5.9, "run": 0.0, "bolt": 7, "stand": 11.0, "size": 1.7},
 }
 const REACH := 4.5
@@ -135,8 +135,8 @@ func turn_part(part: String, angles: Vector3, lift := 0.0) -> void:
 		parts[part].transform = Transform3D(Basis.from_euler(angles) * t.basis, t.origin + Vector3.UP * lift)
 
 func label_point() -> Vector3:
-	# On the chest of a giant, so its face can be seen.
-	return global_position + Vector3.UP * height() * (.45 if giant() else 1.0)
+	# Over the legs of a giant, so its face and chest can be seen.
+	return global_position + Vector3.UP * height() * (.08 if giant() else 1.0)
 
 ## Climbs out of a glowing hole in the ground.
 func rise() -> void:

@@ -8,6 +8,11 @@ const C := 4.0
 const H := 4.4
 const HALF := N * C / 2
 const SHAFT := Vector2i(6, 6)
+## Each quarter of every floor has its own colour and its own pattern, on the walls and on the map.
+const WINGS := [["red", Color(.78, .2, .17)], ["yellow", Color(.86, .64, .12)], ["blue", Color(.17, .4, .82)], ["green", Color(.2, .58, .27)]]
+
+static var words := {}               # "red" -> its entry in the word list; also "stairs"
+static var font: Font
 
 var floors := 3
 var first_id := 0                    # of its points on the city map
@@ -23,6 +28,8 @@ var norms := PackedVector3Array()
 var tints := PackedColorArray()
 var plans := {}                      # floor -> [[from, to, kind]] in local x, z, for the map
 var bars: Array[StaticBody3D] = []   # force fields over the street doors while locked
+var bare := false                    # walls that belong to no wing: the stairwell and the lift
+var signed := {}                     # wing and floor -> how many signs it has
 var lit := {"v": PackedVector3Array(), "n": PackedVector3Array()}
 
 static func cell(x: int, f: int, z: int) -> Vector3:
@@ -42,6 +49,9 @@ func flight_end(l: Vector3) -> int:
 			var from := 2 if col == 3 else 5
 			return index[Vector3i(col, f, from)] if climbed < .5 else index[Vector3i(col, f + 1, 7 - from)]
 	return -1
+
+static func wing(x: int, z: int) -> int:
+	return (1 if x >= N / 2 else 0) + (2 if z >= N / 2 else 0)
 
 static func in_core(x: int, z: int) -> bool:
 	return x in [3, 4] and z in [3, 4]
@@ -79,6 +89,8 @@ func wall(x: int, f: int, z: int, along_z: bool, kind: String, colour: Color) ->
 			box(o + Vector3(-w, low, from), o + Vector3(w, high, to), colour, hard, glow)
 		else:
 			box(o + Vector3(from, low, -w), o + Vector3(to, high, w), colour, hard, glow)
+	if kind != "rail" and kind != "gate" and not bare:
+		paint_wing(x, f, z, along_z, kind, o, w, top)
 	match kind:
 		"wall":
 			put.call(0, C, 0, top)
@@ -98,6 +110,88 @@ func wall(x: int, f: int, z: int, along_z: bool, kind: String, colour: Color) ->
 			w = .04
 			put.call(.5, 3.5, 1.0, 2.9, true, true)
 
+## Both faces of a wall, each in the colours of the room it looks into.
+func paint_wing(x: int, f: int, z: int, along_z: bool, kind: String, o: Vector3, w: float, top: float) -> void:
+	for side in [-1, 1]:
+		var cx := x + (-1 if along_z and side < 0 else 0)
+		var cz := z + (-1 if not along_z and side < 0 else 0)
+		if cx < 0 or cz < 0 or cx >= N or cz >= N:
+			continue                  # the street
+		var n := wing(cx, cz)
+		var strong: Color = WINGS[n][1]
+		var pale := strong.lerp(Color(.93, .9, .84), .62)
+		var at: float = side * (w + .012)
+		var patch := func(from: float, to: float, low: float, high: float, colour: Color, lift := 0.0):
+			var d: float = at + side * lift
+			if along_z:
+				face(o + Vector3(d, low, from), o + Vector3(d, high, to), Vector3(side, 0, 0), colour)
+			else:
+				face(o + Vector3(from, low, d), o + Vector3(to, high, d), Vector3(0, 0, side), colour)
+		for part in {"wall": [[0.0, C]], "door": [[0.0, 1.0], [3.0, C]], "window": [[0.0, C]]}[kind]:
+			var a: float = part[0]
+			var b: float = part[1]
+			var high := 1.0 if kind == "window" else top
+			patch.call(a, b, 0.0, high, pale)
+			match n:
+				0:                        # one broad band
+					patch.call(a, b, .1, .95, strong, .006)
+				1:                        # stripes standing up
+					for i in range(floori(a / .5), ceili(b / .5)):
+						if i % 2 == 0:
+							patch.call(i * .5, i * .5 + .25, 0.0, high, strong, .006)
+				2:                        # thin lines lying down
+					for y in [.15, .5, .85, 1.55, 1.9, 2.25]:
+						if y < high:
+							patch.call(a, b, y, y + .17, strong, .006)
+				3:                        # chequers
+					for i in range(floori(a / .5), ceili(b / .5)):
+						for j in 2 if kind == "window" else 4:
+							if (i + j) % 2 == 0:
+								patch.call(i * .5, i * .5 + .5, j * .5, j * .5 + .5, strong, .006)
+		var key := Vector2i(n, f)
+		if kind == "wall" and int(signed.get(key, 0)) < 3 and words.has(WINGS[n][0]) and (cx + cz) % 2 == 0:
+			signed[key] = int(signed.get(key, 0)) + 1
+			var e: Dictionary = words[WINGS[n][0]]
+			var mid := o + (Vector3(at + side * .03, 2.75, C / 2) if along_z else Vector3(C / 2, 2.75, at + side * .03))
+			sign_at(mid, Vector3(side, 0, 0) if along_z else Vector3(0, 0, side), e.word, 130, strong.darkened(.45))
+			sign_at(mid + Vector3.DOWN * .52, Vector3(side, 0, 0) if along_z else Vector3(0, 0, side), e.gloss, 48, strong.darkened(.55))
+
+## A flat piece of wall facing one way.
+func face(a: Vector3, b: Vector3, out: Vector3, colour: Color) -> void:
+	var p := [a, Vector3(b.x, a.y, b.z), b, Vector3(a.x, b.y, a.z)]
+	var order := [0, 1, 2, 0, 2, 3] if (p[2] - p[0]).cross(p[1] - p[0]).dot(out) > 0 else [0, 2, 1, 0, 3, 2]
+	for i in order:
+		verts.append(p[i])
+		norms.append(out)
+		tints.append(colour)
+
+func sign_at(at: Vector3, out: Vector3, text: String, px: int, colour: Color) -> void:
+	var l := Label3D.new()
+	l.text = text
+	l.font = font
+	l.font_size = px
+	l.outline_size = 0
+	l.pixel_size = .006
+	l.modulate = colour
+	l.shaded = true
+	l.double_sided = false
+	l.visibility_range_end = 26
+	add_child(l)
+	l.position = at
+	l.rotation.y = atan2(out.x, out.z)
+
+## On the stairwell: which floor this is, and the way round to the steps.
+func number(f: int) -> void:
+	var north := f % 2 == 0              # the side the steps are open to
+	var ink := Color(.12, .1, .12)
+	var way: String = words.stairs.word if words.has("stairs") else ""
+	for side in [-1, 1]:
+		var out := Vector3(side, 0, 0)
+		var at := Vector3(side * (C + .16), f * H, 0)
+		sign_at(at + Vector3.UP * 2.5, out, MapView.level_name(self, f), 330, ink)
+		sign_at(at + Vector3.UP * 1.2, out, ("←  " + way) if north == (side < 0) else (way + "  →"), 110, ink)
+	sign_at(Vector3(0, f * H + 2.5, (C + .16) * (1 if north else -1)), Vector3(0, 0, 1 if north else -1), MapView.level_name(self, f), 330, ink)
+
 func build(rng: RandomNumberGenerator, count: int, style: Dictionary) -> void:
 	floors = count
 	var paint: Color = style.wall
@@ -115,7 +209,7 @@ func build(rng: RandomNumberGenerator, count: int, style: Dictionary) -> void:
 				var z: int = [0, N, i, i][side]
 				var gate: bool = f == 0 and side in [0, 2] and i in [3, 4]
 				wall(x, f, z, side >= 2, "rail" if roof else ("gate" if gate else "window"), paint)
-		core(f, inner.darkened(.2), roof)
+		core(f, Color(.88, .85, .8), roof)
 		if not roof:
 			rooms(rng, f, inner)
 			for x in range(0, N, 2):
@@ -225,6 +319,7 @@ func slab(f: int, colour: Color) -> void:
 
 ## Walls round the stairwell and the lift shaft, open only where a flight starts or ends.
 func core(f: int, colour: Color, roof: bool) -> void:
+	bare = true
 	for z in [3, 4]:
 		for x in [3, 4, 5]:
 			wall(x, f, z, true, "wall", colour)
@@ -239,6 +334,8 @@ func core(f: int, colour: Color, roof: bool) -> void:
 	wall(SHAFT.x + 1, f, SHAFT.y, true, "wall", colour)
 	wall(SHAFT.x, f, SHAFT.y, false, "wall", colour)
 	wall(SHAFT.x, f, SHAFT.y + 1, false, "wall", colour)
+	bare = false
+	number(f)
 
 func stairs(f: int, colour: Color) -> void:
 	var even := f % 2 == 0
@@ -294,9 +391,9 @@ func rooms(rng: RandomNumberGenerator, f: int, colour: Color) -> void:
 		if a != b:
 			group[a] = b
 			kind = "door" if roll < .4 else "open"
-		elif roll < .6:
+		elif roll < .42:                # few dead ends: this is no maze
 			kind = "wall"
-		elif roll < .75:
+		elif roll < .62:
 			kind = "door"
 		if kind != "wall":
 			link(e[0], e[1])

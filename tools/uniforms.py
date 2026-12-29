@@ -107,7 +107,7 @@ class Tailor:
     def top(self, name, colour, ease, low, sleeves=0, high=None, rounds=14, cut=None):
         """A loose upper garment: the body's own surface, smoothed until no shape shows, and let out."""
         me = self.body.data; high = high or self.neck + .032
-        keep = {v.index for v in me.vertices if low < v.co.z < high and (self.torso(v.index) > .5 or self.sleeve(v.index, sleeves)) and not (cut and cut(v.co))}
+        keep = {v.index for v in me.vertices if low < v.co.z < high and (self.torso(v.index) > .5 or self.sleeve(v.index, sleeves + (.45 if 0 < sleeves < 1 else 0))) and not (cut and cut(v.co))}
         faces = [p for p in me.polygons if all(i in keep for i in p.vertices)]
         used = sorted({i for p in faces for i in p.vertices}); at = {i: k for k, i in enumerate(used)}
         verts = [me.vertices[i].co.copy() for i in used]; normals = [me.vertices[i].normal.copy() for i in used]
@@ -131,15 +131,71 @@ class Tailor:
         for _ in range(6):
             flat = [v.lerp(sum((flat[n] for n in near[i]), Vector()) / len(near[i]), .5) if len(near[i]) > 3 else v for i, v in enumerate(flat)]
         out = []
-        for v, f, n in zip(verts, flat, normals):
+        arm = self.elbow - self.shoulder
+        for i, v, f, n in zip(used, verts, flat, normals):
+            if 0 < sleeves < 1 and self.sleeve(i, 9):           # a sleeve stays outside the arm
+                far = (Vector((abs(v.x), v.y, v.z)) - self.shoulder).dot(arm) / arm.length_squared
+                f = f.lerp(v + me.vertices[i].normal * .004, min(1, max(0, far / .3)))
             out.append(f + n * ease)
         o = self.add(name, out, fs, colour, [self.w[i] for i in used]); uv = o.data.uv_layers.new(name="UVMap")
+        arms = {k for k, i in enumerate(used) if 0 < sleeves < 1 and self.sleeve(i, 9) and not self.sleeve(i, .27)}
         for f in o.data.polygons:
-            side = 0 if f.center.y < mid else .5
+            side = 0 if f.center.y < mid else .5; arm = all(k in arms for k in f.vertices)
             for l in f.loop_indices:
                 c = o.data.vertices[o.data.loops[l].vertex_index].co
+                if arm: c = Vector((math.copysign(max(abs(c.x), .21), c.x), c.y, max(c.z, self.neck - .2)))      # plain cloth
                 uv.data[l].uv = (side + max(.002, min(.498, (c.x / .8 + .5) / 2)), 1 - (self.neck - c.z + .06) / .6)
+        if 0 < sleeves < 1: self.even_sleeves(o, sleeves)
         return o
+    def even_sleeves(self, o, part):
+        """Cuts short sleeves off straight."""
+        b = bmesh.new(); b.from_mesh(o.data)
+        for s in (1, -1):
+            a, e = (Vector((q.x * s, q.y, q.z)) for q in (self.shoulder, self.elbow)); d = (e - a).normalized()
+            arm = [f for f in b.faces if f.calc_center_median().x * s > self.shoulder.x * 1.02]
+            geom = list({v for f in arm for v in f.verts}) + list({q for f in arm for q in f.edges}) + arm
+            bmesh.ops.bisect_plane(b, geom=geom, plane_co=a + (e - a) * part, plane_no=d, clear_outer=True)
+        b.to_mesh(o.data); b.free()
+    def lengthen(self, o, name, colour, cut, hem, flare, ease):
+        """Carries a top on down to the hem in one piece: the skirt grows out of the edge it is cut at."""
+        b = bmesh.new(); b.from_mesh(o.data)
+        bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, cut), plane_no=(0, 0, -1), clear_outer=True)
+        bmesh.ops.remove_doubles(b, verts=[v for v in b.verts if abs(v.co.z - cut) < .001], dist=.002)
+        b.verts.index_update(); layer = b.verts.layers.deform.active; groups = {g.index: g.name for g in o.vertex_groups}
+        verts = [v.co.copy() for v in b.verts]; weights = [{groups[k]: x for k, x in v[layer].items()} for v in b.verts]
+        faces = [[v.index for v in f.verts] for f in b.faces]
+        rim = [q for q in b.edges if q.is_boundary and all(abs(v.co.z - cut) < .001 for v in q.verts)]
+        nexts = {}
+        for q in rim:
+            for v, u in (tuple(q.verts), tuple(q.verts)[::-1]): nexts.setdefault(v.index, []).append(u.index)
+        start = max(nexts, key=lambda i: verts[i].x); ring = [start]
+        while True:
+            more = [i for i in nexts[ring[-1]] if i not in ring]
+            if not more: break
+            ring.append(more[0])
+        b.free(); print("GOWN edge", len(rim), "ring", len(ring))
+        hipz = self.hip - .02; w, f, k = self.around(hipz); deep, back = self.block(0)
+        f = min(f, min(verts[i].y for i in ring)); my, d = (f + k) / 2, (k - f) / 2
+        ay = [verts[i].y for i in ring]; am, ad, aw = (min(ay) + max(ay)) / 2, (max(ay) - min(ay)) / 2, max(abs(verts[i].x) for i in ring)
+        rows, n, last = 18, len(ring), ring
+        turns = [math.atan2((verts[i].y - am) / ad, verts[i].x / aw) for i in ring]
+        for r in range(1, rows + 1):
+            z = cut + (hem - cut) * r / rows; t = min(1, (cut - z) / (cut - hipz + .16)); t = t * t * (3 - 2 * t)
+            down = max(0, (hipz - z) / (hipz - hem)); grow = 1 + flare * down; legs = min(.9, down * 1.5); new = []
+            for i, q in zip(ring, turns):
+                x = math.cos(q) * (w + ease) * grow; y = my + math.sin(q) * (d + ease) * (1 + flare * .8 * down)
+                x, y = verts[i].x + (x - verts[i].x) * t, verts[i].y + (y - verts[i].y) * t
+                s = max(0, min(1, .5 + x / (w * 1.1))); mine = {"pelvis": 1 - legs, "thigh_l": legs * s, "thigh_r": legs * (1 - s)}
+                mix = {g: v * (1 - t) for g, v in weights[i].items()}
+                for g, v in mine.items(): mix[g] = mix.get(g, 0) + v * t
+                new.append(len(verts)); verts.append(Vector((x, y, z))); weights.append(mix)
+            for i in range(n): faces.append([last[i], last[(i + 1) % n], new[(i + 1) % n], new[i]])
+            last = new
+        self.made.remove(o); bpy.data.objects.remove(o)
+        o = self.add(name, verts, faces, colour, weights)
+        b = bmesh.new(); b.from_mesh(o.data)                      # no crease where the two met
+        for _ in range(10): bmesh.ops.smooth_vert(b, verts=[v for v in b.verts if abs(v.co.z - cut) < .07 and not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
+        b.to_mesh(o.data); b.free(); return o
     def around(self, z):
         """Half width, front and back of the trunk at a height."""
         c = [v.co for v in self.body.data.vertices if abs(v.co.z - z) < .02 and self.torso(v.index) > .5 and sum(x for n, x in self.w[v.index].items() if n.startswith("neck")) < .5]
@@ -232,8 +288,7 @@ def sew(style, body, rig, boy, badge):
     if boy:
         t.trousers("trousers", GREY if style == "uk" else INK, rig.data.bones["foot_l"].head_local.z - .025)
     if style == "cheungsam":
-        t.top("gown_top", BLUE, .012, t.waist - .025, .5, rounds=30)
-        t.skirt("gown", BLUE, hem - .06, .12, ease=.014, start=t.waist + .03)
+        t.lengthen(t.top("gown_top", BLUE, .012, t.waist - .11, .5, rounds=30), "gown", BLUE, t.waist + .02, hem - .06, .24, .012)
         t.band("gown_collar", BLUE, .04, ease=.01)
         t.band("gown_edge", NAVY, .004, drop=.05, ease=.011)
         # The flap crosses from the collar to the right side, closed with knots.

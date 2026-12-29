@@ -448,6 +448,8 @@ func build(c: Vector2i) -> void:
 				lot(rng, root, walls, clutter, at, i, j, paved)
 			elif paved:
 				piece("city/base", at + Vector3(0, -.1 * S, 0), 0, root)
+	if theme.has("trees"):
+		plant(c, root, clutter, towered)
 	if infected(c):
 		corrupt(c, rng, root, clutter)
 	if towered:
@@ -506,6 +508,48 @@ func street(rng: RandomNumberGenerator, root: Node3D, clutter: StaticBody3D, at:
 		solid(clutter, p, Vector3(.42 * S, 2, .94 * S), spin, car)
 
 ## A spot in the chunk dropped onto the land; with a radius, onto the lowest land around it.
+## Trees along the roads and on open land. They have their own dice, so nothing else moves.
+func plant(c: Vector2i, root: Node3D, clutter: StaticBody3D, towered: bool) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([c.x, c.y, world_seed, "trees"])
+	for i in N:
+		for j in N:
+			var at := Vector3(i * T, 0, j * T)
+			if i == 0 and j == 0:
+				continue
+			if i == 0 or j == 0:
+				# Across from the lamp, and never before the door of a tower.
+				if towered or has_tower(c + (Vector2i.LEFT if i == 0 else Vector2i.UP)):
+					continue
+				var side := Vector3.RIGHT if i == 0 else Vector3.BACK
+				var fwd := Vector3.BACK if i == 0 else Vector3.RIGHT
+				var s := -1.0 if ((i if j == 0 else j) % 2) else 1.0
+				for k in [-.55, .55]:
+					if rng.randf() < theme.row:
+						grow(rng, root, clutter, at + side * s * S * .88 + fwd * S * k, .8)
+			elif not towered and open_land(root, at):
+				for n in rng.randi_range(theme.grove[0], theme.grove[1]):
+					grow(rng, root, clutter, at + Vector3(rng.randf_range(-5.2, 5.2), 0, rng.randf_range(-5.2, 5.2)), 1.0)
+
+## No house on this lot.
+func open_land(root: Node3D, at: Vector3) -> bool:
+	var p := root.position + at
+	return making.all(func(b): return not b.wall or absf((b.turn * p).x) > b.half.x + 1 or absf((b.turn * p).z) > b.half.z + 1)
+
+func grow(rng: RandomNumberGenerator, root: Node3D, clutter: StaticBody3D, at: Vector3, most: float) -> void:
+	var it: Array = theme.trees[rng.randi() % theme.trees.size()]
+	var size: float = it[1] * rng.randf_range(.75, 1.15) * most
+	var spin := rng.randf() * TAU
+	var p := low(root, at, .4)
+	var here := root.position + p
+	for b in making:
+		var q: Vector3 = b.turn * here
+		if absf(q.x) < b.half.x + 1.1 and absf(q.z) < b.half.z + 1.1:
+			return                    # leaves room to walk between them
+	if wet(here):
+		return
+	solid(clutter, p, Vector3(.6, 3, .6), 0, piece(it[0], p, spin, root, size))
+
 func low(root: Node3D, at: Vector3, radius := 0.0) -> Vector3:
 	var y := ground(root.position.x + at.x, root.position.z + at.z)
 	if radius > 0 and hills > 0:

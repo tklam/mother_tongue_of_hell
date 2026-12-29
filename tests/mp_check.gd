@@ -26,7 +26,7 @@ func foe(at: float) -> Demon:
 	return d
 
 ## Lays the word out so that `off` swaps finish it, then drags with the finger.
-func finish_word(d: Demon, off: int) -> void:
+func finish_word(d: Demon, off: int, rest := false) -> void:
 	var w: String = Learner.tiles(d.entry.word)
 	for i in 30:
 		g.board.cells[i] = "·"
@@ -38,6 +38,15 @@ func finish_word(d: Demon, off: int) -> void:
 	g.measure()
 	var v: BoardView = g.view
 	var from := last + off * 6
+	if rest:
+		# Lift the finger halfway.
+		v.held = from
+		v.moves = 0
+		v.dragging = true
+		v.pointer = v.centre(from)
+		from -= off / 2 * 6
+		v.trail.assign([v.centre(from)])
+		v.finish()
 	v.held = from
 	v.moves = 0
 	v.dragging = true
@@ -70,6 +79,27 @@ func run() -> void:
 	await frames(2)
 	check(g.kills == 1, "a word spelled in two swaps kills")
 	check(g.mp > 38, "planned swaps give some magic back (40 -> %d)" % g.mp)
+	check(g.toast.text.begins_with("ONE STROKE!") and g.mp == 43, "one stroke is free, on top of that (%d)" % g.mp)
+	# The same word, in one stroke, in two, and with a single swap.
+	var got := {}
+	for how in ["one", "two", "swap", "empty"]:
+		g.explore()
+		d = foe(9)
+		g.begin_fight([d])
+		g.mp = 2 if how == "empty" else 30
+		g.combo = 0
+		var was: int = g.score
+		var worth: float = 50.0 * d.entry.word.length() * (g.learner.stage(d.entry.word) + 1)
+		finish_word(d, 1 if how == "swap" else 4, how == "two")
+		got[how] = [g.toast.text.begins_with("ONE STROKE!"), (g.score - was) / worth, g.mp]
+		await frames(2)
+	check(got.one[0] and is_equal_approx(got.one[1], 1.5), "one stroke scores half as much again (%s)" % [got.one])
+	check(not got.two[0] and is_equal_approx(got.two[1], 1), "two strokes spell it too, without the bonus (%s)" % [got.two])
+	check(got.one[2] == got.two[2] + 4, "the stroke's four MP come back")
+	check(not got.swap[0], "a single swap is no feat")
+	check(not got.empty[0], "nor is a stroke without the magic for it")
+	g.clear_foes()
+	g.kills = 1
 	g.explore()
 	d = foe(9)
 	g.begin_fight([d])

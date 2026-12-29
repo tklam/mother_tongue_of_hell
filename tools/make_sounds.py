@@ -19,7 +19,7 @@ save("wrong", env(np.sign(sweep(150, 110, .22)), 10), .25)
 save("pickup", np.concatenate([env(sweep(f, f, .11), 9) for f in (523, 659, 784, 1047)]), .4)
 save("bolt", env(noise(.6, 5) * np.linspace(.3, 1, int(R * .6)), 5) + env(sweep(700, 180, .6), 6) * .5, .5)
 save("boom", env(noise(.9, 14), 6) + env(np.tanh(3 * sweep(110, 28, .9)), 5), .8)
-save("step", env(noise(.09, 10), 45) + env(sweep(120, 60, .09), 40) * .6, .22)
+noise(.09)                       # keeps the dice, and so every sound below, as they were
 save("rise", env(noise(1.2, 30) * (1 + np.sin(2 * np.pi * 13 * t(1.2))), 2.2) + .4 * env(sweep(40, 90, 1.2), 2), .5)
 save("ding", env(sweep(880, 880, .9), 5) + np.concatenate([np.zeros(int(R * .25)), env(sweep(698, 698, .9), 5)])[:int(R * .9)], .35)
 save("clock", env(sweep(1900, 1500, .03), 120), .3)
@@ -38,3 +38,8 @@ save("horn", np.concatenate([env(np.tanh(3 * (sweep(f, f, d) + .6 * sweep(f * 1.
 d = .26; x = t(d); air = noise(d, 2) - .6 * noise(d, 7)
 save("page", air * np.sin(np.pi * np.minimum(1, x / .2)) ** 2 * (1 + .5 * np.sin(2 * np.pi * 38 * x)) + np.pad(env(noise(.08, 4), 60) * 1.2, (int(R * .17), len(x)))[:len(x)], .3)
 save("book", np.concatenate([env(noise(.16, 18), 9) * .5, env(noise(.3, 9), 22) + env(sweep(130, 55, .3), 20)]), .45)
+# Footsteps: a dull pat with no click at the front. "tread" is a heavier one, for everybody else.
+def pat(d, k, low, slow, fall):
+    x = t(d); return (noise(d, k) + .5 * np.convolve(noise(d, k), np.ones(k) / k, "same") + low * sweep(82, 48, d)) * np.minimum(1, x / slow) ** 2 * np.exp(-fall * x) * np.minimum(1, (d - x) / .02)
+save("step", pat(.16, 34, .5, .014, 30), .1)
+save("tread", pat(.24, 40, 1.0, .012, 20), .5)
