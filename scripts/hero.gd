@@ -76,7 +76,7 @@ func somewhere(city: City) -> Vector3:
 		var steps := ceili(position.distance_to(p) / .5)
 		if city.tower_at(p) == null and range(steps + 1).all(func(i):
 			var q := city.settle(position.lerp(p, float(i) / maxi(1, steps)))
-			return city.touching(q, .6).is_empty() and not city.wet(q) and city.tower_at(q) == null):
+			return city.touching(q, .6).is_empty() and not city.wet(q) and city.tower_at(q) == null and city.has_room(q, .45, City.WALL | City.CLUTTER)):
 			return p
 	return Vector3.INF
 

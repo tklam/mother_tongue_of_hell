@@ -104,11 +104,17 @@ func run() -> void:
 				var foes: Array = []
 				for k in ["imp", "bones"]:
 					var spot: Vector3 = at + Vector3([1, -1][randi() % 2] * 8, 0, 0).rotated(Vector3.UP, PI / 2 * (randi() % 2)) + Vector3(randf(), 0, randf())
-					if g.horde.sees(spot, at):
-						foes.append(g.horde.spawn(k, g.city.settle(spot)))
+					spot = g.city.settle(spot)
+					if g.city.level(spot, at) and g.city.has_room(spot) and g.horde.sees(spot, at):
+						foes.append(g.horde.spawn(k, spot))
 				if foes.is_empty():
 					continue
 				g.begin_fight(foes, (foes[0].position - at).normalized())
+				for k in ["bones", "knight"]:
+					if g.foes.size() < 4:
+						g.call_up(k)
+						await physics_frame
+						note("monsters called up", inside(g.foes[-1].position, City.WALL, g.foes[-1]))
 				for k in 300:
 					await physics_frame
 					for d in g.foes:

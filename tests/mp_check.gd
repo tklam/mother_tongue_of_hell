@@ -173,7 +173,11 @@ func run() -> void:
 						if b.get_meta("word") == w.word and b.get_meta("side") == side:
 							b.pressed.emit()
 		else:
-			check(boxes.size() == 4 and boxes.map(func(b): return b.text).filter(func(x): return x == boxes[0].text).size() == 1, "four different answers (%s)" % q[0])
+			var given := {}
+			for b in boxes:
+				given[b.get_meta("word")] = true
+			var many := 3 if q[0] == "which" else 4
+			check(boxes.size() == many and given.size() == many, "%d different answers (%s)" % [many, q[0]])
 			for b in boxes:
 				if b.get_meta("word") == q[1][0].word:
 					b.pressed.emit()

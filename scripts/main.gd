@@ -2116,7 +2116,7 @@ func open_lane(d: Demon, lane: float) -> float:
 	var stand: float = d.stats.get("stand", Demon.REACH)
 	for part in [1.0, .6, .3]:
 		var at: Vector3 = player.position + heading * stand + Vector3(-heading.z, 0, heading.x) * lane * part
-		if not city.touching(at, .5).any(func(b): return b.wall):
+		if city.has_room(at, .5):
 			return lane * part
 	return 0.0
 
@@ -2275,13 +2275,20 @@ func call_up(kind: String, old: Demon = null) -> void:
 	if not Demon.KINDS[kind.trim_suffix("+")].has("size") and foes.any(func(d): return d.giant()):
 		lane = -3.4 if foes.all(func(d): return d.lane >= 0) else 3.4
 	var d := old if old else horde.spawn(kind, Vector3.ZERO)
-	var side := Vector3(-heading.z, 0, heading.x) * lane
+	var right := Vector3(-heading.z, 0, heading.x)
 	d.position = player.position + heading * 5
+	# Far back in its own lane if possible, else in the middle, else closer.
+	var spots: Array = []
 	for room in ([20.0] if d.giant() else []) + [16.0, 13.0, 11.0, 9.0, 7.0, 5.5]:
-		var at: Vector3 = player.position + heading * room + side
+		for part in [1.0, .5, 0.0]:
+			spots.append(player.position + heading * room + right * lane * part)
+	for at: Vector3 in spots:
 		var ground := floor_under(at) if city.tower_at(at) or city.hills == 0 else city.ground(at.x, at.z)
-		if ground != INF and horde.sees(at, player.position):
-			d.position = Vector3(at.x, ground, at.z)
+		if ground == INF:
+			continue
+		var foot := Vector3(at.x, ground, at.z)
+		if city.level(foot, player.position) and (d.giant() or city.has_room(foot) and not city.in_sight_way(foot)) and horde.sees(foot, player.position):
+			d.position = foot
 			break
 	d.look_at_flat(player.position)
 	d.rise()

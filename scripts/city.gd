@@ -11,6 +11,7 @@ const WALL := 1          # collision layers: blocks sight and movement / movemen
 const CLUTTER := 4
 const SEAL := 16         # force fields: only the player is stopped
 
+var body_query: PhysicsShapeQueryParameters3D
 var chunks := {}
 var spots := {}          # chunk -> places a word stone may lie
 var towers := {}         # chunk -> Tower
@@ -345,6 +346,17 @@ func touching(p: Vector3, room := .55) -> Array:
 				if absf(l.x) < b.half.x + room and absf(l.z) < b.half.z + room and l.y < b.half.y * 2 and l.y > -1.7:
 					found.append(b)
 	return found
+
+## Do the walls (or whatever `mask` says) leave room for a body at p? Works indoors too.
+func has_room(p: Vector3, radius := .4, mask := WALL) -> bool:
+	if body_query == null:
+		body_query = PhysicsShapeQueryParameters3D.new()
+		body_query.shape = CylinderShape3D.new()
+		body_query.shape.height = 1.0
+	body_query.shape.radius = radius
+	body_query.collision_mask = mask
+	body_query.transform.origin = p + Vector3.UP * 1.2
+	return get_world_3d().direct_space_state.intersect_shape(body_query, 1).is_empty()
 
 ## The nearest place to p where nothing is in the way.
 func clear(p: Vector3, room := .55) -> Vector3:

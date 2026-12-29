@@ -67,6 +67,7 @@ func populate(player: Vector3, closest := 34.0) -> void:
 
 func sees(from: Vector3, player: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(from + Vector3.UP * 1.7, player + Vector3.UP * 1.6, City.WALL)
+	q.hit_from_inside = true      # nobody sees out of a wall
 	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 ## Moves everyone. Returns the hunters that are close, on the same level and in plain sight.

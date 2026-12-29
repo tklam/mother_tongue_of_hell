@@ -317,8 +317,15 @@ func advance(dt: float, target: Vector3, heading: Vector3, pace: float, real := 
 			fired.emit(self)
 	if global_position.distance_to(stop) > .15:
 		gait = 1
-		global_position = city.settle(global_position.move_toward(stop, stats.speed * pace * dt))
-		return 0
+		var next := city.settle(global_position.move_toward(stop, stats.speed * pace * dt))
+		if giant() or not walled(next):
+			global_position = next
+			return 0
+		# A house in the way: closer to the middle, and if that is no better, on from here.
+		gait = 0
+		lane = move_toward(lane, 0, dt * 2)
+		if absf(lane) > .05 or global_position.distance_to(target) > stand + 1.5:
+			return 0
 	if stats.has("stand") and not giant():
 		return 0
 	cooldown -= dt
@@ -328,6 +335,10 @@ func advance(dt: float, target: Vector3, heading: Vector3, pace: float, real := 
 		slam = true
 		return stats.damage
 	return 0
+
+## Would the step to p lead into a wall, or off a ledge? One already in a wall may always walk out.
+func walled(p: Vector3) -> bool:
+	return absf(p.y - global_position.y) > 1.5 or (not city.has_room(p) and city.has_room(global_position))
 
 func look_at_flat(p: Vector3) -> void:
 	var d := p - global_position
