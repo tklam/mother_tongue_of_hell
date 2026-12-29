@@ -58,8 +58,8 @@ def cloth(name, colour):
     return m
 
 class Tailor:
-    def __init__(self, body, rig):
-        self.body, self.rig, self.made = body, rig, []
+    def __init__(self, body, rig, fit=False):
+        self.body, self.rig, self.made, self.fit = body, rig, [], fit
         self.names = {g.index: g.name for g in body.vertex_groups if g.name in rig.data.bones}
         self.w = [{self.names[g.group]: g.weight for g in v.groups if g.group in self.names} for v in body.data.vertices]
         self.tree = KDTree(len(body.data.vertices))
@@ -69,10 +69,34 @@ class Tailor:
         self.neck, self.hip, self.knee = h("neck_01").z, h("thigh_l").z, h("calf_l").z
         self.waist = h("spine_01").z + .03
         self.shoulder, self.elbow = h("upperarm_l"), h("lowerarm_l")
+        if fit:                     # the shape of the trunk from hip to shoulder, smoothed over height
+            zs = [self.hip + (self.shoulder.z + .05 - self.hip) * k / 40 for k in range(41)]
+            raw = [self.around(z) for z in zs]
+            prof = []
+            for k, z in enumerate(zs):
+                acc, tot = [0.0] * 3, 0.0
+                for q, zz in zip(raw, zs):
+                    t = math.exp(-((zz - z) / .022) ** 2 / 2)
+                    if t < .01: continue
+                    tot += t
+                    for m in range(3): acc[m] += q[m] * t
+                prof.append(tuple(x / tot for x in acc))
+            self._profile = (zs, prof)
     def torso(self, i):
         return sum(x for n, x in self.w[i].items() if n.startswith(("spine", "clavicle", "pelvis", "thigh", "neck")))
+    def profile(self, z):
+        """Half width, front and back of the trunk at a height, from the smoothed body."""
+        zs, prof = self._profile
+        z = max(zs[0], min(zs[-1], z))
+        step = zs[1] - zs[0]
+        k = min(len(zs) - 2, int((z - zs[0]) / step))
+        t = (z - zs[k]) / step
+        return tuple(a + (b - a) * t for a, b in zip(prof[k], prof[k + 1]))
     def block(self, z):
         """Half width, depth and middle of a plain trunk at a height: straight between shoulders and hips."""
+        if self.fit:
+            _, deep, back = self.profile(z)
+            return deep, back
         if not hasattr(self, "_block"):
             up, low = self.shoulder.z - .03, self.hip
             a, b = self.around(up), self.around(low); m = [self.around(up + (low - up) * k / 8) for k in range(9)]
@@ -118,16 +142,19 @@ class Tailor:
         flat = [v.copy() for v in verts]
         for _ in range(rounds):
             flat = [v.lerp(sum((flat[n] for n in near[i]), Vector()) / len(near[i]), .5) if near[i] else v for i, v in enumerate(flat)]
-        # The front and back are one even curve from side to side, straight down from the chest line.
-        deep, back = self.block(0); mid = (deep + back) / 2; edge = self.shoulder.x
+        # The front and back are one even curve from side to side; a fitted top tapers with the body down the height.
+        deep, back = self.block(self.waist if self.fit else 0); mid = (deep + back) / 2; edge = self.shoulder.x
         for i, v in enumerate(flat):
             if abs(v.x) > edge or v.z > self.shoulder.z + .02: continue
             up = min(1, max(0, (self.shoulder.z + .02 - v.z) / .13)); up = up * up * (3 - 2 * up)     # eases in below the shoulders
-            side = min(1, abs(v.x) / (edge * 1.02)); curve = math.sqrt(max(0, 1 - side ** 2.6))
-            front = normals[i].y < 0 or v.y < mid
-            y = mid + ((deep - .004) - mid) * curve if v.y < mid else mid + ((back + .002) - mid) * curve
+            if self.fit:
+                w, f, b = self.profile(v.z); span, m = w * 1.02, (f + b) / 2
+            else:
+                span, f, b, m = edge * 1.02, deep, back, mid
+            side = min(1, abs(v.x) / span); curve = math.sqrt(max(0, 1 - side ** 2.6))
+            y = m + ((f - .004) - m) * curve if v.y < m else m + ((b + .002) - m) * curve
             side_fade = 1 - max(0, (side - .75) / .25)
-            flat[i] = Vector((v.x, v.y + (y - v.y) * up * side_fade, v.z)); normals[i] = normals[i].lerp(Vector((v.x, (v.y - mid) * 1.5, 0)).normalized(), up).normalized()
+            flat[i] = Vector((v.x, v.y + (y - v.y) * up * side_fade, v.z)); normals[i] = normals[i].lerp(Vector((v.x, (v.y - m) * 1.5, 0)).normalized(), up).normalized()
         for _ in range(6):
             flat = [v.lerp(sum((flat[n] for n in near[i]), Vector()) / len(near[i]), .5) if len(near[i]) > 3 else v for i, v in enumerate(flat)]
         out = []
@@ -174,7 +201,7 @@ class Tailor:
             if not more: break
             ring.append(more[0])
         b.free(); print("GOWN edge", len(rim), "ring", len(ring))
-        hipz = self.hip - .02; w, f, k = self.around(hipz); deep, back = self.block(0)
+        hipz = self.hip - .02; w, f, k = self.around(hipz); deep, back = self.block(cut)
         f = min(f, min(verts[i].y for i in ring)); my, d = (f + k) / 2, (k - f) / 2
         ay = [verts[i].y for i in ring]; am, ad, aw = (min(ay) + max(ay)) / 2, (max(ay) - min(ay)) / 2, max(abs(verts[i].x) for i in ring)
         rows, n, last = 18, len(ring), ring
@@ -202,7 +229,7 @@ class Tailor:
         return max(abs(p.x) for p in c), min(p.y for p in c), max(p.y for p in c)
     def skirt(self, name, colour, hem, flare, pleats=0, ease=.012, start=None):
         start = start or self.waist; hipz = self.hip - .02
-        a, b = self.around(start), self.around(hipz); deep, back = self.block(0)
+        a, b = self.around(start), self.around(hipz); deep, back = self.block(start)
         a = (a[0], min(a[1], deep), max(a[2], back - .02))
         n = pleats * 4 if pleats else 48; rows = 13; verts, weights, faces = [], [], []
         for r in range(rows):
@@ -283,8 +310,8 @@ class Tailor:
             if i: faces.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
         return self.add(name, verts, faces, colour, [{"neck_01": .6, "spine_03": .4} if i % 2 else {"spine_03": .8, "neck_01": .2} for i in range(len(verts))], thick=.004)
 
-def sew(style, body, rig, boy, badge):
-    t = Tailor(body, rig); hem = t.knee - .07; n = t.neck
+def sew(style, body, rig, boy, badge, fit=False):
+    t = Tailor(body, rig, fit); hem = t.knee - .07; n = t.neck
     if boy:
         t.trousers("trousers", GREY if style == "uk" else INK, rig.data.bones["foot_l"].head_local.z - .025)
     if style == "cheungsam":

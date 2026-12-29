@@ -359,14 +359,14 @@ func gather() -> void:
 	await wait(.5)
 
 ## Where the school badge is: on the left of the chest, a hand below the neck.
-func badge_of(n: Node3D, down: float) -> Vector3:
-	var at := n.position + Vector3(-.085, 1.25, -.14)
+func badge_of(n: Node3D, down: float, front := .12) -> Vector3:
+	var at := n.position + Vector3(-.085, 1.25, -front)
 	var bones := n.find_children("*", "Skeleton3D", true, false)
 	if not bones.is_empty() and bones[0].find_bone("spine_03") >= 0 and bones[0].find_bone("neck_01") >= 0:
 		var s: Skeleton3D = bones[0]
 		var chest := s.find_bone("spine_03")
 		# From the resting pose, carried along by the chest as it moves.
-		var spot := s.get_bone_global_rest(s.find_bone("neck_01")).origin + Vector3(.08, -down, .12)
+		var spot := s.get_bone_global_rest(s.find_bone("neck_01")).origin + Vector3(.08, -down, front)
 		at = s.global_transform * (s.get_bone_global_pose(chest) * s.get_bone_global_rest(chest).affine_inverse() * spot)
 	return at
 
@@ -383,9 +383,9 @@ func book_of(n: Node3D, side: String) -> Vector3:
 ## Each friend in turn: first with the journal, slowly, then close to the badge.
 func badges() -> void:
 	const NEAR := .23
-	# Who, how far the badge is below the neck, the hand with the book, and where to see that from.
-	var row := [[friends[3], .185, "l", Vector3(.12, .12, -.62)], [friends[1], .14, "l", Vector3(-.12, .02, -.66)], [girl, .14, "", Vector3.ZERO],
-		[friends[0], .145, "r", Vector3(.62, .14, -.3)], [friends[2], .15, "l", Vector3(.1, .22, -.72)]]
+	# Who, how far the badge is below the neck, the hand with the book, where to see that from, and the chest's depth.
+	var row := [[friends[3], .185, "l", Vector3(.12, .12, -.62), .15], [friends[1], .14, "l", Vector3(-.12, .02, -.66), .12], [girl, .14, "", Vector3.ZERO, .142],
+		[friends[0], .145, "r", Vector3(.62, .14, -.3), .12], [friends[2], .15, "l", Vector3(.1, .22, -.72), .142]]
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1, .9, .78)
 	lamp.light_energy = .45
@@ -398,7 +398,7 @@ func badges() -> void:
 			break
 		if r[2] != "":
 			var book := book_of(r[0], r[2])
-			var look := book.lerp(badge_of(r[0], r[1]), .3)
+			var look := book.lerp(badge_of(r[0], r[1], r[4]), .3)
 			var from_here: Vector3 = book + r[3]
 			girl.visible = r[2] != "r"           # she would stand in the way of that one
 			lamp.position = from_here + Vector3(.15, .3, -.1)
@@ -414,7 +414,7 @@ func badges() -> void:
 			await wait(.5)
 			if titled:
 				break
-		var at := badge_of(r[0], r[1])
+		var at := badge_of(r[0], r[1], r[4])
 		var eye := at + Vector3(0, .01, -NEAR)
 		lamp.position = eye + Vector3(.15, .25, -.1)
 		shot(cam.position, was, eye, at, .4)

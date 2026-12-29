@@ -32,14 +32,16 @@ FACE = {"eye-scale-incr": .8, "eye-height1-incr": .7, "eye-height2-incr": 1.0, "
 SOFT = {"chin-width-decr": .7, "chin-bones-decr": .8, "chin-height-decr": .4, "chin-triangle": .6, "head-oval": .3, "nose-scale-horiz-decr": .4, "nose-scale-vert-decr": .2, "nose-scale-depth-decr": .25,
         "nose-width1-decr": .2, "nose-width2-decr": .2, "nose-width3-decr": .3, "nose-hump-decr": .3, "eyebrows-trans-up": .8, "mouth-scale-horiz-decr": .6, "mouth-angles-up": .5, "mouth-scale-vert-decr": .5, "mouth-lowerlip-volume-decr": .9, "mouth-upperlip-volume-decr": .6,
         "eye-scale-incr": 1.05, "eye-height1-incr": .6, "eye-height2-incr": .8, "eye-height3-incr": .6}
+RAISED_BRIDGE = {"nose-hump-decr": .76, "nose-scale-vert-decr": .16}
+BOY_RAISED_BRIDGE = {"nose-hump-incr": .08, "nose-scale-vert-decr": .22}
 CAST = {
-    "Mage": dict(brows=(.07, .05, .1), body=TEEN, skin="young_asian_female", hair="cortu_straight_bangs", tall=1.68, uniform="cheungsam", badge="samtaegeuk", iris=(.2, .13, .5), clothes=["shoes04"], book="both", moves=CALM),
-    "Rogue": dict(brows=(.3, .15, .07), body=TEEN, skin="young_asian_female", hair="toigo_curled_under_bob_with_bangs", tall=1.64, uniform="sailor", badge="chrysanthemum", iris=(.1, .42, .3), clothes=["shoes04"],
+    "Mage": dict(brows=(.07, .05, .1), body=TEEN, face=RAISED_BRIDGE, bust=.0275, skin="young_asian_female", hair="cortu_straight_bangs", tall=1.68, uniform="cheungsam", badge="samtaegeuk", iris=(.2, .13, .5), clothes=["shoes04"], book="both", moves=CALM),
+    "Rogue": dict(brows=(.3, .15, .07), body=TEEN, face=RAISED_BRIDGE, bust=.0275, skin="young_asian_female", hair="toigo_curled_under_bob_with_bangs", tall=1.64, uniform="sailor", badge="chrysanthemum", iris=(.1, .42, .3), clothes=["shoes04"],
         dye={"toigo_curled_under_bob_with_bangs": (.85, .6, .42)}, book="upright", moves=CALM),
-    "Player": dict(brows=(.17, .07, .04), body=TEEN, skin="young_asian_female", hair="ponytail01", tall=1.66, uniform="uk", badge="lion_dragon", iris=(.45, .22, .06), clothes=["shoes04"],
+    "Player": dict(brows=(.17, .07, .04), body=TEEN, face=RAISED_BRIDGE, bust=.0275, skin="young_asian_female", hair="ponytail01", tall=1.66, uniform="uk", badge="lion_dragon", iris=(.45, .22, .06), clothes=["shoes04"],
         fringe="toigo_blunt_bob_with_bangs", dye={"ponytail01": (.75, .6, .55), "toigo_blunt_bob_with_bangs": (.72, .52, .46)}, moves={"Idle_Loop": "idle", "Spell_Simple_Shoot": "cast", "Walk_Loop": "walk"}),
-    "Barbarian": dict(brows=(.1, .07, .045), body=dict(BOY, muscle=.65, weight=.55), skin="young_asian_male", hair="short02", tall=1.84, uniform="gakuran", badge="cherry", iris=(.4, .2, .08), clothes=["shoes03"], book="side", moves=CALM),
-    "Knight": dict(brows=(.035, .033, .035), body=BOY, skin="young_asian_male", hair="short04", tall=1.78, uniform="uk", badge="sharon", iris=(.14, .3, .5), clothes=["shoes03"], book="open", moves=CALM),
+    "Barbarian": dict(brows=(.1, .07, .045), body=dict(BOY, muscle=.65, weight=.55), face=BOY_RAISED_BRIDGE, skin="young_asian_male", hair="short02", tall=1.84, uniform="gakuran", badge="cherry", iris=(.4, .2, .08), clothes=["shoes03"], book="side", moves=CALM),
+    "Knight": dict(brows=(.035, .033, .035), body=BOY, face=BOY_RAISED_BRIDGE, skin="young_asian_male", hair="short04", tall=1.78, uniform="uk", badge="sharon", iris=(.14, .3, .5), clothes=["shoes03"], book="open", moves=CALM),
     "bones": dict(body=look(1, .85, .25, .05, .5, EURO), skin="old_caucasian_male", tall=2.0, pale=DEAD,
         clothes=["rehmanpolanski_viking_pants", "o4saken_dagger"], dye={"rehmanpolanski_viking_pants": (.6, .55, .5)}, moves=FIERCE, eyes=(1, .25, .05)),
     "rogue": dict(body=look(1, .7, .45, .1, .55, EURO), skin="old_african_male", tall=2.05, pale=(1.7, 1.75, 1.6),
@@ -556,17 +558,33 @@ def motions(rig, moves, book=None):
     for a in made:
         t = rig.animation_data.nla_tracks.new(); t.name = a.name; t.strips.new(a.name, 0, a)
 
+def fuller_bust(body, depth):
+    """A gentle, rounded bust on a flat teen body, before the uniform is sewn around it."""
+    for v in body.data.vertices:
+        p = v.co
+        if p.y > -.02 or not 1.0 < p.z < 1.38:
+            continue
+        front = min(1.0, max(0.0, (-p.y - .02) / .09))
+        w = front * math.exp(-((abs(p.x) - .072) / .055) ** 2 / 2 - ((p.z - 1.185) / .075) ** 2 / 2)
+        if w < .001:
+            continue
+        p.y -= depth * w
+        p.z -= depth * .12 * w
+        p.x += math.copysign(depth * .12 * w, p.x or 1)
+
 def build(name, c):
     town = c.get("town"); less = .55 if town else 1
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     for a in list(bpy.data.actions): bpy.data.actions.remove(a)
     body = H.create_human(macro_detail_dict=c["body"])
+    if c.get("bust"): fuller_bust(body, c["bust"])
     if c.get("town"):               # the same comic eyes, on grown-up faces
         for k, x in {"eye-scale-incr": .9, "eye-height1-incr": .5, "eye-height2-incr": .7, "eye-height3-incr": .5}.items():
             for full in (f"l-{k}", f"r-{k}"): T.load_target(body, T.target_full_path(full), weight=x, name=full)
     if c.get("uniform"):
         girl = c["body"]["gender"] < .5
-        for k, x in (dict(FACE, **SOFT) if girl else FACE).items():
+        face = (FACE | SOFT if girl else FACE) | c.get("face", {})
+        for k, x in face.items():
             if c["body"]["gender"] > .5 and not k.startswith("eye"): x *= .8 if k.startswith("mouth") else .5
             for full in ([f"l-{k}", f"r-{k}"] if k.startswith("eye-") else [k]):
                 if not os.path.exists(T.target_full_path(full) or ""): print("NO TARGET", full)
@@ -641,7 +659,7 @@ def build(name, c):
         if body.data.shape_keys: bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
         for mod in list(body.modifiers):
             if mod.type == "MASK": bpy.ops.object.modifier_apply(modifier=mod.name)
-        uniforms.sew(c["uniform"], body, rig, c["body"]["gender"] > .5, c["badge"])
+        uniforms.sew(c["uniform"], body, rig, c["body"]["gender"] > .5, c["badge"], bool(c.get("bust")))
     print("MASKS", [(m.name, m.vertex_group) for m in body.modifiers if m.type == "MASK"])
     finish(body, int(FACES["body"] * less), lids and lids["balls"]); plain(body, f"{name}_skin", skin, 512, c.get("pale"), bool(c.get("pale")), filth=bool(c.get("pale")))
     if lids: blinks(body, lids)
