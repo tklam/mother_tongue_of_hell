@@ -142,6 +142,7 @@ func run() -> void:
 		bolt.launch(b, g.player)
 		await spell(b.entry.word)
 	await wait(1.7)
+	g.voices_on = true                # or the journal says that they are off
 	await tap(g.book_button)
 	await wait(2.3)
 	DirAccess.remove_absolute(Learner.save_path)
