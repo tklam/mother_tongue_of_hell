@@ -66,6 +66,7 @@ godot --headless --path . --fixed-fps 60 -s tests/blink_check.gd                
 godot --headless --path . --fixed-fps 60 -s tests/mend_check.gd                  # broken things, stone townspeople and their thanks
 godot --headless --path . --fixed-fps 60 -s tests/footfall_check.gd              # who is heard walking
 godot --headless --path . --fixed-fps 60 -s tests/listen_check.gd                # questions by ear
+godot --headless --path . --fixed-fps 60 -s tests/seal_check.gd                  # the words of a chapter, staying or going on, medals
 godot --headless --path . --fixed-fps 60 -s tests/practice_check.gd              # echoes, chests, friends, chapter ends
 godot --headless --path . --fixed-fps 60 -s tests/heroes_check.gd                # survivors: never two of one, lessons, lift signs
 godot --headless --path . --fixed-fps 60 -s tests/errand_check.gd                # deliveries: nobody shares a name

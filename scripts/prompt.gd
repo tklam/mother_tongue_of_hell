@@ -66,7 +66,7 @@ func show_entry(e: Dictionary, stage: int, hinted: bool, left := 1, all := 1, ne
 		word.text = Learner.tiles(Learner.mask(e.word, 2))
 	reading.text = e.reading
 	reading.visible = full
-	gloss.text = "♪ ▶" if by_ear else e.gloss
+	gloss.text = "♪ ▶  " + e.gloss if by_ear else e.gloss    # sounds alone are too hard to tell apart
 	life.visible = all > 1
 	life.text = "■".repeat(left) + "□".repeat(maxi(0, all - left))
 	after.visible = not next.is_empty()

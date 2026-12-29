@@ -18,13 +18,17 @@ var memory := {}   # word -> {stage, streak, due, weak, level, next, lapse}
 var log := {}                     # this session: word -> {new, bad}, for the recap
 var turn := 0
 var marks := {}                   # chapter title -> best score
-var known := {}                   # every word in the list
+var known := {}                   # every word in the list -> its entry
 var _near: Array[String] = []     # characters at the learner's level, for filler tiles
 var _near_for := -1
 var best := 0
 var gear: Array = []              # equipment found
 var worn: Array = []              # equipment in use
 var story := 0                    # next story stage
+var lesson: Array = []            # the words of this chapter
+var stamps := {}                  # lesson word -> [good answers in a row, turn of the last]
+var carry: Array = []             # lesson words left behind: they open the next chapter
+var medals := {}                  # chapter title -> "gold" or "bronze"
 var rescued: Array = []           # townspeople turned back from stone, by their English name
 var friends: Array = []           # survivors who have told how they kept their words
 
@@ -33,7 +37,7 @@ func _init(lang: String) -> void:
 	info = JSON.parse_string(FileAccess.get_file_as_string("res://data/words/%s.json" % lang))
 	words = info.words
 	for w in words:
-		known[w.word] = true
+		known[w.word] = w
 		for c in w.word:
 			if c not in pool:
 				pool.append(c)
@@ -54,6 +58,8 @@ func _init(lang: String) -> void:
 	marks = saved.get("marks", {})
 	friends = saved.get("friends", [])
 	rescued = saved.get("rescued", [])
+	carry = saved.get("carry", []).filter(func(w): return known.has(w))
+	medals = saved.get("medals", {})
 	# Words written differently since the last visit keep what was learnt.
 	var renamed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/renamed.json")).get(lang, {})
 	for w in renamed:
@@ -77,7 +83,7 @@ static func _read_all() -> Dictionary:
 
 func save() -> void:
 	var all := _read_all()
-	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends, "rescued": rescued}
+	all[code] = {"turn": turn, "best": best, "story": story, "memory": memory, "gear": gear, "worn": worn, "marks": marks, "friends": friends, "rescued": rescued, "carry": carry, "medals": medals}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(all))
@@ -206,6 +212,13 @@ func _pick(exclude: Array) -> Dictionary:
 	if not weak.is_empty() and (focus or randf() < .35):
 		# Mostly the worst, sometimes one of the others.
 		return weak[int(pow(randf(), 2) * weak.size())]
+	# Most of the rest are the words of this chapter: a few at a time, until each is learnt.
+	var open := lesson.filter(func(w): return not is_sealed(w) and w not in exclude and w not in recent)
+	if not open.is_empty() and not focus and randf() < .7:
+		var met := open.filter(func(w): return memory.has(w))
+		if met.size() < 3 and met.size() < open.size():
+			met.append(open.filter(func(w): return not memory.has(w))[0])
+		return known[met[randi() % met.size()]]
 	var old := fading().filter(func(w): return w.word not in exclude and w.word not in recent) if not focus else []
 	if not old.is_empty() and randf() < .6:
 		return old[0]
@@ -229,6 +242,9 @@ func _pick(exclude: Array) -> Dictionary:
 	return fresh
 
 func next_new(exclude: Array) -> Dictionary:
+	for w in lesson:
+		if not memory.has(w) and w not in exclude:
+			return known[w]
 	if budget <= 0 and memory.size() > exclude.size():
 		# Enough new ones for now: go over one that has been met.
 		var met := words.filter(func(w): return memory.has(w.word) and w.word not in exclude)
@@ -239,6 +255,45 @@ func next_new(exclude: Array) -> Dictionary:
 		if not memory.has(w.word) and w.word not in exclude:
 			return w
 	return {}
+
+# ---------------------------------------------------------------- the words of a chapter
+
+const LESSON := 8
+const GOOD := 2                   # good answers in a row that seal a word, not one right after the other
+
+## What was left behind last time, then new words, then the weakest and the fading ones.
+func set_lesson() -> void:
+	lesson = carry.slice(0, LESSON)
+	stamps.clear()
+	var add := func(from: Array, most: int):
+		for w in from:
+			if most > 0 and lesson.size() < LESSON and w.word not in lesson:
+				lesson.append(w.word)
+				most -= 1
+	var fresh := words.filter(func(w): return not memory.has(w.word))
+	var tired := weakest().size() >= CROWDED or fading().size() >= BACKLOG
+	add.call(weakest(), 2)
+	add.call(fresh, 2 if tired else PER_CHAPTER)
+	add.call(weakest() + fading(), LESSON)
+	var met := words.filter(func(w): return memory.has(w.word))
+	met.sort_custom(func(a, b): return stage(a.word) < stage(b.word))
+	add.call(met + fresh, LESSON)
+	budget = lesson.filter(func(w): return not memory.has(w)).size()
+
+func is_sealed(word: String) -> bool:
+	return stamps.has(word) and stamps[word][0] >= GOOD
+
+func sealed_count() -> int:
+	return lesson.filter(is_sealed).size()
+
+func stamp(word: String, good: bool) -> void:
+	if word not in lesson or is_sealed(word):
+		return
+	var was: Array = stamps.get(word, [0, -9])
+	if not good:
+		stamps[word] = [0, turn]
+	elif was[0] == 0 or turn - was[1] >= 2:
+		stamps[word] = [was[0] + 1, turn]
 
 func introduce(word: String) -> void:
 	if not memory.has(word) and known.has(word):
@@ -259,6 +314,7 @@ func correct(word: String, hinted: bool, seconds := 0.0) -> void:
 		trouble(word, .3)
 	else:
 		m["weak"] = weakness(word) * .55
+	stamp(word, not hinted)
 	if hinted:
 		slipped(word)
 		m.stage = maxi(0, int(m.stage) - 1)
@@ -279,6 +335,7 @@ func missed(word: String) -> void:
 	trouble(word, 1.0)
 	slipped(word)
 	turn += 1
+	stamp(word, false)
 	var m: Dictionary = memory[word]
 	m.stage = maxi(0, int(m.stage) - 1)
 	m.streak = 0
@@ -291,6 +348,7 @@ func revised(word: String, good: bool) -> void:
 	var m: Dictionary = memory[word]
 	m["revised"] = Time.get_unix_time_from_system()
 	turn += 1
+	stamp(word, good)
 	if not good:
 		trouble(word, .6)
 		slipped(word)

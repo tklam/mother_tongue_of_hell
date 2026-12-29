@@ -25,6 +25,14 @@ func press(g) -> void:
 				b.pressed.emit()
 				return
 	for b in rows:
+		if b.text == ("Stay a little" if OS.has_environment("STAY") else "Go on"):
+			b.pressed.emit()
+			return
+	for b in rows:
+		if g.staying and b.text.begins_with("Go on"):
+			b.pressed.emit()
+			return
+	for b in rows:
 		if b.text == "Continue":
 			b.pressed.emit()
 			return
@@ -44,6 +52,7 @@ func run(code: String, first: int, last: int) -> void:
 		var busy := 0
 		var hurt := 0
 		var fights := 0
+		var stayed := 0
 		var was := 1
 		var rounds := 0
 		var weak := 0
@@ -69,6 +78,12 @@ func run(code: String, first: int, last: int) -> void:
 					break
 				press(g)
 			elif g.mode == 1:
+				stayed += int(g.staying)
+				if stayed > 60 * 60 and not g.won:
+					stayed = 0
+					g.pause()       # long enough: on by the pause menu
+					press(g)
+					continue
 				if not g.in_reach().is_empty():
 					g.toggle_board()
 					continue

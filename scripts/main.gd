@@ -28,6 +28,11 @@ var mended := 0
 var runners: Array = []          # townspeople on their way home
 var saved_here := 0
 var fading_toast: Tween
+var staying := false             # past the goal, but still learning
+var went_off := false            # from the way out, since choosing to stay
+var honoured := false            # the medal of this chapter has been given
+var seals_lit := 0
+var seal_beat := 0.0
 var footfall := Footfall.new()
 var thanks := ""                 # what the last one said
 var town_gift := false
@@ -1303,7 +1308,7 @@ func choose_chapter(code: String) -> void:
 	for i in tale.chapters.size():
 		var known: bool = i <= l.story
 		var best := int(l.marks.get(tale.chapters[i].title, 0))
-		rows.append(["%d.  %s%s" % [i + 1, tale.chapters[i].title if known else "???", "   ★ %d" % best if best > 0 else ""], play_chapter.bind(code, i) if known else null])
+		rows.append(["%d.  %s%s" % [i + 1, tale.chapters[i].title if known else "???", ("   ★ %d" % best if best > 0 else "") + ("   " + String(l.medals[tale.chapters[i].title]).to_upper() if l.medals.has(tale.chapters[i].title) else "")], play_chapter.bind(code, i) if known else null])
 	open_menu("CHAPTERS", "Play any finished chapter again." if l.story > 0 else "", rows)
 
 func play_chapter(code: String, n: int) -> void:
@@ -1429,6 +1434,11 @@ func start(code: String, story := false) -> void:
 	if race:
 		race.queue_free()
 		race = null
+	staying = false
+	honoured = false
+	seals_lit = 0
+	if in_story:
+		learner.set_lesson()
 	horde.kinds = this_chapter().kinds if in_story else []
 	horde.crowd = int(this_chapter().crowd) if in_story else 11
 	new_city()
@@ -1555,12 +1565,14 @@ func take_pickups() -> void:
 				open_chest("A CHEST"))
 			return
 
-func open_chest(title: String) -> void:
+func open_chest(title: String, after := explore) -> void:
 	var unknown := Gear.ITEMS.keys().filter(func(id): return id not in learner.gear)
 	if unknown.is_empty():
 		score += 500
 		heal(40)
 		say("Bandages and 500 points", 3)
+		if after != explore:
+			after.call()
 		return
 	var id: String = unknown[randi() % unknown.size()]
 	learner.gear.append(id)
@@ -1568,7 +1580,7 @@ func open_chest(title: String) -> void:
 	if on:
 		learner.worn.append(id)
 	learner.save()
-	tell([[title, "%s\n\n%s\n\n%s" % [Gear.ITEMS[id][0], Gear.ITEMS[id][1], "You put it on." if on else "You can wear %d things. Swap them under Gear in the pause menu." % Gear.SLOTS]]], explore)
+	tell([[title, "%s\n\n%s\n\n%s" % [Gear.ITEMS[id][0], Gear.ITEMS[id][1], "You put it on." if on else "You can wear %d things. Swap them under Gear in the pause menu." % Gear.SLOTS]]], after)
 
 ## The story so far in this chapter, and a riddle for anyone who is stuck.
 func chapter_notes(before: int) -> void:
@@ -1636,7 +1648,7 @@ func words_seen(w: Dictionary) -> int:
 func take_errand(friend: Dictionary, goods: Array) -> void:
 	for w in goods:
 		learner.introduce(w.word)
-	errand = {"items": goods, "ask": goods[randi() % 3], "time": 120.0 * (1.25 if wears("watch") else 1.0), "tries": 0}
+	errand = {"items": goods, "ask": goods[randi() % 3], "time": 180.0 * (1.25 if wears("watch") else 1.0), "tries": 0}
 	recipient = Hero.new()
 	add_child(recipient)
 	recipient.setup(friend, [], font)
@@ -1682,8 +1694,12 @@ func answer(w: Dictionary) -> void:
 	if prompt:
 		open_chest("A GIFT IN RETURN")
 
-func finish_chapter() -> void:
+## The goal is reached. With words still open the player is asked, and may stay or go as they like.
+func finish_chapter(sure := false) -> void:
 	if won:
+		return
+	if not sure and race == null and chapter < tale.chapters.size() - 1 and learner.sealed_count() < learner.lesson.size():
+		ask_to_stay()
 		return
 	won = true
 	clear_foes()
@@ -1702,17 +1718,70 @@ func finish_chapter() -> void:
 	while mode == Mode.PAUSED:
 		await get_tree().process_frame
 	if won and (mode == Mode.FIGHT or mode == Mode.EXPLORE):
-		var words := learner.log.keys().filter(func(w): return learner.log[w].new or learner.log[w].bad > 0)
+		var words := learner.lesson.filter(func(w): return learner.memory.has(w) and not learner.is_sealed(w))
+		if words.is_empty():
+			words = learner.log.keys().filter(func(w): return learner.log[w].new or learner.log[w].bad > 0)
 		tell(this_chapter().after, practise.bind("BEFORE YOU GO", recap, Revision.ROUND, words))
 
+func ask_to_stay() -> void:
+	mode = Mode.STORY
+	guarding = false
+	player.stop()
+	view.visible = false
+	view.cancel()
+	clock_left = INF                  # no hurry any more
+	blank_menu("THE WAY IS OPEN")
+	menu_inner.add_child(note_label("You know %d of this chapter's %d words well.\nWhat you leave behind will find you in the next." % [learner.sealed_count(), learner.lesson.size()]))
+	for w in learner.lesson:
+		var row := word_row(learner.known[w])
+		row.modulate.a = 1.0 if not learner.is_sealed(w) else .45
+		menu_inner.add_child(row)
+	var open := learner.lesson.filter(func(w): return not learner.is_sealed(w))
+	menu_box.add_child(row_of_buttons([["Practise them", func():
+		for w in open:
+			learner.introduce(w)      # they have just been shown
+		revise(func():
+			if learner.sealed_count() == learner.lesson.size():
+				leave()
+			else:
+				ask_to_stay(), open), false]]))
+	menu_box.add_child(row_of_buttons([["Stay a little", stay, false], ["Go on", leave, false]]))
+
+func stay() -> void:
+	staying = true
+	went_off = false
+	explore()
+	say("The way stays open. You can also go on from the pause menu.", 5)
+
+func leave() -> void:
+	explore()
+	finish_chapter(true)
+
+## The medal, once the last questions are answered. A first gold brings a present.
+func honour() -> void:
+	honoured = true
+	learner.carry = learner.lesson.filter(func(w): return not learner.is_sealed(w))
+	var gold: bool = learner.carry.is_empty()
+	var before: String = learner.medals.get(this_chapter().title, "")
+	if gold or before == "":
+		learner.medals[this_chapter().title] = "gold" if gold else "bronze"
+	learner.save()
+	if gold and before != "gold":
+		open_chest("GOLD: EVERY WORD LEARNT", chapter_over)
+	else:
+		chapter_over()
+
 func chapter_over() -> void:
+	if in_story and not honoured:
+		honour()
+		return
 	var last: bool = chapter >= tale.chapters.size() - 1
 	var rows: Array = [["Chapters", choose_chapter.bind(learner.code)], ["Main menu", show_menu]]
 	if Revision.ready_for(learner):
 		rows.push_front(["Revise first", revise.bind(chapter_over)])
 	if not last:
 		rows.push_front(["Next: chapter %d" % (chapter + 2), play_chapter.bind(learner.code, chapter + 1)])
-	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "Score %d\n%d demons banished\n%d of %d words learnt%s" % [score, kills, learner.mastered(), learner.words.size(), "\n\n+%d MP to start with" % gift if gift > 0 else ""], rows)
+	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "%sScore %d\n%d demons banished\n%d of %d words learnt%s" % ["GOLD   every word learnt\n" if learner.sealed_count() == learner.lesson.size() else "BRONZE   %d of %d words\n" % [learner.sealed_count(), learner.lesson.size()], score, kills, learner.mastered(), learner.words.size(), "\n\n+%d MP to start with" % gift if gift > 0 else ""], rows)
 
 ## Shows story pages one at a time, then calls `after`.
 func tell(pages: Array, after: Callable, page := 0) -> void:
@@ -1733,6 +1802,14 @@ func story_step(dt: float) -> void:
 		say(c.radio[said_radio], 5)
 		said_radio += 1
 		radio_in = 18
+	if staying:
+		var out := rift.position.distance_to(player.position) if rift else INF
+		went_off = went_off or (out > 14 and rift != null)
+		if learner.sealed_count() == learner.lesson.size() and mode == Mode.EXPLORE and foes.is_empty():
+			finish_chapter()
+		elif went_off and out < 3.5:
+			finish_chapter()
+		return
 	if rift and sealed():
 		var near := Vector2(rift.position.x - player.position.x, rift.position.z - player.position.z).length() < (30.0 if c.has("tower") else 9.0)
 		if near and nag <= 0:
@@ -1921,12 +1998,13 @@ func guides() -> Array:
 	if not tile_hints:
 		return []
 	return foes.filter(func(d): return not d.entry.is_empty()).map(func(d):
-		var seen := Learner.tiles(Learner.mask(d.entry.word, 0 if d.hinted else (2 if d.by_ear else learner.stage(d.entry.word))))
+		var seen := Learner.tiles(Learner.mask(d.entry.word, 0 if d.hinted or d.by_ear else learner.stage(d.entry.word)))
 		return [Learner.tiles(d.entry.word), range(seen.length()).filter(func(k): return seen[k] != "＿"), d.hue])
 
 func pause_menu(before: int) -> void:
 	open_menu("PAUSED", "%d of %d words learnt" % [learner.mastered(), learner.words.size()], [
-		["Continue", resume.bind(before)], ["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
+		["Continue", resume.bind(before)]] + ([["Go on to the next chapter", leave]] if staying and not won and calm(before) else []) + [
+		["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
 
 func resume(before: int) -> void:
 	if before == Mode.EXPLORE:
@@ -2594,12 +2672,12 @@ func feel(dt: float) -> void:
 			play("heart")
 	scope.visible = player.zoom and mode == Mode.EXPLORE
 	marks.queue_redraw()
-	if in_story and this_chapter().goal == "survive" and not won:
+	if in_story and this_chapter().goal == "survive" and not won and not staying:
 		clock_label.text = ""
 	var shown := ""
 	if clock_left != INF:
 		shown = "%d:%02d" % [int(clock_left) / 60, int(clock_left) % 60]
-	if in_story and this_chapter().goal == "survive" and not won:
+	if in_story and this_chapter().goal == "survive" and not won and not staying:
 		shown = "%d:%02d" % [int(this_chapter().n - done) / 60, int(this_chapter().n - done) % 60]
 	if not errand.is_empty():
 		shown += ("\n" if shown != "" else "") + "%s  %s" % [recipient.who.name, "%d:%02d" % [int(errand.time) / 60, int(errand.time) % 60] if errand.time > 0 else "late"]
@@ -2636,11 +2714,34 @@ func draw_progress() -> void:
 	if not in_story or learner == null or not hud.visible or won:
 		return
 	var p := progress()
+	draw_seals(0 if p.is_empty() else ceili(p[2] / 8.0))
 	if p.is_empty():
 		return
 	for i in p[2]:
 		var at := Vector2(28 + (i % 8) * 28, hud.position.y + hud.size.y + 20 + (i / 8) * 28)
 		icon(marks, p[0], at, 10, i < p[1])
+
+## The words of this chapter: a ring each, half full after one good answer, gold when sealed.
+func draw_seals(rows: int) -> void:
+	var lit := learner.sealed_count()
+	if lit > seals_lit:
+		play("unlock", 1.3)
+		seal_beat = 1.0
+	seals_lit = lit
+	seal_beat = maxf(0, seal_beat - get_process_delta_time())
+	var words: Array = learner.lesson.duplicate()
+	words.sort_custom(func(a, b): return learner.stamps.get(a, [0])[0] > learner.stamps.get(b, [0])[0])
+	for i in words.size():
+		var at := Vector2(28 + i * 26, hud.position.y + hud.size.y + 20 + rows * 28)
+		var n: int = learner.stamps.get(words[i], [0])[0]
+		var gold := Color(1, .8, .3)
+		marks.draw_circle(at, 9, Color(0, 0, 0, .55))
+		if n >= Learner.GOOD:
+			marks.draw_circle(at, 9 + (6 * seal_beat if i == lit - 1 else 0.0), gold)
+			marks.draw_polyline(PackedVector2Array([at + Vector2(-4, 0), at + Vector2(-1, 4), at + Vector2(5, -4)]), Color(.25, .12, 0), 2.5, true)
+		elif n > 0:
+			marks.draw_arc(at, 5, PI / 2, PI * 1.5, 12, gold, 7)
+		marks.draw_arc(at, 9, 0, TAU, 24, gold.darkened(.25), 1.5, true)
 
 static func icon(on: Control, what: String, at: Vector2, r: float, full: bool) -> void:
 	var tint: Color = {"key": Color(1, .55, .95), "words": Color(.4, .75, 1), "deliver": Color(.45, 1, .55), "book": Color(1, .85, .45)}.get(what, Color(1, .3, .15))
@@ -2699,7 +2800,7 @@ func _physics_process(dt: float) -> void:
 			race.step(dt, mode == Mode.FIGHT)
 			if mode != Mode.EXPLORE and mode != Mode.FIGHT:
 				return
-	if (mode == Mode.EXPLORE or mode == Mode.FIGHT) and in_story and not won and this_chapter().goal == "survive":
+	if (mode == Mode.EXPLORE or mode == Mode.FIGHT) and in_story and not won and this_chapter().goal == "survive" and not staying:
 		done += dt
 		if done >= this_chapter().n and mode == Mode.FIGHT:
 			clear_foes()

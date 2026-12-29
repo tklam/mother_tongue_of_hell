@@ -133,7 +133,7 @@ func run() -> void:
 	check(g.mode == 1 and g.guarding and g.foes.all(func(x): return x.sworn), "the board can be lowered before guards")
 	await pass_time(1)
 	check(g.mode == 1, "and stays down")
-	g.finish_chapter()
+	g.finish_chapter(true)
 	await pass_time(.2)
 	check(g.foes.is_empty() and g.prompts.is_empty(), "winning clears the field")
 	# A fight must end: only so many wanderers join, and none once the hunt is done.

@@ -3,6 +3,7 @@ extends VBoxContainer
 ## A short round of questions about words already met. The world is paused.
 ## listen: hear it, pick the meaning. spot: hear it, pick how it is written. which: read the meaning,
 ## pick the right recording. match: pair four. recall: read the meaning, pick the word.
+## Questions by ear always come with a hint, the meaning or the syllables: bare sounds are hard to tell apart.
 ## Right answers give health and magic back, less for a word gone over a moment ago.
 
 signal finished
@@ -136,6 +137,7 @@ func choice(w: Dictionary, by_ear: bool, written := false) -> void:
 		ear.custom_minimum_size.y = 96
 		ear.pressed.connect(func(): game.speak(w.word))
 		add_child(ear)
+		hint(w.gloss if written else w.reading)
 		game.speak(w.word)
 	else:
 		var l := Label.new()
@@ -156,6 +158,15 @@ func choice(w: Dictionary, by_ear: bool, written := false) -> void:
 		b.pressed.connect(func(): answer(g, b, w))
 		g.add_child(b)
 
+func hint(text: String) -> void:
+	var l := Label.new()
+	game.label(l, 26, Color(1, .85, .55))
+	l.text = text
+	l.set_meta("hint", true)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(l)
+
 ## Three recordings, one meaning. Each can be played as often as wanted before choosing.
 func which(w: Dictionary) -> void:
 	var l := Label.new()
@@ -166,6 +177,7 @@ func which(w: Dictionary) -> void:
 	l.custom_minimum_size.y = 80
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(l)
+	hint(w.reading)
 	var g := grid()
 	add_child(g)
 	var all := others(w, true).slice(0, 2) + [w]

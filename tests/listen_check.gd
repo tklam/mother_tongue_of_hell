@@ -18,6 +18,7 @@ func _initialize() -> void:
 		for w in g.learner.words.slice(0, 120): g.learner.introduce(w.word)
 		var seen := {}
 		var wrong := 0
+		var unhinted := 0
 		var ears := 0
 		var all := 0
 		for n in 60:
@@ -29,6 +30,10 @@ func _initialize() -> void:
 				seen[q[0]] = int(seen.get(q[0], 0)) + 1
 				all += 1
 				ears += int(q[0] in Revision.EARS)
+				if q[0] in Revision.EARS:
+					var hints := r.get_children().filter(func(c): return c.has_meta("hint") and not c.is_queued_for_deletion())
+					if hints.size() != 1 or hints[0].text != (q[1][0].gloss if q[0] == "spot" else q[1][0].reading):
+						unhinted += 1
 				if q[0] != "match":
 					var grid: Array = r.get_children().filter(func(c): return c is GridContainer and not c.is_queued_for_deletion())
 					var given: Array = grid[0].get_children().filter(func(b): return b.has_meta("word")).map(func(b): return g.learner.words.filter(func(w): return w.word == b.get_meta("word"))[0])
@@ -41,6 +46,7 @@ func _initialize() -> void:
 			r.free()
 		check(seen.size() == 5, "%s: %s" % [code, seen])
 		check(wrong == 0, "one right answer, no two alike (%d wrong)" % wrong)
+		check(unhinted == 0, "every question by ear has its hint")
 		check(ears * 2 > all, "%d of %d by ear" % [ears, all])
 	# Answering, for real.
 	for right in [true, false]:

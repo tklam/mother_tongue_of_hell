@@ -148,9 +148,9 @@ func run() -> void:
 	check(g.can_listen(d), "a known word can be only spoken")
 	g.show_card(d, 1, false)
 	var p: Prompt = g.prompts[d]
-	check(p.word.text == Learner.tiles("＿".repeat(w.length())) and p.gloss.text == "♪ ▶" and not p.reading.visible, "its card gives nothing away")
+	check(p.word.text == Learner.tiles("＿".repeat(w.length())) and p.gloss.text == "♪ ▶  " + d.entry.gloss and not p.reading.visible, "its card gives the meaning, not the writing")
 	g.view.guides = g.guides()
-	check(g.view.guides[0][1].is_empty(), "nor do the tiles")
+	check(g.view.guides[0][1].size() == Learner.tiles(w).length(), "but its tiles are lit on the board")
 	await snap("ear")
 	g.to_say.clear()
 	g.speaker.stop()
@@ -158,12 +158,12 @@ func run() -> void:
 	check(g.to_say.size() == 1, "tapping repeats it")
 	d.word_age = 19
 	g.fight(.01)
-	check(d.hinted and p.word.text == w and p.gloss.text != "♪ ▶", "the hint shows everything")
+	check(d.hinted and p.word.text == w and not p.gloss.text.begins_with("♪"), "the hint shows everything")
 	d.hinted = false
 	g.show_card(d, 1, false)
 	g.pause()
 	g.toggle_voices(2)
-	check(not d.by_ear and p.gloss.text != "♪ ▶", "with voices off it is written instead")
+	check(not d.by_ear and not p.gloss.text.begins_with("♪"), "with voices off it is written instead")
 	g.toggle_voices(2)
 	g.resume(2)
 	var ears := 0
@@ -174,7 +174,7 @@ func run() -> void:
 	for i in 200:
 		g.assign(d)
 		ears += int(d.by_ear)
-	check(ears > 20 and ears < 75, "about one in five is by ear (%d of 200)" % ears)
+	check(ears > 40 and ears < 100, "about one in three is by ear (%d of 200)" % ears)
 	# The recap.
 	g.learner.log.clear()
 	g.learner.missed(g.learner.words[2].word)

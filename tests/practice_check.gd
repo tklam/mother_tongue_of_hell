@@ -109,7 +109,7 @@ func run() -> void:
 	check(g.mode == 1, "no echo against the clock")
 	g.clock_left = INF
 	# The end of a chapter.
-	g.finish_chapter()
+	g.finish_chapter(true)
 	await frames(130)
 	for i in 6:
 		if round_of() == null: press("Continue")
