@@ -46,6 +46,10 @@ Vocabulary needs a lot of repetition, and a game gives you a reason to come back
 * **Mend the world:** wrecked cars and fallen trees have lost their names. Spell the name and they stand up again, with no demon rushing you.
 * **Save the townspeople:** 20 of them were turned to stone. Say who they were, and they thank you and run home. The doctor heals you, the teacher restores your magic, the driver blocks a hit. Each new face makes you a little stronger for good, and every five bring a present.
 * **Studying makes you stronger:** revision restores health and magic, and knowing more words gives you more magic.
+* **Easy, normal or hard:** set it on a language's menu or while paused. It changes the demons' number, speed and blows, how soon hints come, how
+  scrambled the tiles are, the clocks and the points.
+* **Meet them up close:** once Legion is beaten, the model viewer opens. Pick any student, demon or townsperson, drag to turn them, pinch or use the
+  wheel to come closer.
 * **Go at your own pace:** read a demon's word while you back away, and raise the board when you are ready. Tiles are tinted to match
   their word until you switch that off.
 * **Think before you move:** a tile swaps with every neighbour you drag it past, and each swap costs magic and forms a hand seal. Take as many strokes as you like, but a word spelled in one stroke gives its magic back and scores more.

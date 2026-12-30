@@ -9,6 +9,12 @@ const TRIAL := .65                # how often a word due today is one
 const MEND_GIFT := 5              # every fifth thing mended holds something
 const ECHO_EVERY := 3             # fights between two practice breaks
 const FREE_STROKE := 20            # the most MP a word spelled in one stroke gives back
+## How hard it is. `harm` and `pace` are the demons' blows and walk in a fight, `help` the wait for a hint, `mix` how many
+## swaps more or fewer scramble a word, `crowd` and `join` how many roam and join in, `clock` the time given, `score` the points.
+const LEVELS := [
+	{"name": "easy", "note": "Fewer, slower demons, softer blows and earlier hints.", "harm": .5, "pace": .75, "help": .6, "mix": -1, "crowd": .7, "join": 2, "clock": 1.4, "score": .75},
+	{"name": "normal", "note": "As the story was meant.", "harm": 1.0, "pace": 1.0, "help": 1.0, "mix": 0, "crowd": 1.0, "join": 4, "clock": 1.0, "score": 1.0},
+	{"name": "hard", "note": "More, faster demons, harder blows, late hints and half as many points again.", "harm": 1.5, "pace": 1.25, "help": 1.6, "mix": 2, "crowd": 1.25, "join": 5, "clock": .8, "score": 1.5}]
 const LANGS := ["ja", "ko", "zht", "yue"]
 # Playing volume in dB: all walks sound equally loud, and all fights.
 const MUSIC := {"explore": -5.0, "lullaby": -8.5, "wastes": -7.0, "frost": -8.0, "battle": -11.0, "hunt": -11.3, "siege": -10.7, "titan": -9.5}
@@ -28,6 +34,8 @@ var horde := Horde.new()
 var stones := {}                 # chunk -> {node, entry}
 const WET := {"suburb": 1.0, "industrial": 1.0, "downtown": .55, "graveyard": .5, "forest": .35}   # puddles
 var quiet_room: QuietRoom         # while practising in quiet
+var model_room: ModelRoom         # while looking at the models
+var level := 1                    # which of LEVELS
 var being_read: Array = []       # stones already taken that stand a moment longer: [node, seconds left]
 var taken := {}
 var broken := {}                 # chunk -> Broken, mended ones too
@@ -111,7 +119,8 @@ const MEET := 3.2                 # seconds of near standstill for a word never 
 const BY_EAR := .35               # how often a known word is only spoken
 var calm_left := 0.0
 var greeted := {}                 # words shown for the first time this session
-const JOINERS := 4                # wanderers that may join one fight
+const GATE_FROM := 22.0           # metres from a big gate at which its guards come, with room for a giant in front
+const GATE_ROOM := 15.0           # any nearer and they come from the other side of the player
 var joined := 0
 var hands := Hands.new()          # they form a seal with every swap
 var board_live := false           # the board still fits the demons being faced
@@ -190,6 +199,7 @@ func _ready() -> void:
 		scares_on = cfg.get_value("play", "scares", true)
 		practice_on = cfg.get_value("play", "practice", true)
 		music_on = cfg.get_value("audio", "music", true)
+		level = clampi(int(cfg.get_value("play", "level", 1)), 0, LEVELS.size() - 1)
 		tile_hints = cfg.get_value("play", "tile_hints", true)
 		saver = cfg.get_value("play", "saver", false)
 		asked_guided = cfg.has_section_key("play", "guided")
@@ -485,7 +495,7 @@ func hit_player(amount: int) -> bool:
 		covered = ""
 		play("wrong")
 		return false
-	hp = maxi(0, hp - amount)
+	hp = maxi(0, hp - maxi(1, roundi(amount * rule("harm"))))
 	combo = 0
 	red.color.a = .45
 	player.shake = maxf(player.shake, .45 + amount * .03)
@@ -923,10 +933,14 @@ func show_menu() -> void:
 	player.stop()
 	view.visible = false
 	var rows: Array = []
+	var finished := false
 	for code in LANGS:
 		var l := Learner.new(code)
+		finished = finished or l.story >= tale.chapters.size()
 		var n := l.fading().size()
 		rows.append(["%s  ·  %s   (%d/%d)%s" % [l.info.native, l.info.name, l.mastered(), l.words.size(), "   %d fading" % n if n > 0 else ""], choose_mode.bind(code)])
+	if finished:
+		rows.append(["Model viewer", view_models.bind(show_menu)])
 	rows.append(["Your own models", models_menu])
 	rows.append(["Credits and licences", credits_menu])
 	open_menu("MOTHER TONGUE OF HELL", "Which language are you learning?", rows)
@@ -1004,7 +1018,25 @@ func choose_mode(code: String) -> void:
 		["Quiet practice, with music", practise_quietly.bind(code)],
 		["Daily revision  (%d fading)" % l.fading().size(), daily.bind(code) if Revision.ready_for(l) else null],
 		["Train weak words  (%d)" % l.weakest().size(), train.bind(code) if l.weakest().size() > 0 else null],
+		["Difficulty: " + rule("name"), func():
+			next_level()
+			choose_mode(code), rule("note")],
 		["Back", show_menu]])
+
+## Everyone on a turntable, once the gate is closed: scripts/model_room.gd. `after` is the menu to go back to.
+func view_models(after: Callable) -> void:
+	mode = Mode.QUIET
+	menu.visible = false
+	get_viewport().disable_3d = true
+	model_room = ModelRoom.new()
+	ui.add_child(model_room)
+	model_room.left.connect(func():
+		get_viewport().disable_3d = false
+		model_room.queue_free()
+		model_room = null
+		mode = Mode.MENU
+		after.call())
+	model_room.open(self)
 
 ## Practice without a story: scripts/quiet_room.gd. The town is not drawn meanwhile.
 func practise_quietly(code: String) -> void:
@@ -1020,6 +1052,9 @@ func practise_quietly(code: String) -> void:
 	quiet_room.open(self)
 
 func leave_quiet() -> void:
+	if model_room:
+		model_room.leave()
+		return
 	if quiet_room == null:
 		return
 	learner.save()
@@ -1528,7 +1563,7 @@ func start(code: String, story := false) -> void:
 	if in_story:
 		learner.set_lesson()
 	horde.kinds = this_chapter().kinds if in_story else []
-	horde.crowd = int(this_chapter().crowd) if in_story else 11
+	horde.crowd = roundi((this_chapter().crowd if in_story else 11) * rule("crowd"))
 	new_city()
 	if scare:
 		scare.queue_free()
@@ -1562,7 +1597,7 @@ func open_chapter() -> void:
 		for i in int(c.needs.n):
 			add_pickup("key", c.needs.name, open_spot(28, 95))
 	if c.has("time"):
-		clock_left = c.time * (1.25 if wears("watch") else 1.0)
+		clock_left = c.time * rule("clock") * (1.25 if wears("watch") else 1.0)
 	add_hero(city.settle(open_spot(22, 60) + Vector3(1.3, 0, 1.3)))
 	add_pickup("chest", "", open_spot(30, 90))
 	if c.goal == "race":
@@ -1573,7 +1608,7 @@ func open_chapter() -> void:
 		race.font = font
 		race.prize = c.flag
 		race.goal = int(c.n)
-		race.hurry = c.get("hurry", 1.0)
+		race.hurry = c.get("hurry", 1.0) * rule("clock")    # a longer way for the runner
 		add_child(race)
 		race.news.connect(announce)
 		race.finished.connect(func(ok):
@@ -1866,7 +1901,9 @@ func chapter_over() -> void:
 	var rows: Array = [["Chapters", choose_chapter.bind(learner.code)], ["Main menu", show_menu]]
 	if Revision.ready_for(learner):
 		rows.push_front(["Revise first", revise.bind(chapter_over)])
-	if not last:
+	if last:
+		rows.push_front(["Look at the models", view_models.bind(chapter_over)])
+	else:
 		rows.push_front(["Next: chapter %d" % (chapter + 2), play_chapter.bind(learner.code, chapter + 1)])
 	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "%sScore %d\n%d demons banished\n%d of %d words learnt%s" % ["GOLD   every word learnt\n" if learner.sealed_count() == learner.lesson.size() else "BRONZE   %d of %d words\n" % [learner.sealed_count(), learner.lesson.size()], score, kills, learner.mastered(), learner.words.size(), "\n\n+%d MP to start with" % gift if gift > 0 else ""], rows)
 
@@ -1905,14 +1942,19 @@ func story_step(dt: float) -> void:
 			play("wrong", .7)
 	elif rift and not guarding:
 		var gap := rift.position - player.position
-		if absf(gap.y) < 2 and Vector2(gap.x, gap.z).length() < (10.0 if c.goal == "rift" else 3.5):
+		var near := Vector2(gap.x, gap.z).length()
+		var gate: bool = c.goal == "rift" and rift.upright
+		if (absf(gap.y) < 2 and near < (10.0 if c.goal == "rift" else 3.5)) or (gate and near < GATE_FROM and city.level(rift.position, player.position) and horde.sees(rift.position, player.position)):
 			if c.goal == "reach":
 				finish_chapter()
 			else:
 				guarding = true
 				say(c.arrive, 5)
 				reserves = c.guards.duplicate()
-				begin_fight([], gap.normalized())
+				# Always in front of the gate, never behind it.
+				begin_fight([], -gap if gate and near < GATE_ROOM else gap)
+	elif guarding and foes.is_empty() and reserves.is_empty() and guards().is_empty():
+		finish_chapter()              # the last of them is gone
 	elif not rift and c.goal != "race" and c.goal != "rift" and c.goal != "reach" and done >= c.n:
 		finish_chapter()
 
@@ -1963,6 +2005,18 @@ func toggle_voices(before: int) -> void:
 			show_card(d, shown_stage(d), d.hinted)
 	music_on = not music_on           # toggle_music flips it back and saves both
 	toggle_music(before)
+
+func rule(what: String) -> Variant:
+	return LEVELS[level][what]
+
+func next_level() -> void:
+	level = (level + 1) % LEVELS.size()
+	keep("play", "level", level)
+
+## Blows, pace, hints and points change at once; the crowd and the clock with the next chapter.
+func toggle_level(before: int) -> void:
+	next_level()
+	pause_menu(before)
 
 func toggle_scares(before: int) -> void:
 	scares_on = not scares_on
@@ -2029,7 +2083,7 @@ func show_talker(dt: float) -> void:
 ## What to play now. A new fight takes the next piece; one that goes on keeps its own.
 func song() -> String:
 	if mode == Mode.QUIET:
-		return ""                     # it has its own
+		return model_room.song() if model_room else ""      # the dancers have their own
 	if foes.is_empty() or foes[0] is Broken:
 		return "explore" if mode == Mode.MENU else WALKS.get(city.theme_name, "explore")
 	if foes.any(func(d): return is_instance_valid(d) and d.giant()):
@@ -2106,15 +2160,13 @@ func apply_graphics() -> void:
 	if weather:
 		weather.visible = not saver
 
-## Battery: never more than 60 frames a second, 30 in menus or when saving. A phone that can't
+## Battery: never more than 60 frames a second, 30 in menus or when saving (dancers and tiles need 60 to move smoothly). A phone that can't
 ## keep up draws the world a little coarser (text and tiles stay sharp).
 func pace_frames(dt: float) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var playing := mode == Mode.EXPLORE or mode == Mode.FIGHT
-	# In quiet practice the tiles still have to follow the finger.
-	var dragging := quiet_room != null and quiet_room.quiz.board_view != null and quiet_room.quiz.board_view.dragging
-	Engine.max_fps = 30 if saver or not (playing or dragging or book.busy() or book.turning >= 0) else 60
+	Engine.max_fps = 30 if saver or not (playing or quiet_room != null or model_room != null or book.busy() or book.turning >= 0) else 60
 	if not playing or not OS.has_feature("mobile"):
 		slow_for = 0
 		return
@@ -2135,7 +2187,7 @@ func guides() -> Array:
 func pause_menu(before: int) -> void:
 	open_menu("PAUSED", "%d of %d words learnt" % [learner.mastered(), learner.words.size()], [
 		["Continue", resume.bind(before)]] + ([["Go on to the next chapter", leave]] if staying and not won and calm(before) else []) + [
-		["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Walking: " + ("guided path" if guided else "free"), toggle_guided.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
+		["Journal", crack_open.bind(before)], ["Gear  (%d)" % learner.gear.size(), gear_menu.bind(before)], ["Music: " + ("on" if music_on else "off"), toggle_music.bind(before)], ["Voices: " + ("on" if voices_on else "off"), toggle_voices.bind(before)], ["Jump scares: " + ("on" if scares_on else "off"), toggle_scares.bind(before)], ["Walking: " + ("guided path" if guided else "free"), toggle_guided.bind(before)], ["Practice breaks: " + ("on" if practice_on else "off"), toggle_practice.bind(before)], ["Difficulty: " + rule("name"), toggle_level.bind(before)], ["Tile hints: " + ("on" if tile_hints else "off"), toggle_hints.bind(before)], ["Graphics: " + ("battery saver" if saver else "normal"), toggle_saver.bind(before)], ["Main menu", quit_to_menu], ["Quit game", get_tree().quit]])
 
 func resume(before: int) -> void:
 	if before == Mode.EXPLORE:
@@ -2258,7 +2310,6 @@ func enlist(d: Demon, lane: float) -> void:
 	horde.roamers.erase(d)
 	d.awake = true
 	d.stalking = false
-	d.sworn = guarding
 	d.lane = open_lane(d, lane)
 	d.shoot_in = maxf(d.shoot_in, 5 if d.giant() else 9)   # let the player read the board first
 	if d not in foes:
@@ -2428,7 +2479,10 @@ func call_up(kind: String, old: Demon = null) -> void:
 	for room in ([20.0] if d.giant() else []) + [16.0, 13.0, 11.0, 9.0, 7.0, 5.5]:
 		for part in [1.0, .5, 0.0]:
 			spots.append(player.position + heading * room + right * lane * part)
+	var gate := guarding and rift != null and rift.upright and (rift.position - player.position).dot(heading) > 0
 	for at: Vector3 in spots:
+		if gate and (rift.position - at).dot(heading) < 3:
+			continue                  # behind the gate nobody would see it
 		var ground := floor_under(at) if city.tower_at(at) or city.hills == 0 else city.ground(at.x, at.z)
 		if ground == INF:
 			continue
@@ -2441,7 +2495,12 @@ func call_up(kind: String, old: Demon = null) -> void:
 	play("rise", randf_range(.9, 1.1))
 	player.shake = maxf(player.shake, .35)
 	d.cooldown = 2
+	d.sworn = guarding                # wanderers who meet the player here are not guards
 	enlist(d, lane)
+
+## Those guarding the rift that are still standing, in this fight or left behind when the board was lowered.
+func guards() -> Array:
+	return (horde.roamers + foes.filter(func(d): return d not in horde.roamers)).filter(func(d): return is_instance_valid(d) and d.sworn and not d.dead)
 
 ## Hunters nearby pile in while there is room, so noise in the street has consequences.
 func hunted_enough() -> bool:
@@ -2460,7 +2519,7 @@ func reinforce(dt: float, close: Array) -> void:
 	elif foes.size() < 2 and foes[0].kind == "boss":
 		join_in = 16
 		call_up(["imp", "hound", "bones"][randi() % 3])
-	elif not guarding and not close.is_empty() and joined < JOINERS and not hunted_enough():
+	elif not guarding and not close.is_empty() and joined < rule("join") and not hunted_enough():
 		var d: Demon = close[0]
 		if d.quest != Vector3.INF:
 			return
@@ -2568,7 +2627,7 @@ func slowness() -> float:
 
 ## Neighbour swaps used to scramble each word: 1 at first, up to 6.
 func difficulty() -> int:
-	return mini(1 + kills / 5, 6)
+	return clampi(1 + kills / 5 + rule("mix"), 1, 6 + rule("mix"))
 
 ## Words needed on the board, nearest demon first.
 func wanted() -> Array:
@@ -2637,6 +2696,8 @@ func on_release() -> void:
 	if hits.any(func(d): return d.kind == "boss" and d.dead):
 		# Without Legion the rest fall apart.
 		reserves.clear()
+		for d in horde.roamers:
+			d.sworn = false
 		for d in foes.duplicate():
 			d.words_left = 1
 			d.cracked = true
@@ -2651,7 +2712,7 @@ func strike(d: Demon, together: int, bonus := 1.0) -> void:
 	var e := d.entry
 	combo += 1
 	var points: float = 50.0 * e.word.length() * (learner.stage(e.word) + 1) * (1 + .1 * mini(combo - 1, 20)) * together * bonus
-	score += int(points * (.5 if d.hinted else 1.0))
+	score += int(points * rule("score") * (.5 if d.hinted else 1.0))
 	var lit := tile_hints and lit_stage(d) < 2
 	learner.correct(e.word, d.hinted, minf(d.word_age, 20) if d.trial else d.word_age, lit or (shown_stage(d) < 2 and not d.by_ear))
 	d.trial = false
@@ -2701,7 +2762,7 @@ func strike(d: Demon, together: int, bonus := 1.0) -> void:
 func end_fight() -> void:
 	heal(5)
 	view.cancel()
-	if guarding:
+	if guarding and guards().is_empty():
 		finish_chapter()
 		return
 	await get_tree().create_timer(1.1).timeout
@@ -2807,6 +2868,8 @@ func _process(dt: float) -> void:
 		Mode.FIGHT:
 			fight(dt)
 	aim_camera(dt)
+	if rift:
+		rift.clear_for(player.camera.global_position, foes)
 	show_hands(dt)
 	place_cards()
 	if mode == Mode.EXPLORE or mode == Mode.FIGHT:
@@ -3088,6 +3151,10 @@ func look_around(dt: float) -> void:
 			if not h.met:
 				where = h.position
 		what = "person"
+	elif guarding and not guards().is_empty():
+		for d in guards():
+			if d.position.distance_to(player.position) < where.distance_to(player.position):
+				where = d.position
 	elif rift:
 		where = rift.position
 		what = "gate" if this_chapter().has("gate") else ("anchor" if this_chapter().goal == "rift" else "light")
@@ -3108,7 +3175,7 @@ func fight(dt: float) -> void:
 	var real := dt                    # a blow still throws them back at full speed
 	dt *= slowness()
 	rites.step(dt)
-	var pace := .55 + minf(kills * .006, .45)
+	var pace: float = (.55 + minf(kills * .006, .45)) * rule("pace")
 	for d in foes.duplicate():
 		var dmg: int = d.advance(dt, player.position, heading, pace * minf(1, 3.0 / d.entry.word.length()), real)
 		if dmg > 0:
@@ -3119,7 +3186,7 @@ func fight(dt: float) -> void:
 			take_damage(d)
 			if mode != Mode.FIGHT:
 				return
-		if not d.hinted and d.word_age > (TRIAL_HELP if d.trial else (HINT_AFTER / 2 if wears("lexicon") else HINT_AFTER)) and learner.stage(d.entry.word) > 0:
+		if not d.hinted and d.word_age > (TRIAL_HELP if d.trial else (HINT_AFTER / 2 if wears("lexicon") else HINT_AFTER) * rule("help")) and learner.stage(d.entry.word) > 0:
 			help(d)
 
 func aim_camera(dt: float) -> void:

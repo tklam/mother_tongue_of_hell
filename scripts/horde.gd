@@ -47,6 +47,14 @@ func populate(player: Vector3, closest := 34.0) -> void:
 		if d.quest == Vector3.INF and not d.sworn and (d.global_position.distance_to(player) > NEAR or d.lost > 6):
 			roamers.erase(d)
 			d.queue_free()
+		elif d.sworn and d.lost > 6:
+			# Guards are never forgotten: one that got stuck starts again near the player.
+			var back := city.random_point(player, 10, 30)
+			if back != Vector3.INF:
+				d.position = city.settle(back) + Vector3.UP * .05
+				d.velocity = Vector3.ZERO
+				d.way.clear()
+				d.lost = 0
 	var limit := crowd + mini(int(danger), 4)
 	if OS.has_feature("mobile"):
 		limit = ceili(limit * .7)

@@ -4,6 +4,7 @@ extends Node3D
 ## (flat on the road); the big upright one is the gate.
 
 var ring := MeshInstance3D.new()
+var hole := MeshInstance3D.new()    # the dark disc inside the ring
 var letters: Array[Label3D] = []
 var clock := 0.0
 var reach := 3.0
@@ -20,7 +21,6 @@ func setup(font: Font, characters: Array, is_gate: bool, colour := Color(1, .25,
 	hoop.material = glow(tint, 3)
 	ring.mesh = hoop
 	add_child(ring)
-	var hole := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = reach * .87
 	disc.bottom_radius = reach * .87
@@ -86,6 +86,15 @@ func _process(dt: float) -> void:
 		else:
 			letters[i].position = Vector3(cos(a) * r, lerpf(5.5, .2, t), sin(a) * r)
 		letters[i].modulate.a = minf(1, (1 - t) * 4) * minf(1, t * 6)
+
+## The dark disc clears while it would hide one of these from someone at `eye`.
+func clear_for(eye: Vector3, who: Array) -> void:
+	hole.visible = not (upright and who.any(func(d): return is_instance_valid(d) and between(eye, d.position)))
+
+func between(eye: Vector3, at: Vector3) -> bool:
+	var a := to_local(eye)
+	var b := to_local(at)
+	return a.z * b.z < 0 and absf(lerpf(a.x, b.x, a.z / (a.z - b.z))) < reach + 1.5
 
 func close() -> void:
 	closing = true

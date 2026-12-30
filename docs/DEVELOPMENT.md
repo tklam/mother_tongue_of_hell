@@ -31,7 +31,8 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 * Every swap makes the player's hands form another seal (`scripts/hands.gd`); a spelled word is thrown.
 * Fire and glows are small additive sprites (`shaders/`), not full-screen effects. Frames are capped at 60 a second, 30 in menus. The pause
   menu has a battery saver, and a phone that can't keep up draws the world a little coarser by itself.
-* At most four wandering demons join one fight.
+* At most four wandering demons join one fight (two on easy, five on hard).
+* Guards of an anchor or gate must all be beaten: lowering the board and beating something else does not count (`guards()` in `scripts/main.gd`).
 * Tile hints (pause menu, on by default): the tiles of each word are tinted in the colour of its card. Letters the card hides are never lit.
 * Heroes teach a small rule each (`data/heroes.json`).
 
@@ -49,6 +50,8 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Surfaces, puddles | `scripts/surface.gd`, `shaders/surface.gdshader`, `tools/make_surfaces.py` | |
 | Gear | `scripts/gear.gd` and where `wears("…")` is asked in `scripts/main.gd` | |
 | Jump scares: how many, how often | MOST, FIRST, GAP in `scripts/scare.gd` | `tests/scare_check.gd` |
+| Difficulty levels | LEVELS in `scripts/main.gd` | `tests/level_check.gd` |
+| The model viewer | `scripts/model_room.gd` | `tests/model_room_check.gd` |
 | Tile friction | STICK, PULL, REACH in `scripts/board_view.gd` | `tests/drag_check.gd` |
 | Phrases | `data/phrases.txt` | `tools/make_phrases.py`, `tools/make_fonts.py` |
 | Journal topics | `data/topics.txt` | `tools/make_words.py` |
@@ -64,6 +67,9 @@ godot --headless --path . -s tests/test_core.gd                                 
 godot --headless --path . --fixed-fps 60 -s tests/drag_check.gd                  # tile friction
 godot --headless --path . --fixed-fps 60 -s tests/mp_check.gd                    # MP, revision, map controls
 godot --headless --path . --fixed-fps 60 -s tests/standoff_check.gd              # walking while demons show their words
+godot --headless --path . --fixed-fps 60 -s tests/level_check.gd                 # easy, normal, hard
+godot --headless --path . --fixed-fps 60 -s tests/model_room_check.gd            # everyone on the turntable
+godot --headless --path . --fixed-fps 60 -s tests/gate_check.gd                  # giants in plain view at the gates; guards can't be skipped
 godot --headless --path . --fixed-fps 60 -s tests/learn_check.gd                 # reviews over days, first meetings, recap
 godot --headless --path . --fixed-fps 60 -s tests/blank_check.gd                 # one-character words
 godot --headless --path . --fixed-fps 60 -s tests/compass_check.gd               # what the compass points to, chapter by chapter

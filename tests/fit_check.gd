@@ -138,6 +138,13 @@ func run() -> void:
 			for m in [func(): g.pause_menu(1), func(): g.journal(1), func(): g.word_list(1), func(): g.word_list(1, "sound"), func(): g.recap(), func(): g.phrase_page(1, 0), func(): g.word_page(1, "fading", "", 0), func(): g.word_page(1, "weak", "", 1), func(): g.word_page(1, "topic", g.learner.words[0].topic, 0), func(): g.chapter_notes(1), func(): g.gear_menu(1), func(): g.choose_mode("yue"), func(): g.choose_chapter("ja"), func(): g.show_menu(), func(): g.revise(g.explore)]:
 				m.call()
 				await menus()
+			who = "models"
+			g.view_models(g.explore)
+			g.model_room.pick("demon", "necromancer")
+			await settle()
+			g.menu_roll = g.model_room.list.get_parent()      # the list scrolls
+			look(g.model_room)
+			g.model_room.leave()
 			g.explore()
 	print("ok    all of %d texts fit" % seen if bad == 0 else "FAIL  %d of %d texts do not fit" % [bad, seen])
 	DirAccess.remove_absolute(Learner.save_path)

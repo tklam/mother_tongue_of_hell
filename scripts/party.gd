@@ -103,7 +103,7 @@ func step(beat: float, dt: float) -> void:
 		dancers[i].dance(beat, moves[i], dt)
 	floor_mat.set_shader_parameter("beat", fposmod(beat, 4096.0))
 	for i in 2:
-		lamps[i].light_energy = 1.9 + (1.0 * exp(-fposmod(beat, 1.0) * 3) if int(floorf(beat)) % 2 == i else 0.0)
+		lamps[i].light_energy = 2.2 + .35 * sin(beat * TAU / 8 + i * PI)      # a slow swell from side to side, no flashes
 	# Room for everyone, whatever shape the window has.
 	var wide := size.x / maxf(1, size.y)
 	var far := maxf(7.6, 7.4 / maxf(.3, wide) + 1.2)

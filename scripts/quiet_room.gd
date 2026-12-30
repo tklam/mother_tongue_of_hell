@@ -159,7 +159,8 @@ func _process(dt: float) -> void:
 		# The dancers follow what is heard, not the clock.
 		var heard := sound.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 		var off := fposmod(heard - time + whole / 2, whole) - whole / 2
-		time += off if absf(off) > .12 else off * minf(1, dt * 3)
+		# Phones report the position unevenly: lean towards it, never back or in jumps, unless it is far out.
+		time += off if absf(off) > .5 else clampf(off * dt * 3, -dt * .5, dt * .5)
 	var over := whole * rounds - time
 	var goal := LOUD - (7.0 if game.speaker.playing else 0.0) - (0.0 if over > 1.5 else 30.0 * (1 - over / 1.5))
 	sound.volume_db = move_toward(sound.volume_db, goal, dt * 40)

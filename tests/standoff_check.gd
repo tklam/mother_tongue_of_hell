@@ -156,7 +156,7 @@ func run() -> void:
 			x.queue_free()
 		g.reinforce(.1, [near])
 		most = maxi(most, g.joined)
-	check(most == g.JOINERS, "at most %d join one fight (%d)" % [g.JOINERS, most])
+	check(most == g.rule("join"), "at most %d join one fight (%d)" % [g.rule("join"), most])
 	g.joined = 0
 	g.done = 12
 	var last: Demon = g.horde.spawn("imp", g.city.settle(g.player.position + g.heading * 12))
