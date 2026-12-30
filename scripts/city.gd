@@ -257,31 +257,52 @@ static func road_id(t: Vector2i) -> int:
 	return (1 << 40) + ((t.x + 32768) << 16) + t.y + 32768
 
 ## Points to walk through to get from a to b. Empty if there is no way.
-## `by_stairs` leaves the lifts out.
+## The guided player uses stairs and cannot pass a sealed street door.
 func route(a: Vector3, b: Vector3, by_stairs := false) -> PackedVector3Array:
 	if map.get_point_count() == 0:
 		return PackedVector3Array()
 	var shut: Array = []
 	if by_stairs:
+		var start_tower := tower_at(a)
+		var end_tower := tower_at(b)
+		if start_tower != end_tower and ((start_tower and not start_tower.bars.is_empty()) or (end_tower and not end_tower.bars.is_empty())):
+			return PackedVector3Array()
 		for t in towers.values():
-			for i in t.shaft_spots:
+			var blocked: Array = t.shaft_spots.duplicate()
+			if not t.bars.is_empty():
+				blocked.append_array(t.gates)
+			for i in blocked:
 				if map.has_point(t.first_id + i) and not map.is_point_disabled(t.first_id + i):
 					shut.append(t.first_id + i)
 	for i in shut:
 		map.set_point_disabled(i)
-	var way := map.get_point_path(near(a), near(b))
+	var way := map.get_point_path(near(a, by_stairs), near(b, by_stairs))
 	for i in shut:
 		map.set_point_disabled(i, false)
 	return way
 
 ## Closest map point, strongly preferring the same floor.
-func near(p: Vector3) -> int:
+func near(p: Vector3, walking := false) -> int:
 	var t := tower_at(p)
 	if t:
 		var step := t.flight_end(p - t.global_position)
 		if step >= 0:
 			return t.first_id + step
 	var best := map.get_closest_point(p)
+	# Just outside a wall, the closest point can be in the room on its other side.
+	# Approach from the street so the route goes through a real entrance.
+	if walking and not t and tower_at(map.get_point_position(best)):
+		var side := T * N
+		var gap := INF
+		for tile in [Vector2i(roundi(p.x / side) * N, roundi(p.z / T)), Vector2i(roundi(p.x / T), roundi(p.z / side) * N)]:
+			var id := road_id(tile)
+			if map.has_point(id):
+				var d := p.distance_squared_to(map.get_point_position(id))
+				if d < gap:
+					gap = d
+					best = id
+		if gap < INF:
+			return best
 	if absf(map.get_point_position(best).y - p.y) < 1.5:
 		return best
 	return map.get_closest_point(p - Vector3.UP * 1.5)

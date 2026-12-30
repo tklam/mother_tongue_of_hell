@@ -400,15 +400,19 @@ func main_goal() -> Vector3:
 func path(from: Vector3, to: Vector3) -> Array:
 	var way := Array(game.city.route(from, to, true))
 	if way.is_empty():
-		return [to] if from.distance_to(to) < 12 and game.city.level(from, to) else []
+		return [to] if from.distance_to(to) < 12 and game.city.tower_at(from) == game.city.tower_at(to) and game.city.level(from, to) and free_way(from, to, .47) else []
 	# Not back to the map point just left behind.
-	if way.size() > 1 and flat(from - way[1]).length() < flat(way[0] - way[1]).length() + .3 and game.city.level(from, way[0]):
+	if way.size() > 1 and flat(from - way[1]).length() < flat(way[0] - way[1]).length() + .3 and game.city.level(from, way[0]) and free_way(from, way[1], .47):
 		way.pop_front()
 	way.append(to)
 	return way
 
 func worth(n: Node3D) -> bool:
 	if passed.has(n.get_instance_id()) or n.is_queued_for_deletion():
+		return false
+	# Behind closed pink doors: get the keys first rather than pushing at the seal.
+	var t: Tower = game.city.tower_at(n.position)
+	if t != null and not t.bars.is_empty():
 		return false
 	if n is Broken:
 		return not n.dead

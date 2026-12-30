@@ -129,6 +129,43 @@ func _initialize() -> void:
 	g.explore()
 	g.foes.clear()
 	g.horde.clear()
+	# Pink doors: nothing behind them lures the walk; go for the cards, and go in once they open them.
+	g.play_chapter("ja", 20)
+	quiet()
+	await frames(3)
+	var pink: Tower = g.city.towers[Vector2i(1, -2)]
+	var north_door: Vector3 = pink.global_position + Vector3(0, 0, -Tower.HALF)
+	var outside: Vector3 = pink.global_position + Vector3(0, 0, -Tower.HALF - 2.0)
+	var inside: Vector3 = pink.global_position + Vector3(-2, 0, -Tower.HALF + 5)
+	check(g.sealed() and pink.bars.size() == 2, "pink doors: the library starts sealed")
+	var lure: Node3D = g.stones.values()[0].node
+	lure.position = inside
+	g.guide.reset()
+	check(not g.guide.worth(lure) and g.guide.path(outside, lure.position).is_empty(), "nothing inside the pink doors draws the walk")
+	check(g.city.route(outside, inside, true).is_empty() and g.city.route(inside, outside, true).is_empty(), "no guided route through a sealed door")
+	check(not g.city.route(outside, inside).is_empty() and not g.city.route(inside, outside).is_empty(), "demons and races still route through a sealed tower")
+	g.player.position = outside
+	g.player.velocity = Vector3.ZERO
+	g.player.yaw = 0
+	g.set_guided(true)
+	g.guide.reset()
+	var touched_seal := false
+	var inside_locked := false
+	for i in 360:
+		await physics_frame
+		if g.mode == 2 and not g.view.dragging:
+			g.toggle_board()
+		if not pink.bars.is_empty() and g.player.position.z >= north_door.z - .8:
+			touched_seal = true
+		if g.city.tower_at(g.player.position) != null:
+			inside_locked = true
+	check(not touched_seal and not inside_locked and g.player.position.distance_to(outside) > 10, "walk leaves the pink door for the cards (%.0f m away)" % g.player.position.distance_to(outside))
+	for p in g.pickups.duplicate():
+		if p.kind == "key":
+			g.player.position = p.position
+			await frames(4)
+	check(not g.sealed() and pink.bars.is_empty(), "both cards found: the pink doors open")
+	check(g.guide.worth(lure) and not g.guide.path(outside, g.rift.position).is_empty(), "once open, the things inside and the way to the rift are walked to")
 	# Someone to talk to, and a demon that hunts but cannot come: no standing about for ever.
 	quiet()
 	var far: Demon = g.horde.spawn("bones", g.city.settle(g.open_spot(22, 30)))
