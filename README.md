@@ -53,6 +53,36 @@ Vocabulary needs a lot of repetition, and a game gives you a reason to come back
 
 The game has cartoon horror and a few jump scares.
 
+## The Thursday-night class
+
+Four students from four schools met once a week in a room over a noodle shop. When the Silence took the city's words, the four could still speak. There was a fifth name on the class list: yours.
+
+| Portrait | Student |
+|---|---|
+| <img src="docs/roster/player.png" width="112" alt="The player in school uniform"> | **You.** Working nights meant you never made it to class. Now your first lesson comes over the radio: Dr. Vale tells you to spell the word a demon is wearing. |
+| <img src="docs/roster/mage.png" width="112" alt="Odile's portrait"> | **Odile (Mage).** She was studying for a test when the Silence came. She collects the little rules that Legion gets wrong, and she's learning how to say sorry to a friend. |
+| <img src="docs/roster/rogue.png" width="112" alt="Yuna's portrait"> | **Yuna (Rogue).** She steals words back from demons and checks every shelter for her sister. She remembers the empty chair in class, too. |
+| <img src="docs/roster/barbarian.png" width="112" alt="Bram's portrait"> | **Bram (Barbarian).** He was getting a word wrong, loudly, when the Silence came. It couldn't take the word out of his mouth. Now he wants his little brother to be able to say his name again. |
+| <img src="docs/roster/knight.png" width="112" alt="Tomas's portrait"> | **Tomas (Knight).** Door, lamp, chair: the quiet student in the back row kept whatever he had just named. He still says his parents' names aloud every night. |
+
+## The demons
+
+When the Babel Institute opened the gate, these creatures came through wearing stolen words. Some fall to a single word; others have a whole vocabulary to take back.
+
+| Render | Field notes |
+|---|---|
+| <img src="docs/roster/imp.png" width="112" alt="Horned imp with spiked shoulders"> | **Imp.** One of the first word thieves you meet. It only carries one word, but it can throw fire while you spell. |
+| <img src="docs/roster/hound.png" width="112" alt="The demonic hound"> | **Hound.** The fastest runner in the pack. Read its word while you still have a head start. |
+| <img src="docs/roster/bones.png" width="112" alt="The undead skeleton"> | **Skeleton.** This restless member of the undead chases you on foot. A single stolen word keeps it standing. |
+| <img src="docs/roster/dead_rogue.png" width="112" alt="The undead rogue"> | **Dead rogue.** This swordsman closes the gap faster than a skeleton. Spell its word before the blade reaches you. |
+| <img src="docs/roster/gazer.png" width="112" alt="Floating demon with one green eye"> | **Gazer.** Look for a single green eye above a mouthful of teeth. The gazer hangs back and fires green bolts. |
+| <img src="docs/roster/witch.png" width="112" alt="The robed witch carrying a staff"> | **Witch and necromancer.** The witch casts from a distance. Her green-lit double, the necromancer, can call back a fallen demon wearing the very word you just spelled. |
+| <img src="docs/roster/wraith.png" width="112" alt="Hooded wraith with glowing eyes"> | **Wraith.** There's nothing inside the shroud but a voice. Take back one word and the wraith still has another. |
+| <img src="docs/roster/dead_knight.png" width="112" alt="The armoured undead knight"> | **Dead knight.** This slow, armoured swordsman carries three words. Keep track of the blade between answers. |
+| <img src="docs/roster/brute.png" width="112" alt="Horned brute with iron cuffs"> | **Brute.** Iron cuffs ring its wrists. The brute takes its time reaching you, but lands the heaviest blow of the pack. |
+| <img src="docs/roster/titan.png" width="112" alt="The partly mechanical titan"> | **Titan.** A brute rebuilt as a ten-metre machine. It takes twelve words to bring the giant down. |
+| <img src="docs/roster/boss.png" width="112" alt="Legion with mouths across its body"> | **Legion.** The Large Language Monster speaks through mouths all over its body. At the gate, sixteen words stand between you and the end of the Silence. |
+
 ## Controls
 | | PC | Phone |
 |---|---|---|
