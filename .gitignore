@@ -3,3 +3,12 @@
 /.android_build/
 .voice_build/
 __pycache__/
+
+# Local Google Play submission kit and Android signing credentials
+/play_store/
+*.keystore
+*.jks
+*.p12
+*.pfx
+key.properties
+export_credentials.cfg
