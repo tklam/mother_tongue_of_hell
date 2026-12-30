@@ -1309,21 +1309,23 @@ func practise(title: String, after: Callable, count := 2, only: Array = []) -> v
 	var round_of := Revision.new()
 	round_of.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_inner.add_child(round_of)
-	var on := func():
+	var skip := Button.new()
+	var on := func(completed: bool):
+		# Skip can be pressed while the last answer is waiting to finish.
+		if skip.disabled:
+			return
+		skip.disabled = true
 		learner.save()
 		after.call()
-		if round_of.right > 0 and not won:
+		if completed and round_of.right > 0 and not won:
 			play("chest", 1.1)
 			say("%s     +%d HP   +%d MP" % ["★".repeat(round_of.right), round_of.gained.x, round_of.gained.y], 2.5)
-	var skip := Button.new()
 	skip.text = "Skip"
 	skip.focus_mode = Control.FOCUS_NONE
 	skip.custom_minimum_size = Vector2(0, 46)
-	skip.pressed.connect(func():
-		learner.save()
-		after.call())
+	skip.pressed.connect(on.bind(false))
 	menu_box.add_child(skip)
-	round_of.finished.connect(on)
+	round_of.finished.connect(on.bind(true))
 	round_of.begin(self, only, count)
 
 ## Some of the words a demon swallowed linger where it fell: every third fight, never in a hurry.
@@ -1657,8 +1659,7 @@ func open_chest(title: String, after := explore) -> void:
 		score += 500
 		heal(40)
 		say("Bandages and 500 points", 3)
-		if after != explore:
-			after.call()
+		after.call()
 		return
 	var id: String = unknown[randi() % unknown.size()]
 	learner.gear.append(id)

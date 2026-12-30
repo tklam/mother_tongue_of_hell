@@ -124,5 +124,19 @@ func run() -> void:
 	g.add_pickup("chest", "", g.player.position)
 	g.take_pickups()
 	check(round_of() == null and title() == "A CHEST", "switched off, nobody asks")
+	press("Continue")
+	g.set_guided(true)
+	g.practice_on = true
+	g.learner.gear = Gear.ITEMS.keys()
+	var score_before: int = g.score
+	g.add_pickup("chest", "", g.player.position)
+	g.take_pickups()
+	var locked := round_of()
+	press("Skip")
+	check(g.mode == 1 and g.player.active and not g.menu.visible, "skipping with all gear resumes guided exploration")
+	if locked != null:
+		press("Skip")
+		locked.finished.emit()
+	check(g.score == score_before + 500, "repeat Skip and late quiz completion cannot claim the chest twice")
 	DirAccess.remove_absolute(Learner.save_path)
 	quit(1 if bad else 0)
