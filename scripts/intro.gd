@@ -9,8 +9,19 @@ const FRIENDS := [["Barbarian", Vector3(-.75, 0, 4.6), "horns"], ["Knight", Vect
 	["Mage", Vector3(-1.4, 0, 5.0), "sun"], ["Rogue", Vector3(1.4, 0, 5.0), "knot"]]
 const MOB := [["rogue", -4.2, -19.0], ["imp", -2.0, -21.0], ["brute", 3.4, -23.0], ["bones", .6, -20.0], ["wraith", -3.2, -26.0], ["knight", 1.6, -25.0], ["gazer", 4.6, -28.0]]
 const GOLD := Color(1, .75, .3)
+const SOUNDS := ["shot", "death", "growl", "boom", "rise", "ding", "thunder", "bolt"]
 const GIANT_AT := -20.0              # where it stops
 
+## The parts of the town that the film can see, the nearest first (rays from the camera all through the film never met the others).
+const PARTS := [Vector2i(0, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(-1, 1), Vector2i(0, -2), Vector2i(-1, -2),
+	Vector2i(0, 2), Vector2i(-2, 0), Vector2i(-2, -1), Vector2i(-2, -2)]
+const FINEST := 1080.0               # points across the short side of the screen; more only makes a phone slow
+
+var stage := Node3D.new()            # the street and all who stand in it, hidden and still during the feast
+var jobs: Array = []                 # what is left to build of it: [the models it needs, how]
+var saver := false
+var sharp := 1.0                     # how finely the world is drawn, less when the phone can't keep up
+var slow_for := 0.0
 var time := 0.0
 var titled := false
 var leaving := false
@@ -51,25 +62,41 @@ var sounds := {}
 var music := AudioStreamPlayer.new()
 
 func _ready() -> void:
-	ResourceLoader.load_threaded_request("res://main.tscn")
+	var cfg := ConfigFile.new()
+	var kept := cfg.load("user://settings.cfg") == OK
+	saver = kept and cfg.get_value("play", "saver", false)
+	if OS.has_feature("mobile"):
+		var box := get_window().size
+		sharp = minf(1.0, FINEST / maxf(1, minf(box.x, box.y)))
+	draw_as_fine()
+	var quick: Array = SOUNDS.map(func(s): return "res://assets/sounds/%s.wav" % s)
+	quick.append_array(["ja", "ko", "zht", "yue"].map(func(c): return "res://assets/fonts/noto_%s.otf" % c))
+	for path in quick + [file_of("boss")]:
+		ResourceLoader.load_threaded_request(path)       # side by side, they take as long as the longest
 	for code in ["ja", "ko", "zht", "yue"]:
 		fonts[code] = load("res://assets/fonts/noto_%s.otf" % code)
-	build_street()
+	set_the_scene()
 	build_title()
-	for s in ["shot", "death", "growl", "boom", "rise", "ding", "thunder", "bolt"]:
+	for s in SOUNDS:
 		var p := AudioStreamPlayer.new()
 		p.stream = load("res://assets/sounds/%s.wav" % s)
 		p.max_polyphony = 3
 		add_child(p)
 		sounds[s] = p
-	var cfg := ConfigFile.new()
-	var loud: bool = cfg.load("user://settings.cfg") != OK or cfg.get_value("audio", "music", true)
 	add_child(music)
-	if loud:
+	if not kept or cfg.get_value("audio", "music", true):
 		music.stream = load("res://assets/music/battle.ogg")
 		music.stream.loop = true
 		music.volume_db = -6
 	film()
+
+func draw_as_fine() -> void:
+	var v := get_viewport()
+	v.scaling_3d_scale = minf(sharp, .7 if saver else 1.0)
+	v.msaa_3d = Viewport.MSAA_DISABLED if saver else Viewport.MSAA_2X
+
+static func file_of(who: String) -> String:
+	return "res://assets/%s/%s.glb" % [Wardrobe.kind_of(who), who]
 
 func play(s: String, pitch := 1.0) -> void:
 	sounds[s].pitch_scale = pitch
@@ -77,7 +104,8 @@ func play(s: String, pitch := 1.0) -> void:
 
 # ---------------------------------------------------------------- the street
 
-func build_street() -> void:
+## Sky, sun and camera; the feast needs no more.
+func set_the_scene() -> void:
 	var look: Dictionary = Themes.ALL.downtown
 	var sky := ProceduralSkyMaterial.new()
 	sky.sky_top_color = look.sky[0]
@@ -105,20 +133,70 @@ func build_street() -> void:
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 40
 	add_child(sun)
+	add_child(storm)
+	storm.often = [1.8, 3.6]
+	storm.next = .5
+	add_child(cam)
+	cam.current = true
+	stage.visible = false
+	stage.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(stage)
 	city.world_seed = 7
 	city.theme_name = "downtown"
 	city.theme = look
 	city.font = fonts.ja
-	add_child(city)
-	city.update_around(Vector3(0, 0, 4), 1000)
-	for car in get_tree().get_nodes_in_group("cars"):
-		car.visible = absf(car.global_position.x) > 5 and car.global_position.distance_to(Vector3(0, 0, 4)) > 9
-	add_child(Effects.weather("ash"))
-	add_child(storm)
-	storm.often = [1.8, 3.6]
-	storm.next = .5
+	plan_street()
+
+## The street is built during the feast, a little in every frame, so that nobody has to wait for it in the dark.
+func plan_street() -> void:
+	jobs.append([[], func(): stage.add_child(city)])
+	jobs.append([["Player"], place_girl])
+	for c in PARTS:
+		jobs.append([[], city.build.bind(c)])
+	jobs.append([[], func():
+		for car in get_tree().get_nodes_in_group("cars"):
+			car.visible = absf(car.global_position.x) > 5 and car.global_position.distance_to(Vector3(0, 0, 4)) > 9
+		stage.add_child(Effects.weather("ash"))])
+	var i := 0
+	for k in [["imp", -1.9, -11.0], ["bones", .3, -13.5], ["hound", 2.3, -12.0]]:
+		jobs.append([[k[0]], func():
+			var d := demon(k[0], Vector3(k[1], 0, k[2]))
+			foes.append(d)
+			wear(d, WORDS[i])])
+		i += 1
+	for k in MOB:
+		jobs.append([[k[0]], func(): mob.append(demon(k[0], Vector3(k[1], 0, k[2])))])
+	jobs.append([["titan"], place_giant])
+	# The friends come later; now is the time to read their files.
+	for f in FRIENDS:
+		jobs.append([[f[0]], func(): Wardrobe.model(f[0]).free()])
+	for j in jobs:
+		for who in j[0]:
+			if not Wardrobe.own(who):
+				ResourceLoader.load_threaded_request(file_of(who))
+
+## One more piece, if its files are there.
+func build_on() -> void:
+	if jobs.is_empty():
+		return
+	for who in jobs[0][0]:
+		if ResourceLoader.load_threaded_get_status(file_of(who)) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+	jobs.pop_front()[1].call()
+	if jobs.is_empty():
+		ResourceLoader.load_threaded_request("res://main.tscn")       # last: it is large, and only wanted after the title
+
+func finish_street() -> void:
+	while not jobs.is_empty():
+		jobs.pop_front()[1].call()
+		if jobs.is_empty():
+			ResourceLoader.load_threaded_request("res://main.tscn")
+	stage.visible = true
+	stage.process_mode = Node.PROCESS_MODE_INHERIT
+
+func place_girl() -> void:
 	girl = Wardrobe.model("Player")
-	add_child(girl)
+	stage.add_child(girl)
 	girl.position = Vector3(0, 0, 4)
 	girl.rotation.y = PI
 	body = girl.find_children("*", "AnimationPlayer", true, false)[0]
@@ -129,28 +207,22 @@ func build_street() -> void:
 	if not bones.is_empty() and Sealer.fits(bones[0]):      # a player's own model may have other bones
 		bones[0].add_child(sealer)
 	else:
-		add_child(sealer)
-	glow = Effects.halo(self, Color(1, .55, .18), .55, .6)
+		stage.add_child(sealer)
+	glow = Effects.halo(stage, Color(1, .55, .18), .55, .6)
 	glow.visible = false
 	# The spell lights her face; a cool light from behind parts her from the dark.
 	hand_light.light_color = Color(1, .72, .42)
 	hand_light.omni_range = 3.2
-	add_child(hand_light)
+	stage.add_child(hand_light)
 	for l in [[Vector3(-1.4, 2.2, 1.6), Color(1, .86, .76), 1.5], [Vector3(1.6, 2.6, 6.2), Color(.6, .7, 1), 1.6]]:
 		var lamp := OmniLight3D.new()
 		lamp.position = l[0]
 		lamp.light_color = l[1]
 		lamp.light_energy = l[2]
 		lamp.omni_range = 5
-		add_child(lamp)
-	var i := 0
-	for k in [["imp", -1.9, -11.0], ["bones", .3, -13.5], ["hound", 2.3, -12.0]]:
-		var d := demon(k[0], Vector3(k[1], 0, k[2]))
-		foes.append(d)
-		wear(d, WORDS[i])
-		i += 1
-	for k in MOB:
-		mob.append(demon(k[0], Vector3(k[1], 0, k[2])))
+		stage.add_child(lamp)
+
+func place_giant() -> void:
 	giant = demon("titan", Vector3(0, 0, -46))
 	giant.trod.connect(func(_d):
 		if giant.visible:
@@ -158,14 +230,12 @@ func build_street() -> void:
 			shake = .5)
 	giant.visible = false
 	wear(giant, LAST, 5)
-	add_child(cam)
-	cam.current = true
 
 func demon(kind: String, at: Vector3) -> Demon:
 	var d := Demon.new()
 	d.setup(kind)
 	d.city = city
-	add_child(d)
+	stage.add_child(d)
 	d.position = at
 	return d
 
@@ -492,6 +562,7 @@ func devour() -> void:
 		if what != "":
 			t.tween_property(said, "modulate:a", 1.0, .5))
 	card_layer.visible = false
+	sun.visible = false
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(.012, .006, .02)
 	env.fog_enabled = false
@@ -502,10 +573,13 @@ func devour() -> void:
 	if titled:
 		return
 	black.color = Color.BLACK
+	shot(Vector3(1.5, .75, 8.2), Vector3(-.2, 1.35, -6), Vector3(1.5, .75, 8.2), Vector3(-.2, 1.35, -6), 1)     # drawn once behind the black, so the cut is smooth
 	to_street()
 	await wait(.7)
 
 func to_street() -> void:
+	finish_street()
+	sun.visible = true
 	if feast:
 		feast.queue_free()
 		feast = null
@@ -631,10 +705,21 @@ func strike(d: Demon, word: String, font: Font, n: int) -> void:
 	await linger(.25, .35)
 	await wait(.5 if n < 2 else .1)
 
+## A phone that can't keep up draws the world a little coarser, as in the game itself.
+func keep_pace(dt: float) -> void:
+	if not OS.has_feature("mobile") or time < 2 or not jobs.is_empty():
+		return
+	slow_for = slow_for + dt if dt > 1 / 44.0 else maxf(0, slow_for - dt * 2)
+	if slow_for > 1 and sharp > .56:
+		slow_for = 0
+		sharp -= .12
+		draw_as_fine()
+
 func _process(dt: float) -> void:
 	time += dt
+	keep_pace(dt)
 	if feast:
-		sun.light_energy = 0
+		build_on()
 		var wide := get_viewport().get_visible_rect().size
 		var v := feast.view(wide.y > wide.x)
 		cam.fov = 62.0 if wide.y > wide.x else 50.0

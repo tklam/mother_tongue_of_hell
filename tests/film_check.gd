@@ -47,7 +47,7 @@ func run(first: int, last: int, folder: String) -> void:
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_png("%s/film%02d_%02d.png" % [folder, n, shot])
 				shot += 1
-		check(after[0] and g.film == null and not root.disable_3d, "film %d (%s) ends after %.0f s" % [n, Film.SCENES.get(n, "arrival"), frames / 60.0])
+		check(after[0] and g.film == null and not root.disable_3d, "film %d (%s) ends after %.0f s" % [n, Film.SCENES[n], frames / 60.0])
 		await process_frame
 	if first > 1:
 		quit(1 if bad else 0)

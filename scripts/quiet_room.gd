@@ -145,6 +145,17 @@ func arrange() -> void:
 	box.content_margin_right = 18 + i.z
 	box.content_margin_left = 18 + (i.x if s.y > s.x else 0.0)
 
+## How many beats have gone by: the players take their time, so the beats are not all of one length.
+func beat_at(t: float) -> float:
+	var taps: Array = song.beats
+	var whole := float(song.seconds)
+	var gone := floorf(t / whole)
+	var now := t - gone * whole
+	var n := taps.bsearch(now, false)          # beats up to now, in this round
+	var last := float(taps[n - 1]) if n > 0 else float(taps[-1]) - whole
+	var next := float(taps[n]) if n < taps.size() else float(taps[0]) + whole
+	return gone * taps.size() + n + (now - last) / (next - last)
+
 func _process(dt: float) -> void:
 	arrange()
 	count.text = "%d / %d" % [((quiz.asked - 1) % Quiet.BLOCK) + 1 if quiz.asked > 0 else 0, Quiet.BLOCK]
@@ -166,4 +177,4 @@ func _process(dt: float) -> void:
 	sound.volume_db = move_toward(sound.volume_db, goal, dt * 40)
 	if over <= 0:
 		next_song()
-	party.step(time * float(song.bpm) / 60, dt)
+	party.step(beat_at(time), dt)

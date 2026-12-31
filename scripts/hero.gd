@@ -12,8 +12,7 @@ var idle_for := randf_range(1, 6)
 var stepping := 0.0
 var greeting := 0.0               # seconds left of moving its hands as it speaks
 
-const PACE := 1.15
-const STRIDE := .87                # metres a second the walk is made for (tools/gait.py)
+const PACE := 1.15                # metres a second, for a player's own model; the game's have their own (Wardrobe.stroll)
 const RANGE := 6.0
 
 func setup(person: Dictionary, teaches: Array, font: Font) -> void:
@@ -61,11 +60,12 @@ func stroll(dt: float, player: Vector3, city: City) -> void:
 	if to.length() < .15:
 		goal = Vector3.INF
 		return
-	position = city.settle(position + to.normalized() * minf(PACE * dt, to.length()))
+	var pace := PACE if Wardrobe.own(who.id) else Wardrobe.stroll(who.id)
+	position = city.settle(position + to.normalized() * minf(pace * dt, to.length()))
 	rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), minf(1, dt * 6))
 	stepping = .2
 	if anim.current_animation != "walk":
-		anim.play("walk", .3, 1.0 if Wardrobe.own(who.id) else PACE / (STRIDE * anim.speed_scale))      # the feet keep to the ground
+		anim.play("walk", .3, 1.0 / anim.speed_scale)      # the feet keep to the ground
 
 ## A place nearby with a free straight way to it.
 func somewhere(city: City) -> Vector3:

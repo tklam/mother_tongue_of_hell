@@ -3,7 +3,7 @@ extends Node3D
 ## A demon off duty, or a student. Their limbs are moved here, to the beat.
 ## Skeletons (students and the dead) are turned bone by bone, the others piece by piece.
 
-const MOVES := ["bounce", "sway", "pump", "twist", "robot", "wave", "spin", "nod"]
+const MOVES := ["sway", "waltz", "conduct", "bow", "wave", "spin", "nod"]
 const BONES := {"hips": "pelvis", "spine": "spine_02", "head": "head", "arm_l": "upperarm_l", "arm_r": "upperarm_r", "fore_l": "lowerarm_l", "fore_r": "lowerarm_r",
 	"leg_l": "thigh_l", "leg_r": "thigh_r", "knee_l": "calf_l", "knee_r": "calf_r", "foot_l": "foot_l", "foot_r": "foot_r"}
 const PIECES := {"spine": "Body", "head": "Head", "arm_l": "ArmL", "arm_r": "ArmR", "leg_l": "LegL", "leg_r": "LegR", "jaw": "Jaw"}
@@ -22,6 +22,7 @@ var pose := {}                     # joint -> angles, eased from one move to the
 var hop := 0.0
 var turn := 0.0
 var lean := 0.0
+var shift := Vector3.ZERO          # a step away from its place
 var student := false
 var own: AnimationPlayer           # a player's own model with other bones dances its own dance
 
@@ -80,28 +81,27 @@ func dance(beat: float, move: String, dt: float) -> void:
 	var up := 0.0
 	var spin := 0.0
 	var tilt := 0.0
+	var away := Vector3.ZERO
 	# Arms: x swings them to the front (minus), z lifts them out to the side.
 	match move:
-		"bounce":
-			up = (1 - dip) * .10
-			p = {"arm_l": Vector3(-.5 - dip * .5, 0, .5), "arm_r": Vector3(-.5 - dip * .5, 0, -.5), "fore_l": Vector3(-.9, 0, 0), "fore_r": Vector3(-.9, 0, 0), "head": Vector3(dip * .3, 0, 0)}
 		"sway":
 			tilt = swing * .12
 			p = {"spine": Vector3(0, swing * .25, swing * .14), "arm_l": Vector3(0, 0, .6 + swing * .5), "arm_r": Vector3(0, 0, -.6 + swing * .5), "head": Vector3(0, 0, -swing * .25)}
-		"pump":
-			var a := dip if even else 0.0
-			var b := 0.0 if even else dip
-			p = {"arm_l": Vector3(-2.7 + a * .8, 0, .25), "arm_r": Vector3(-2.7 + b * .8, 0, -.25), "fore_l": Vector3(-a * 1.1, 0, 0), "fore_r": Vector3(-b * 1.1, 0, 0), "head": Vector3(dip * .22, 0, 0)}
-			up = (1 - dip) * .07
-		"twist":
-			spin = swing * .55
-			p = {"spine": Vector3(.08, -swing * .75, 0), "arm_l": Vector3(-1.0, swing * .4, .4), "arm_r": Vector3(-1.0, swing * .4, -.4), "fore_l": Vector3(-.8, 0, 0), "fore_r": Vector3(-.8, 0, 0), "head": Vector3(0, swing * .4, 0)}
-		"robot":
-			# Holds each position and jerks to the next.
-			var q := int(floorf(beat)) % 4
-			var l: Array = [[-1.55, .1], [-1.55, 1.2], [0.0, 1.5], [-.3, .2]][q]
-			var r: Array = [[0.0, 1.5], [-.3, .2], [-1.55, .1], [-1.55, 1.2]][q]
-			p = {"arm_l": Vector3(l[0], 0, l[1]), "arm_r": Vector3(r[0], 0, -r[1]), "fore_l": Vector3(-1.2 if q % 2 else 0.0, 0, 0), "fore_r": Vector3(0.0 if q % 2 else -1.2, 0, 0), "head": Vector3(0, [.6, 0.0, -.6, 0.0][q], 0), "spine": Vector3(0, [-.25, 0.0, .25, 0.0][q], 0)}
+		"waltz":
+			# In a small round, one arm as if about somebody's waist, the other held out.
+			var a := beat * TAU / 8 * side
+			away = Vector3(sin(a) * .3, 0, cos(a) * .22 - .22)
+			spin = sin(a) * .7
+			tilt = swing * .05
+			p = {"arm_l": Vector3(-1.1, 0, .5), "fore_l": Vector3(-1.1, 0, 0), "arm_r": Vector3(-.35, 0, -1.25), "fore_r": Vector3(-.25, 0, 0), "head": Vector3(-.08, 0, swing * .1)}
+		"conduct":
+			# Beats time with one hand, and with the other asks for more, or for less.
+			var ask := sin(beat * TAU / 8)
+			p = {"arm_r": Vector3(-1.15 + dip * .4, 0, -.35 - swing * .3), "fore_r": Vector3(-.9 + dip * .35, 0, 0), "arm_l": Vector3(-.9 - ask * .35, 0, .35 + ask * .2), "fore_l": Vector3(-.95, 0, 0), "head": Vector3(dip * .12, swing * .12, 0), "spine": Vector3(0, swing * .08, 0)}
+		"bow":
+			# Down for two beats, up again, and a while of swaying with the arms open.
+			var low := smoothstep(0, 1.6, fposmod(beat, 8.0)) - smoothstep(2.4, 4.0, fposmod(beat, 8.0))
+			p = {"spine": Vector3(low * .75, 0, swing * .08 * (1 - low)), "head": Vector3(low * .3, 0, -swing * .1), "arm_l": Vector3(-low * .7, 0, .35 + low * .3), "fore_l": Vector3(-low * 1.2, 0, 0), "arm_r": Vector3(low * .3, 0, -.4 - low * .6)}
 		"wave":
 			# Both arms overhead, from side to side.
 			tilt = swing * .08
@@ -133,12 +133,13 @@ func dance(beat: float, move: String, dt: float) -> void:
 	else:
 		up += .18 + .12 * sin(beat * PI)         # those without legs float
 	p["jaw"] = Vector3(maxf(0, fast) * .25, 0, 0)
-	var ease_in := 1.0 if dt <= 0 else 1 - exp(-dt * (26.0 if move == "robot" else 15.0))
+	var ease_in := 1.0 if dt <= 0 else 1 - exp(-dt * 7.0)
 	for j in joints:
 		pose[j] = pose.get(j, Vector3.ZERO).lerp(p.get(j, Vector3.ZERO), ease_in)
 		bend(j, pose[j])
 	hop = lerpf(hop, up * tall / 2, ease_in)
 	turn = spin if move == "spin" else lerp_angle(turn, spin, ease_in)
 	lean = lerpf(lean, tilt, ease_in)
-	position = home + Vector3(swing * .16, hop, 0)
+	shift = shift.lerp(away, ease_in)
+	position = home + shift + Vector3(swing * .1, hop, 0)
 	rotation = Vector3(0, face + turn, lean)

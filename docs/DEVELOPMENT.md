@@ -16,7 +16,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 * Quiet practice (`scripts/quiet_room.gd`, on each language's menu) asks questions until the player stops, with a summary every 20
   (`scripts/quiet.gd`, on top of `revision.gd`): at most 5 new words in 20, a missed word returns after 3 questions, and some words are spelled
   on a small board. It gives no HP or MP and seals no chapter words, but counts for the memory page. Above, `party.gd` and `dancer.gd` move the
-  player, two friends and four demons to the beat given in `data/dances.json`. Pieces are shuffled and each plays at least 80 seconds.
+  player, two friends and four demons to the beats listed in `data/dances.json`. Pieces are shuffled and each plays at least 80 seconds.
 * The journal sorts words by topic (`data/topics.txt`), by first sound or weakest first, eight to a page; each group can be revised on its own.
 * Reviews are spaced over real days (`scripts/learner.gd`): 1, 3, 7, 16, 35, 90. A word due today is "fading" and comes up first; after a slip
   it returns tomorrow. Known by heart = remembered on three later days. Daily revision is on each language's menu.
@@ -59,13 +59,13 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Journal topics | `data/topics.txt` | `tools/make_words.py` |
 | The portraits in the README | `tools/render_students.gd` (students, demons), `tools/render_roster.py` (the undead) | |
 | The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
-| 100 pieces for quiet practice | `tools/make_dances.py [first last]` | PULSE and DEPTH: how fast and how deep the loudness pulses, for concentration |
+| 100 pieces for quiet practice | recordings listed in `tools/study_music.tsv` | `tools/make_study_music.py <folder>`; PULSE and DEPTH: how fast and how deep the loudness pulses, for concentration |
 | Films between chapters | `scripts/film.gd` (SCENES: which before which chapter) | `tests/film_check.gd` |
 | The opening: Legion eats every word | `scripts/feast.gd` (words, the networks and the names of their layers), `shaders/net.gdshader`, `tools/make_world_fonts.py` for a word in a new script | `tests/intro_check.gd` |
 | Expressions, eyes, blinking | `scripts/face.gd`, `scripts/gaze.gd`, `scripts/blink.gd`; SHAPES in `tools/make_mazat_people.py` | `tests/people_check.gd` |
 | Hair and skirts that swing | `scripts/sway.gd`; Mazat's springs are in `data/springs.json`, written by `tools/make_mazat_people.py`, which hangs the skirts on them too | `tests/people_check.gd` |
 | A hand round a book, arms clear of the clothes | `tools/grip.py`; `fore` and `out` in `tools/make_mazat_people.py` (ARMS=1 measures) | |
-| Walking, jumping for joy | `tools/gait.py`, `scripts/joy.gd` | |
+| Walking, jumping for joy | `tools/walks.json` (recorded walks), LOOSE in `tools/gait.py` (how much the trunk moves), `scripts/joy.gd` | `tools/make_walks.py`, `tools/make_mazat_people.py` |
 | The demons' skin: hair, scales, leather … | HIDES, COVERED in `scripts/surface.gd`, `shaders/hide.gdshader`, `tools/make_hides.py` | |
 | Fire, blasts, portals | MANNERS in `scripts/effects.gd`, `tools/make_effects.py` | |
 | Sounds, music, gothic models | `tools/make_sounds.py`, `make_music.py`, `make_gothic.py` | |

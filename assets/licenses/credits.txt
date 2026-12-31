@@ -7,6 +7,10 @@ Surfaces: ambientCG.
 All of these are in the public domain (CC0). Thank you!
 The five students and the townspeople: made with Mazat by Maravilla Labs (MIT License).
 
+The students' walks: Carnegie Mellon University's motion capture library, mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.
+
+The music of quiet practice: Bach played by Kimiko Ishizaka (The Open Well-Tempered Clavier and Open Goldberg Variations, CC0); Haydn, Mozart and Beethoven recorded for Musopen (public domain).
+
 Fonts: Noto Sans CJK, and Noto Sans for Latin, Greek, Cyrillic, Arabic, Armenian, Bengali, Devanagari, Georgian, Hebrew, Khmer, Tamil and Thai (SIL Open Font License).
 
 The voices are made by computer: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0).

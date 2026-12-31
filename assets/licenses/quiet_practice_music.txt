@@ -1,0 +1,11 @@
+The 100 pieces in assets/music/dance were made from these recordings by tools/make_study_music.py, which cuts, evens out and modulates them.
+
+J. S. Bach: The Well-Tempered Clavier, Book 1, and the Goldberg Variations, BWV 988. Kimiko Ishizaka, piano.
+  Released under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+  https://archive.org/details/bach-well-tempered-clavier-book-1
+  https://archive.org/details/OpenGoldbergVariations
+Haydn: Quartet Op. 64 No. 5 "Lark". Mozart: Quartets K. 421 and K. 465, Symphony No. 40. Beethoven: Quartet Op. 18 No. 6. Recorded for Musopen.
+  Marked as public domain (https://creativecommons.org/publicdomain/mark/1.0/).
+  https://archive.org/details/MusopenCollectionAsFlac
+
+tools/study_music.tsv has the address of every file.

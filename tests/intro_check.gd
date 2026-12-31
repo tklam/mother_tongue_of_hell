@@ -29,12 +29,18 @@ func run() -> void:
 	var i = current_scene
 	var next := 1.4
 	var n := 0
-	var lid: Array = i.girl.find_children("*", "Blink", true, false)[0].lids[0] if not i.girl.find_children("*", "Blink", true, false).is_empty() else []
+	var lid: Array = []
+	check(i.feast != null and not i.stage.visible and i.jobs.size() > 20, "the film begins before the street is there")
 	var eaten: int = i.feast.words.size()
 	var ate := false
 	var seen := {}                    # the shots in which her eyes close while the camera is before her
 	while not i.titled and i.time < 55:
 		await process_frame
+		if lid.is_empty() and i.girl:
+			var lids: Array = i.girl.find_children("*", "Blink", true, false)
+			lid = lids[0].lids[0] if not lids.is_empty() else []
+		if i.feast == null and not i.stage.visible:
+			check(false, "the street is there when the feast is over")
 		ate = ate or (i.feast != null and i.feast.words.is_empty())
 		if not lid.is_empty() and lid[0].get_blend_shape_value(lid[1]) > .9 and i.cam.position.z < i.girl.position.z:
 			seen[i.shot_at] = true
@@ -45,6 +51,7 @@ func run() -> void:
 	check(i.titled and i.time < 50, "the film ends in the title after %.0f s" % i.time)
 	check(eaten > 100 and ate and i.feast == null, "first all %d words were eaten" % eaten)
 	check(seen.size() >= 4, "she blinks in %d shots that show her face" % seen.size())
+	check(i.jobs.is_empty() and i.stage.can_process() and i.city.chunks.size() == i.PARTS.size(), "all of the street was built")
 	check(i.friends.size() == 4, "all four friends are there")
 	check(i.foes.is_empty() and i.letters.is_empty(), "with nobody but the giant left")
 	for k in 90:

@@ -13,6 +13,7 @@ static var folder := "user://models"
 static var _made := {}             # name -> PackedScene, or null for a file that can't be used
 
 static var _strides := {}          # name -> metres a second its walk and its run are made for
+static var _strolls := {}          # name -> metres a second a student walks
 static var _soles := {}            # mesh -> the lowest points of a leg
 
 static func kind_of(who: String) -> String:
@@ -56,6 +57,12 @@ static func citizen(who: String) -> Node3D:
 	Gaze.teach(made)
 	Sway.teach(made, who)
 	return made
+
+## How many metres a second a student's walk is made for (tools/gait.py): slower or faster, the feet would slide.
+static func stroll(who: String) -> float:
+	if _strolls.is_empty():
+		_strolls = JSON.parse_string(FileAccess.get_file_as_string("res://data/walks.json"))
+	return _strolls.get(who, 1.0)
 
 static func forget(who: String) -> void:
 	_made.erase(who)

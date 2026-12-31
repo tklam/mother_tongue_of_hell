@@ -15,6 +15,8 @@ var way: Dictionary = WAYS.Player
 var time := randf() * 100
 var bend := 0.0                    # how far the body gives way just now, in degrees
 var speed := 0.0
+var anim: AnimationPlayer
+var stands := 1.0                  # 0 when walking: the feet have their own places then
 
 ## Gives a model its manner, if it has the bones. Call it before anything else that moves the arms.
 static func give(model: Node, who: String) -> Manner:
@@ -26,6 +28,7 @@ static func give(model: Node, who: String) -> Manner:
 	bones[0].add_child(m)
 	for a: AnimationPlayer in model.find_children("*", "AnimationPlayer", true, false):
 		a.speed_scale = m.way.pace
+		m.anim = a
 	return m
 
 ## Bends the body: forward when landing (above 0), back when something flies from the hands (below 0).
@@ -50,9 +53,11 @@ func _process_modification_with_delta(dt: float) -> void:
 	var drift: Vector3 = Vector3(sin(a * .83), sin(a * .57 + 1) * 1.6, sin(a * .71 + 2)) * way.sway
 	# Now and then the eyes go somewhere else, and the head with them.
 	var look: Vector3 = Vector3(sin(a * .41 + 4) * 1.5, (smoothstep(.2, .6, sin(a * .67)) - smoothstep(.3, .7, sin(a * .49 + 3))) * 7, sin(a * .37) * 2) * way.sway
+	var walks := is_instance_valid(anim) and anim.current_animation in ["walk", "jog"]
+	stands = move_toward(stands, 0.0 if walks else 1.0, dt * 4)
 	for side in 2:
 		var leg: String = ["thigh_l", "thigh_r"][side]
-		turn(s, leg, Vector3(-way.feet[1 + side], 0, way.feet.x * (1 if side == 0 else -1)))
+		turn(s, leg, Vector3(-way.feet[1 + side], 0, way.feet.x * (1 if side == 0 else -1)) * stands)
 	var lean: Vector3 = way.lean + drift + Vector3(bend, 0, 0)
 	turn(s, "spine_01", lean * .5)
 	turn(s, "spine_03", lean * .5)

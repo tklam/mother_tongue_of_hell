@@ -31,12 +31,14 @@ Every word comes with its reading and its English meaning. For Android and PC.
 ## Your vocabulary journal
 * Browse the words you have met by topic, by first sound or weakest first, and tap one to hear it.
 * Revise any group with quick listening, recall and matching questions.
-* **Quiet practice, with music:** no fights and no clock. New words a few at a time, questions and spelling for as long as you like, while you, your friends and the demons dance to 100 pieces of music, [written for concentration](#music-for-concentration).
+* **Quiet practice, with music:** no fights and no clock. New words a few at a time, questions and spelling for as long as you like, while you, your friends and the demons dance to 100 pieces by Bach, Haydn, Mozart and Beethoven, [prepared for concentration](#music-for-concentration).
 * Do a daily revision of the words that are due, without playing a chapter.
 * See how many words you have learnt, and how many you know by heart.
 
 ## Music for concentration
-The 100 pieces of quiet practice are bright, steady and without words, and their loudness pulses gently 16 times a second. There is some
+The 100 pieces of quiet practice are real recordings of Baroque and Classical music without words: most of Bach's *Well-Tempered Clavier*, book 1, and
+*Goldberg Variations* on the piano, and movements by Haydn, Mozart and Beethoven, mostly for string quartet. Loud and soft are evened out, so that nothing startles you, and
+the sound above the bass pulses gently 16 times a second. There is some
 research behind that: in [a 2024 study in *Communications Biology*](https://pmc.ncbi.nlm.nih.gov/articles/PMC11499863/), music with pulses in this
 "beta" range helped people stay attentive over time more than the same music with slower or faster pulses, mainly people with more ADHD symptoms.
 
@@ -126,7 +128,8 @@ Replace the characters and demons with your own from Blender or any program that
 
 ## Credits
 Buildings and props: KayKit and Kenney. The five students and the townspeople: made with [Mazat](https://github.com/maravillalabs/mazat) (MIT). The undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal
-Animation Library. Surfaces: ambientCG. All CC0 but the students and the townspeople; licences in `assets/licenses/`. Demons, gothic pieces, sounds and music are made by the scripts in `tools/`.
+Animation Library. Surfaces: ambientCG. All CC0 but the students and the townspeople; licences in `assets/licenses/`. Demons, gothic pieces, sounds and the music of the adventure are made by the scripts in `tools/`.
+Music of quiet practice: Kimiko Ishizaka (Bach; CC0) and Musopen (Haydn, Mozart, Beethoven; public domain). The students' walks: Carnegie Mellon University's motion capture library (mocap.cs.cmu.edu).
 Made with Godot Engine (MIT licence, https://godotengine.org/license). Fonts: Noto Sans CJK, and Noto Sans for ten more scripts in the opening (SIL OFL).
 Voices are machine-generated: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and
 hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0). Readings: pypinyin, ToJyutping.

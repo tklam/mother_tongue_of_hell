@@ -28,6 +28,7 @@ for S in "LR":
 NAMES = {"J_Bip_" + k: v for k, v in NAMES.items()}
 NAMES.update(J_Adj_L_FaceEye="eye_l", J_Adj_R_FaceEye="eye_r")
 SPRINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "springs.json")
+WALK = os.path.join(os.path.dirname(SPRINGS), "walks.json")                # how fast everybody walks, in metres a second
 
 def only(*os_):
     bpy.ops.object.select_all(action="DESELECT")
@@ -106,7 +107,7 @@ def springs(path, rig, meshes, bare):
         chains.append(dict(tip=tip, bones=names, skirt=is_skirt, stiffness=first["stiffness"], drag=first["dragForce"], radius=round(first["hitRadius"], 4), hits=[h for g in q.get("colliderGroups", []) for h in sp["colliderGroups"][g]["colliders"]]))
     return chains, hits
 
-def hang(o, rig, chains, most=.34):
+def hang(o, rig, chains, most=.34, below=.02):
     """Hangs a skirt, or the tails of a coat, on Mazat's skirt springs. The higher up, the more it stays with the body; and part of it always
     goes with the legs, or they would come through."""
     B = rig.data.bones; middle = B["pelvis"].head_local; around = []
@@ -121,7 +122,7 @@ def hang(o, rig, chains, most=.34):
         a = math.atan2(v.co.x - middle.x, v.co.y - middle.y); i = next((i for i, x in enumerate(around) if x[0] > a), 0); left, right = around[i - 1], around[i]
         gap = (right[0] - left[0]) % math.tau or 1; t = ((a - left[0]) % math.tau) / gap; t = t * t * (3 - 2 * t); new = {}
         for (_, names, z), share in ((left, 1 - t), (right, t)):
-            down = min(1, max(0, (z[0] - .02 - v.co.z) / .22)); down = down * down * (3 - 2 * down) * most
+            down = min(1, max(0, (z[0] - below - v.co.z) / .22)); down = down * down * (3 - 2 * down) * most
             if down <= 0 or share <= 0: continue
             q = next((k for k in range(1, len(z)) if v.co.z > z[k]), len(z)); top = z[q - 1]; low = z[q] if q < len(z) else z[-1] - .07; along = min(1, max(0, (top - v.co.z) / (top - low)))
             w = {names[q - 1]: 1.0}
@@ -135,6 +136,63 @@ def hang(o, rig, chains, most=.34):
         for g in o.vertex_groups: g.remove([v.index])
         for k, x in best: (o.vertex_groups.get(k) or o.vertex_groups.new(name=k)).add([v.index], x / total, "REPLACE")
     print("HANG", o.name, n, "of", len(o.data.vertices), "points on the springs")
+
+def follow(rig, chains):
+    """The springs of a skirt hang on the thigh behind them, not on the hips: a lifted leg takes its side of the skirt along."""
+    only(rig); bpy.ops.object.mode_set(mode="EDIT"); e = rig.data.edit_bones
+    for c in chains:
+        if c["skirt"]: b = e[c["bones"][0]]; b.use_connect = False; b.parent = e["thigh_l" if b.head.x > 0 else "thigh_r"]
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+def over_legs(o, rig, skin, room=.014, hem=.05, above=.15):
+    """A skirt that ends about the knee: it keeps off the skin, and the skin that it always hides is taken away, so that nothing can come
+    through."""
+    B = rig.data.bones; hip = {s: B["thigh_" + s].head_local.copy() for s in "lr"}; knee = {s: B["calf_" + s].head_local.copy() for s in "lr"}
+    smooth = lambda x: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, x)))
+    tree = BVHTree.FromPolygons([v.co for v in skin.data.vertices], [tuple(p.vertices) for p in skin.data.polygons]); moved = 0
+    for v in o.data.vertices:
+        low = smooth((hip["l"].z - .08 - v.co.z) / .14)
+        if low <= 0: continue
+        for s in "lr":                             # off the skin
+            k = min(1, max(0, (hip[s].z - v.co.z) / (hip[s].z - knee[s].z))); axis = hip[s].lerp(knee[s], k); way = Vector((v.co.x - axis.x, v.co.y - axis.y, 0))
+            if way.length < .001 or (v.co.x > 0) != (s == "l"): continue
+            hit = tree.ray_cast(Vector((axis.x, axis.y, v.co.z)), way.normalized(), .3)
+            if hit[0] is None: continue
+            need = Vector((hit[0].x - axis.x, hit[0].y - axis.y, 0)).length + room * low
+            if way.length < need: v.co += way.normalized() * (need - way.length); moved += 1
+    cloth = BVHTree.FromPolygons([v.co for v in o.data.vertices], [tuple(p.vertices) for p in o.data.polygons]); names = {g.index: g.name for g in skin.vertex_groups}; hidden = set()
+    for v in skin.data.vertices:
+        g = max(v.groups, key=lambda g: g.weight, default=None)
+        if not g or names[g.group] not in ("thigh_l", "thigh_r"): continue
+        s = names[g.group][-1]
+        if v.co.z < knee[s].z + above: continue                           # seen when the knee lifts the hem
+        k = min(1, max(0, (hip[s].z - v.co.z) / (hip[s].z - knee[s].z))); axis = hip[s].lerp(knee[s], k); way = Vector((v.co.x - axis.x, v.co.y - axis.y, 0)).normalized()
+        if all(cloth.ray_cast(Vector((axis.x, axis.y, v.co.z - d)), way, .5)[0] is not None for d in (0, hem)): hidden.add(v.index)
+    import bmesh; b = bmesh.new(); b.from_mesh(skin.data); b.verts.ensure_lookup_table(); gone = [f for f in b.faces if all(v.index in hidden for v in f.verts)]; n = len(gone)
+    bmesh.ops.delete(b, geom=gone, context="FACES"); b.to_mesh(skin.data); b.free()
+    print("LEGS", o.name, "hem", round(min(v.co.z for v in o.data.vertices), 3), "knee", round(knee["l"].z, 3), moved, "points moved off the skin,", n, "hidden faces of", n + len(skin.data.polygons), "taken away")
+
+def worn_over(top, rig, skirt, room=.007):
+    """The hem of a jacket that hangs over a skirt moves as the skirt under it does, or the skirt would come through."""
+    B = rig.data.bones; z = B["thigh_l"].head_local.z; mid = B["pelvis"].head_local; faces = [tuple(p.vertices) for p in skirt.data.polygons]; tree = BVHTree.FromPolygons([v.co for v in skirt.data.vertices], faces)
+    theirs = {g.index: g.name for g in skirt.vertex_groups}; mine = {g.index: g.name for g in top.vertex_groups}; n = 0
+    for v in top.data.vertices:
+        k = min(1, max(0, (z + .10 - v.co.z) / .07)); way = Vector((v.co.x - mid.x, v.co.y - mid.y, 0)); was = {mine[g.group]: g.weight for g in v.groups if g.weight > 0}
+        if k <= 0 or sum(w for q, w in was.items() if q.split("_")[0] in ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")) > .3: continue
+        hit = tree.ray_cast(Vector((mid.x, mid.y, v.co.z)), way.normalized(), .5)
+        if hit[0] is None: hit = tree.find_nearest(v.co)
+        far = Vector((hit[0].x - mid.x, hit[0].y - mid.y, 0)).length
+        if way.length < far - .012: continue                  # tucked in
+        if way.length < far + room: v.co += way.normalized() * (far + room - way.length) * k
+        new = {}; near = [(1 / ((skirt.data.vertices[i].co - hit[0]).length + .002), skirt.data.vertices[i]) for i in faces[hit[2]]]; total = sum(x for x, _ in near)
+        for x, q in near:
+            for g in q.groups: new[theirs[g.group]] = new.get(theirs[g.group], 0) + g.weight * x / total
+        a, b = sum(was.values()) or 1, sum(new.values()) or 1; mix = {q: w / a * (1 - k) for q, w in was.items()}
+        for q, w in new.items(): mix[q] = mix.get(q, 0) + w / b * k
+        best = sorted(mix.items(), key=lambda x: -x[1])[:4]; total = sum(w for _, w in best); n += 1
+        for g in top.vertex_groups: g.remove([v.index])
+        for q, w in best: (top.vertex_groups.get(q) or top.vertex_groups.new(name=q)).add([v.index], w / total, "REPLACE")
+    print("OVER", top.name, n, "points move with the skirt")
 
 def picture(m):
     """The colour picture of a material, with its tint."""
@@ -342,6 +400,8 @@ def badge(old, rig, clothes, down, k):
     t.links.new(x.outputs["Color"], b.inputs["Base Color"])
     me.materials.append(m); to_rig(o, rig); print("BADGE", img.name, img.size[:]); return o
 
+SHORT = ("Player", "Rogue")                       # skirts that end about the knee
+
 def build(name, c):
     town = c.get("town", False); most = MOST[town]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -392,14 +452,22 @@ def build(name, c):
     face, white = (next(o for o in rest if o.name.startswith(n)) for n in ("Face_00", "EyeWhite"))      # the lids: one piece, and the lashes
     only(face, white); bpy.ops.object.join(); rest.remove(white)
     rest += sewn
-    for o in swings + sewn: hang(o, rig, chains)
+    if name in SHORT or sewn:
+        follow(rig, chains)
+        for q in chains:
+            if q["skirt"]: q["hits"] = [h for h in q["hits"] if not hits[h]["bone"].startswith("thigh")]      # they go with it now; two that push each other only shake
+        for o in swings + [x for x in sewn if "print" not in x.data.materials[0].name]: over_legs(o, rig, next(p for p in rest if p.name.startswith("Body_00")))
+    for o in swings + sewn: hang(o, rig, chains, .22 if o in sewn else .34, .1 if name in SHORT else .02)      # nothing may lift the waist
+    if name in SHORT:
+        for o in cloth:
+            if o.name.startswith("Tops"): worn_over(o, rig, swings[0])
     for o in rest: to_rig(o, rig)
     theirs, acts = bring(os.path.join(OLD, name + ".glb")); src = next(o for o in theirs if o.type == "ARMATURE"); bpy.context.view_layer.update()
     if c.get("town"): acts = [a for a in acts if a.name.split("_Human")[0].split(".")[0] in ("idle", "talk", "run")]
     swing, made = motions(rig, src, acts, c.get("fore", 0), ("_l", "_r") if name == "Mage" else ("_l",), c.get("out", (0, 0)))
     for i, (n, a) in enumerate(made):              # a real walk; the old one is a jog, which only the player has a use for
         if n == "walk" and not town:
-            made[i] = (n, gait.stroll(rig, a, {"Mage": ("_l", "_r"), "Player": (), "Barbarian": ()}.get(name, ("_l",))))
+            new, fast = gait.stroll(rig, a, name, {"Mage": ("_l", "_r"), "Player": (), "Barbarian": ()}.get(name, ("_l",)), [max(4, x) for x in c.get("out", (0, 0))], .74 if name == "Mage" else 1); made[i] = (n, new)
             if name == "Player": made.append(("jog", a))
             break
     if os.environ.get("ARMS"): print("ARMS", name, c.get("fore", 0), through(rig, next(o for o in rest if o.name.startswith("Body_00")), cloth + [o for o in sewn if "print" not in o.data.materials[0].name], made))
@@ -424,6 +492,7 @@ def build(name, c):
     os.makedirs(OUT, exist_ok=True); path = os.path.join(OUT, name + ".glb"); bpy.ops.object.select_all(action="DESELECT")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_animation_mode="NLA_TRACKS", export_force_sampling=False, export_apply=False, export_morph_normal=False)
     if os.environ.get("KEEP") and not town: keep(name)
+    if not town: speeds = json.load(open(WALK)) if os.path.exists(WALK) else {}; speeds[name] = round(fast * k, 3); json.dump(speeds, open(WALK, "w"), sort_keys=True)
     every = json.load(open(SPRINGS)) if os.path.exists(SPRINGS) else {}; every[name] = dict(chains=chains, hits=hits); json.dump(every, open(SPRINGS, "w"), indent=None, separators=(",", ":"), sort_keys=True)
     print("PERSON", name, sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons), "triangles", os.path.getsize(path) // 1024, "KB", "scale", round(k, 3))
 

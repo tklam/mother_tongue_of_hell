@@ -6,9 +6,8 @@ extends SubViewportContainer
 ## Who may stand where: small ones to the front.
 const FRONT := ["imp", "hound", "bones", "rogue", "witch"]
 const BACK := ["brute", "wraith", "gazer", "knight", "necromancer", "titan", "boss"]
-const LIGHTS := {"waltz": [Color(.95, .8, .6), Color(.45, .35, .8)], "lofi": [Color(1, .65, .35), Color(.3, .35, .7)], "bossa": [Color(1, .6, .35), Color(.1, .7, .65)],
-	"synthwave": [Color(1, .15, .65), Color(.1, .6, 1)], "chip": [Color(.3, 1, .4), Color(1, .8, .15)], "jig": [Color(.45, .95, .35), Color(1, .55, .2)],
-	"tango": [Color(1, .1, .12), Color(.65, .3, .1)], "reggae": [Color(1, .8, .1), Color(.15, .8, .25)], "disco": [Color(1, .35, .85), Color(1, .75, .2)], "swing": [Color(1, .75, .35), Color(.75, .15, .2)]}
+const LIGHTS := {"prelude": [Color(1, .8, .5), Color(.4, .45, .8)], "fugue": [Color(.65, .6, 1), Color(.95, .65, .45)], "variation": [Color(1, .7, .55), Color(.35, .65, .7)],
+	"quartet": [Color(1, .75, .4), Color(.6, .3, .35)], "symphony": [Color(1, .85, .6), Color(.5, .35, .75)]}
 const TOGETHER := .35              # how often they all do the same
 
 var world := SubViewport.new()
@@ -61,7 +60,7 @@ func invite(song: Dictionary) -> void:
 	for d in dancers:
 		d.queue_free()
 	dancers.clear()
-	var colours: Array = LIGHTS.get(song.style, LIGHTS.lofi)
+	var colours: Array = LIGHTS[song.style]
 	for i in 2:
 		lamps[i].light_color = colours[i]
 	floor_mat.set_shader_parameter("one", colours[0])

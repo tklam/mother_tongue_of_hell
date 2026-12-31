@@ -70,6 +70,17 @@ func _initialize() -> void:
 	check(g.mode == g.Mode.QUIET and root.disable_3d and g.song() == "", "the town is not drawn, its music stops")
 	check(room.party.dancers.size() == 7 and room.party.dancers[0].kind == "Player" and room.party.dancers.all(func(d): return not d.joints.is_empty()) and q.asked == 0 and q.taught == 1, "the player, two friends and four demons dance, and a beginner is taught a word first")
 	await snap("new")
+	var even := true
+	for i in 100:
+		room.song = songs[i]
+		var was_at := room.beat_at(0)
+		for k in 400:
+			var b := room.beat_at(k * float(songs[i].seconds) * 2.0 / 400)
+			even = even and b >= was_at and b - was_at < 3
+			was_at = b
+		even = even and absf(room.beat_at(songs[i].beats[5]) - 6) < .01
+	room.song = songs[int(room.sound.stream.resource_path.get_file())]
+	check(even, "the beats of every piece run on, also from one round to the next")
 	var hp: int = g.hp
 	var mp: int = g.mp
 	var rests := 0

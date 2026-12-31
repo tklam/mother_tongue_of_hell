@@ -252,8 +252,11 @@ func _process(dt: float) -> void:
 		var hang: Vector3 = w[1] + Vector3(sin(time * .5 + w[5]) * .25, sin(time * .7 + w[5] * 2) * .2, 0)
 		var k := clampf((time - w[2]) / w[3], 0, 1)
 		var eye := get_viewport().get_camera_3d()
-		l.modulate.a = smoothstep(0.0, 1.0, time * 1.4 - fposmod(w[5], 1.0)) * (smoothstep(1.5, 4.5, eye.global_position.distance_to(l.global_position)) if eye else 1.0)
-		l.outline_modulate.a = l.modulate.a * .6
+		# Every new shade makes the letters be laid out again, which a phone can't do for all of them in every frame.
+		var seen := snappedf(smoothstep(0.0, 1.0, time * 1.4 - fposmod(w[5], 1.0)) * (smoothstep(1.5, 4.5, eye.global_position.distance_to(l.global_position)) if eye else 1.0), .1)
+		if absf(l.modulate.a - seen) > .01:
+			l.modulate.a = seen
+			l.outline_modulate.a = seen * .6
 		if k >= 1:
 			l.queue_free()
 			words.erase(w)

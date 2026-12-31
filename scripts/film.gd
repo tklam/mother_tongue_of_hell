@@ -1,7 +1,7 @@
 class_name Film
 extends Control
-## A short film between two chapters, played live like the opening: a full scene where a new act begins and
-## at the very end, and a few seconds of arriving everywhere else. A touch skips it. It has a small world of
+## A short film between two chapters, played live like the opening: every chapter has a scene of its own, and a longer one where a new act
+## begins and at the very end. A touch skips it. It has a small world of
 ## its own; the town of the game is not drawn meanwhile.
 ## Everything happens at a set second (`cue`), so a film that is skipped leaves nothing waiting.
 
@@ -12,13 +12,14 @@ const SPOKEN := [["ja", "ことば"], ["ko", "말"], ["zht", "語言"], ["yue", 
 const FRIENDS := [["Mage", -1.5, .7], ["Barbarian", -.75, .25], ["Knight", .8, .3], ["Rogue", 1.55, .75]]     # who, and where beside her
 const TOWN := ["granny", "grandpa", "mother", "engineer", "teacher", "doctor", "singer", "farmer", "driver", "boss", "artist", "scientist"]
 const GLAD := ["engineer", "teacher", "singer", "farmer", "driver", "artist", "scientist"]      # who jumps for joy at the end
-const SCENES := {4: "anchor", 11: "factory", 15: "legion", 18: "leap", 23: "ending"}      # before which chapter, counted from 0
+const SCENES := {1: "stones", 2: "school", 3: "fire", 4: "anchor", 5: "graves", 6: "vigil", 7: "woods", 8: "knight", 9: "pass", 10: "sea", 11: "factory", 12: "tower", 13: "answer", 14: "rows", 15: "legion",
+	16: "voice", 17: "line", 18: "leap", 19: "mirrors", 20: "library", 21: "token", 22: "master", 23: "ending"}      # before which chapter, counted from 0
 const PLACES := {"anchor": "suburb", "factory": "industrial", "legion": "outpost", "leap": "outpost", "ending": "downtown"}
 const SONGS := {"anchor": "siege", "factory": "battle", "legion": "titan", "leap": "hunt", "ending": "explore"}
 
 var game: Node
 var number := 0                    # the chapter to come; one more than the last for the ending
-var scene := "arrival"
+var scene := ""
 var place := "downtown"
 var clock := -1.0                  # below 0 until the street stands
 var length := 5.0
@@ -41,6 +42,7 @@ var from := [Vector3.ZERO, Vector3.ZERO]     # where the camera is and looks,
 var to := [Vector3.ZERO, Vector3.ZERO]       # and where both go
 var shot_at := 0.0
 var shot_for := 1.0
+var path := Callable()             # or a way of its own: 0 to 1 -> [where, what it looks at]
 var girl: Node3D
 var body: AnimationPlayer
 var sealer := Sealer.new()
@@ -60,8 +62,8 @@ static func before(n: int) -> bool:
 func open(g: Node, n: int) -> void:
 	game = g
 	number = n
-	scene = SCENES.get(n, "arrival")
-	place = PLACES[scene] if scene != "arrival" else String(game.tale.chapters[n].theme)
+	scene = SCENES[n]
+	place = PLACES[scene] if PLACES.has(scene) else String(game.tale.chapters[n].theme)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	build_stage()
@@ -272,8 +274,28 @@ func shot(at: float, a: Vector3, look: Vector3, b: Vector3, look_b: Vector3, sec
 	cue(at, func():
 		from = [a, look]
 		to = [b, look_b]
+		path = Callable()
 		shot_at = at
 		shot_for = secs)
+
+## The camera goes its own way: `way` turns 0 to 1 into where it is and what it looks at.
+func glide(at: float, secs: float, way: Callable) -> void:
+	cue(at, func():
+		path = way
+		shot_at = at
+		shot_for = secs)
+
+## Walks one of the five to a place, at the pace that the walk is made for, so that no foot slides.
+func stroll(at: float, n: Node3D, who: String, goal: Vector3, hurry := 1.1) -> void:
+	cue(at, func():
+		var start := n.position
+		var way := Vector3(goal.x - start.x, 0, goal.z - start.z)
+		var a: AnimationPlayer = n.find_children("*", "AnimationPlayer", true, false)[0]
+		move(n, "walk", hurry / a.speed_scale)
+		n.rotation.y = atan2(way.x, way.z)
+		var t := n.create_tween()
+		t.tween_method(func(k: float): n.position = city.settle(start + way * k), 0.0, 1.0, way.length() / (Wardrobe.stroll(who) * hurry))
+		t.tween_callback(move.bind(n, "idle")))
 
 func sound(at: float, s: String, pitch := 1.0) -> void:
 	cue(at, func(): game.play(s, pitch))
@@ -305,6 +327,9 @@ func act_title(at: float) -> void:
 	var c: Dictionary = game.tale.chapters[number]
 	title(at, "ACT %d" % int(c.act), String(game.tale.acts[int(c.act)]).to_upper(), "Chapter %d: %s" % [number + 1, c.title])
 
+func chapter_title(at: float) -> void:
+	title(at, "CHAPTER %d" % (number + 1), String(game.tale.chapters[number].title).to_upper())
+
 func done_at(secs: float) -> void:
 	length = secs
 	fade(secs - .6, 1.0, .5)
@@ -312,38 +337,501 @@ func done_at(secs: float) -> void:
 
 # ---------------------------------------------------------------- the films
 
-## She walks into the next place; its demons are there already.
-func film_arrival() -> void:
-	var c: Dictionary = game.tale.chapters[number]
-	title(1.2, "CHAPTER %d" % (number + 1), String(c.title).to_upper())
-	move(girl, "walk", 1.35)
-	Face.show(girl, "startled", .5)
-	cue(1.1, func(): Face.show(girl, "angry", .6))
-	walkers.append([girl, -1.18, -99, Callable()])
-	var kinds: Array = c.kinds
+## Chapter 2, blue stones: words glow in the dark street, and one of them comes to her hand.
+func film_stones() -> void:
+	girl.position = on(0, 0, 1)
+	Face.show(girl, "startled", .4)
+	for i in 6:
+		var at := on([.5, -2.2, 2.6, -1.2, 1.7, -3][i], .25, [4.6, 3, -1, -5, -8, -10][i])
+		var stone := Effects.crystal(Color(.3, .6, 1), Vector3(.16, .3, .16), 1.6)
+		stage.add_child(stone)
+		stone.position = at
+		Effects.halo(stage, Color(.3, .6, 1), 1.2, .7, at)
+	stroll(0, girl, "Player", Vector3(.15, 0, 3.5))
+	shot(0, on(.9, .3, 6.1), on(.3, .7, 2.5), on(1.0, .35, 6.4), on(.2, .9, 2.5), 2.8)
+	cue(1.7, func():
+		var l := letter(game.learner.pool.pick_random(), on(.45, .5, 4.4), Color(.6, .85, 1), 40)
+		game.play("ding", .8)
+		var t := l.create_tween()
+		t.tween_property(l, "position", on(.42, 1.35, 3.75), 2.0).set_trans(Tween.TRANS_SINE))
+	cue(2.9, func(): Face.show(girl, "smile", .8))
+	shot(2.8, on(-.2, 1.35, 5.7), on(.28, 1.3, 3.6), on(-.1, 1.4, 5.4), on(.28, 1.35, 3.6), 2.0)
+	cue(4.7, func():
+		var eye := demon("gazer", .4, -5)
+		walkers.append([eye, 1.2, -2.5, Callable()])
+		game.play("growl", .9)
+		Face.show(girl, "startled", 1.0))
+	shot(4.8, on(-.8, 1.7, 5.3), on(.3, 1.5, -3), on(-.6, 1.7, 4.8), on(.4, 1.6, -4), 2.4)
+	chapter_title(3.0)
+	done_at(7.2)
+
+## Chapter 3, the schoolhouse: two friends on the way to school, and what follows them along the fence.
+func film_school() -> void:
+	girl.position = on(-.45, 0, 7)
+	var friend := person("Mage", .5, 7.5)
+	stroll(0, girl, "Player", Vector3(-.45, 0, -4), .85)
+	stroll(0, friend, "Mage", Vector3(.5, 0, -4), 1.25)
+	Gaze.follow(friend, girl)
+	Gaze.follow(girl, friend)
+	Face.show(friend, "smile", .8)
+	Face.show(girl, "smile", .7)
+	cue(.6, func(): Face.speak(friend, 1.6))
+	glide(0, 3.4, func(k): return [on(3.6 - .8 * k, 1.25, 3.4 - 3.0 * k), on(0, 1.0, 6.9 - 3.0 * k)])      # beside them all the way
+	for i in 2:
+		cue(3.1, func():
+			var d := demon("hound", [-2.6, 2.4][i], [9.5, 11.0][i])
+			d.rotation.y = PI
+			walkers.append([d, -1.5, 6.0, Callable()]))
+	shot(3.4, on(.2, 1.1, -.6), on(0, 1.1, 8), on(.1, 1.2, -1.6), on(0, 1.2, 8), 3.4)      # from the front: behind them, something else
+	sound(3.6, "growl", 1.1)
+	cue(4.4, func():
+		for n in [girl, friend]:
+			Face.show(n, "startled", .9))
+	chapter_title(1.4)
+	done_at(6.9)
+
+## Chapter 4, the first anchor: seen from the fire, in which she is very small.
+func film_fire() -> void:
+	gate = anchor(0, -7)
+	girl.position = on(0, 0, 8)
+	stroll(.4, girl, "Player", Vector3(0, 0, 4.4))
+	Face.show(girl, "angry", .5)
+	glide(0, 3.6, func(k):
+		var a: float = lerpf(3.5, 2.3, k)
+		return [on(0, 0, -7) + Vector3(sin(a) * 7.0, 2.2 + .8 * k, cos(a) * 7.0), on(0, 1.2, -4 + 5 * k)])        # round the hole
+	for i in 3:
+		var d := demon(["imp", "hound", "gazer"][i], [-2.6, 2.7, 0][i], [-4.4, -5, -9.0][i])
+		d.rotation.y = [2.2, -1.9, 0][i]
+		cue(3.3 + .15 * i, func(): d.create_tween().tween_property(d, "rotation:y", 0.0, .4))        # they have noticed her
+	sound(3.4, "growl", .7)
+	shot(3.6, on(-.75, .7, 8.0), on(.1, 1.4, -7), on(-.65, .6, 7.4), on(.1, 2.2, -7), 3.4)
+	cue(4.4, func(): sealer.take("gate"))
+	cue(4.6, strike)
+	chapter_title(3.9)
+	done_at(7.4)
+
+## Chapter 6, the graveyard: they get up to look for their names.
+func film_graves() -> void:
+	girl.position = on(0, 0, 3)
+	Face.show(girl, "sad", .6)
+	stroll(0, girl, "Player", Vector3(0, 0, .6), .8)
+	glide(0, 3.0, func(k): return [on(-1.9 + 1.2 * k, .3 + .2 * k, 6.5 - 2.0 * k), on(.1, .9, 0)])
+	var names: Array[Label3D] = []
+	for i in 7:
+		var l := letter("？" if i % 2 else game.learner.pool.pick_random(), on([-2.2, 1.9, -1.0, 2.8, -3.4, 1.0, -.2][i], .7, [-1, -2, -4.5, -5, -5.5, -7, -9][i]), Color(.6, .9, .8, .8), 80)
+		names.append(l)
+	cue(2.2, func():
+		for l in names:
+			l.create_tween().tween_property(l, "modulate:a", 0.0, randf_range(.2, .9))
+			l.create_tween().tween_property(l, "outline_modulate:a", 0.0, .3)
+		game.play("rise", .7))
 	for i in 5:
-		var side := -1 if i % 2 else 1
-		var d := demon(kinds[i % kinds.size()], side * (1.6 + i * .7), -13 - i * 3.2)
-		walkers.append([d, [.9, .0, .7, .0, 1.1][i], -7.5, Callable()])
-	if c.goal in ["rift", "reach"]:
-		gate = anchor(0, -26, c.has("gate"), Color(1, .25, .1) if c.goal == "rift" else Color(.3, 1, .5))
-	elif c.goal == "words":
+		cue(2.7 + .38 * i, func():
+			var d := demon("wraith" if i == 4 else "bones", [-2.0, 1.8, -.9, 2.6, .2][i], [-1.6, -2.6, -4.6, -5.4, -8][i])
+			d.rising = 1.0
+			game.play("rise", 1.1 + .1 * i))
+	shot(3.0, on(1.4, 2.6, 5.0), on(-.2, .6, -4), on(1.0, 3.6, 4.6), on(-.1, .5, -5), 3.8)
+	cue(3.4, func(): Face.show(girl, "startled", 1.0))
+	chapter_title(3.8)
+	done_at(7.4)
+
+## Chapter 7, the vigil: five round one fire, back to back, and the camera goes round them once.
+func film_vigil() -> void:
+	var middle := on(0, 0, 1)
+	var fire := Effects.halo(stage, Color(1, .5, .15), 1.7, .9, middle + Vector3.UP * .3)
+	fire.name = "Fire"
+	var lamp := OmniLight3D.new()
+	lamp.light_color = Color(1, .6, .25)
+	lamp.light_energy = 3
+	lamp.omni_range = 8
+	stage.add_child(lamp)
+	lamp.position = middle + Vector3.UP * .7
+	var all: Array = [girl]
+	for f in FRIENDS:
+		all.append(person(f[0], 0, 0))
+	for i in 5:
+		var a := TAU * i / 5
+		all[i].position = on(sin(a) * 1.5, 0, 1 + cos(a) * 1.5)
+		all[i].rotation.y = a
+		Face.show(all[i], ["angry", "startled", "angry", "angry", "startled"][i], .6)
+		if all[i] != girl:
+			for b in all[i].find_children("*Journal*", "MeshInstance3D", true, false):
+				b.visible = false
+	glide(0, 5.2, func(k):
+		var a: float = -.5 + 4.4 * k
+		return [on(0, 0, 1) + Vector3(sin(a) * 4.4, 1.5 - .5 * k, cos(a) * 4.4), on(0, 1.0, 1)])
+	for i in 6:
+		var a := TAU * i / 6 + .4
+		var d := demon(["bones", "rogue", "wraith"][i % 3], sin(a) * 11, 1 + cos(a) * 11)
+		d.rotation.y = a + PI
+		cue(1.6, func(): d.create_tween().tween_property(d, "position", on(sin(a) * 6.5, 0, 1 + cos(a) * 6.5), 5.0))
+	for i in 3:
+		sound(.8 + 1.1 * i, "ding", .4)          # nearly midnight
+	sound(3.8, "growl", .6)
+	shot(5.2, on(.2, 6.2, 5.4), on(0, 0, 1), on(.1, 9.0, 4.0), on(0, 0, .8), 2.4)
+	chapter_title(4.6)
+	done_at(7.6)
+
+## Chapter 8, the woods: from the tree tops, and someone keeps step with her.
+func film_woods() -> void:
+	girl.position = on(0, 0, 6)
+	stroll(0, girl, "Player", Vector3(0, 0, -2))
+	glide(0, 3.6, func(k): return [on(.6, 8.5 - 2.5 * k, 7.4 - 3.4 * k), on(0, 0, 5.2 - 3.6 * k)])        # straight down on her
+	var hound := demon("hound", 2.3, 8)
+	hound.rotation.y = PI
+	walkers.append([hound, -1.15, -3, Callable()])
+	for i in 16:                       # leaves; but they are letters
+		cue(.2 + i * .22, func():
+			var at := on(randf_range(-3, 3), randf_range(5, 7), randf_range(-2, 5))
+			var l := letter(game.learner.pool.pick_random(), at, Color(.75, .85, .4), 50)
+			var t := l.create_tween().set_parallel()
+			t.tween_property(l, "position", at + Vector3(randf_range(-1, 1), -5.5, randf_range(-1, 1)), 3.6).set_trans(Tween.TRANS_SINE)
+			t.tween_property(l, "modulate:a", 0.0, .6).set_delay(3.0)
+			t.tween_property(l, "outline_modulate:a", 0.0, .6).set_delay(3.0))
+	shot(3.6, on(-1.0, 1.35, .2), on(0, 1.35, 2.4), on(-.8, 1.35, -.6), on(.1, 1.35, 1.6), 1.6)
+	cue(3.9, func(): Face.show(girl, "startled", .8))
+	cue(4.4, func(): girl.create_tween().tween_property(girl, "rotation:y", PI - .9, .6))       # what was that?
+	shot(5.2, on(-1.5, 1.6, 3.4), on(1.7, .8, .4), on(-1.3, 1.6, 3.2), on(1.9, .8, 0), 2.2)
+	sound(5.1, "growl", 1.2)
+	chapter_title(2.0)
+	done_at(7.4)
+
+## Chapter 9, the second anchor: a knight in old armour, who waits.
+func film_knight() -> void:
+	gate = anchor(0, -13)
+	var knight := demon("knight+", 0, -6.2)
+	girl.position = on(0, 0, 5)
+	Face.show(girl, "angry", .5)
+	shot(0, on(.5, .25, -3.9), on(0, .8, -6.2), on(.4, .5, -3.7), on(0, 2.6, -6.2), 2.6)          # from his boots up to his helmet
+	sound(.4, "boom", .4)
+	sound(1.4, "boom", .35)
+	shot(2.6, on(-.9, 1.4, -8.6), on(.1, 1.3, 5), on(-1.4, 2.2, -9.4), on(0, 1.0, 5), 2.2)      # over his shoulder: she
+	stroll(2.4, girl, "Player", Vector3(0, 0, 2.6))
+	cue(4.8, func():
+		knight.lunge = 1
+		game.play("growl", .5)
+		shake = .5)
+	cue(5.0, strike)
+	shot(4.8, on(1.2, .8, 5.0), on(0, 1.8, -6), on(1.0, .7, 4.6), on(0, 2.1, -6), 2.6)
+	cue(5.2, func(): sealer.take("spear"))
+	chapter_title(3.4)
+	done_at(7.6)
+
+## Chapter 10, the pass: two small people in a great deal of snow.
+func film_pass() -> void:
+	girl.position = on(-.3, 0, -5)
+	var friend := person("Barbarian", .6, -6.4, false)
+	girl.rotation.y = 0
+	stroll(0, girl, "Player", Vector3(-.3, 0, 4), .9)
+	stroll(0, friend, "Barbarian", Vector3(.6, 0, 3), .72)
+	for n in [girl, friend]:
+		Face.show(n, "sad", .5)
+	storm.often = [99, 99]
+	storm.next = 99
+	shot(0, on(5.5, 5.5, 13), on(0, 1.5, -6), on(4.2, 4.2, 11), on(0, 1.2, -4), 3.4)
+	var above := demon("wraith", 5, -16)
+	cue(1.6, func():
+		above.position = on(4, 6.5, -16)
+		above.create_tween().tween_property(above, "position", on(-5, 5.5, 8), 5.0))
+	sound(2.2, "growl", 1.3)
+	glide(3.4, 3.8, func(k): return [on(.5, 1.0, 2.6 + 1.2 * k), on(.1, 1.15, -4 + 2.6 * k)])           # before them, going backwards
+	cue(4.6, func():
+		Gaze.follow(girl, above)
+		Face.show(girl, "startled", .8)
+		Face.speak(friend, 1.0))
+	for i in 3:                        # somebody's fire, far apart from the next
+		Effects.halo(stage, Color(1, .6, .25), 1.6, .8, on([-7, 6, -3][i], .5, [-12, -16, -22][i]))
+	chapter_title(1.6)
+	done_at(7.4)
+
+## Chapter 11, the dry sea: something enormous goes by, and does not even see her.
+func film_sea() -> void:
+	girl.position = on(-1.1, 0, 4)
+	Face.show(girl, "startled", .7)
+	var giant := demon("titan", 13, -24)
+	giant.rotation.y = -PI / 2
+	giant.create_tween().tween_property(giant, "position", on(-9, 0, -22), 9.0)
+	Gaze.follow(girl, giant)
+	giant.trod.connect(func(_d):
+		game.play("boom", .5)
+		shake = .4)
+	shot(0, on(-1.7, 1.5, 6.6), on(2.5, 2.8, -20), on(-1.6, 1.4, 6.2), on(0, 3.2, -20), 4.2)
+	for i in 9:                        # voices under the sand
+		cue(.6 + i * .45, func():
+			var at := on(randf_range(-3, 3), .1, randf_range(-4, 3))
+			var l := letter(game.learner.pool.pick_random(), at, Color(1, .85, .55), 70)
+			var t := l.create_tween().set_parallel()
+			t.tween_property(l, "position", at + Vector3(0, 1.8, 0), 2.6)
+			t.tween_property(l, "modulate:a", 0.0, 1.0).set_delay(1.6)
+			t.tween_property(l, "outline_modulate:a", 0.0, 1.0).set_delay(1.6))
+	shot(4.2, on(-.5, 1.3, 2.2), on(-1.1, 1.4, 4), on(-.6, 1.4, 2.5), on(-1.1, 1.42, 4), 1.4)
+	shot(5.6, on(-1.6, 3.0, 8.4), on(0, 1.6, -16), on(-1.4, 4.2, 10.4), on(-1, 1.2, -16), 2.2)
+	chapter_title(1.2)
+	done_at(7.8)
+
+## Chapter 13, the server tower: words are pumped up into the dark.
+func film_tower() -> void:
+	girl.position = on(0, 0, 3.4)
+	Gaze.follow(girl, null)
+	var beam := anchor(0, -5, false, Color(.3, .9, 1))
+	beam.scale = Vector3(.7, 1, .7)
+	for i in 34:
+		cue(i * .16, func():
+			var a := randf() * TAU
+			var at := on(cos(a) * 1.6, .3, -5 + sin(a) * 1.6)
+			var l := letter(game.learner.pool.pick_random(), at, Color(.5, .95, 1), 80)
+			var t := l.create_tween()
+			t.tween_property(l, "position", at + Vector3(0, 24, 0), 3.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+			t.tween_callback(l.queue_free))
+	shot(0, on(.75, .5, 7.4), on(0, 1.4, -4), on(.6, .3, 6.6), on(0, 8.0, -5), 3.6)              # up along it, until the neck hurts
+	for i in 3:
+		var eye := demon("gazer", [-1.8, 1.9, .2][i], [-4, -5, -7.5][i])
+		eye.position.y += [6.5, 8.5, 11][i]
+	shot(3.6, on(.4, 11.5, -3.0), on(0, 0, 2.6), on(.3, 13.5, -3.6), on(0, 0, 2.0), 2.0)         # and down from the top
+	cue(3.8, func(): Face.show(girl, "angry", .6))
+	shot(5.6, on(-.8, 1.2, 1.2), on(0, 1.4, 3.4), on(-.65, 1.25, 1.6), on(0, 1.4, 3.4), 2.2)
+	sound(.2, "rise", .4)
+	sound(3.7, "growl", 1.4)
+	chapter_title(1.6)
+	done_at(7.8)
+
+## Chapter 14, don't answer: somebody one knows stands in the road, with the back to us.
+func film_answer() -> void:
+	girl.position = on(0, 0, 6)
+	Face.show(girl, "startled", .4)
+	stroll(.3, girl, "Player", Vector3(0, 0, 3), .8)
+	var known := person("mother", 0, -3)
+	shot(0, on(.7, 1.6, 8.2), on(0, 1.2, -3), on(.55, 1.6, 6.0), on(0, 1.3, -3), 3.0)
+	say(.8, "\"IS THAT YOU?\"", 1.5)
+	shot(3.0, on(.8, 1.35, 1.2), on(0, 1.4, 3.6), on(.6, 1.35, 1.6), on(0, 1.4, 3.3), 1.5)
+	cue(3.2, func(): Face.show(girl, "sad", .8))
+	cue(3.6, func(): Face.speak(girl, .5))
+	shot(4.5, on(.35, 1.5, -.4), on(0, 1.4, -3), on(.25, 1.5, -.9), on(0, 1.4, -3), 1.2)
+	cue(4.7, func(): known.create_tween().tween_property(known, "rotation:y", 0.35, .9))       # it turns round
+	cue(5.6, func():
+		strike()
+		known.visible = false
+		var d := demon("wraith", 0, -3.4)
+		walkers.append([d, 1.0, -2.2, Callable()])
+		game.play("growl", .7)
+		Face.show(girl, "startled", 1.0))
+	shot(5.7, on(.9, 1.7, 5.4), on(0, 1.5, -3), on(1.0, 1.7, 5.9), on(0, 1.5, -3), 2.2)
+	chapter_title(6.0)
+	done_at(8.2)
+
+## Chapter 15, the last anchor: they stand before it in rows, and all heads turn.
+func film_rows() -> void:
+	gate = anchor(0, -19)
+	girl.position = on(0, 0, 6)
+	Face.show(girl, "angry", .7)
+	var rows: Array = []
+	for i in 10:
+		var d := demon(["rogue", "knight", "witch", "brute"][i % 4], -1.7 if i % 2 else 1.7, -1.5 - floorf(i / 2.0) * 2.7)
+		d.rotation.y = PI
+		rows.append(d)
+	glide(0, 3.8, func(k): return [on(0, 1.0 + .5 * k, 5.0 - 11.5 * k), on(0, 1.5, -5 - 14 * k)])          # between them, to the fire
+	sound(.2, "rise", .4)
+	for i in 10:
+		cue(3.7 + .05 * i, func(): rows[i].create_tween().tween_property(rows[i], "rotation:y", 0.0, .22))
+	sound(3.8, "growl", .5)
+	shot(3.8, on(.4, 2.0, -14.2), on(0, 1.2, 2), on(.3, 3.4, -15.0), on(0, 1.0, 4), 2.2)          # from the fire: all of them, and she
+	cue(4.4, strike)
+	shot(6.0, on(-.6, 1.3, 4.0), on(0, 1.4, 6), on(-.5, 1.3, 4.3), on(0, 1.4, 6), 1.8)
+	cue(6.1, func(): sealer.take("horns"))
+	chapter_title(4.2)
+	done_at(7.8)
+
+## Chapter 17, another voice: a street of people who have stopped, and one word that has not.
+func film_voice() -> void:
+	storm.often = [99, 99]
+	storm.next = 99
+	girl.position = on(0, 0, 6)
+	Face.show(girl, "sad", .7)
+	stroll(0, girl, "Player", Vector3(0, 0, 0), .9)
+	for i in 8:
+		var n := person(TOWN[[0, 2, 4, 6, 7, 5, 9, 11][i]], [-1.5, 1.6, -2.3, 2.1, -1.2, 1.4, -2.6, 2.7][i], [3.4, 2.2, .4, -.6, -2.8, -4, -5.6, -7][i], i % 2 == 0)
+		n.rotation.y += [.4, -.5, .8, -.3, .2, .6, -.7, .3][i]
+		var a: AnimationPlayer = n.find_children("*", "AnimationPlayer", true, false)[0]
+		a.play("talk")
+		a.seek(randf() * a.get_animation("talk").length, true)
+		a.pause()                      # in the middle of a word
+		Face.fix(n, "startled" if i % 3 else "aa", .7)
+		for b in n.get_children():
+			if b is Blink:
+				b.set_process(false)
+	glide(0, 4.2, func(k): return [on(1.0 - .5 * k, 1.45, 3.4 - 3.6 * k), on(-.1, 1.3, 5.6 - 4.2 * k)])      # backwards through them, before her
+	cue(4.0, func():
+		var l := letter(SPOKEN[2][1], on(.2, 9, -10), GOLD, 150)
+		l.create_tween().tween_property(l, "position", on(.2, 6.2, -10), 3.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+		game.play("ding", .6))
+	cue(4.4, func(): Face.show(girl, "smile", .7))
+	shot(4.2, on(-.9, .9, 4.0), on(0, 2.4, -6), on(-.7, .8, 3.6), on(.1, 4.6, -10), 3.2)
+	chapter_title(1.6)
+	done_at(7.6)
+
+## Chapter 18, through the gate: all five in one line, against the light.
+func film_line() -> void:
+	gate = anchor(0, -9, true)
+	var all: Array = [girl]
+	for f in FRIENDS:
+		var n := person(f[0], f[1] * 1.0, 0)
+		for b in n.find_children("*Journal*", "MeshInstance3D", true, false):
+			b.visible = false
+		all.append(n)
+	for i in 5:
+		var who: String = "Player" if i == 0 else FRIENDS[i - 1][0]
+		all[i].position = on([0, -1.5, -.75, .8, 1.55][i], 0, 9.0 + [0, .35, .15, .2, .4][i])
+		stroll(0, all[i], who, Vector3([0, -1.5, -.75, .8, 1.55][i], 0, 3.4), 1.0 / Wardrobe.stroll(who))      # all at one pace
+		Face.show(all[i], "angry", .6)
+	shot(0, on(.4, .5, 14.6), on(0, 1.9, -4), on(.3, .6, 12.4), on(0, 2.8, -9), 3.0)           # five backs, and the gate
+	glide(3.0, 2.6, func(k): return [on(-1.3 + 2.4 * k, 1.35, 1.2 - .9 * k), on(-1.1 + 2.2 * k, 1.3, 5.6 - 1.4 * k)])     # and their faces
+	cue(5.4, func():
+		for d in 3:
+			var x := demon(["knight", "brute", "witch"][d], [-2.4, 2.4, 0][d], [-4, -4.4, -6][d])
+			x.rising = 1.0
+		game.play("rise", .6))
+	shot(5.6, on(.6, 1.6, 9.6), on(0, 1.9, -5), on(.5, 2.1, 10.4), on(0, 2.2, -6), 2.4)
+	cue(5.8, strike)
+	chapter_title(5.7)
+	done_at(8.0)
+
+## Chapter 20, hallucinations: she meets herself, four times, and only one of her is real.
+func film_mirrors() -> void:
+	girl.position = on(0, 0, 2)
+	Face.show(girl, "startled", .6)
+	var others: Array = []
+	for i in 4:
+		var a := TAU * (i + .5) / 4
+		var n := person("Player", sin(a) * 1.35, 2 + cos(a) * 1.35)
+		n.rotation.y = a + PI
+		Gaze.follow(n, girl)
+		n.visible = false
+		others.append([n, a])
+		cue(.9 + .45 * i, func():
+			n.visible = true
+			game.play("ding", .5 + .1 * i))
+	glide(0, 3.6, func(k):
+		var a: float = .3 + 2.6 * k
+		return [on(0, 0, 2) + Vector3(sin(a) * (4.4 + k), 1.5 + 1.0 * k, cos(a) * (4.4 + k)), on(0, 1.0, 2)])
+	cue(2.6, func():
+		for o in others:
+			Face.show(o[0], "smile", 1.0))                 # she is not smiling
+	shot(3.6, on(-.1, 1.5, -.9), on(.05, 1.35, 2), on(0, 1.5, -.4), on(.05, 1.38, 2), 1.2)
+	cue(4.8, func():
+		strike()
 		for i in 4:
-			Effects.halo(stage, Color(.3, .6, 1), 1.6, .8, on([-2.6, 2.4, -1.4, 3.2][i], .5, [-2, -5, -9, -11][i]))
-	match number % 4:
-		0:                             # from behind her, and up
-			shot(0, on(.9, .8, 6.6), on(0, 1.2, -4), on(1.6, 4.2, 6.2), on(0, .8, -9), 5.2)
-		1:                             # down from the roofs
-			shot(0, on(-2.6, 7.5, 9.5), on(0, 0, -12), on(-1.1, 1.6, 5.4), on(.1, 1.3, -6), 4.6)
-		2:                             # her face first, then what she sees
-			shot(0, on(-.7, 1.3, .3), on(0, 1.35, 4), on(-.5, 1.4, -.6), on(0, 1.35, 3), 2.0)
-			shot(2.0, on(-1.0, 1.7, 4.6), on(.2, 1.2, -8), on(-.7, 1.9, 3.2), on(.2, 1.2, -9), 3.4)
-			cue(.4, func(): Blink.soon(girl, .3))
-		3:                             # along the ground
-			shot(0, on(1.7, .35, 3.0), on(-.2, .9, -5), on(1.5, .5, .2), on(-.3, 1.2, -9), 5.2)
-	sound(.5, "growl", .8)
-	cue(2.6, strike)
-	done_at(5.6)
+			others[i][0].visible = false
+			var d := demon(["wraith", "rogue", "brute", "wraith"][i], sin(others[i][1]) * 2.9, 2 + cos(others[i][1]) * 2.9)
+			d.rotation.y = others[i][1] + PI
+		game.play("growl", .8)
+		Face.show(girl, "angry", .9)
+		sealer.take("knot"))
+	shot(4.8, on(.6, 5.4, 7.6), on(0, .8, 1.6), on(.5, 6.2, 7.0), on(0, .6, 1.6), 2.8)
+	chapter_title(5.0)
+	done_at(7.6)
+
+## Chapter 21, the library of everything: walls of words, turning.
+func film_library() -> void:
+	girl.position = on(0, 0, 3)
+	Face.show(girl, "startled", .5)
+	var hub := Node3D.new()
+	stage.add_child(hub)
+	hub.position = on(0, 0, 1)
+	for i in 130:
+		var a := TAU * (i % 26) / 26
+		var l := letter(SPOKEN[i % 4][1] if i % 9 == 0 else game.learner.pool[randi() % game.learner.pool.size()], Vector3.ZERO, GOLD.lerp(Color(1, .35, .15), randf()), 90, load("res://assets/fonts/noto_%s.otf" % SPOKEN[i % 4][0]) if i % 9 == 0 else null)
+		l.reparent(hub)
+		l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		l.double_sided = true
+		l.position = Vector3(sin(a) * 6.5, .8 + floorf(i / 26.0) * 1.5, cos(a) * 6.5)
+		l.rotation.y = a + PI
+	hub.create_tween().tween_property(hub, "rotation:y", 1.1, 8.0)
+	stroll(0, girl, "Player", Vector3(0, 0, 1), .8)
+	glide(0, 7.6, func(k):
+		var a: float = .5 + 1.9 * k
+		return [on(0, 0, 1) + Vector3(sin(a) * (3.0 + 2.8 * k), 1.1 + 4.2 * k * k, cos(a) * (3.0 + 2.8 * k)), on(0, 1.4 + 1.0 * sin(k * PI), 1.4 - .4 * k)])       # once, upwards in a spiral
+	cue(2.4, func(): Face.show(girl, "smile", .7))
+	sound(.3, "rise", .5)
+	cue(5.2, func():
+		var d := demon("witch", -1.2, -2.2)
+		d.rising = 1.0
+		game.play("growl", 1.0)
+		Face.show(girl, "angry", .7))
+	chapter_title(3.2)
+	done_at(7.6)
+
+## Chapter 22, the last token: one lit word in the dark, and then all the eyes.
+func film_token() -> void:
+	storm.often = [99, 99]
+	storm.next = 99
+	girl.position = on(0, 0, 4)
+	env.fog_density *= 1.6
+	var was := sunny
+	sunny = .12
+	env.ambient_light_energy *= .35
+	for b in girl.find_children("*Journal*", "MeshInstance3D", true, false):
+		b.visible = false
+	var last := letter(SPOKEN[0][1], on(-.02, 1.5, 3.62), GOLD, 15, load("res://assets/fonts/noto_ja.otf"))
+	last.modulate.a = .9
+	var lamp := OmniLight3D.new()
+	lamp.light_color = GOLD
+	lamp.light_energy = 1.2
+	lamp.omni_range = 4
+	last.add_child(lamp)
+	Face.show(girl, "sad", .5)
+	shot(0, on(-1.1, 1.45, 2.3), on(0, 1.4, 3.7), on(-.8, 1.45, 2.4), on(0, 1.42, 3.8), 3.2)
+	cue(1.0, func(): sealer.take("prayer"))
+	cue(2.3, func(): Face.show(girl, "angry", .7))
+	for i in 9:
+		var a := lerpf(-1.25, 1.25, i / 8.0)
+		var d := demon(["brute", "knight", "hound", "wraith", "witch"][i % 5], sin(a) * (7 + i % 3), 3 - cos(a) * (8 + 2 * (i % 2)))
+		d.rotation.y = -a
+		d.visible = false
+		cue(3.3, func(): d.visible = true)
+	cue(3.3, func():
+		strike()
+		sunny = was
+		env.ambient_light_energy /= .35
+		game.play("growl", .5)
+		shake = .5)
+	shot(3.2, on(.9, 1.9, 6.6), on(0, 1.3, -5), on(1.1, 2.6, 7.6), on(0, 1.2, -5), 3.6)
+	say(1.0, "\"TWO MINUTES.\"", 1.4)
+	chapter_title(3.9)
+	done_at(7.2)
+
+## Chapter 23, he who controls the languages: from up there, they are so very small.
+func film_master() -> void:
+	gate = anchor(0, -24, true)
+	var legion := demon("boss", 0, -15)
+	var all: Array = [girl]
+	for f in FRIENDS:
+		all.append(person(f[0], f[1], 4 + f[2]))
+	for i in 5:
+		Face.show(all[i], ["angry", "startled", "angry", "startled", "angry"][i], .7)
+		Gaze.follow(all[i], legion)
+	for i in 44:                       # every word goes to it
+		cue(i * .1, func():
+			var a := randf() * TAU
+			var l := letter(game.learner.pool.pick_random(), on(cos(a) * 14, randf_range(1, 12), -12 + sin(a) * 12), GOLD.lerp(Color(.5, .8, 1), randf()), 100)
+			var t := l.create_tween()
+			t.tween_property(l, "position", legion.position + Vector3(0, 7.5, 1.5), 1.8).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+			t.tween_callback(l.queue_free))
+	shot(0, on(3.0, 8.5, -6.5), on(0, .6, 3.6), on(1.2, 4.2, -2.6), on(0, 1.0, 4.2), 2.8)              # over its shoulder, down on them
+	shot(2.8, on(-.5, .6, 7.8), on(0, 5.4, -14), on(-.4, .5, 7.2), on(0, 7.0, -14), 2.6)           # and up again
+	cue(3.0, func():
+		talker = legion
+		game.play("growl", .35)
+		shake = .5)
+	say(3.1, "\"FINISH YOUR SENTENCE.\"", 1.8)
+	shot(5.4, on(1.3, 1.2, 1.8), on(0, 1.3, 4.6), on(.2, 1.2, 1.5), on(0, 1.3, 4.6), 1.6)
+	cue(5.6, func():
+		talker = null
+		sealer.take("spear")
+		game.play("ding", .8))
+	shot(7.0, on(.3, 1.6, 10.6), on(0, 5.6, -12), on(.2, 2.0, 11.6), on(0, 6.0, -12), 2.0)
+	cue(7.1, strike)
+	chapter_title(7.1)
+	done_at(9.4)
 
 ## The first anchor breaks, and the letters go home.
 func film_anchor() -> void:
@@ -655,6 +1143,10 @@ func _process(dt: float) -> void:
 	var jolt := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * shake * .12
 	var eye: Vector3 = from[0].lerp(to[0], k) + jolt
 	var look: Vector3 = from[1].lerp(to[1], k) + jolt
+	if path.is_valid():
+		var v: Array = path.call(k)
+		eye = v[0] + jolt
+		look = v[1] + jolt
 	if eye.distance_to(look) > .01:
 		cam.look_at_from_position(eye, look)
 	storm.step(dt, cam.global_transform)
