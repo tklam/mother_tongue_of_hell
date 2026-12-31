@@ -1,3 +1,9 @@
+Mother Tongue of Hell. Copyright (C) 2026 tklam.
+This is free software: you can redistribute it and change it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It comes without any warranty.
+The source code: github.com/tklam/mother_tongue_of_hell
+
+What follows was made by others and keeps its own licence.
+
 Made with Godot Engine.
 
 Buildings and props: KayKit by Kay Lousberg, and Kenney.

@@ -932,6 +932,7 @@ func show_menu() -> void:
 		finished = finished or l.story >= tale.chapters.size()
 		var n := l.fading().size()
 		rows.append(["%s  ·  %s   (%d/%d)%s" % [l.info.native, l.info.name, l.mastered(), l.words.size(), "   %d fading" % n if n > 0 else ""], choose_mode.bind(code)])
+	rows.append(["Films  (%d/%d)" % [films_open().size(), Film.SCENES.size() + 1], films_page.bind(show_menu)])
 	if finished:
 		rows.append(["Model viewer", view_models.bind(show_menu)])
 	rows.append(["Your own models", models_menu])
@@ -943,6 +944,7 @@ func credits_menu() -> void:
 	var parts := Engine.get_copyright_info()
 	var inside := "\n\n".join(parts.map(func(c): return c.name + "\n" + "\n".join(c.parts.map(func(p): return "© " + ", ".join(p.copyright) + "\n" + p.license))))
 	open_menu("CREDITS", FileAccess.get_file_as_string("res://assets/licenses/credits.txt"), [
+		["This game: GNU GPL 3", licence.bind("GNU GENERAL PUBLIC LICENSE", FileAccess.get_file_as_string("res://assets/licenses/GPL-3.0.txt"), credits_menu)],
 		["Godot Engine", licence.bind("GODOT ENGINE", FileAccess.get_file_as_string("res://assets/licenses/godot.txt"), credits_menu)],
 		["Noto Sans CJK, the font", licence.bind("NOTO SANS CJK", FileAccess.get_file_as_string("res://assets/licenses/Noto_Sans_CJK_OFL.txt"), credits_menu)],
 		["Parts inside Godot", licence.bind("INSIDE GODOT", inside, credits_menu)],
@@ -1004,9 +1006,9 @@ func take_model(who: String, path: String) -> void:
 func choose_mode(code: String) -> void:
 	var l := Learner.new(code)
 	var total: int = tale.chapters.size()
-	open_menu(l.info.name.to_upper(), "Close the gate to LLM Hell,\nor see how long you last.%s" % fading_note(l), [
-		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), set_out.bind(go_on.bind(code, mini(l.story, total - 1)))],
-		["Chapters  (%d/%d)" % [mini(l.story, total), total], choose_chapter.bind(code)],
+	open_menu(l.info.name.to_upper(), (still_to_learn(l, true) if l.story >= total else "Close the gate to LLM Hell,\nor see how long you last.") + fading_note(l), [
+		["Play a chapter again", choose_chapter.bind(code)] if l.story >= total else ["Begin the story" if l.story == 0 else "Continue: chapter %d" % (l.story + 1), set_out.bind(go_on.bind(code, l.story))],
+		["Chapters  (%d/%d)" % [l.story, total], choose_chapter.bind(code)] if l.story < total else [],
 		["Endless  (best %d)" % l.best, set_out.bind(start.bind(code))],
 		["Quiet practice, with music", practise_quietly.bind(code)],
 		["Daily revision  (%d fading)" % l.fading().size(), daily.bind(code) if Revision.ready_for(l) else null],
@@ -1014,7 +1016,7 @@ func choose_mode(code: String) -> void:
 		["Difficulty: " + rule("name"), func():
 			next_level()
 			choose_mode(code), rule("note")],
-		["Back", show_menu]])
+		["Back", show_menu]].filter(func(b): return not b.is_empty()))
 
 ## Everyone on a turntable, once the gate is closed: scripts/model_room.gd. `after` is the menu to go back to.
 func view_models(after: Callable) -> void:
@@ -1030,6 +1032,86 @@ func view_models(after: Callable) -> void:
 		mode = Mode.MENU
 		after.call())
 	model_room.open(self)
+
+## The films that may be watched again: 0 is the opening, the others go by the chapter they come before. One that is still to come stays secret.
+func films_open() -> Array:
+	var cfg := ConfigFile.new()
+	cfg.load(settings_path)
+	var far := 0
+	for code in LANGS:
+		far = maxi(far, Learner.new(code).story)
+	return [0] + Film.SCENES.keys().filter(func(n): return n < far or (n == far and n == tale.chapters.size()) or LANGS.any(func(code): return cfg.get_value("films", "%s_%d" % [code, n], false)))
+
+## All films, with a picture of each. `after` is the menu to go back to; `down` is how far the list was rolled.
+func films_page(after: Callable, down := 0) -> void:
+	var ready := films_open()
+	blank_menu("FILMS")
+	menu_inner.add_child(note_label("Touch a film to watch it again. Another touch ends it." if ready.size() > 1 else "Each chapter you reach adds a film."))
+	var grid := GridContainer.new()
+	var s := get_viewport().get_visible_rect().size
+	grid.columns = 2 if s.y > s.x else 3
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 12)
+	menu_inner.add_child(grid)
+	var wide := floorf((menu_width() - 14 - 10 * (grid.columns - 1)) / grid.columns)
+	for n in [0] + Film.SCENES.keys():
+		var open: bool = n in ready
+		var tile := VBoxContainer.new()
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(wide, wide * .625)
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		b.clip_contents = true
+		b.set_meta("film", n)
+		b.disabled = not open
+		if open:
+			var still := TextureRect.new()
+			still.texture = load("res://assets/films/%02d.jpg" % n)
+			still.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			still.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			still.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(still)
+			still.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3)
+			b.pressed.connect(func(): watch(n, films_page.bind(after, menu_roll.scroll_vertical)))
+		else:
+			b.text = "?"
+			b.add_theme_font_size_override("font_size", 40)
+		tile.add_child(b)
+		var name_of := note_label("The opening" if n == 0 else ("The ending" if n == tale.chapters.size() else "%d.  %s" % [n + 1, tale.chapters[n].title]) if open else "???")
+		name_of.custom_minimum_size.x = wide
+		tile.add_child(name_of)
+		grid.add_child(tile)
+	menu_box.add_child(row_of_buttons([["Back", after, false]]))
+	fit_menu()
+	if down > 0:
+		await get_tree().process_frame
+		if is_instance_valid(menu_roll):
+			menu_roll.scroll_vertical = down
+
+## Plays a film again. The words in it are those of the language that got farthest.
+func watch(n: int, after: Callable) -> void:
+	if n == 0:
+		get_tree().change_scene_to_file("res://intro.tscn")       # it leads back to the main menu by itself
+		return
+	var all: Array = LANGS.map(func(code): return Learner.new(code))
+	all.sort_custom(func(a, b): return a.story > b.story)
+	var was := [learner, font]
+	learner = all[0]
+	font = load("res://assets/fonts/noto_%s.otf" % learner.code)
+	show_film(n, func():
+		learner = was[0]
+		font = was[1]
+		after.call())
+
+## What there is still to learn, for the end of a chapter and of the story: playing on, or again, brings it.
+func still_to_learn(l: Learner, over: bool) -> String:
+	var fresh := l.words.size() - l.memory.size()
+	var tongue: String = l.info.name.get_slice(" (", 0)
+	if fresh > 0:
+		return ("The story is over, but the words are not. " if over else "") + "You have met %d of %d %s words, and %d %s still new.\n" % [l.memory.size(), l.words.size(), tongue, fresh, "is" if fresh == 1 else "are"] + (
+			"Play any chapter again: each time it teaches new words and goes over old ones." if over else "Play this chapter again to learn new words and revise old ones, or go on to the next.")
+	if l.mastered() < l.words.size():
+		return "You have met all %d %s words, and learnt %d of them.\nPlay any chapter again to revise the others." % [l.words.size(), tongue, l.mastered()]
+	return "You have learnt all %d %s words!\nPlay any chapter again now and then, so that you keep them." % [l.words.size(), tongue]
 
 ## Practice without a story: scripts/quiet_room.gd. The town is not drawn meanwhile.
 func practise_quietly(code: String) -> void:
@@ -1422,7 +1504,7 @@ func choose_chapter(code: String) -> void:
 		var known: bool = i <= l.story
 		var best := int(l.marks.get(tale.chapters[i].title, 0))
 		rows.append(["%d.  %s%s" % [i + 1, tale.chapters[i].title if known else "???", ("   ★ %d" % best if best > 0 else "") + ("   " + String(l.medals[tale.chapters[i].title]).to_upper() if l.medals.has(tale.chapters[i].title) else "")], go_on.bind(code, i) if known else null])
-	open_menu("CHAPTERS", "Play any finished chapter again." if l.story > 0 else "", rows)
+	open_menu("CHAPTERS", "" if l.story == 0 else still_to_learn(l, true) if l.story >= tale.chapters.size() else "Play any finished chapter again: it teaches new words and goes over old ones.", rows)
 
 ## On to a chapter, by way of its film: every time from the end of the one before (`again`), otherwise only once.
 func go_on(code: String, n: int, again := false) -> void:
@@ -1929,14 +2011,19 @@ func chapter_over() -> void:
 		honour()
 		return
 	var last: bool = chapter >= tale.chapters.size() - 1
-	var rows: Array = [["Chapters", choose_chapter.bind(learner.code)], ["Main menu", show_menu]]
+	var fresh := learner.words.size() - learner.memory.size()
+	var rows: Array = [["Main menu", show_menu]]
 	if Revision.ready_for(learner):
-		rows.push_front(["Revise first", revise.bind(chapter_over)])
+		rows.push_front(["Revise first" if not last else "Revise", revise.bind(chapter_over)])
 	if last:
 		rows.push_front(["Look at the models", view_models.bind(chapter_over)])
+		rows.push_front(["Watch the films", films_page.bind(chapter_over)])
+		rows.push_front(["Play a chapter again" + ("  (%d new words left)" % fresh if fresh > 0 else ""), choose_chapter.bind(learner.code)])
 	else:
+		rows.insert(rows.size() - 1, ["Chapters", choose_chapter.bind(learner.code)])
+		rows.push_front(["Play chapter %d again" % (chapter + 1), go_on.bind(learner.code, chapter)])
 		rows.push_front(["Next: chapter %d" % (chapter + 2), go_on.bind(learner.code, chapter + 1, true)])
-	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "%sScore %d\n%d demons banished\n%d of %d words learnt%s" % ["GOLD   every word learnt\n" if learner.sealed_count() == learner.lesson.size() else "BRONZE   %d of %d words\n" % [learner.sealed_count(), learner.lesson.size()], score, kills, learner.mastered(), learner.words.size(), "\n\n+%d MP to start with" % gift if gift > 0 else ""], rows)
+	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "%sScore %d  ·  %d demons banished%s\n\n%s" % ["GOLD   every word learnt\n" if learner.sealed_count() == learner.lesson.size() else "BRONZE   %d of %d words\n" % [learner.sealed_count(), learner.lesson.size()], score, kills, "\n+%d MP to start with" % gift if gift > 0 else "", still_to_learn(learner, last)], rows)
 
 ## Shows story pages one at a time, then calls `after`.
 func tell(pages: Array, after: Callable, page := 0) -> void:

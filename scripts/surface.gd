@@ -74,6 +74,9 @@ static func skins(who: String, n: Node) -> void:
 		for i in m.mesh.get_surface_count():
 			var old := m.mesh.surface_get_material(i) as StandardMaterial3D
 			var name := old.resource_name.get_slice(".", 0) if old else ""
+			if name == "maw":              # wet lips, but no glare from the depth of the throat
+				old.roughness = .4
+				old.metallic_specular = .22
 			if name != "skin" and not PARTS.has(name):
 				continue
 			if not _made.has(old):

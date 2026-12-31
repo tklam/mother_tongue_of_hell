@@ -58,6 +58,9 @@ Vocabulary needs a lot of repetition, and a game gives you a reason to come back
 * **Studying makes you stronger:** revision restores health and magic, and knowing more words gives you more magic.
 * **Easy, normal or hard:** set it on a language's menu or while paused. It changes the demons' number, speed and blows, how soon hints come, how
   scrambled the tiles are, the clocks and the points.
+* **There is always more to learn:** at the end of every chapter, and of the story, the game tells you how many words you haven't met yet. Play any chapter
+  again: it teaches new words and goes over old ones.
+* **Watch the films again:** the main menu has a gallery of the opening and every film you have reached.
 * **Meet them up close:** once Legion is beaten, the model viewer opens. Pick any student, demon or townsperson, drag to turn them, pinch or use the
   wheel to come closer.
 * **Go at your own pace:** read a demon's word while you back away, and raise the board when you are ready. Tiles are tinted to match
@@ -125,6 +128,13 @@ chapters and demons, and the tests.
 
 ## Your own models
 Replace the characters and demons with your own from Blender or any program that makes `.glb` files. The originals are there to start from: see [mods/README.md](mods/README.md).
+
+## Licence
+Copyright (C) 2026 tklam. The game is free software: you can redistribute it and change it under the terms of the [GNU General Public License](LICENSE), version 3 or
+(at your option) any later version. It comes without any warranty.
+
+This covers the game's own code, shaders, tools, texts and word data. Models, recordings, fonts, voices and surfaces by others, and the original models offered as CC0 in
+[mods/README.md](mods/README.md), keep their own licences: see the credits below and `assets/licenses/`.
 
 ## Credits
 Buildings and props: KayKit and Kenney. The five students and the townspeople: made with [Mazat](https://github.com/maravillalabs/mazat) (MIT). The undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal

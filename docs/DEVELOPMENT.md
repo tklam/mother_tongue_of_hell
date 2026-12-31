@@ -61,6 +61,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
 | 100 pieces for quiet practice | recordings listed in `tools/study_music.tsv` | `tools/make_study_music.py <folder>`; PULSE and DEPTH: how fast and how deep the loudness pulses, for concentration |
 | Films between chapters | `scripts/film.gd` (SCENES: which before which chapter) | `tests/film_check.gd` |
+| The gallery of films | `films_page` in `scripts/main.gd`; pictures in `assets/films/` | `tools/film_stills.gd` makes the pictures |
 | The opening: Legion eats every word | `scripts/feast.gd` (words, the networks and the names of their layers), `shaders/net.gdshader`, `tools/make_world_fonts.py` for a word in a new script | `tests/intro_check.gd` |
 | Expressions, eyes, blinking | `scripts/face.gd`, `scripts/gaze.gd`, `scripts/blink.gd`; SHAPES in `tools/make_mazat_people.py` | `tests/people_check.gd` |
 | Hair and skirts that swing | `scripts/sway.gd`; Mazat's springs are in `data/springs.json`, written by `tools/make_mazat_people.py`, which hangs the skirts on them too | `tests/people_check.gd` |
@@ -100,6 +101,7 @@ godot --headless --path . --fixed-fps 60 -s tests/trapped_check.gd -- 6         
 godot --headless --path . --fixed-fps 60 -s tests/memory_check.gd                # words asked from memory on a later day
 godot --headless --path . --fixed-fps 60 -s tests/guide_check.gd                 # the guided path and its controls
 godot --headless --path . --fixed-fps 60 -s tests/obstacle_check.gd -- 1 6 11    # it goes around cars and other things in its way
+godot --headless --path . --fixed-fps 60 -s tests/films_check.gd                 # the film gallery, and the hint about words still to learn
 godot --headless --path . --fixed-fps 60 -s tests/music_check.gd                 # the right piece of music in every place and fight
 GUIDED=1 godot --headless --path . --fixed-fps 60 -s tests/campaign.gd -- ja 1 1  # a chapter on the guided path
 godot --headless --path . --fixed-fps 60 -s tests/quiet_check.gd -- ja           # quiet practice; ja, ko, zht or yue

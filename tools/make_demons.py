@@ -122,6 +122,18 @@ def limb(name, pivot, parts, parent=None):
 
 def mx(p): return (-p[0], p[1], p[2])
 
+WET, DEEP = (.2, .022, .03), (.006, .001, .002)      # the inside of a mouth: at the lips, and far down
+
+def carve(o, at, size, inside):
+    """Cuts a real hollow into a piece of flesh, wet at the rim and dark in the depth."""
+    cut = ball(at, 1, size, sub=4); cut.data.materials.append(inside)
+    m = o.modifiers.new("cut", "BOOLEAN"); m.operation = "DIFFERENCE"; m.solver = "EXACT"; m.object = cut; m.material_mode = "TRANSFER"
+    only(o); bpy.ops.object.modifier_apply(modifier="cut"); bpy.data.objects.remove(cut)
+    k = o.data.materials.find(inside.name); c = o.data.color_attributes["Col"].data; deep = {i for f in o.data.polygons if f.material_index == k for i in f.vertices}
+    assert k >= 0 and deep, "nothing was cut"
+    front = min(o.data.vertices[i].co.y for i in deep); far = max(o.data.vertices[i].co.y for i in deep)
+    for i in deep: t = min(1, (o.data.vertices[i].co.y - front) / (far - front) * 1.35) ** .7; c[i].color = (*[a * (1 - t) + b * t for a, b in zip(WET, DEEP)], 1)
+
 def imp():
     base, dark = (.36, .13, .06), (.09, .03, .025)
     sk = mat("skin", base, vcol=True); bone = mat("bone", (.75, .66, .48), .5)
@@ -159,11 +171,12 @@ def gazer():
     base, dark = (.2, .1, .3), (.035, .02, .07)
     sk = mat("skin", base, vcol=True); bone = mat("bone", (.7, .62, .5), .5)
     white = mat("sclera", (.85, .75, .45), .25); iris = mat("eye", (.1, 1, .35), emit=5)
-    dk = mat("pupil", (.01, .01, .01), .2); gum = mat("maw", (.35, .02, .03), .4, emit=.4)
+    dk = mat("pupil", (.01, .01, .01), .2); gum = mat("maw", (1, 1, 1), .62, vcol=True)
     c = (0, 0, 1.6)
     b = flesh([ball(c, .62, sub=4), ball((0, -.34, 1.98), .3, (1.35, .8, .5)), ball((.42, .1, 1.35), .28), ball((-.42, .1, 1.35), .28)], sk, base, dark, voxel=.045, faces=2200, rough=.05, seed=5)
+    carve(b, (0, -.5, 1.29), (.41, .5, .17), gum)
     bits = [b, join([ball((0, -.44, 1.72), .27)], white), join([ball((0, -.66, 1.72), .12, (1, .55, 1))], iris),
-            join([ball((0, -.715, 1.72), .06, (.45, .5, 1.3), sub=2)], dk), join([ball((0, -.42, 1.3), .3, (1.25, .75, .5))], gum)]
+            join([ball((0, -.715, 1.72), .06, (.45, .5, 1.3), sub=2)], dk)]
     for s in (1, -1):
         bits.append(horn([(s * .4, 0, 2.0), (s * .66, -.05, 2.2), (s * .72, -.18, 2.44), (s * .62, -.32, 2.6)], .1, bone))
         bits.append(horn([(s * .58, .1, 1.7), (s * .86, .12, 1.78)], .07, bone))
@@ -172,6 +185,8 @@ def gazer():
         bits.append(horn([(x, -.62 + abs(x) * .45, 1.42), (x, -.68 + abs(x) * .45, 1.28)], .032, bone))
     body = limb("Body", c, bits)
     j = flesh([ball((0, -.3, 1.1), .3, (1.35, .95, .5)), ball((0, -.05, 1.12), .3, (1.3, 1, .6))], sk, base, dark, voxel=.035, faces=800, rough=.03, seed=6)
+    for v in j.data.vertices:              # its upper side is the floor of the mouth
+        t = max(0, min(1, (v.co.z - 1.14) / .06)) * max(0, min(1, (v.co.y + .56) / .08)); d = j.data.color_attributes["Col"].data[v.index]; d.color = (*[a * (1 - t) + b * t for a, b in zip(d.color, WET)], 1)
     te = [horn([(-.25 + i * .1, -.5 + abs(-.25 + i * .1) * .4, 1.18), (-.25 + i * .1, -.55 + abs(-.25 + i * .1) * .4, 1.34)], .034, bone) for i in range(6)]
     limb("Jaw", (0, .1, 1.2), [j] + te, body)
     for i, x in enumerate((-.3, 0, .3)):
@@ -311,29 +326,66 @@ def boss():
     """Legion, the Large Language Monster: a towering body covered in talking mouths."""
     base, dark = (.17, .05, .07), (.03, .01, .02)
     sk = mat("skin", base, vcol=True); bone = mat("bone", (.62, .54, .42), .5); iron = mat("iron", (.1, .1, .12), .4, .9)
-    eye = mat("eye", (.2, .7, 1), emit=7); gum = mat("maw", (.5, .03, .03), .4, emit=.8); hot = mat("rune", (.2, .6, 1), emit=4)
+    eye = mat("eye", (.2, .7, 1), emit=7); gum = mat("maw", (1, 1, 1), .62, vcol=True); hot = mat("rune", (.2, .6, 1), emit=4)
     b = flesh([ball((0, 0, 3.3), .95, (1.25, .8, .9)), ball((0, .05, 2.3), .7, (1.05, .85, 1.2)), ball((0, .1, 1.3), .75, (1.2, 1, 1.1)),
                ball((0, .1, .45), 1.05, (1.35, 1.15, .55)), ball((.95, 0, 3.75), .45), ball((-.95, 0, 3.75), .45), tube((0, -.05, 3.8), (0, -.2, 4.4), .4, .3)]
               + [tube((math.cos(a) * .7, math.sin(a) * .6 + .1, .5), (math.cos(a) * 1.9, math.sin(a) * 1.5 + .1, .05), .3, .06) for a in [i * math.tau / 9 for i in range(9)]],
               sk, base, dark, voxel=.08, faces=3600, rough=.07, seed=21)
     bits = [b]
-    throat = mat("throat", (.015, .002, .004), .3); mouths = []
+    from mathutils.bvhtree import BVHTree
+    hide = BVHTree.FromPolygons([v.co.copy() for v in b.data.vertices], [tuple(f.vertices) for f in b.data.polygons]); mouths = []
+    def skin(x, z, y):
+        """How far forward the body comes there; no farther back than y, round the side."""
+        hits = [h[0].y for h in (hide.ray_cast(Vector((x + dx, -4, z + dz)), Vector((0, 1, 0))) for dx, dz in ((0, 0), (.05, 0), (-.05, 0), (0, .05), (0, -.05))) if h[0]]
+        hits = [min(h, y) for h in hits] + [y] * (5 - len(hits)); return sum(hits) / 5
     def mouth(x, y, z, w, teeth):
-        """Lips round a dark throat, and two rows of teeth: three pieces, so that the game can open and shut it."""
+        """Lips that grow out of the skin round a hollow, and two rows of teeth. The shape "open" parts the lips: their outer edge stays where it is."""
+        around, lip, down = 40, 9, 7
+        middle = skin(x, z, y + 1); back = middle + w * .75
+        def shape(gape):
+            out = []
+            for i in range(lip + down + 1):
+                for j in range(around):
+                    a = math.tau * j / around; c, d = math.cos(a), math.sin(a); wave = 1 + .05 * noise.noise(Vector((c * 2.3 + x * 9, d * 2.3, z * 5)))
+                    ox, oz, ix, iz = w * 1.3 * c * wave, w * .86 * d * wave, w * .92 * c, w * gape * d
+                    if i <= lip:
+                        t = i / lip; px, pz = ox + (ix - ox) * t, oz + (iz - oz) * t; fold = 1 + .16 * math.sin(a * 11 + x * 5) * math.sin(t * math.pi)
+                        py = skin(x + px, z + pz, back) + w * (.1 * (1 - t) ** 2 - .25 * math.sin(min(1, t * 1.15) * math.pi) ** .6 * fold)
+                    else:
+                        t = (i - lip) / down; k = 1 - .82 * t ** 2; px, pz = ix * k, iz * k
+                        py = (skin(x + ix, z + iz, back) + w * .05) * (1 - t) + (middle + w * .95) * t
+                    out.append(Vector((px, py - y, pz)))
+            return out + [Vector((0, middle - y + w, 0))]
+        shut, wide = shape(.16), shape(.5); n = lip + down
+        faces = [(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(n) for j in range(around)] + [(n * around + j, n * around + (j + 1) % around, (n + 1) * around) for j in range(around)]
+        me = bpy.data.meshes.new("lips"); me.from_pydata([v * 1 for v in shut], [], faces); me.update()
+        if sum(f.normal.y for f in me.polygons[around * 5:around * 6]) > 0: me.flip_normals()
+        c = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        for k in range(len(shut)):
+            i = min(k // around, n); t = min(1, i / lip); u = max(0, (i - lip) / down) ** .6
+            tone = [p * (1 - t) ** 1.5 + q * (1 - (1 - t) ** 1.5) for p, q in zip([v * .8 for v in base], WET)]; c.data[k].color = (*[p * (1 - u) + q * u for p, q in zip(tone, DEEP)], 1)
+        o = bpy.data.objects.new("lips", me); bpy.context.collection.objects.link(o); o.location = (x, y, z); me.materials.append(gum); uv = me.uv_layers.new().data; [setattr(uv[l.index], "uv", (me.vertices[l.vertex_index].co.x, me.vertices[l.vertex_index].co.z)) for l in me.loops]; only(o); bpy.ops.object.shade_smooth()
+        o.shape_key_add(name="Basis"); key = o.shape_key_add(name="open")
+        for k, v in enumerate(wide): key.data[k].co = v
+        carve(b, (x, middle + w * .1, z), (w * 1.04, w * 1.2, w * .62), gum)
         rows = [[], []]
         for i in range(teeth):
-            tx = x + (i - (teeth - 1) / 2) * w * 2 / teeth; drop = w * .55 * (1 - ((tx - x) / w / 1.3) ** 2)
-            rows[0].append(horn([(tx, y - w * .42, z + drop), (tx, y - w * .56, z + drop - w * .24), (tx, y - w * .5, z + drop - w * .5)], w * .13, bone))
-            rows[1].append(horn([(tx, y - w * .42, z - drop), (tx, y - w * .56, z - drop + w * .2), (tx, y - w * .5, z - drop + w * .42)], w * .12, bone))
-        mouths.append(((x, y, z), [join([ball((x, y, z), w, (1.25, .5, .62))], gum), join([ball((x, y - w * .1, z), w, (1.06, .45, .43))], throat)], *rows))
-    mouth(0, -.72, 3.2, .5, 7); mouth(.42, -.55, 2.3, .26, 5); mouth(-.45, -.6, 1.75, .3, 5); mouth(.3, -.85, .95, .32, 5)
+            for row, s, long, shift in ((0, 1, .42, 0), (1, -1, .36, .5)):
+                u = (i + shift - (teeth - 1) / 2) * 1.72 / teeth
+                if abs(u) > .84: continue
+                tx, tz = x + u * w, z + s * w * (.16 * math.sqrt(1 - u * u) + .07); ty = skin(tx, tz, back) + w * .02; l = w * long * (1 - .45 * u * u) * (.88 + .24 * noise.random())
+                rows[row].append(horn([(tx, ty, tz + s * w * .03), (tx, ty - w * .14, tz - s * l * .5), (tx, ty - w * .06, tz - s * l)], w * (.105 if row == 0 else .09), bone))
+        mouths.append(((x, y, z), o, *rows))
+    mouth(0, -.72, 3.2, .5, 7); mouth(.34, -.55, 2.3, .26, 5); mouth(-.33, -.6, 1.75, .3, 5); mouth(.26, -.85, .95, .32, 5)
     for x, y, z in ((-.5, -.62, 2.55), (.62, -.6, 1.6), (-.2, -.72, 1.2), (.78, -.55, 3.0), (-.85, -.55, 2.95)):
         bits.append(join([ball((x, y, z), .1, (1, .6, 1), sub=2)], eye))
     for s in (1, -1):
         for i in range(3): bits.append(horn([(s * (.75 + i * .25), .1, 4.0 - i * .08), (s * (.95 + i * .35), .15, 4.75 - i * .25)], .12, iron))
     body = limb("Body", (0, 0, .6), bits)
+    bpy.context.view_layer.update()
     for i, (at, lips, upper, lower) in enumerate(mouths):
-        for name, pieces in (("Lips", lips), ("Upper", upper), ("Lower", lower)): limb(name + str(i), at, pieces, body)
+        lips.name = lips.data.name = "Lips%d" % i; lips.parent = body; lips.matrix_parent_inverse = body.matrix_world.inverted()
+        for name, pieces in (("Upper", upper), ("Lower", lower)): limb(name + str(i), at, pieces, body)
     h = flesh([ball((0, -.35, 4.75), .42, (1, 1.05, 1.1)), ball((0, -.6, 4.5), .27, (1.1, 1, .8))], sk, base, dark, voxel=.05, faces=1200, rough=.035, seed=22)
     hb = [h]
     for x, z in ((0, 5.0), (.2, 4.78), (-.2, 4.78)): hb.append(join([ball((x, -.76, z), .075, (1.2, .6, .8), sub=2)], eye))
@@ -349,6 +401,7 @@ def boss():
         limb(n, f((1.05, 0, 3.7)), [a, join([tube(f((1.785, -.4, 2.03)), f((1.8, -.62, 1.78)), .27, .25, 12)], iron)] + cl, body)
 
 def reset():
+    noise.seed_set(7)
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 import sys

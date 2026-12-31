@@ -16,7 +16,7 @@ const MANY := 130
 const LONG := 15.6
 const LAST := 8.9                    # when the last word is gone
 ## Its mouths, in metres of its own model: the big one in the chest, and three more.
-const MOUTHS := [Vector3(0, 3.2, 1.0), Vector3(.42, 2.3, .8), Vector3(-.45, 1.75, .85), Vector3(.3, .95, 1.1)]
+const MOUTHS := [Vector3(0, 3.2, 1.0), Vector3(.34, 2.3, .8), Vector3(-.33, 1.75, .85), Vector3(.26, .95, 1.1)]
 
 signal heard(sound: String, pitch: float)
 signal said(line: String)

@@ -136,16 +136,16 @@ func turn_part(part: String, angles: Vector3, lift := 0.0) -> void:
 		var t: Transform3D = rest[part]
 		parts[part].transform = Transform3D(Basis.from_euler(angles) * t.basis, t.origin + Vector3.UP * lift)
 
-## 0 shut, 1 wide open: the lips stretch, and the rows of teeth part.
+## 0 shut, 1 wide open: the lips part, and the teeth with them.
 func open_mouth(i: int, wide: float) -> void:
 	if not parts.has("Lips%d" % i):
 		return
-	var tall := lerpf(.5, 1.3, wide)
-	var size: float = [.5, .26, .3, .32][i]
-	var home: Transform3D = rest["Lips%d" % i]
-	parts["Lips%d" % i].transform = Transform3D(home.basis * Basis.from_scale(Vector3(lerpf(1.06, .94, wide), tall, 1)), home.origin)
-	turn_part("Upper%d" % i, Vector3(-.25 * wide, 0, 0), (tall - 1) * size * .55)
-	turn_part("Lower%d" % i, Vector3(.25 * wide, 0, 0), (1 - tall) * size * .55)
+	var lips: MeshInstance3D = parts["Lips%d" % i]
+	if lips.get_blend_shape_count() > 0:
+		lips.set_blend_shape_value(0, wide)
+	var way: float = [.5, .26, .3, .32][i] * .34 * wide       # .34: from .16 to .5 in tools/make_demons.py
+	turn_part("Upper%d" % i, Vector3(-.2 * wide, 0, 0), way)
+	turn_part("Lower%d" % i, Vector3(.2 * wide, 0, 0), -way)
 
 func label_point() -> Vector3:
 	# Over the legs of a giant, so its face and chest can be seen.
