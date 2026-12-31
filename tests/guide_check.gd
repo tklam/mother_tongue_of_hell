@@ -212,6 +212,7 @@ func _initialize() -> void:
 		me.yaw = 0
 		me.pitch = 0
 		me.bob = 0
+		me.tread = 0
 		me.kick = 0
 		me.shake = 0
 		me.stick = Vector2.ZERO if led else Vector2(0, -1)
@@ -227,6 +228,17 @@ func _initialize() -> void:
 		g.set_physics_process(true)
 	g.player.guided = g.guided
 	check(walks[0][-1][0] > 4 and range(90).all(func(i): return absf(walks[0][i][0] - walks[1][i][0]) < .01 and absf(walks[0][i][1] - walks[1][i][1]) < .01 and walks[0][i][2].distance_to(walks[1][i][2]) < .001 and walks[0][i][3].distance_to(walks[1][i][3]) < .001), "led or free, the walk is the same (%.2f and %.2f m/s, %.1f and %.1f steps)" % [walks[0][-1][0], walks[1][-1][0], walks[0][-1][1] / PI, walks[1][-1][1] / PI])
+	# It feels like walking: up and down once a step, and from one foot to the other.
+	var late: Array = walks[1].slice(30)
+	var ups := late.map(func(f): return f[2].y)
+	var sides := late.map(func(f): return f[2].x)
+	var turns := range(1, ups.size() - 1).filter(func(i): return ups[i] < ups[i - 1] and ups[i] <= ups[i + 1]).size()
+	var steps: float = (late[-1][1] - late[0][1]) / PI
+	check(ups.max() - ups.min() > .05 and sides.max() > .03 and sides.min() < -.03 and absf(turns - steps) <= 1, "the view swings with the steps (%.1f cm up and down, %.1f cm side to side, %d dips in %.1f steps)" % [(ups.max() - ups.min()) * 100, (sides.max() - sides.min()) * 100, turns, steps])
+	for i in 60:
+		await physics_frame
+		g.player.apply_camera(0, 0)
+	check(absf(g.player.camera.position.y - Player.EYE) < .003 and absf(g.player.camera.position.x) < .003, "and it comes to rest when standing")
 	g.choose_mode("ja")
 	press("Begin")
 	check(g.menu_box.get_child(0).text != "HOW WILL YOU GO?", "and nobody is asked twice")

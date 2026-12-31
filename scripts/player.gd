@@ -16,7 +16,8 @@ var stick := Vector2.ZERO
 var guided := false              # led along a path: any finger looks around
 var lead := Vector3.ZERO         # which way, on the map; walked just like a free walk
 var looked := 99.0               # seconds since a finger or the mouse turned the view
-var bob := 0.0
+var bob := 0.0                   # half a turn for each step; a foot lands at every whole PI
+var tread := 0.0                 # how much of the walk is in the body: 0 standing, 1 at full pace
 var kick := 0.0
 var shake := 0.0
 var pace := 1.0                  # speed multiplier: boots, deep water
@@ -106,13 +107,20 @@ func _physics_process(dt: float) -> void:
 	if lift:
 		position.y = lift.deck()
 	var was := bob
-	bob += Vector2(velocity.x, velocity.z).length() * dt * 1.6
+	var gone := Vector2(velocity.x, velocity.z).length()
+	bob += gone * dt * 1.6
+	tread = lerpf(tread, clampf(gone / SPEED, 0, 1) if is_on_floor() or lift else 0.0, 1 - exp(-8 * dt))
 	if floorf(bob / PI) != floorf(was / PI):
 		stepped.emit()
 	shake = move_toward(shake, 0, dt * 1.6)
 	kick = move_toward(kick, 0, dt * 5)
 
+## The view goes with the steps, led along or free: lowest as a foot lands, then up and over that foot,
+## with a small roll to its side and a nod as the weight comes down.
 func apply_camera(yaw_off: float, pitch_off: float) -> void:
 	var jolt := shake * shake * .06
-	camera.rotation = Vector3(pitch + pitch_off + kick * .05 + randf_range(-jolt, jolt), yaw + yaw_off + randf_range(-jolt, jolt), randf_range(-jolt, jolt))
-	camera.position.y = EYE + sin(bob) * .04
+	var felt := tread * (.25 if zoom else 1.0)
+	var over := sin(bob) * felt
+	var nod := -cos(bob * 2 - .5) * felt
+	camera.rotation = Vector3(pitch + pitch_off + kick * .05 + nod * .0045 + randf_range(-jolt, jolt), yaw + yaw_off - over * .006 + randf_range(-jolt, jolt), -over * .012 + randf_range(-jolt, jolt))
+	camera.position = Vector3(0, EYE - cos(bob * 2) * .035 * felt, 0) + Basis(Vector3.UP, yaw) * Vector3(over * .05, 0, 0)
