@@ -14,10 +14,9 @@ var look_id := -1
 var stick_from := Vector2.ZERO
 var stick := Vector2.ZERO
 var guided := false              # led along a path: any finger looks around
-var lead := Vector3.ZERO         # which way, on the map; its length is the pace
+var lead := Vector3.ZERO         # which way, on the map; walked just like a free walk
 var looked := 99.0               # seconds since a finger or the mouse turned the view
 var bob := 0.0
-var tread := 0.0                 # 0 standing, 1 led along at a walk: the steps are felt more
 var kick := 0.0
 var shake := 0.0
 var pace := 1.0                  # speed multiplier: boots, deep water
@@ -107,11 +106,7 @@ func _physics_process(dt: float) -> void:
 	if lift:
 		position.y = lift.deck()
 	var was := bob
-	# Led along, the pace is slower and no thumb moves the view: shorter steps keep the rhythm of
-	# a free walk, and the body's weight goes from foot to foot.
-	var led := active and guided and lead != Vector3.ZERO and is_on_floor()
-	tread = move_toward(tread, minf(1, Vector2(velocity.x, velocity.z).length() / 4) if led else 0.0, dt * 4)
-	bob += Vector2(velocity.x, velocity.z).length() * dt * (2.0 if led else 1.6)
+	bob += Vector2(velocity.x, velocity.z).length() * dt * 1.6
 	if floorf(bob / PI) != floorf(was / PI):
 		stepped.emit()
 	shake = move_toward(shake, 0, dt * 1.6)
@@ -119,6 +114,5 @@ func _physics_process(dt: float) -> void:
 
 func apply_camera(yaw_off: float, pitch_off: float) -> void:
 	var jolt := shake * shake * .06
-	camera.rotation = Vector3(pitch + pitch_off + kick * .05 + randf_range(-jolt, jolt), yaw + yaw_off + randf_range(-jolt, jolt), randf_range(-jolt, jolt) - cos(bob) * .006 * tread)
-	# The head is lowest as each foot comes down, and over that foot.
-	camera.position = Vector3(0, EYE + lerpf(sin(bob) * .04, absf(sin(bob)) * .085 - .045, tread), 0) + Basis(Vector3.UP, yaw) * Vector3(cos(bob) * .03 * tread, 0, 0)
+	camera.rotation = Vector3(pitch + pitch_off + kick * .05 + randf_range(-jolt, jolt), yaw + yaw_off + randf_range(-jolt, jolt), randf_range(-jolt, jolt))
+	camera.position.y = EYE + sin(bob) * .04

@@ -1,0 +1,31 @@
+{
+ "name": "Singer",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 29,
+ "hair": "Black",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-afro-short"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-142",
+  "Bottoms": "Bottoms-134",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "feline",
+  "iris": "star",
+  "brow": "slash",
+  "mouth": "grin",
+  "fringe": 0,
+  "values": {}
+ }
+}

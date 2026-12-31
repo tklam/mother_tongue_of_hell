@@ -30,11 +30,12 @@ const THANKS := {"heal": "All your health is back.", "magic": "All your magic is
 	"calm": "Demons slow down for a while.", "score": "1000 points."}
 const PACE := 4.6
 
-static var _stone: ShaderMaterial
+static var _stone := {}            # the picture of a surface -> the stone in its shape
 
 var row: Array
 var wait := 0.0
 var ran := 0.0
+var flesh := []                    # mesh, surface, what it wore before the stone
 
 func become(person: Array, word: Dictionary) -> void:
 	row = person
@@ -46,9 +47,8 @@ func become(person: Array, word: Dictionary) -> void:
 	stats = {"speed": 0.0, "words": 1, "damage": 0, "height": 1.75, "run": 0.0}
 	collision_layer = 0
 	collision_mask = 0
-	model = load("res://assets/town/%s.glb" % person[1]).instantiate()
+	model = Wardrobe.citizen(person[1])
 	add_child(model)
-	Blink.teach(model)
 	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
 	for a in ["idle", "talk", "run"]:
 		anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
@@ -56,7 +56,10 @@ func become(person: Array, word: Dictionary) -> void:
 	anim.seek(randf() * anim.current_animation_length, true)
 	anim.pause()
 	for m in model.find_children("*", "MeshInstance3D", true, false):
-		m.material_override = stone()
+		for i in m.mesh.get_surface_count():
+			var skin := m.mesh.surface_get_material(i) as BaseMaterial3D
+			flesh.append([m, i, m.get_surface_override_material(i)])
+			m.set_surface_override_material(i, stone(skin.albedo_texture if skin and skin.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED else null))
 	model.process_mode = Node.PROCESS_MODE_DISABLED
 	glow = Effects.halo(self, LOST, 2.6, .55, Vector3.UP)
 	var body := StaticBody3D.new()
@@ -72,11 +75,14 @@ func become(person: Array, word: Dictionary) -> void:
 	body.add_child(c)
 	add_child(body)
 
-static func stone() -> ShaderMaterial:
-	if _stone == null:
-		_stone = ShaderMaterial.new()
-		_stone.shader = load("res://shaders/stone.gdshader")
-	return _stone
+static func stone(picture: Texture2D) -> ShaderMaterial:
+	if not _stone.has(picture):
+		var s := ShaderMaterial.new()
+		s.shader = load("res://shaders/stone.gdshader")
+		if picture:
+			s.set_shader_parameter("picture", picture)
+		_stone[picture] = s
+	return _stone[picture]
 
 func label_point() -> Vector3:
 	return global_position + Vector3.UP * 2.05
@@ -84,8 +90,8 @@ func label_point() -> Vector3:
 func hurt() -> bool:
 	words_left = 0
 	dead = true
-	for m in model.find_children("*", "MeshInstance3D", true, false):
-		m.material_override = null
+	for f in flesh:
+		f[0].set_surface_override_material(f[1], f[2])
 	model.process_mode = Node.PROCESS_MODE_INHERIT
 	anim.play("talk", .4)
 	burst(40)

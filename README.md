@@ -117,8 +117,8 @@ chapters and demons, and the tests.
 Replace the characters and demons with your own from Blender or any program that makes `.glb` files. The originals are there to start from: see [mods/README.md](mods/README.md).
 
 ## Credits
-Buildings and props: KayKit and Kenney. People and the undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal
-Animation Library. Surfaces: ambientCG. All CC0; licences in `assets/licenses/`. Demons, gothic pieces, sounds and music are made by the scripts in `tools/`.
+Buildings and props: KayKit and Kenney. The five students and the townspeople: made with [Mazat](https://github.com/maravillalabs/mazat) (MIT). The undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal
+Animation Library. Surfaces: ambientCG. All CC0 but the students and the townspeople; licences in `assets/licenses/`. Demons, gothic pieces, sounds and music are made by the scripts in `tools/`.
 Made with Godot Engine (MIT licence, https://godotengine.org/license). Font: Noto Sans CJK (SIL OFL).
 Voices are machine-generated: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and
 hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0). Readings: pypinyin, ToJyutping.

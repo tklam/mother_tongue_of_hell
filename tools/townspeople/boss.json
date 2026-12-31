@@ -1,0 +1,39 @@
+{
+ "name": "Office boss",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 12,
+ "hair": "Neutral Gray",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-quiff"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-023",
+  "Bottoms": "Bottoms-134",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Athletic",
+  "motion": false,
+  "eye": "hooded",
+  "iris": "binary",
+  "brow": "saber",
+  "mouth": "stern",
+  "fringe": 0,
+  "values": {
+   "waist": 70,
+   "ribs": 50
+  }
+ },
+ "facialHair": "handlebar",
+ "tints": {
+  "Tops-023.1.primary": "#4b4f59",
+  "Tops-023.1.secondary": "#3b3e47"
+ }
+}

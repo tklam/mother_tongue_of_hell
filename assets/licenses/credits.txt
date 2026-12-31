@@ -1,10 +1,11 @@
 Made with Godot Engine.
 
 Buildings and props: KayKit by Kay Lousberg, and Kenney.
-People and the undead: MakeHuman and MPFB, with clothes and hair by toigo, cortu, rehmanpolanski, donitz, joachip, joepal, o4saken and culturalibre.
-Their motions: Universal Animation Library by Quaternius.
+The undead: MakeHuman and MPFB, with clothes and hair by toigo, cortu, rehmanpolanski, donitz, joachip, joepal, o4saken and culturalibre.
+Their motions, and everybody else's: Universal Animation Library by Quaternius.
 Surfaces: ambientCG.
 All of these are in the public domain (CC0). Thank you!
+The five students and the townspeople: made with Mazat by Maravilla Labs (MIT License).
 
 Font: Noto Sans CJK (SIL Open Font License).
 

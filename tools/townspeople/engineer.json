@@ -1,0 +1,32 @@
+{
+ "name": "Engineer",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 17,
+ "hair": "Black",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-ivy"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-Oxford",
+  "Bottoms": "Bottoms-001",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "almond",
+  "iris": "opal",
+  "brow": "level",
+  "mouth": "slant",
+  "fringe": 0,
+  "values": {}
+ },
+ "eyewear": "slim"
+}

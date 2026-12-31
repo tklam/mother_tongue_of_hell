@@ -1,0 +1,33 @@
+{
+ "name": "Driver",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 15,
+ "hair": "Light Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-252"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-Shell",
+  "Bottoms": "Bottoms-Initial_010",
+  "Shoes": "Shoes-007"
+ },
+ "detailed": {
+  "preset": "Athletic",
+  "motion": false,
+  "eye": "sharp",
+  "iris": "jade",
+  "brow": "edge",
+  "mouth": "slant",
+  "fringe": 0,
+  "values": {}
+ },
+ "hat": "cap",
+ "facialHair": "stubble"
+}

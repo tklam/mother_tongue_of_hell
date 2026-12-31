@@ -183,7 +183,7 @@ class Tailor:
             geom = list({v for f in arm for v in f.verts}) + list({q for f in arm for q in f.edges}) + arm
             bmesh.ops.bisect_plane(b, geom=geom, plane_co=a + (e - a) * part, plane_no=d, clear_outer=True)
         b.to_mesh(o.data); b.free()
-    def lengthen(self, o, name, colour, cut, hem, flare, ease):
+    def lengthen(self, o, name, colour, cut, hem, flare, ease, behind=0.0):
         """Carries a top on down to the hem in one piece: the skirt grows out of the edge it is cut at."""
         b = bmesh.new(); b.from_mesh(o.data)
         bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, cut), plane_no=(0, 0, -1), clear_outer=True)
@@ -210,7 +210,7 @@ class Tailor:
             z = cut + (hem - cut) * r / rows; t = min(1, (cut - z) / (cut - hipz + .16)); t = t * t * (3 - 2 * t)
             down = max(0, (hipz - z) / (hipz - hem)); grow = 1 + flare * down; legs = min(.9, down * 1.5); new = []
             for i, q in zip(ring, turns):
-                x = math.cos(q) * (w + ease) * grow; y = my + math.sin(q) * (d + ease) * (1 + flare * .8 * down)
+                x = math.cos(q) * (w + ease) * grow; y = my + math.sin(q) * (d + ease) * (1 + flare * .8 * down) + max(0, math.sin(q)) * behind * down
                 x, y = verts[i].x + (x - verts[i].x) * t, verts[i].y + (y - verts[i].y) * t
                 s = max(0, min(1, .5 + x / (w * 1.1))); mine = {"pelvis": 1 - legs, "thigh_l": legs * s, "thigh_r": legs * (1 - s)}
                 mix = {g: v * (1 - t) for g, v in weights[i].items()}
@@ -220,7 +220,7 @@ class Tailor:
             last = new
         self.made.remove(o); bpy.data.objects.remove(o)
         o = self.add(name, verts, faces, colour, weights)
-        b = bmesh.new(); b.from_mesh(o.data)                      # no crease where the two met
+        b = bmesh.new(); b.from_mesh(o.data); print("GOWN holes", len(bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=10)["faces"]))                      # no crease where the two met
         for _ in range(10): bmesh.ops.smooth_vert(b, verts=[v for v in b.verts if abs(v.co.z - cut) < .07 and not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
         b.to_mesh(o.data); b.free(); return o
     def around(self, z):
@@ -305,21 +305,22 @@ class Tailor:
         for i in range(n + 1):
             q = -math.pi / 2 + gap + (math.tau - 2 * gap) * i / n
             for z, g in ((z0 - .012, 1.12), (z0 + height, 1.0 + lean)):
-                back = (math.sin(q) + 1) / 2 * .02
+                back = (math.sin(q) + 1) / 2 * (.02 if drop >= 0 or z > z0 else -.012)      # a sunk collar reaches down into the gown behind
                 verts.append((cx + math.cos(q) * rx * g, my + math.sin(q) * ry * g, z + back))
             if i: faces.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
         return self.add(name, verts, faces, colour, [{"neck_01": .6, "spine_03": .4} if i % 2 else {"spine_03": .8, "neck_01": .2} for i in range(len(verts))], thick=.004)
 
-def sew(style, body, rig, boy, badge, fit=False):
+def sew(style, body, rig, boy, badge, fit=False, flare=.24, slight=1, collar=.04, sink=0.0, behind=0.0):
+    """slight: how narrow the chest is beside the usual one. collar: its height; sink: how much lower it starts. behind: more room for the calves."""
     t = Tailor(body, rig, fit); hem = t.knee - .07; n = t.neck
     if boy:
         t.trousers("trousers", GREY if style == "uk" else INK, rig.data.bones["foot_l"].head_local.z - .025)
     if style == "cheungsam":
-        t.lengthen(t.top("gown_top", BLUE, .012, t.waist - .11, .5, rounds=30), "gown", BLUE, t.waist + .02, hem - .06, .24, .012)
-        t.band("gown_collar", BLUE, .04, ease=.01)
-        t.band("gown_edge", NAVY, .004, drop=.05, ease=.011)
+        t.lengthen(t.top("gown_top", BLUE, .012, t.waist - .11, .5, rounds=30), "gown", BLUE, t.waist + .02, hem - .06, flare, .012, behind)
+        t.band("gown_collar", BLUE, collar, ease=.01, drop=-sink)
+        t.band("gown_edge", NAVY, .004, drop=collar + .01 - sink, ease=.011)
         # The flap crosses from the collar to the right side, closed with knots.
-        line = [(0, n - .012), (-.03, n - .035), (-.07, n - .06), (-.105, n - .1)]
+        line = [(x * slight, z) for x, z in ((0, n - .012), (-.03, n - .035), (-.07, n - .06), (-.105, n - .1))]
         t.strip("gown_piping", NAVY, line, .006, off=.003)
         for x, z in (line[0], line[2], line[3]): t.strip("gown_knot", NAVY, [(x - .016, z), (x + .016, z)], .009, off=.006, thick=.006)
     elif style == "uk":
@@ -342,7 +343,7 @@ def sew(style, body, rig, boy, badge, fit=False):
         printed("print_sailor", sailor); t.top("print_sailor", WHITE, .013, t.hip + .05, .5, rounds=28)
         t.skirt("skirt_navy", NAVY, hem, .3, 20)
     x, down = {"uk": (.08, .1), "sailor": (.08, .15), "cheungsam": (.078, .11), "gakuran": (.085, .11)}[style]
-    t.crest(badge, x, down)
+    t.crest(badge, x * slight, down, .07 * min(1, slight + .15))
     # Join by colour, so a uniform costs few draws.
     groups = {}
     for o in t.made: groups.setdefault(o.data.materials[0].name if "print" in o.data.materials[0].name else tuple(o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value) if "Principled BSDF" in o.data.materials[0].node_tree.nodes else o.data.materials[0].name, []).append(o)

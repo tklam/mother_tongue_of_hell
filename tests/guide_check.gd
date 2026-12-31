@@ -199,6 +199,34 @@ func _initialize() -> void:
 	from = g.player.position
 	await frames(60)
 	check(not g.guided and g.player.position.distance_to(from) < .1 and not g.walk_button.visible, "the pause menu gives the feet back")
+	# The same walk in both modes: speed, steps and the movement of the head.
+	var walks: Array = []
+	for led in [false, true]:
+		g.explore()
+		g.set_process(false)          # nobody else gives directions
+		g.set_physics_process(false)
+		var me: Player = g.player
+		me.guided = led
+		me.position = g.city.clear(g.city.settle(Vector3(0, 0, 6)))
+		me.velocity = Vector3.ZERO
+		me.yaw = 0
+		me.pitch = 0
+		me.bob = 0
+		me.kick = 0
+		me.shake = 0
+		me.stick = Vector2.ZERO if led else Vector2(0, -1)
+		me.lead = Vector3(0, 0, -1) if led else Vector3.ZERO
+		var felt: Array = []
+		for i in 90:
+			await physics_frame
+			me.apply_camera(0, 0)
+			felt.append([Vector2(me.velocity.x, me.velocity.z).length(), me.bob, me.camera.position, me.camera.rotation])
+		walks.append(felt)
+		me.stop()
+		g.set_process(true)
+		g.set_physics_process(true)
+	g.player.guided = g.guided
+	check(walks[0][-1][0] > 4 and range(90).all(func(i): return absf(walks[0][i][0] - walks[1][i][0]) < .01 and absf(walks[0][i][1] - walks[1][i][1]) < .01 and walks[0][i][2].distance_to(walks[1][i][2]) < .001 and walks[0][i][3].distance_to(walks[1][i][3]) < .001), "led or free, the walk is the same (%.2f and %.2f m/s, %.1f and %.1f steps)" % [walks[0][-1][0], walks[1][-1][0], walks[0][-1][1] / PI, walks[1][-1][1] / PI])
 	g.choose_mode("ja")
 	press("Begin")
 	check(g.menu_box.get_child(0).text != "HOW WILL YOU GO?", "and nobody is asked twice")

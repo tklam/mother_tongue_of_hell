@@ -1,0 +1,39 @@
+{
+ "name": "Artist",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 13,
+ "hair": "Red",
+ "browColor": "hair",
+ "locks": {},
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-Raglan",
+  "Shoes": "Shoes-011",
+  "Bottoms": "Bottoms-Initial_050"
+ },
+ "style": "Samira",
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "feline",
+  "iris": "flower",
+  "brow": "feather",
+  "mouth": "point",
+  "fringe": 0,
+  "values": {
+   "bust": 60
+  }
+ },
+ "hat": "beret",
+ "facePaint": "freckles",
+ "tints": {
+  "Bottoms-Initial_050.0.primary": "#3d5a63",
+  "Bottoms-Initial_050.0.secondary": "#3d5a63",
+  "Bottoms-Initial_050.0.tertiary": "#3d5a63"
+ }
+}

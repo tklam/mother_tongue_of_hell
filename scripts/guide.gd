@@ -12,7 +12,6 @@ const CELL := .5                   # metres between the steps tried when going a
 const CLIMB := 1.5                  # metres up or down per metre: steeper land is gone around, too
 const TRIES := 900                 # steps tried at most
 const SHARE := 25                  # of them in one frame, so that no frame takes long
-const PACE := .8                   # of a free walk; full speed in a hurry
 
 var game: Node
 var walking := true
@@ -153,8 +152,7 @@ func step(dt: float) -> void:
 		way = way.rotated(Vector3.UP, side * (1.35 if bumps < 4 else 2.0))
 	elif skirt < -5:
 		bumps = 0
-	var hurry: bool = game.race != null or game.clock_left != INF or game.horde.roamers.any(func(d): return d.hunting)
-	me.lead = way * (1.0 if hurry else PACE)
+	me.lead = way                     # as fast as a free walk
 	turn_to(ahead(), dt)
 
 ## Checks the next metres of the path, and finds a way around whatever stands on them.

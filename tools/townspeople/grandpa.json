@@ -1,0 +1,38 @@
+{
+ "name": "Grandfather",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 19,
+ "hair": "White",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-neat"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-110",
+  "Bottoms": "Bottoms-010",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "hooded",
+  "iris": "lens",
+  "brow": "willow",
+  "mouth": "smile",
+  "fringe": 0,
+  "values": {}
+ },
+ "facialHair": "full",
+ "hat": "service",
+ "hatColors": {
+  "primary": "#2c3a5c",
+  "secondary": "#1d2438",
+  "tertiary": "#c9a35a"
+ }
+}

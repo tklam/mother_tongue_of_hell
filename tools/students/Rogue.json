@@ -1,0 +1,39 @@
+{
+ "name": "Yuna",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "hair": "Orange",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-240"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-116",
+  "Bottoms": "Bottoms-Initial_042",
+  "Shoes": "Shoes-025",
+  "Socks": "Socks-009"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "feline",
+  "iris": "jade",
+  "brow": "glide",
+  "mouth": "point",
+  "saturation": 70,
+  "fringe": 0,
+  "values": {
+   "bust": 25
+  }
+ },
+ "tints": {
+  "Bottoms-Initial_042.0.primary": "#26346a",
+  "Bottoms-Initial_042.0.secondary": "#26346a",
+  "Bottoms-Initial_042.0.tertiary": "#26346a"
+ }
+}

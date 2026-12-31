@@ -384,7 +384,7 @@ func book_of(n: Node3D, side: String) -> Vector3:
 func badges() -> void:
 	const NEAR := .23
 	# Who, how far the badge is below the neck, the hand with the book, where to see that from, and the chest's depth.
-	var row := [[friends[3], .185, "l", Vector3(.12, .12, -.62), .15], [friends[1], .14, "l", Vector3(-.12, .02, -.66), .12], [girl, .14, "", Vector3.ZERO, .142],
+	var row := [[friends[3], .16, "l", Vector3(.12, .12, -.62), .15], [friends[1], .14, "l", Vector3(-.12, .02, -.66), .12], [girl, .14, "", Vector3.ZERO, .142],
 		[friends[0], .145, "r", Vector3(.62, .14, -.3), .12], [friends[2], .15, "l", Vector3(.1, .22, -.72), .142]]
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1, .9, .78)

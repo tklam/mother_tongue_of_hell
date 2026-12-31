@@ -1,0 +1,36 @@
+{
+ "name": "Doctor",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 16,
+ "hair": "Dark Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-79e95dc780163479"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-031",
+  "Bottoms": "Bottoms-134",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "soft",
+  "iris": "drop",
+  "brow": "glide",
+  "mouth": "smile",
+  "fringe": 0,
+  "values": {}
+ },
+ "tints": {
+  "Tops-031.0.primary": "#eef2f4",
+  "Tops-031.0.secondary": "#eef2f4"
+ },
+ "eyewear": "rimless"
+}

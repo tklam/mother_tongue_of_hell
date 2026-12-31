@@ -1,0 +1,44 @@
+{
+ "name": "Mother",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 28,
+ "hair": "Dark Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-229"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-029",
+  "Bottoms": "Bottoms-Initial_042",
+  "Shoes": "Shoes-Initial_040"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "round",
+  "iris": "kiln",
+  "brow": "dawn",
+  "mouth": "petal",
+  "fringe": 0,
+  "values": {
+   "bust": 60
+  }
+ },
+ "tints": {
+  "Bottoms-Initial_042.0.primary": "#6b4a35",
+  "Bottoms-Initial_042.0.secondary": "#6b4a35",
+  "Bottoms-Initial_042.0.tertiary": "#6b4a35",
+  "Tops-029.0.primary": "#7fa25a",
+  "Tops-029.0.secondary": "#7fa25a",
+  "Tops-029.0.tertiary": "#7fa25a",
+  "Shoes-Initial_040.0.primary": "#4a3226",
+  "Shoes-Initial_040.0.secondary": "#4a3226",
+  "Shoes-Initial_040.0.tertiary": "#4a3226"
+ }
+}

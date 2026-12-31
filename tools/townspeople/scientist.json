@@ -1,0 +1,38 @@
+{
+ "name": "Scientist",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 9,
+ "hair": "Neutral Gray",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-231"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-031",
+  "Bottoms": "Bottoms-134",
+  "Shoes": "Shoes-025"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "sharp",
+  "iris": "lagoon",
+  "brow": "willow",
+  "mouth": "press",
+  "fringe": 0,
+  "values": {
+   "bust": 60
+  }
+ },
+ "tints": {
+  "Tops-031.0.primary": "#eef2f4",
+  "Tops-031.0.secondary": "#eef2f4"
+ },
+ "eyewear": "readers"
+}

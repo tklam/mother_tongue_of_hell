@@ -1,4 +1,6 @@
-"""Render the README portraits: blender -b -P tools/render_roster.py"""
+"""Render the README portraits of the demons: blender -b -P tools/render_roster.py [-- name ...]
+The students, with the surfaces they have in the game: tools/render_students.gd"""
+import sys
 from pathlib import Path
 
 import bpy
@@ -12,7 +14,6 @@ HEROES = {'Player', 'Mage', 'Rogue', 'Barbarian', 'Knight'}
 def render(path):
     bpy.ops.wm.open_mainfile(filepath=str(path))
     scene = bpy.context.scene
-    hero = path.stem in HEROES
     for obj in scene.objects:
         if obj.type == 'ARMATURE' and 'idle' in bpy.data.actions:
             anim = obj.animation_data_create()
@@ -26,17 +27,13 @@ def render(path):
             mesh = obj.evaluated_get(graph)
             points.extend(mesh.matrix_world @ v.co for v in mesh.data.vertices)
 
-    view = Vector((0.23 if hero else 0.46, -1, 0.08 if hero else 0.18)).normalized()
+    view = Vector((0.46, -1, 0.18)).normalized()
     rotation = (-view).to_track_quat('-Z', 'Y')
     right, up = (rotation @ Vector(v) for v in [(1, 0, 0), (0, 1, 0)])
     xmin, xmax = min(p.dot(right) for p in points), max(p.dot(right) for p in points)
     ymin, ymax = min(p.dot(up) for p in points), max(p.dot(up) for p in points)
     height = ymax - ymin
-    if hero:  # Frame the face and the school badge together.
-        ymin = ymax - 0.47 * height
-        scale = (ymax - ymin) * 1.1
-    else:
-        scale = max(ymax - ymin, xmax - xmin) * 1.12
+    scale = max(height, xmax - xmin) * 1.12
     target = right * ((xmin + xmax) / 2) + up * ((ymin + ymax) / 2)
     bpy.ops.object.camera_add(location=target + view * height * 3)
     camera = bpy.context.object
@@ -72,4 +69,7 @@ def render(path):
 
 OUT.mkdir(parents=True, exist_ok=True)
 for path in sorted((ROOT / 'mods' / 'blend').glob('*.blend')):
-    render(path)
+    if path.stem in HEROES:
+        continue
+    if '--' not in sys.argv or path.stem in sys.argv[sys.argv.index('--') + 1:]:
+        render(path)

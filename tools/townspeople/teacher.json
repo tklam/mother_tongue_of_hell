@@ -1,0 +1,38 @@
+{
+ "name": "Teacher",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 14,
+ "hair": "Dark Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-232"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-023",
+  "Bottoms": "Bottoms-134",
+  "Shoes": "Shoes-025"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "almond",
+  "iris": "jade",
+  "brow": "leaf",
+  "mouth": "quiet",
+  "fringe": 0,
+  "values": {
+   "bust": 60
+  }
+ },
+ "eyewear": "acetate",
+ "tints": {
+  "Tops-023.1.primary": "#7c3040",
+  "Tops-023.1.secondary": "#5e2230"
+ }
+}

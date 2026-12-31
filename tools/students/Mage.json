@@ -1,0 +1,41 @@
+{
+ "name": "Odile",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "hair": "Black",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-249"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-111",
+  "Bottoms": "Bottoms-Initial_042",
+  "Shoes": "Shoes-025",
+  "Socks": "Socks-009"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "almond",
+  "iris": "haze",
+  "brow": "level",
+  "mouth": "quiet",
+  "tips": "Bluish Purple",
+  "reach": 0.45,
+  "fringe": 0,
+  "values": {
+   "bust": 25
+  }
+ },
+ "tints": {
+  "Bottoms-Initial_042.0.primary": "#3a4a78",
+  "Bottoms-Initial_042.0.secondary": "#3a4a78",
+  "Bottoms-Initial_042.0.tertiary": "#3a4a78"
+ },
+ "preserveFullBody": true
+}

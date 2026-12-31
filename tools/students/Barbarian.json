@@ -1,0 +1,29 @@
+{
+ "name": "Bram",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "hair": "Light Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-tempest"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-118",
+  "Bottoms": "Bottoms-118",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Athletic",
+  "motion": false,
+  "eye": "sharp",
+  "iris": "flame",
+  "brow": "block",
+  "mouth": "grin",
+  "fringe": 0
+ }
+}

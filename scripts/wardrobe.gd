@@ -36,6 +36,14 @@ static func model(who: String) -> Node3D:
 	if not _made.has(who):
 		_made[who] = read(path_of(who), who) if own(who) else null
 	var made: Node3D = _made[who].instantiate() if _made[who] else original(who)
+	if not _made[who] and who in HEROES:
+		Complexion.give(made)
+	Blink.teach(made)
+	return made
+
+static func citizen(who: String) -> Node3D:
+	var made: Node3D = load("res://assets/town/%s.glb" % who).instantiate()
+	Complexion.give(made)
 	Blink.teach(made)
 	return made
 

@@ -146,8 +146,7 @@ func pick(group: String, who: String) -> void:
 	else:
 		shown = Node3D.new()
 		if group == "town":
-			body = load("res://assets/town/%s.glb" % who).instantiate()
-			Blink.teach(body)
+			body = Wardrobe.citizen(who)
 		else:
 			body = Wardrobe.model(who)
 		shown.add_child(body)

@@ -44,8 +44,10 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Places | `scripts/themes.gd` | |
 | Demons | `scripts/demon.gd` (KINDS; `size` makes a giant), `tools/make_demons.py` | |
 | Necromancer | `scripts/rites.gd` | who comes back, how long it takes |
-| People and the undead | `tools/make_people.py` (CAST) | needs a folder with `blender/` (a Blender profile holding the MPFB extension), `data/` (unpacked MakeHuman asset packs, CC0 ones only) and `ual/` (Universal Animation Library) |
-| Uniforms, `.blend` originals | `tools/uniforms.py`, `tools/keep_blend.py` | run by `make_people.py` and `make_demons.py`; the badges come from `tools/badges/draw.py` and the clouds from `tools/make_clouds.py`, the journal cover from `tools/badges/cover.py`; the originals go to `mods/blend/` (needs `zstd`) |
+| The undead | `tools/make_people.py` (CAST) | needs a folder with `blender/` (a Blender profile holding the MPFB extension), `data/` (unpacked MakeHuman asset packs, CC0 ones only) and `ual/` (Universal Animation Library) |
+| The five students, the townspeople | `tools/students/*.json`, `tools/townspeople/*.json` (face, hair, clothes), `tools/make_mazat_people.py` | in a checkout of [Mazat](https://github.com/maravillalabs/mazat) (Node 22, `npm ci`): `node tools/create.mjs <name>.json <name>` for each; then `make_mazat_people.py` turns the `.vrm` files into the game's models. Motions, badges and journals come from the older models: `git show c2e7992:assets/heroes/<name>.glb` (`assets/town/` for the townspeople). Odile's 長衫 is not Mazat's: `tools/uniforms.py` sews it. `KEEP=1` also writes `mods/blend/`. `make_people.py` still knows the old students and townspeople: name whom you want, or it overwrites the new ones |
+| How people take the light: half drawn, half real | DRAWN in `scripts/complexion.gd` (0 real, 1 drawn), `shaders/person.gdshader` | |
+| Uniforms, `.blend` originals | `tools/uniforms.py`, `tools/keep_blend.py` | run by `make_people.py`, `make_mazat_people.py` and `make_demons.py`; the badges come from `tools/badges/draw.py` and the clouds from `tools/make_clouds.py`, the journal cover from `tools/badges/cover.py`; the originals go to `mods/blend/` (needs `zstd`) |
 | The player's hands | `scripts/hands.gd` (SEALS), `tools/make_hands.py`, `tests/seal_shots.gd` | |
 | Surfaces, puddles | `scripts/surface.gd`, `shaders/surface.gdshader`, `tools/make_surfaces.py` | |
 | Gear | `scripts/gear.gd` and where `wears("…")` is asked in `scripts/main.gd` | |
@@ -55,6 +57,7 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Tile friction | STICK, PULL, REACH in `scripts/board_view.gd` | `tests/drag_check.gd` |
 | Phrases | `data/phrases.txt` | `tools/make_phrases.py`, `tools/make_fonts.py` |
 | Journal topics | `data/topics.txt` | `tools/make_words.py` |
+| The portraits in the README | `tools/render_students.gd`, `tools/render_roster.py` (demons) | |
 | The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
 | 100 pieces for quiet practice | `tools/make_dances.py [first last]` | |
 | Sounds, music, gothic models | `tools/make_sounds.py`, `make_music.py`, `make_gothic.py` | |

@@ -1,0 +1,38 @@
+{
+ "name": "You",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "hair": "Medium Brown",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-237"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-135",
+  "Bottoms": "Bottoms-Initial_042",
+  "Shoes": "Shoes-025",
+  "Socks": "Socks-009"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "round",
+  "iris": "kiln",
+  "brow": "dawn",
+  "mouth": "smile",
+  "fringe": 0,
+  "values": {
+   "bust": 25
+  }
+ },
+ "tints": {
+  "Bottoms-Initial_042.0.primary": "#6d7078",
+  "Bottoms-Initial_042.0.secondary": "#6d7078",
+  "Bottoms-Initial_042.0.tertiary": "#6d7078"
+ }
+}

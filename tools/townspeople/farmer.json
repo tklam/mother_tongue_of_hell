@@ -1,0 +1,38 @@
+{
+ "name": "Farmer",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 27,
+ "hair": "Black",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-caesar"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-Flannel",
+  "Shoes": "Shoes-ACU",
+  "Bottoms": "Bottoms-Initial_010"
+ },
+ "detailed": {
+  "preset": "Athletic",
+  "motion": false,
+  "eye": "round",
+  "iris": "wild",
+  "brow": "block",
+  "mouth": "smile",
+  "fringe": 0,
+  "values": {}
+ },
+ "hat": "sun",
+ "facialHair": "thick",
+ "tints": {
+  "Bottoms-Initial_010.0.primary": "#4b6384",
+  "Bottoms-Initial_010.0.secondary": "#4b6384",
+  "Bottoms-Initial_010.0.tertiary": "#4b6384"
+ }
+}

@@ -31,4 +31,5 @@ On a phone, copy the `.glb` to the phone first. *Use the original* undoes it.
 * Up to 64 MB. For phones, stay below some 20 000 triangles and pictures of 1024 pixels.
 * Only you see your models. The hands during the game are not replaced.
 
-The originals are CC0, as are the parts they are made of (`assets/licenses/people_and_surfaces.txt`): use them for anything.
+The five students and the townspeople were made with Mazat, which lets you use its characters in any project, also commercial ones (`assets/licenses/Mazat.txt`).
+The other originals are CC0, as are the parts they are made of (`assets/licenses/people_and_surfaces.txt`): use them for anything.

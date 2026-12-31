@@ -1,0 +1,44 @@
+{
+ "name": "Grandmother",
+ "body": "Female",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "tone": 11,
+ "hair": "White",
+ "browColor": "hair",
+ "locks": {},
+ "wear": {
+  "InnerTop": "InnerTop-005",
+  "InnerBottom": "InnerBottom-001",
+  "Tops": "Tops-030",
+  "Bottoms": "Bottoms-Initial_042",
+  "Shoes": "Shoes-Initial_040"
+ },
+ "style": "Yvette-Proto",
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "soft",
+  "iris": "haze",
+  "brow": "drift",
+  "mouth": "smile",
+  "fringe": 0,
+  "values": {
+   "bust": 60
+  }
+ },
+ "tints": {
+  "Bottoms-Initial_042.0.primary": "#5c4a5e",
+  "Bottoms-Initial_042.0.secondary": "#5c4a5e",
+  "Bottoms-Initial_042.0.tertiary": "#5c4a5e",
+  "Tops-030.0.primary": "#a79fce",
+  "Tops-030.0.secondary": "#a79fce",
+  "Tops-030.0.tertiary": "#a79fce",
+  "Shoes-Initial_040.0.primary": "#4a3a4c",
+  "Shoes-Initial_040.0.secondary": "#4a3a4c",
+  "Shoes-Initial_040.0.tertiary": "#4a3a4c"
+ },
+ "eyewear": "round"
+}

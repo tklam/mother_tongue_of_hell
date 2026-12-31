@@ -1,0 +1,29 @@
+{
+ "name": "Tomas",
+ "body": "Male",
+ "build": "AnimeDetailed",
+ "shading": {
+  "preset": "AAA Anime"
+ },
+ "hair": "Black",
+ "browColor": "hair",
+ "locks": {
+  "AllHair": "AllHair-neat"
+ },
+ "wear": {
+  "InnerTop": "InnerTop-003",
+  "InnerBottom": "InnerBottom-Default",
+  "Tops": "Tops-023",
+  "Bottoms": "Bottoms-118",
+  "Shoes": "Shoes-107"
+ },
+ "detailed": {
+  "preset": "Slim",
+  "motion": false,
+  "eye": "hooded",
+  "iris": "lagoon",
+  "brow": "drift",
+  "mouth": "press",
+  "fringe": 0
+ }
+}
