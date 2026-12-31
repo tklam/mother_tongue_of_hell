@@ -104,17 +104,9 @@ func corrupt(c: Vector2i, rng: RandomNumberGenerator, root: Node3D, clutter: Sta
 		rune_circle(rng, root, low(root, Vector3.ZERO) + Vector3.UP * .14)
 
 func rune_circle(rng: RandomNumberGenerator, root: Node3D, at: Vector3) -> void:
-	for r in [2.3, 3.7]:
-		var ring := MeshInstance3D.new()
-		var t := TorusMesh.new()
-		t.inner_radius = r - .07
-		t.outer_radius = r + .07
-		t.rings = 40
-		t.ring_segments = 4
-		t.material = Rift.glow(Color(1, .15, .05), 3)
-		ring.mesh = t
-		ring.position = at
-		root.add_child(ring)
+	var circle := Effects.flat(Effects.shared("circle", "rune", Color(1, .15, .05), {"inner": .62}), 4.0)
+	circle.position = at
+	root.add_child(circle)
 	for i in 12:
 		var l := Label3D.new()
 		l.text = runes[rng.randi() % runes.size()]

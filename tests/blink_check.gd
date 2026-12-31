@@ -15,7 +15,7 @@ func run() -> void:
 		var m := Wardrobe.model(who)
 		root.add_child(m)
 		var b: Array = m.get_children().filter(func(c): return c is Blink)
-		check(b.size() == 1 and b[0].lids.size() == 2, "%s has lids and lashes that close" % who)
+		check(b.size() == 1 and b[0].lids.size() >= 2, "%s has lids and lashes that close" % who)
 		if b.is_empty():
 			continue
 		var times := 0

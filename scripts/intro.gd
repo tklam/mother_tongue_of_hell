@@ -9,6 +9,7 @@ const FRIENDS := [["Barbarian", Vector3(-.75, 0, 4.6), "horns"], ["Knight", Vect
 	["Mage", Vector3(-1.4, 0, 5.0), "sun"], ["Rogue", Vector3(1.4, 0, 5.0), "knot"]]
 const MOB := [["rogue", -4.2, -19.0], ["imp", -2.0, -21.0], ["brute", 3.4, -23.0], ["bones", .6, -20.0], ["wraith", -3.2, -26.0], ["knight", 1.6, -25.0], ["gazer", 4.6, -28.0]]
 const GOLD := Color(1, .75, .3)
+const GIANT_AT := -20.0              # where it stops
 
 var time := 0.0
 var titled := false
@@ -39,6 +40,9 @@ var sunny := 1.0
 var flash := 0.0                  # lightning
 var storm := Lightning.new()
 var city := City.new()
+var feast: Feast                   # before the street, as long as it lasts
+var env := Environment.new()
+var said: Label
 var black := ColorRect.new()
 var title := Control.new()
 var touch := Label.new()
@@ -65,7 +69,6 @@ func _ready() -> void:
 		music.stream = load("res://assets/music/battle.ogg")
 		music.stream.loop = true
 		music.volume_db = -6
-		music.play()
 	film()
 
 func play(s: String, pitch := 1.0) -> void:
@@ -76,7 +79,6 @@ func play(s: String, pitch := 1.0) -> void:
 
 func build_street() -> void:
 	var look: Dictionary = Themes.ALL.downtown
-	var env := Environment.new()
 	var sky := ProceduralSkyMaterial.new()
 	sky.sky_top_color = look.sky[0]
 	sky.sky_horizon_color = look.sky[1]
@@ -238,7 +240,8 @@ func sweep() -> void:
 	for d in mob:
 		if titled:
 			return
-		Effects.blast(self, d.position + Vector3.UP * d.height() * .6, 1.6)
+		var manner := Effects.any_manner()
+		Effects.blast(self, d.position + Vector3.UP * d.height() * .6, 1.6, Effects.MANNERS[manner], manner)
 		play("boom", randf_range(1.1, 1.5))
 		shake = .45
 		d.words_left = 1
@@ -309,6 +312,8 @@ func free_hands(n: Node3D) -> void:
 func gather() -> void:
 	shot(Vector3(.5, .7, -2.3), Vector3(0, 1.35, 4.4), Vector3(0, .95, -1.5), Vector3(0, 1.25, 4.4), 2.6)
 	sealer.rest()
+	Face.show(girl, "startled", .9)
+	Gaze.follow(girl, giant)
 	Blink.soon(girl, 1.6)
 	play("growl", .5)
 	await wait(.5)
@@ -317,6 +322,7 @@ func gather() -> void:
 			return
 		var place: Vector3 = FRIENDS[i][1]
 		var n := bring(FRIENDS[i])
+		Face.show(n, "smile" if i % 2 else "angry", .8)
 		n.position = place + Vector3(signf(place.x) * 2.2, 3.6, 1.8)
 		var secs: float = [.4, .33, .44, .27][i]          # heavy or light, high or low
 		n.position.y = [3.2, 3.6, 4.3, 2.7][i]
@@ -333,6 +339,7 @@ func gather() -> void:
 			play("boom", 1.5)
 			shake = maxf(shake, .4)).set_delay(secs)
 		await wait([.34, .2, .3, .2][i])
+	Face.show(girl, "joy", .9)
 	await wait(.5)
 	await badges()
 	if titled:
@@ -340,6 +347,9 @@ func gather() -> void:
 	shot(Vector3(0, 1.0, -1.7), Vector3(0, 1.25, 4.4), Vector3(0, .95, -1.4), Vector3(0, 1.25, 4.4), 1.2)
 	for i in friends.size():
 		Blink.soon(friends[i], .3 + .13 * i)
+		Face.show(friends[i], "angry", .65)
+		Gaze.follow(friends[i], giant)
+	Face.show(girl, "angry", .65)
 	Blink.soon(girl, .45)
 	await wait(.15)
 	# Five people, one seal each.
@@ -384,7 +394,7 @@ func book_of(n: Node3D, side: String) -> Vector3:
 func badges() -> void:
 	const NEAR := .23
 	# Who, how far the badge is below the neck, the hand with the book, where to see that from, and the chest's depth.
-	var row := [[friends[3], .16, "l", Vector3(.12, .12, -.62), .15], [friends[1], .14, "l", Vector3(-.12, .02, -.66), .12], [girl, .14, "", Vector3.ZERO, .142],
+	var row := [[friends[3], .115, "l", Vector3(.1, .2, -.62), .15], [friends[1], .14, "l", Vector3(-.12, .02, -.66), .12], [girl, .14, "", Vector3.ZERO, .142],
 		[friends[0], .145, "r", Vector3(.62, .14, -.3), .12], [friends[2], .15, "l", Vector3(.1, .22, -.72), .142]]
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1, .9, .78)
@@ -436,6 +446,7 @@ func together() -> void:
 		if titled:
 			return
 		seals_of[i].open_palms()
+		Face.speak(friends[i], .6)
 		if manners[i]:
 			manners[i].hit([-1.6, -2.2, -1.2, -2.8][i])
 		var l := Label3D.new()
@@ -468,7 +479,48 @@ func together() -> void:
 	await linger(.3, .5)
 	await wait(.5)
 
+## High above the street, out of its sight: words of every language, and what eats them.
+func devour() -> void:
+	feast = Feast.new(city)
+	feast.position.y = 300
+	add_child(feast)
+	feast.heard.connect(play)
+	feast.said.connect(func(what):
+		var t := create_tween()
+		t.tween_property(said, "modulate:a", 0.0, .25)
+		t.tween_callback(func(): said.text = what)
+		if what != "":
+			t.tween_property(said, "modulate:a", 1.0, .5))
+	card_layer.visible = false
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(.012, .006, .02)
+	env.fog_enabled = false
+	env.ambient_light_energy = .12
+	create_tween().tween_property(black, "color:a", 0.0, .8)
+	while feast and feast.time < Feast.LONG:
+		await get_tree().process_frame
+	if titled:
+		return
+	black.color = Color.BLACK
+	to_street()
+	await wait(.7)
+
+func to_street() -> void:
+	if feast:
+		feast.queue_free()
+		feast = null
+	said.visible = false
+	card_layer.visible = true
+	env.background_mode = Environment.BG_SKY
+	env.fog_enabled = true
+	env.ambient_light_energy = .8
+	if music.stream and not music.playing:
+		music.play()
+
 func film() -> void:
+	await devour()
+	if titled:
+		return
 	# Three demons come down the street towards one student.
 	shot(Vector3(1.5, .75, 8.2), Vector3(-.2, 1.35, -6), Vector3(1.1, 1.15, 7.2), Vector3(-.1, 1.2, -6), 3.6)
 	for d in foes + mob:
@@ -491,6 +543,8 @@ func film() -> void:
 			shot(Vector3(2.1, 1.25, 2.2), Vector3(0, 1.0, 4), Vector3(1.5, 1.2, 1.7), Vector3(0, 1.0, 4), 1.5)
 		else:
 			shot(Vector3(-1.5, 1.35, 1.9), Vector3(0, 1.2, 4), Vector3(-.9, 1.3, 1.6), Vector3(0, 1.2, 4), 1.4)
+		Face.show(girl, "angry", [.45, .6, .75][n])
+		Gaze.follow(girl, foes[n])
 		Blink.soon(girl, [.7, .35, .3][n])       # while her face is seen
 		var word: String = WORDS[n][1]
 		for i in word.length():
@@ -500,6 +554,7 @@ func film() -> void:
 			await wait(.55 if n == 0 else .42)
 			if titled:
 				return
+		Face.speak(girl, .5)
 		await strike(foes[n], word, fonts[WORDS[n][0]], n)
 	if titled:
 		return
@@ -508,7 +563,7 @@ func film() -> void:
 		return
 	# The ground shakes.
 	giant.visible = true
-	giant.position.z = -22
+	giant.position.z = -30
 	giant.gait = 1
 	shot(Vector3(1.2, .55, 7.4), Vector3(0, 3.4, -14), Vector3(.9, .5, 7.0), Vector3(0, 4.6, -14), 3.6)
 	sealer.rest()
@@ -566,7 +621,8 @@ func strike(d: Demon, word: String, font: Font, n: int) -> void:
 	await wait(.28)
 	if titled:
 		return
-	Effects.blast(self, chest, 1.4)
+	var manner: String = ["rune", "storm", "ice"][n]
+	Effects.blast(self, chest, 1.4, Effects.MANNERS[manner], manner)
 	Effects.letters(self, chest, word, font)
 	play("death", [1.2, 1.0, 1.1][n])
 	shake = .5
@@ -577,6 +633,13 @@ func strike(d: Demon, word: String, font: Font, n: int) -> void:
 
 func _process(dt: float) -> void:
 	time += dt
+	if feast:
+		sun.light_energy = 0
+		var wide := get_viewport().get_visible_rect().size
+		var v := feast.view(wide.y > wide.x)
+		cam.fov = 62.0 if wide.y > wide.x else 50.0
+		cam.look_at_from_position(v[0], v[1])
+		return
 	for d in foes:
 		if is_instance_valid(d) and not d.dead and d.position.z < -4:
 			d.position.z += 1.1 * dt
@@ -585,9 +648,9 @@ func _process(dt: float) -> void:
 		if is_instance_valid(d) and not d.dead and d.position.z < -13:
 			d.position.z += .8 * dt
 	flash = move_toward(flash, 0, dt * 2.2)
-	sun.light_energy = sunny * (1 + storm.glow * .5) + flash * 3.5
+	sun.light_energy = (sunny * (1 + storm.glow * .5) + flash * 3.5) * Surface.sunlight(sun)
 	if giant.visible:
-		if giant.position.z < -15:
+		if giant.position.z < GIANT_AT:
 			giant.position.z += 1.9 * dt
 			giant.gait = 1
 		else:
@@ -659,6 +722,21 @@ func build_title() -> void:
 	touch.offset_bottom = -90
 	title.add_child(touch)
 	layer.add_child(black)
+	said = line("", 36, Color(1, .93, .85), fonts.ja)
+	said.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	said.offset_left = 24
+	said.offset_right = -24
+	said.offset_top = -230
+	said.offset_bottom = -90
+	said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	said.modulate.a = 0
+	var behind := StyleBoxFlat.new()
+	behind.bg_color = Color(0, 0, 0, .55)
+	behind.shadow_color = Color(0, 0, 0, .45)
+	behind.shadow_size = 26
+	behind.set_corner_radius_all(20)
+	said.add_theme_stylebox_override("normal", behind)
+	layer.add_child(said)
 
 func line(s: String, px: int, tint: Color, font: Font) -> Label:
 	var l := Label.new()
@@ -677,6 +755,7 @@ func show_title() -> void:
 	if titled:
 		return
 	titled = true
+	to_street()
 	Engine.time_scale = 1.0
 	for l in letters:
 		l.queue_free()
@@ -690,7 +769,7 @@ func show_title() -> void:
 			d.queue_free()
 	mob.clear()
 	giant.visible = true
-	giant.position.z = -15
+	giant.position.z = GIANT_AT
 	giant.gait = 0
 	for n in friends:
 		n.queue_free()                # some may still be in the air

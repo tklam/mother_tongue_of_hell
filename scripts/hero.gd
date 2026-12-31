@@ -13,6 +13,7 @@ var stepping := 0.0
 var greeting := 0.0               # seconds left of moving its hands as it speaks
 
 const PACE := 1.15
+const STRIDE := .87                # metres a second the walk is made for (tools/gait.py)
 const RANGE := 6.0
 
 func setup(person: Dictionary, teaches: Array, font: Font) -> void:
@@ -20,6 +21,7 @@ func setup(person: Dictionary, teaches: Array, font: Font) -> void:
 	lesson = teaches
 	var m: Node3D = Wardrobe.model(who.id)
 	add_child(m)
+	Gaze.follow(m, null, true)
 	anim = m.find_children("*", "AnimationPlayer", true, false)[0]
 	for a in ["idle", "cheer", "talk", "walk"]:
 		anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
@@ -63,7 +65,7 @@ func stroll(dt: float, player: Vector3, city: City) -> void:
 	rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), minf(1, dt * 6))
 	stepping = .2
 	if anim.current_animation != "walk":
-		anim.play("walk", .3)
+		anim.play("walk", .3, 1.0 if Wardrobe.own(who.id) else PACE / (STRIDE * anim.speed_scale))      # the feet keep to the ground
 
 ## A place nearby with a free straight way to it.
 func somewhere(city: City) -> Vector3:

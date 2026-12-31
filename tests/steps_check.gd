@@ -47,7 +47,7 @@ func _initialize() -> void:
 			var gap := 0.0
 			var n := 0
 			var on := 0
-			for f in 150:
+			for f in 600 if d.giant() and v < 1 else 150:      # whole strides: a giant's takes seconds
 				d.position.z += v / 60.0
 				await process_frame
 				if f < 60:

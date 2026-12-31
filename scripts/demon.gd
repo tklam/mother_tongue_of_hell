@@ -14,9 +14,9 @@ const KINDS := {
 	"knight": {"speed": .65, "words": 3, "damage": 16, "height": 2.4, "run": 4.0},
 	"brute": {"speed": .6, "words": 3, "damage": 20, "height": 3.2, "run": 3.8},
 	"necromancer": {"speed": .7, "words": 2, "damage": 8, "height": 2.35, "run": 4.2, "bolt": 6, "stand": 9.0, "model": "witch", "grow": 1.15},
-	# The giants, ten metres tall. `size` enlarges the model; `height` is the model's own.
-	"titan": {"speed": 1.0, "words": 12, "damage": 18, "height": 3.2, "run": 2.1, "bolt": 9, "stand": 11.0, "size": 3.1},
-	"boss": {"speed": .9, "words": 16, "damage": 15, "height": 5.9, "run": 0.0, "bolt": 7, "stand": 11.0, "size": 1.7},
+	# The giants, fifteen metres tall. `size` enlarges the model; `height` is the model's own.
+	"titan": {"speed": 1.0, "words": 12, "damage": 18, "height": 3.2, "run": 2.1, "bolt": 9, "stand": 14.5, "size": 4.6},
+	"boss": {"speed": .9, "words": 16, "damage": 15, "height": 5.9, "run": 0.0, "bolt": 7, "stand": 15.0, "size": 2.7},
 }
 const REACH := 4.5
 const STALK := 1.8                 # walking pace of a stalking demon; the player does 6.5
@@ -68,6 +68,7 @@ var lunge := 0.0
 var stagger := 0.0
 var cracked := false                # hit once by a word without magic behind it
 var talk := 0.0                   # how loud it is speaking right now, 0 to 1
+var gulps := [0.0, 0.0, 0.0, 0.0]     # Legion's mouths, from the big one down: 1 as one swallows something
 var jaw := ""                     # name of the jaw piece, if it has one
 var model: Node3D
 var anim: AnimationPlayer
@@ -135,6 +136,17 @@ func turn_part(part: String, angles: Vector3, lift := 0.0) -> void:
 		var t: Transform3D = rest[part]
 		parts[part].transform = Transform3D(Basis.from_euler(angles) * t.basis, t.origin + Vector3.UP * lift)
 
+## 0 shut, 1 wide open: the lips stretch, and the rows of teeth part.
+func open_mouth(i: int, wide: float) -> void:
+	if not parts.has("Lips%d" % i):
+		return
+	var tall := lerpf(.5, 1.3, wide)
+	var size: float = [.5, .26, .3, .32][i]
+	var home: Transform3D = rest["Lips%d" % i]
+	parts["Lips%d" % i].transform = Transform3D(home.basis * Basis.from_scale(Vector3(lerpf(1.06, .94, wide), tall, 1)), home.origin)
+	turn_part("Upper%d" % i, Vector3(-.25 * wide, 0, 0), (tall - 1) * size * .55)
+	turn_part("Lower%d" % i, Vector3(.25 * wide, 0, 0), (1 - tall) * size * .55)
+
 func label_point() -> Vector3:
 	# Over the legs of a giant, so its face and chest can be seen.
 	return global_position + Vector3.UP * height() * (.08 if giant() else 1.0)
@@ -142,16 +154,13 @@ func label_point() -> Vector3:
 ## Climbs out of a glowing hole in the ground.
 func rise() -> void:
 	rising = 1.0
-	var hole := MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 1.3 * big
-	disc.bottom_radius = 1.3 * big
-	disc.height = .05
-	disc.material = Rift.glow(Color(1, .3, .05), 3)
-	hole.mesh = disc
+	var hole := Effects.flat(Effects.shared("vortex", "vortex", Color(1, .3, .05), {"glowing": 1.7}), 1.9 * big)
 	get_parent().add_child(hole)
 	hole.global_position = global_position + Vector3.UP * .05
+	Effects.splinters(get_parent(), global_position + Vector3.UP * .2, 7, .32 * sqrt(big), 5.0 * sqrt(big), Color(1, .3, .05))
+	hole.scale = Vector3(.2, 1, .2)
 	var t := hole.create_tween()
+	t.tween_property(hole, "scale", Vector3.ONE, .25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	t.tween_interval(.8)
 	t.tween_property(hole, "scale", Vector3(.01, 1, .01), .5)
 	t.tween_callback(hole.queue_free)
@@ -443,6 +452,12 @@ func _process(dt: float) -> void:
 			turn_part("Body", Vector3(sin(clock * .9) * .05 + hit * .25 - stagger * .15, sin(clock * .6) * .12, sin(clock * .8) * .03))
 			turn_part("Head", Vector3(sin(clock * 1.1) * .12, sin(clock * .7) * .25, 0))
 			turn_part("Jaw", Vector3(.15 + absf(sin(clock * 4.5)) * .1 + hit * .4 + talk * .5, 0, 0))
+			for i in 4:
+				# Each mutters at its own pace; when Legion speaks or strikes, all of them do, one just after the other.
+				var mutter := maxf(0, sin(clock * (2.3 + i * .55) + i * 1.9)) * (.55 + .45 * sin(clock * (5.1 + i) + i))
+				var voice := talk * (.55 + .45 * sin(clock * 15 - i * 1.1))
+				gulps[i] = move_toward(gulps[i], 0, dt * 3.5)
+				open_mouth(i, clampf(maxf(maxf(mutter * .6, voice), maxf(hit, sin(gulps[i] * PI))), 0, 1))
 			turn_part("ArmL", Vector3(sin(clock * 1.2) * .25 - hit * 1.8, 0, .15 + sin(clock) * .1))
 			turn_part("ArmR", Vector3(-sin(clock * 1.2) * .25 - hit * 1.8, 0, -.15 - sin(clock) * .1))
 		_:
@@ -486,25 +501,9 @@ func hurt() -> bool:
 	return true
 
 func burst(n: int) -> void:
-	var p := CPUParticles3D.new()
-	var m := SphereMesh.new()
-	m.radius = .05
-	m.height = .1
-	m.radial_segments = 6
-	m.rings = 3
-	m.material = Rift.glow({"gazer": Color(.3, 1, .4), "wraith": Color(.4, .8, 1), "boss": Color(.3, .7, 1)}.get(kind, Color(.9, .85, .7) if anim else Color(1, .35, .05)), 1)
-	p.mesh = m
-	p.amount = n
-	p.one_shot = true
-	p.explosiveness = 1
-	p.lifetime = .8
-	p.direction = Vector3.UP
-	p.spread = 180
-	p.initial_velocity_min = 2 * big
-	p.initial_velocity_max = 6 * big
-	p.scale_amount_min = big
-	p.scale_amount_max = big
-	get_parent().add_child(p)
-	p.global_position = global_position + Vector3.UP * height() * .6
-	p.emitting = true
-	p.finished.connect(p.queue_free)
+	var tint: Color = {"gazer": Color(.3, 1, .4), "wraith": Color(.4, .8, 1), "boss": Color(.3, .7, 1)}.get(kind, Color(.9, .85, .7) if anim else Color(1, .35, .05))
+	var at := global_position + Vector3.UP * height() * .6
+	Effects.splinters(get_parent(), at, n / 2, .22 * big, 5.5 * big, tint)
+	var p := Effects.throw(get_parent(), at, Effects.streak(Effects.shared("spark", "streak", tint), .07 * big, .5 * big), n, .7, Vector2(2, 6) * big)
+	p.particle_flag_align_y = true
+	p.scale_amount_curve = Effects.fading(.4)

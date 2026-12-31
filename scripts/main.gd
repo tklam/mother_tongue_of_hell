@@ -35,6 +35,7 @@ var stones := {}                 # chunk -> {node, entry}
 const WET := {"suburb": 1.0, "industrial": 1.0, "downtown": .55, "graveyard": .5, "forest": .35}   # puddles
 var quiet_room: QuietRoom         # while practising in quiet
 var model_room: ModelRoom         # while looking at the models
+var film: Film                    # between two chapters
 var level := 1                    # which of LEVELS
 var being_read: Array = []       # stones already taken that stand a moment longer: [node, seconds left]
 var taken := {}
@@ -221,6 +222,7 @@ func _ready() -> void:
 	player.stepped.connect(func(): if mode == Mode.EXPLORE and player.is_on_floor(): play("step", randf_range(.85, 1.15)))
 	add_child(footfall)
 	new_city()
+	Effects.warm.call_deferred(player.camera)
 	show_menu()
 
 # ---------------------------------------------------------------- world
@@ -349,7 +351,7 @@ func paint_sky(look: Dictionary) -> void:
 	env.ambient_light_color = look.ambient
 	Surface.rain(WET.get(city.theme_name, 0.0), look.sky)
 	sun.light_color = look.sun[0]
-	sun.light_energy = look.sun[1]
+	sun.light_energy = look.sun[1] * Surface.sunlight(sun)
 	if weather:
 		weather.queue_free()
 	weather = Effects.weather(look.weather)
@@ -665,16 +667,7 @@ func add_stone(c: Vector3i, at: Vector3) -> void:
 	var n := Node3D.new()
 	add_child(n)
 	n.position = at
-	var gem := MeshInstance3D.new()
-	var mesh := PrismMesh.new()
-	mesh.size = Vector3(.6, 1.1, .4)
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(.1, .5, .8)
-	m.emission_enabled = true
-	m.emission = Color(.1, .6, 1)
-	m.emission_energy_multiplier = 1.6
-	mesh.material = m
-	gem.mesh = mesh
+	var gem := Effects.crystal(Color(.1, .6, 1), Vector3(1.05, 1.3, 1.05), 1.1)
 	gem.position.y = .8
 	n.add_child(gem)
 	var lamp := OmniLight3D.new()
@@ -1012,7 +1005,7 @@ func choose_mode(code: String) -> void:
 	var l := Learner.new(code)
 	var total: int = tale.chapters.size()
 	open_menu(l.info.name.to_upper(), "Close the gate to LLM Hell,\nor see how long you last.%s" % fading_note(l), [
-		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), set_out.bind(play_chapter.bind(code, mini(l.story, total - 1)))],
+		["Begin the story" if l.story == 0 else "Continue: chapter %d" % (mini(l.story, total - 1) + 1), set_out.bind(go_on.bind(code, mini(l.story, total - 1)))],
 		["Chapters  (%d/%d)" % [mini(l.story, total), total], choose_chapter.bind(code)],
 		["Endless  (best %d)" % l.best, set_out.bind(start.bind(code))],
 		["Quiet practice, with music", practise_quietly.bind(code)],
@@ -1052,6 +1045,9 @@ func practise_quietly(code: String) -> void:
 	quiet_room.open(self)
 
 func leave_quiet() -> void:
+	if film:
+		film.finish()
+		return
 	if model_room:
 		model_room.leave()
 		return
@@ -1425,8 +1421,39 @@ func choose_chapter(code: String) -> void:
 	for i in tale.chapters.size():
 		var known: bool = i <= l.story
 		var best := int(l.marks.get(tale.chapters[i].title, 0))
-		rows.append(["%d.  %s%s" % [i + 1, tale.chapters[i].title if known else "???", ("   ★ %d" % best if best > 0 else "") + ("   " + String(l.medals[tale.chapters[i].title]).to_upper() if l.medals.has(tale.chapters[i].title) else "")], play_chapter.bind(code, i) if known else null])
+		rows.append(["%d.  %s%s" % [i + 1, tale.chapters[i].title if known else "???", ("   ★ %d" % best if best > 0 else "") + ("   " + String(l.medals[tale.chapters[i].title]).to_upper() if l.medals.has(tale.chapters[i].title) else "")], go_on.bind(code, i) if known else null])
 	open_menu("CHAPTERS", "Play any finished chapter again." if l.story > 0 else "", rows)
+
+## On to a chapter, by way of its film: every time from the end of the one before (`again`), otherwise only once.
+func go_on(code: String, n: int, again := false) -> void:
+	var seen := "%s_%d" % [code, n]
+	var cfg := ConfigFile.new()
+	cfg.load(settings_path)
+	if not Film.before(n) or (not again and cfg.get_value("films", seen, false)):
+		play_chapter(code, n)
+		return
+	keep("films", seen, true)
+	learner = Learner.new(code)
+	font = load("res://assets/fonts/noto_%s.otf" % code)
+	show_film(n, play_chapter.bind(code, n))
+
+## A short film between two chapters: scripts/film.gd. The town is not drawn meanwhile.
+func show_film(n: int, after: Callable) -> void:
+	mode = Mode.QUIET
+	menu.visible = false
+	view.visible = false
+	to_say.clear()
+	get_viewport().disable_3d = true
+	film = Film.new()
+	ui.add_child(film)
+	film.over.connect(func():
+		get_viewport().disable_3d = false
+		film.queue_free()
+		film = null
+		Surface.rain(WET.get(city.theme_name, 0.0), city.theme.sky)       # the film had its own weather
+		mode = Mode.MENU
+		after.call())
+	film.open(self, n)
 
 func play_chapter(code: String, n: int) -> void:
 	chapter = n
@@ -1843,7 +1870,11 @@ func finish_chapter(sure := false) -> void:
 		var words := learner.lesson.filter(func(w): return learner.memory.has(w) and not learner.is_sealed(w))
 		if words.is_empty():
 			words = learner.log.keys().filter(func(w): return learner.log[w].new or learner.log[w].bad > 0)
-		tell(this_chapter().after, practise.bind("BEFORE YOU GO", recap, Revision.ROUND, words))
+		var on := tell.bind(this_chapter().after, practise.bind("BEFORE YOU GO", recap, Revision.ROUND, words))
+		if in_story and chapter == tale.chapters.size() - 1:
+			show_film(chapter + 1, on)      # the ending
+		else:
+			on.call()
 
 func ask_to_stay() -> void:
 	mode = Mode.STORY
@@ -1904,7 +1935,7 @@ func chapter_over() -> void:
 	if last:
 		rows.push_front(["Look at the models", view_models.bind(chapter_over)])
 	else:
-		rows.push_front(["Next: chapter %d" % (chapter + 2), play_chapter.bind(learner.code, chapter + 1)])
+		rows.push_front(["Next: chapter %d" % (chapter + 2), go_on.bind(learner.code, chapter + 1, true)])
 	open_menu("THE END" if last else "CHAPTER %d COMPLETE" % (chapter + 1), "%sScore %d\n%d demons banished\n%d of %d words learnt%s" % ["GOLD   every word learnt\n" if learner.sealed_count() == learner.lesson.size() else "BRONZE   %d of %d words\n" % [learner.sealed_count(), learner.lesson.size()], score, kills, learner.mastered(), learner.words.size(), "\n\n+%d MP to start with" % gift if gift > 0 else ""], rows)
 
 ## Shows story pages one at a time, then calls `after`.
@@ -1986,6 +2017,7 @@ func pause() -> void:
 func toggle_music(before: int) -> void:
 	music_on = not music_on
 	var cfg := ConfigFile.new()
+	cfg.load(settings_path)            # keep what is not set here
 	cfg.set_value("audio", "music", music_on)
 	cfg.set_value("play", "tile_hints", tile_hints)
 	cfg.set_value("play", "saver", saver)
@@ -2083,7 +2115,7 @@ func show_talker(dt: float) -> void:
 ## What to play now. A new fight takes the next piece; one that goes on keeps its own.
 func song() -> String:
 	if mode == Mode.QUIET:
-		return model_room.song() if model_room else ""      # the dancers have their own
+		return film.song() if film else model_room.song() if model_room else ""      # the dancers have their own
 	if foes.is_empty() or foes[0] is Broken:
 		return "explore" if mode == Mode.MENU else WALKS.get(city.theme_name, "explore")
 	if foes.any(func(d): return is_instance_valid(d) and d.giant()):
@@ -2166,7 +2198,7 @@ func pace_frames(dt: float) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var playing := mode == Mode.EXPLORE or mode == Mode.FIGHT
-	Engine.max_fps = 30 if saver or not (playing or quiet_room != null or model_room != null or book.busy() or book.turning >= 0) else 60
+	Engine.max_fps = 30 if saver or not (playing or quiet_room != null or model_room != null or film != null or book.busy() or book.turning >= 0) else 60
 	if not playing or not OS.has_feature("mobile"):
 		slow_for = 0
 		return
@@ -2476,7 +2508,7 @@ func call_up(kind: String, old: Demon = null) -> void:
 	d.position = player.position + heading * 5
 	# Far back in its own lane if possible, else in the middle, else closer.
 	var spots: Array = []
-	for room in ([20.0] if d.giant() else []) + [16.0, 13.0, 11.0, 9.0, 7.0, 5.5]:
+	for room in ([28.0, 24.0, 20.0] if d.giant() else []) + [16.0, 13.0, 11.0, 9.0, 7.0, 5.5]:
 		for part in [1.0, .5, 0.0]:
 			spots.append(player.position + heading * room + right * lane * part)
 	var gate := guarding and rift != null and rift.upright and (rift.position - player.position).dot(heading) > 0
@@ -2721,7 +2753,9 @@ func strike(d: Demon, together: int, bonus := 1.0) -> void:
 	var chest := d.global_position + Vector3.UP * d.height() * .6
 	shoot(chest)
 	Effects.letters(self, chest, e.word, font)
-	Effects.blast(self, chest, .7)
+	# Every word goes off in a way of its own.
+	var manner := Effects.any_manner()
+	Effects.blast(self, chest, .7, Effects.MANNERS[manner], manner)
 	if d is Broken:
 		mend(d)
 		return
@@ -2737,14 +2771,14 @@ func strike(d: Demon, together: int, bonus := 1.0) -> void:
 	if not d.hurt():
 		if d.giant() and d.words_left % 4 == 0:
 			# A piece of it gives way, and some of the magic it swallowed comes out.
-			Effects.blast(self, chest, 3)
+			Effects.blast(self, chest, 3, Effects.MANNERS[manner], manner)
 			player.shake = maxf(player.shake, .7)
 			play("death", .6)
 			recharge(20)
 			heal(10)
 		assign(d)
 		return
-	Effects.blast(self, chest, 1.5 * d.big)
+	Effects.blast(self, chest, 1.5 * minf(d.big, 3), Effects.MANNERS[manner], manner)
 	player.shake = maxf(player.shake, .5)
 	kills += 1
 	if d.words_all > 1:
@@ -2792,17 +2826,13 @@ func shoot(at: Vector3) -> void:
 	player.kick = 1
 	var from := player.camera.global_transform * Vector3(.25, -.35, -.8)
 	var bolt := MeshInstance3D.new()
-	var m := BoxMesh.new()
-	m.size = Vector3(.07, .07, from.distance_to(at))
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(3, 2, .8)
-	m.material = mat
-	bolt.mesh = m
+	bolt.mesh = Effects.streak(Effects.shared("tracer", "streak", Color(1, .75, .3), {"strength": 5.0}), .22, from.distance_to(at))
+	bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(bolt)
 	bolt.look_at_from_position((from + at) / 2, at)
+	bolt.rotate_object_local(Vector3.RIGHT, -PI / 2)          # a streak flies along its own Y
 	var t := create_tween()
-	t.tween_property(bolt, "scale", Vector3(.01, .01, 1), .14)
+	t.tween_property(bolt, "scale", Vector3(.01, 1, .01), .16)
 	t.tween_callback(bolt.queue_free)
 
 func take_damage(d: Demon) -> void:
@@ -2912,14 +2942,14 @@ func feel(dt: float) -> void:
 	weather.position = Vector3(player.position.x, player.position.y + Effects.HEIGHT[look.weather], player.position.z)
 	env.ambient_light_sky_contribution = lerpf(env.ambient_light_sky_contribution, 0.0 if inside else .35, k)
 	weather.visible = not inside and not player.zoom
-	sun.light_energy = lerpf(sun.light_energy, look.sun[1], minf(1, dt * 7))
+	sun.light_energy = lerpf(sun.light_energy, look.sun[1] * Surface.sunlight(sun), minf(1, dt * 7))
 	if out or mode == Mode.MENU:
 		storm.often = [5.0, 12.0] if look.weather == "rain" else [8.0, 20.0]
 		storm.hush = speaker.playing or not to_say.is_empty() or mode == Mode.MENU
 		storm.visible = not inside
 		storm.step(dt, player.camera.global_transform)
 		if not inside:
-			sun.light_energy = maxf(sun.light_energy, look.sun[1] * (1 + storm.glow * .9))
+			sun.light_energy = maxf(sun.light_energy, look.sun[1] * Surface.sunlight(sun) * (1 + storm.glow * .9))
 	var weak := out and hp < max_hp() * .35
 	gloom.material.set_shader_parameter("strength", lerpf(gloom.material.get_shader_parameter("strength"), .55 + .25 * sin(Time.get_ticks_msec() * .006) if weak else 0.0, k))
 	if weak:
@@ -3197,7 +3227,7 @@ func aim_camera(dt: float) -> void:
 		# Lean in on demons that are still far off.
 		var gap := nearest_first()[0].position.distance_to(player.position) as float
 		if foes.any(func(d): return d.giant()):
-			wide += 8                 # room for all ten metres of it
+			wide += 8                 # room for all of it
 		else:
 			wide *= clampf(remap(gap, 8, 19, 1, .55), .55, 1)
 	cam.fov = lerpf(cam.fov, 16.0 if player.zoom else wide, minf(1, dt * (10 if player.zoom or mode == Mode.EXPLORE else 3)))

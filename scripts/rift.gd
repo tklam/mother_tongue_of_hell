@@ -15,18 +15,11 @@ func setup(font: Font, characters: Array, is_gate: bool, colour := Color(1, .25,
 	upright = is_gate
 	reach = 5.2 if is_gate else 2.6
 	var tint := Color(.25, .6, 1) if is_gate else colour
-	var hoop := TorusMesh.new()
-	hoop.outer_radius = reach
-	hoop.inner_radius = reach * .86
-	hoop.material = glow(tint, 3)
-	ring.mesh = hoop
+	ring.mesh = stones(reach)
+	ring.material_override = Effects.shared("ring", "ember_rock", tint, {"often": .16 if is_gate else .3, "glowing": 3.0})
 	add_child(ring)
-	var disc := CylinderMesh.new()
-	disc.top_radius = reach * .87
-	disc.bottom_radius = reach * .87
-	disc.height = .06
-	disc.material = glow(tint.darkened(.75), .5)
-	hole.mesh = disc
+	hole.mesh = Effects.flat(Effects.shared("vortex", "vortex", tint, {"glowing": 1.7}), reach / .78 * .98).mesh
+	hole.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	ring.add_child(hole)
 	if upright:
 		ring.rotation.x = PI / 2
@@ -63,6 +56,30 @@ func setup(font: Font, characters: Array, is_gate: bool, colour := Color(1, .25,
 		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		add_child(l)
 		letters.append(l)
+
+## Burnt rocks in a ring, each broken off differently, as wide as `size` from the middle.
+static func stones(size: float) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 21
+	var c := PackedVector3Array()
+	var n := 22
+	for i in n:
+		var a := TAU * (i + rng.randf_range(-.2, .2)) / n
+		var turn := Basis(Vector3.UP, -a) * Basis(Vector3.BACK, rng.randf_range(-.35, .35)) * Basis(Vector3.UP, rng.randf_range(-.25, .25))
+		var at := Vector3(cos(a), 0, sin(a)) * size * rng.randf_range(.92, .97)
+		var half := Vector3(rng.randf_range(.055, .085), rng.randf_range(.045, .09), rng.randf_range(.13, .18)) * size
+		var spike := size * (rng.randf_range(.1, .22) if i % 3 == 0 else .03)
+		# A block with its corners moved, drawn out to a point on the outside.
+		var v: Array[Vector3] = []
+		for k in 8:
+			var corner := Vector3(1 if k & 1 else -1, 1 if k & 2 else -1, 1 if k & 4 else -1) * half
+			v.append(at + turn * (corner * Vector3(rng.randf_range(.7, 1.15), rng.randf_range(.65, 1.15), rng.randf_range(.7, 1.1))))
+		var tip := at + turn * Vector3(half.x + spike, rng.randf_range(-.3, .3) * half.y, rng.randf_range(-.4, .4) * half.z)
+		for f in [[0, 4, 6, 2], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]]:
+			c.append_array([v[f[0]], v[f[2]], v[f[1]], v[f[0]], v[f[3]], v[f[2]]])
+		for e in [[1, 3], [3, 7], [7, 5], [5, 1]]:
+			c.append_array([v[e[0]], tip, v[e[1]]])
+	return Effects.triangles(c)
 
 static func glow(c: Color, strength: float) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

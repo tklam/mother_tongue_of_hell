@@ -44,6 +44,8 @@ func hidden(d: Demon) -> bool:
 	return absf(lerpf(a.x, b.x, a.z / (a.z - b.z))) < g.rift.reach
 
 func enter(n: int, from: Vector3) -> void:
+	if g.film:
+		g.film.finish()               # the ending, after a last chapter won here
 	g.play_chapter("zht", n)
 	g.explore()
 	g.horde.clear()

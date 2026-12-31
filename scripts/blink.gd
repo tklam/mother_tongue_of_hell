@@ -8,6 +8,7 @@ const OPEN := .13                  # and open again
 
 var lids: Array = []               # [mesh, number of its shape]
 var wait := randf_range(.5, 4)
+var room := 1.0                    # how far there is to go, when a smile has half closed them (scripts/face.gd)
 var at := -1.0                     # seconds into a blink, or below 0
 
 static func teach(model: Node) -> void:
@@ -37,6 +38,6 @@ func _process(dt: float) -> void:
 	at += dt
 	var shut := minf(at / SHUT, 1) if at < SHUT + HOLD else maxf(0, 1 - (at - SHUT - HOLD) / OPEN)
 	for l in lids:
-		l[0].set_blend_shape_value(l[1], shut)
+		l[0].set_blend_shape_value(l[1], shut * room)
 	if at >= SHUT + HOLD + OPEN:
 		at = -1

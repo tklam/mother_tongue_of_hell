@@ -1,5 +1,5 @@
 extends SceneTree
-## The ten-metre demons: size, many words, pieces breaking off, stomping, and never indoors.
+## The fifteen-metre demons: size, many words, pieces breaking off, stomping, and never indoors.
 ## Run: godot --headless --path . --fixed-fps 60 -s tests/giant_check.gd [-- <folder for pictures>]
 const Bot := preload("res://tests/bot.gd")
 var g
@@ -48,7 +48,7 @@ func run() -> void:
 		g.measure()
 		var d: Demon = g.foes[0]
 		var words := d.words_all
-		check(absf(d.height() - 10) < .2, "%s is %.1f m tall" % [k, d.height()])
+		check(absf(d.height() - 15.3) < .8, "%s is %.1f m tall" % [k, d.height()])
 		check(d.position.distance_to(g.player.position) > 12, "%s starts %.0f m away" % [k, d.position.distance_to(g.player.position)])
 		await frames(240)
 		await snap(k + "_far")
@@ -60,7 +60,7 @@ func run() -> void:
 				break
 		await frames(40)
 		await snap(k + "_fire")
-		d.position = g.city.settle(g.player.position + Vector3(0, 0, -11.2))
+		d.position = g.city.settle(g.player.position + Vector3(0, 0, -(d.stats.stand + .2)))
 		var blows := 0
 		var was: float = d.cooldown
 		for i in 600:

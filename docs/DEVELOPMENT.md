@@ -57,12 +57,23 @@ Godot 4.8, GDScript, no plugins. The interface is built in code; `main.tscn` onl
 | Tile friction | STICK, PULL, REACH in `scripts/board_view.gd` | `tests/drag_check.gd` |
 | Phrases | `data/phrases.txt` | `tools/make_phrases.py`, `tools/make_fonts.py` |
 | Journal topics | `data/topics.txt` | `tools/make_words.py` |
-| The portraits in the README | `tools/render_students.gd`, `tools/render_roster.py` (demons) | |
+| The portraits in the README | `tools/render_students.gd` (students, demons), `tools/render_roster.py` (the undead) | |
 | The films in the README | `tools/record_gif.gd`, `tools/record_opening.gd` | `tools/make_gif.sh <folder> [opening]` |
-| 100 pieces for quiet practice | `tools/make_dances.py [first last]` | |
+| 100 pieces for quiet practice | `tools/make_dances.py [first last]` | PULSE and DEPTH: how fast and how deep the loudness pulses, for concentration |
+| Films between chapters | `scripts/film.gd` (SCENES: which before which chapter) | `tests/film_check.gd` |
+| The opening: Legion eats every word | `scripts/feast.gd` (words, the networks and the names of their layers), `shaders/net.gdshader`, `tools/make_world_fonts.py` for a word in a new script | `tests/intro_check.gd` |
+| Expressions, eyes, blinking | `scripts/face.gd`, `scripts/gaze.gd`, `scripts/blink.gd`; SHAPES in `tools/make_mazat_people.py` | `tests/people_check.gd` |
+| Hair and skirts that swing | `scripts/sway.gd`; Mazat's springs are in `data/springs.json`, written by `tools/make_mazat_people.py`, which hangs the skirts on them too | `tests/people_check.gd` |
+| A hand round a book, arms clear of the clothes | `tools/grip.py`; `fore` and `out` in `tools/make_mazat_people.py` (ARMS=1 measures) | |
+| Walking, jumping for joy | `tools/gait.py`, `scripts/joy.gd` | |
+| The demons' skin: hair, scales, leather … | HIDES, COVERED in `scripts/surface.gd`, `shaders/hide.gdshader`, `tools/make_hides.py` | |
+| Fire, blasts, portals | MANNERS in `scripts/effects.gd`, `tools/make_effects.py` | |
 | Sounds, music, gothic models | `tools/make_sounds.py`, `make_music.py`, `make_gothic.py` | |
 
 Chapter goals: `hunt`, `words`, `survive`, `reach`, `rift`, `deliver`, `race`.
+
+Phones draw with OpenGL (`renderer/rendering_method.mobile` in `project.godot`): with Vulkan, some Adreno drivers show other models flashing past
+the camera (godotengine/godot#125576, #115217, #123370). Colours in OpenGL shaders are sRGB; use `shaders/colours.gdshaderinc`.
 
 ## Tests
 ```
@@ -73,6 +84,10 @@ godot --headless --path . --fixed-fps 60 -s tests/standoff_check.gd             
 godot --headless --path . --fixed-fps 60 -s tests/level_check.gd                 # easy, normal, hard
 godot --headless --path . --fixed-fps 60 -s tests/model_room_check.gd            # everyone on the turntable
 godot --headless --path . --fixed-fps 60 -s tests/gate_check.gd                  # giants in plain view at the gates; guards can't be skipped
+godot --headless --path . --fixed-fps 60 -s tests/giant_check.gd                 # how tall the giants are, and that their blows land
+godot --headless --path . --fixed-fps 60 -s tests/intro_check.gd                 # the opening, word by word
+godot --headless --path . --fixed-fps 60 -s tests/film_check.gd -- 1 4           # the films before chapters 1 to 4
+godot --headless --path . --fixed-fps 60 -s tests/people_check.gd                # expressions, eyes, hair and skirts
 godot --headless --path . --fixed-fps 60 -s tests/learn_check.gd                 # reviews over days, first meetings, recap
 godot --headless --path . --fixed-fps 60 -s tests/blank_check.gd                 # one-character words
 godot --headless --path . --fixed-fps 60 -s tests/compass_check.gd               # what the compass points to, chapter by chapter

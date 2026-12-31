@@ -79,7 +79,14 @@ func new_round() -> void:
 	var book := MeshInstance3D.new()
 	var b := BoxMesh.new()
 	b.size = Vector3(.8, 1.0, .25)
-	b.material = Rift.glow(Color(1, .9, .5), 2)
+	var cover := StandardMaterial3D.new()
+	cover.albedo_texture = load("res://assets/book/cover.png")
+	cover.uv1_scale = Vector3(3, 2, 1)          # a box shows a sixth of the picture on each side
+	cover.emission_enabled = true
+	cover.emission = Color(1, .85, .45)
+	cover.emission_texture = cover.albedo_texture
+	cover.emission_energy_multiplier = 1.5
+	b.material = cover
 	book.mesh = b
 	book.position.y = 1.3
 	flag.add_child(book)
@@ -88,6 +95,8 @@ func new_round() -> void:
 	c.top_radius = .35
 	c.bottom_radius = .6
 	c.height = 60
+	c.cap_top = false
+	c.cap_bottom = false
 	beam.mesh = c
 	beam.position.y = 30
 	flag.add_child(beam)
@@ -99,11 +108,7 @@ func new_round() -> void:
 	news.emit(true)
 
 func paint(tint: Color) -> void:
-	var m := Rift.glow(tint, 2)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_color.a = .4
-	m.disable_fog = true
-	beam.mesh.material = m
+	beam.mesh.material = Effects.light_mat("beam", tint)
 
 ## Starts the runner where it would arrive a little after a player who goes straight there.
 func send_runner() -> void:

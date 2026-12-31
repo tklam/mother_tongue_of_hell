@@ -1,5 +1,9 @@
 """Composes the 100 pieces of the quiet practice room: ten styles, ten pieces each, every one with its own key,
-speed, chords, tune and players. Run: python3 tools/make_dances.py [first last] (needs numpy, ffmpeg)
+speed, chords, tune and players. They are made for studying to: bright keys, a steady beat, nothing that startles, a tune that stays in the
+background over a bed that never stops, and everything above the bass swells and ebbs 16 times a second (the beta range). In
+experiments (Woods et al. 2024, doi 10.1038/s42003-024-07026-3) music modulated like that helped people keep their attention on
+a dull task; it is no wonder cure, and a medium depth is easier to listen to. Every bar holds a whole number of those
+swells, so they fall in with the beat and the loops have no seam. Run: python3 tools/make_dances.py [first last] (needs numpy, ffmpeg)
 Writes assets/music/dance/NN.ogg and data/dances.json (title and speed: the demons dance to the beat).
 As in make_music.py the buffers are circles, so the loops have no seam."""
 import numpy as np, os, subprocess, sys, tempfile, wave, json
@@ -7,6 +11,7 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 R = 32000
 T = lambda d: np.arange(max(8, int(R * d))) / R
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+PULSE, DEPTH = 16, .55                # swells in a second, and how far down they go: 0 not at all, 1 to silence
 noise = np.random.default_rng(7).normal(size=R * 4)
 TITLES = {
     "waltz": ["Waltz of the Wet Umbrella", "Three Left Feet", "The Clockmaker's Daughter", "Candle Stubs", "Moths at the Window", "Attic Carousel", "The Polite Skeleton", "Sugar on the Gravestone", "Once Around the Well", "Goodnight, Gargoyle"],
@@ -83,7 +88,7 @@ def drum(k):
 
 class Song:
     def __init__(s, bpm, per_bar, bars, swing=0.0):
-        s.bpm, s.per, s.bars, s.swing = bpm, per_bar, bars, swing; s.n = int(round(bars * per_bar * 60 / bpm * R)); s.dry = np.zeros((2, s.n)); s.wet = np.zeros((2, s.n)); s.cache = {}
+        swells = round(per_bar * 60 / bpm * PULSE); s.bpm, s.per, s.bars, s.swing = per_bar * 60 * PULSE / swells, per_bar, bars, swing; s.n = bars * swells * R // PULSE; s.dry = np.zeros((2, s.n)); s.wet = np.zeros((2, s.n)); s.cache = {}
     def at(s, beat):                     # late off-beats for the swinging styles
         whole, part = divmod(beat, 1); part = part * (1 + s.swing) if part <= .5 else .5 * (1 + s.swing) + (part - .5) * (1 - s.swing)
         return (whole + part) * 60 / s.bpm
@@ -98,6 +103,7 @@ class Song:
         if key not in s.cache: s.cache[key] = who(m, long * 60 / s.bpm)
         s.put(s.cache[key], beat, gain, pan, send)
     def hit(s, k, beat, gain, pan=.5, send=.08):
+        k, gain = {"kick": "thud", "snare": "brush", "zap": "thud"}.get(k, k), gain * {"kick": .8, "snare": .7, "clap": .45, "open": .5, "hat": .6, "zap": .9, "ride": .6, "rim": .6}.get(k, .85)
         if k not in s.cache: s.cache[k] = drum(k)
         s.put(s.cache[k], beat, gain, pan, send)
     def save(s, path, room, bright):
@@ -105,10 +111,12 @@ class Song:
         for c in (0, 1):
             ir = np.zeros(s.n); ir[:n] = g.normal(size=n) * np.exp(-6.9 * np.arange(n) / n); ir = filt(ir, 200, bright); ir /= np.sqrt((ir ** 2).sum())
             out.append(s.dry[c] + np.fft.irfft(np.fft.rfft(s.wet[c]) * np.fft.rfft(ir), s.n))
+        swell = 1 - DEPTH * (.5 - .5 * np.cos(2 * np.pi * PULSE * np.arange(s.n) / R))
+        for c in (0, 1): high = filt(out[c], 180); out[c] = out[c] - high + high * swell
         x = np.stack(out, 1); x -= x.mean(0); x = x / np.sqrt((x ** 2).mean()) * .12; x = np.tanh(x * 1.1); x *= min(1, .93 / np.abs(x).max())
         w = tempfile.mktemp(suffix=".wav")
         with wave.open(w, "wb") as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(R); f.writeframes((x * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-c:a", "libvorbis", "-b:a", "48k", path], check=True); os.remove(w)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-c:a", "libvorbis", "-b:a", "64k", path], check=True); os.remove(w)
 
 # ---------------------------------------------------------------- tunes
 def near(p, options): return min(options, key=lambda q: (abs(q - p), q))
@@ -136,7 +144,7 @@ def tune(g, key, scale, chords, per, cells, lo, hi, start=None):
 # ---------------------------------------------------------------- the ten styles. Each fills a song, bar by bar
 CELLS4 = [[(0, 1), (1, .5), (1.5, .5), (2, 2)], [(0, 1.5), (1.5, .5), (2, 1), (3, 1)], [(0, .5), (.5, .5), (1, 1), (2, .5), (2.5, 1.5)], [(.5, .5), (1, 1), (2, 1), (3, .5), (3.5, .5)], [(0, 2), (2, .5), (2.5, .5), (3, 1)], [(0, .75), (.75, .75), (1.5, .5), (2, 1.5)], [(1, .5), (1.5, .5), (2, .5), (2.5, .5), (3, 1)]]
 def compose(style, k):
-    g = np.random.default_rng(1000 * STYLES.index(style) + k + 17); pick = lambda a: a[int(g.integers(len(a)))]
+    g = np.random.default_rng(1000 * STYLES.index(style) + k + 40017); pick = lambda a: a[int(g.integers(len(a)))]
     key = 48 + [0, 7, 2, 9, 5, 10, 3, 8, 1, 6][(k * 3 + STYLES.index(style)) % 10] ; key -= 12 if key > 54 else 0      # C3 and around it
     def base(root, low=33):
         p = key + root
@@ -147,19 +155,30 @@ def compose(style, k):
         return sorted(near(lo + 6, [p for p in range(lo, lo + 13) if (p - key - root - q) % 12 == 0]) for q in Q[kind])
     def melody(s, tunes, who, gain, pan, send, first=0):
         for part, notes, player, up in tunes:
-            for at, long, p in notes: s.play(player or who, p + up, first + part * 8 * s.per + at, long * .95, gain, pan, send)
+            for i, (at, long, p) in enumerate(notes):
+                if at % 1 and (i * 7 + k) % 5 < 2 or at // s.per % 8 == 3 and at % s.per >= s.per / 2: continue        # room to think
+                s.play(player or who, p + up - (12 if p + up > 79 else 0), first + part * 8 * s.per + at, long * .95, gain * .62, pan, min(.6, send + .12))
     def song(bpm, per, swing, prog_a, prog_b, scale, cells, lo, hi, bars=None):
         bars = bars or (16 if bpm / per < 22 else 24); a, b = C(prog_a), C(prog_b); s = Song(bpm, per, bars, swing)
         ta = tune(g, key, scale, a, per, cells, lo, hi); tb = tune(g, key, scale, b, per, cells, lo + 2, hi + 2)
         return s, ([a, b] if bars == 16 else [a, b, a]), ta, tb
     def bars(s, parts): return [(i, i * s.per, *parts[i // 8][i % 8]) for i in range(s.bars)]
-    minor = bool(k % 2); lead_two = lambda x, y: (x, y) if k % 4 < 2 else (y, x)
+    minor = k % 5 == 3; lead_two = lambda x, y: (x, y) if k % 4 < 2 else (y, x)
+
+    def bed(s, parts):
+        """Under everything: a warm chord, a figure that rolls on and on, and a breath of air to carry the swells."""
+        who = [ep, nylon, box, piano][(k + STYLES.index(style)) % 4]; order = [[0, 2, 1, 2, 3, 2, 1, 2], [0, 1, 2, 3, 2, 1, 2, 1], [2, 1, 0, 1, 2, 3, 2, 1]][k % 3]; quick = 2 if s.per == 6 else .5
+        for i, at, r, q in bars(s, parts):
+            v = voicing(r, q, 55); v = v + [v[0] + 12]
+            for j, m in enumerate(v[:4]): s.play(pad, m, at, s.per, .15, .3 + .13 * j, .4)
+            for x in range(int(s.per / quick)): s.play(who, v[order[x % 8] % len(v)] + 12, at + x * quick, quick * 1.8, (.10 if who is box else .15) * (1.15 if x % 2 == 0 else .9), .5 + .3 * np.sin(2 * np.pi * (i * s.per + x * quick) / (s.per * 8)), .35)
+        g2 = np.random.default_rng(k); f = np.fft.rfftfreq(s.n, 1 / R); air = np.fft.irfft(np.fft.rfft(g2.normal(size=s.n)) / np.sqrt(np.maximum(f, 40)), s.n); air = filt(air, 400, 5000); s.dry += .035 * air / air.std()
 
     if style == "waltz":
         prog = pick(["0m 8 3 10 0m 5m 7 0m", "0m 5m 10 3 8 5m 7 0m", "0m 7 0m 3 5m 0m 7 0m"]) if minor else pick(["0 9m 2m 7 0 4m 5 7", "0 5 0 7 9m 5 7 0", "0 4m 5 0 2m 7 5 0"])
         two = pick(["8 10 3 0m 5m 0m 7 0m", "3 10 8 7 3 10 7 0m"]) if minor else pick(["5 7 4m 9m 2m 7 0 0", "9m 4m 5 0 5 0 2m 7"])
         cells = [[(0, 1), (1, 1), (2, 1)], [(0, 2), (2, 1)], [(0, 1.5), (1.5, .5), (2, 1)], [(0, 1), (1, .5), (1.5, .5), (2, 1)], [(0, 2.5), (2.5, .5)]]
-        s, parts, ta, tb = song(96 + k * 7, 3, 0, prog, two, HARMONIC if minor else MAJOR, cells, 65, 82); who, other = lead_two(box, pick([strings, clarinet, piano]))
+        s, parts, ta, tb = song(92 + k * 5, 3, 0, prog, two, HARMONIC if minor else MAJOR, cells, 65, 82); who, other = lead_two(box, pick([strings, clarinet, piano]))
         for i, at, r, q in bars(s, parts):
             s.play(upright, base(r), at, 1.6, .55, .5, .15)
             for x in (1, 2):
@@ -182,8 +201,8 @@ def compose(style, k):
         for i in range(260): s.put(np.array([1, -.6, .3, 0, 0, 0, 0, 0]) * g.uniform(.01, .05), g.uniform(0, s.bars * 4), 1, g.random(), 0)      # dust on the record
         melody(s, [(0, ta, None, 0), (1, tb, pick([ep, whistle, clarinet]), 0)], who, .33, .56, .4); room = (1.6, 3500)
     elif style == "bossa":
-        prog = pick(["0M7 0M7 2:7 2:7 2m7 7:7 0M7 7:7", "0M7 9m7 2m7 7:7 4m7 9:7 2m7 7:7", "0m7 0m7 5m7 5m7 2h 7:7 0m7 0m7"]) ; dark = prog.startswith("0m"); two = "3M7 8:7 2h 7:7 0m7 5m7 2h 7:7" if dark else pick(["5M7 5m6 4m7 9:7 2m7 7:7 0M7 0M7", "9m7 2:7 2m7 7:7 5M7 5m6 0M7 7:7"])
-        s, parts, ta, tb = song(112 + k * 4, 4, 0, prog, two, MINOR if dark else MAJOR, CELLS4 + [[(0, 1.5), (1.5, 1.5), (3, 1)], [(.5, 1), (1.5, 1), (2.5, 1.5)]], 64, 80); who = pick([whistle, clarinet, nylon, ep]); 
+        prog = pick(["0M7 0M7 2:7 2:7 2m7 7:7 0M7 7:7", "0M7 9m7 2m7 7:7 4m7 9:7 2m7 7:7", "0m7 0m7 5m7 5m7 2h 7:7 0m7 0m7"]) ; prog = prog if minor or not prog.startswith("0m") else "0M7 5M7 4m7 9:7 2m7 7:7 0M7 0M7"; dark = prog.startswith("0m"); two = "3M7 8:7 2h 7:7 0m7 5m7 2h 7:7" if dark else pick(["5M7 5m6 4m7 9:7 2m7 7:7 0M7 0M7", "9m7 2:7 2m7 7:7 5M7 5m6 0M7 7:7"])
+        s, parts, ta, tb = song(100 + k * 3, 4, 0, prog, two, MINOR if dark else MAJOR, CELLS4 + [[(0, 1.5), (1.5, 1.5), (3, 1)], [(.5, 1), (1.5, 1), (2.5, 1.5)]], 64, 80); who = pick([whistle, clarinet, nylon, ep]); 
         for i, at, r, q in bars(s, parts):
             b = base(r)
             for x, d, m in ((0, 1.4, b), (1.5, .5, b), (2, 1.4, b + 7 if q[:1] != "h" else b + 6), (3.5, .5, b + 7 if q[:1] != "h" else b + 6)): s.play(upright, m, at + x, d, .5, .5, .08)
@@ -194,8 +213,8 @@ def compose(style, k):
             for x in (0, 1.5, 2, 3.5): s.hit("thud", at + x, .3)
         melody(s, [(0, ta, None, 0), (1, tb, pick([strings, ep, whistle]), 0), (2, ta, None, 0)][:s.bars // 8], who, .36, .58, .35); room = (1.4, 5000)
     elif style == "synthwave":
-        prog = pick(["0m 0m 8 8 3 3 10 10", "0m 10 8 10 0m 10 3 3", "0m 8 3 10 0m 8 10 10", "5m 5m 0m 0m 8 8 10 10"]); two = pick(["8 8 10 10 0m 0m 3 3", "3 10 0m 8 3 10 8 10"])
-        s, parts, ta, tb = song(96 + k * 3, 4, 0, prog, two, MINOR, CELLS4, 65, 82); who = pick([saw, pulse])
+        prog = pick(["0m 0m 8 8 3 3 10 10", "0m 10 8 10 0m 10 3 3", "0m 8 3 10 0m 8 10 10", "5m 5m 0m 0m 8 8 10 10"]) if minor else pick(["0 0 7 7 9m 9m 5 5", "5 7 0 9m 5 7 0 0", "0 7 5 5 9m 7 5 5"]); two = pick(["8 8 10 10 0m 0m 3 3", "3 10 0m 8 3 10 8 10"]) if minor else pick(["5 5 7 7 9m 9m 0 0", "9m 5 0 7 9m 5 7 7"])
+        s, parts, ta, tb = song(96 + k * 3, 4, 0, prog, two, MINOR if minor else MAJOR, CELLS4, 65, 82); who = pick([saw, pulse])
         for i, at, r, q in bars(s, parts):
             b = base(r, 31); v = voicing(r, q, 55)
             for x in range(8): s.play(fat, b + (12 if k % 3 == 0 and x % 4 == 3 else 0), at + x / 2, .42, .36, .5, 0)
@@ -209,7 +228,7 @@ def compose(style, k):
     elif style == "chip":
         prog = pick(["0m 8 10 0m 0m 8 10 7", "0m 0m 10 10 8 8 7 7", "0m 3 10 5 0m 3 8 10"]) if minor else pick(["0 7 9m 5 0 7 5 7", "0 0 5 5 7 7 0 7", "0 9m 5 7 0 9m 2m 7"]); two = pick(["8 10 0m 0m 8 10 3 7", "5m 0m 5m 0m 8 3 10 7"]) if minor else pick(["5 7 4m 9m 5 7 0 0", "9m 5 0 7 9m 5 7 7"])
         cells = CELLS4 + [[(i / 2, .5) for i in range(8)], [(0, .5), (.5, .25), (.75, .25), (1, .5), (1.5, .5), (2, 1), (3, 1)]]
-        s, parts, ta, tb = song(126 + k * 4, 4, 0, prog, two, HARMONIC if minor else MAJOR, cells, 69, 88); who, other = lead_two(square, pulse)
+        s, parts, ta, tb = song(104 + k * 3, 4, 0, prog, two, HARMONIC if minor else MAJOR, cells, 69, 88); who, other = lead_two(square, pulse)
         for i, at, r, q in bars(s, parts):
             b = base(r, 36); v = voicing(r, q, 60)
             for x in range(8): s.play(tri, b + (12 if x % 2 else 0) if k % 2 else b + (0, 0, 7, 0, 12, 0, 7, 12)[x], at + x / 2, .42, .5, .5, 0)
@@ -224,7 +243,7 @@ def compose(style, k):
         prog = pick(["0m 0m 10 10 0m 0m 10 0m", "0m 10 0m 7m 0m 10 7m 0m"]) if minor else pick(["0 0 5 7 0 0 7 0", "0 5 0 7 0 5 7 0", "0 0 10 10 0 0 10 0"]); mix = "10" in prog.split() and not minor
         two = pick(["3 10 0m 0m 3 10 7m 0m", "0m 0m 3 3 10 10 7m 0m"]) if minor else (pick(["0 10 0 10 5 0 10 0"]) if mix else pick(["5 0 5 7 0 5 7 0", "9m 9m 5 7 0 5 7 0"]))
         cells = [[(i, 1) for i in range(6)], [(0, 2), (2, 1), (3, 2), (5, 1)], [(0, 1), (1, 1), (2, 1), (3, 2), (5, 1)], [(0, 2), (2, 1), (3, 1), (4, 1), (5, 1)], [(0, 1), (1, 1), (2, 1), (3, 3)]]
-        s, parts, ta, tb = song(300 + k * 14, 6, 0, prog, two, DORIAN if minor else (MIXO if mix else MAJOR), cells, 67, 86, 32); parts = [C(prog), C(prog), C(two), C(two)]; who, other = lead_two(whistle, fiddle)
+        s, parts, ta, tb = song(264 + k * 9, 6, 0, prog, two, DORIAN if minor else (MIXO if mix else MAJOR), cells, 67, 86, 32); parts = [C(prog), C(prog), C(two), C(two)]; who, other = lead_two(whistle, fiddle)
         for i, at, r, q in bars(s, parts):
             v = voicing(r, q, 55); b = base(r, 36)
             for x, m in ((0, b), (3, b + 7)): s.play(nylon, m, at + x, 2.4, .42, .4, .15)
@@ -236,9 +255,9 @@ def compose(style, k):
                 for m in (b + 12, b + 19): s.play(reed, m, at, 6, .06, .5, .2)
         melody(s, [(0, ta, None, 0), (1, ta, other, 0), (2, tb, None, 0), (3, tb, other, 0)], who, .33, .5, .3); melody(s, [(3, tb, None, 0)], who, .16, .7, .3); room = (1.5, 6000)
     elif style == "tango":
-        prog = pick(["0m 0m 5m 5m 7:7 7:7 0m 7:7", "0m 5m 0m 7:7 0m 8 7:7 0m", "0m 7:7 7:7 0m 5m 0m 7:7 0m"]); two = pick(["3 3 10:7 10:7 8 5m 7:7 7:7", "5m 5m 0m 0m 2h 7:7 0m 7:7"])
+        prog = pick(["0m 0m 5m 5m 7:7 7:7 0m 7:7", "0m 5m 0m 7:7 0m 8 7:7 0m", "0m 7:7 7:7 0m 5m 0m 7:7 0m"]) if minor else pick(["0 0 7:7 7:7 2m 7:7 0 0", "0 9:7 2m 7:7 0 5 7:7 0", "0:6 0:6 2m7 7:7 2m7 7:7 0:6 0:6"]); two = pick(["3 3 10:7 10:7 8 5m 7:7 7:7", "5m 5m 0m 0m 2h 7:7 0m 7:7"]) if minor else pick(["5 5 0 0 9:7 2m 7:7 7:7", "9m 9m 2m 2m 5 0 7:7 0"])
         cells = CELLS4 + [[(0, .75), (.75, .25), (1, 1), (2, .75), (2.75, .25), (3, 1)], [(0, .5), (.5, .5), (1, .5), (1.5, .5), (2, 2)]]
-        s, parts, ta, tb = song(108 + k * 3, 4, 0, prog, two, HARMONIC, cells, 62, 81); who, other = lead_two(reed, fiddle)
+        s, parts, ta, tb = song(96 + k * 3, 4, 0, prog, two, HARMONIC if minor else MAJOR, cells, 62, 81); who, other = lead_two(reed, fiddle)
         for i, at, r, q in bars(s, parts):
             b = base(r); v = voicing(r, q, 55)
             beats = ((0, 1), (1.5, .7), (2, .8), (3, .8)) if k % 2 == 0 or i % 4 == 3 else ((0, 1), (1, .7), (2, .85), (3, .7))
@@ -253,7 +272,7 @@ def compose(style, k):
         melody(s, [(0, ta, None, 0), (1, tb, other, 0), (2, ta, None, 0)], who, .33, .5, .3); melody(s, [(2, ta, None, 0)], other, .14, .75, .35); room = (1.6, 5000)
     elif style == "reggae":
         prog = pick(["0 0 5 5 0 0 7 5", "0 9m 5 7 0 9m 5 7", "0 5 0 5 9m 7 5 5"]) if not minor else pick(["0m 0m 10 10 0m 0m 5m 7m", "0m 5m 0m 5m 8 10 0m 0m"]); two = pick(["5 5 0 0 5 5 7 7", "9m 9m 5 5 9m 9m 7 7"]) if not minor else "8 8 0m 0m 8 10 0m 0m"
-        s, parts, ta, tb = song(132 + k * 3, 4, .12, prog, two, MINOR if minor else MAJOR, CELLS4, 62, 78); who = pick([reed, horn, ep, whistle])
+        s, parts, ta, tb = song(118 + k * 3, 4, .12, prog, two, MINOR if minor else MAJOR, CELLS4, 62, 78); who = pick([reed, horn, ep, whistle])
         line = pick([((0, 1.4, 0), (1.5, .5, 7), (2, 1, 12), (3, .9, 7)), ((0, .9, 0), (1, .5, 0), (2, .5, 7), (2.5, .5, 9 if not minor else 10), (3, .9, 7)), ((1, .5, 0), (1.5, .5, 0), (2, .9, 4 if not minor else 3), (3, .9, 7))])
         for i, at, r, q in bars(s, parts):
             b = base(r, 31); v = voicing(r, q, 57); third = 3 if q.startswith("m") else 4
@@ -267,8 +286,8 @@ def compose(style, k):
             if i % 4 == 3: s.hit("conga", at + 3, .3, .3, .5); s.hit("bongo", at + 3.5, .3, .35, .6)
         melody(s, [(0, ta, None, 0), (1, tb, pick([ep, whistle, horn]), 0), (2, ta, None, 0)], who, .32, .55, .5); room = (2.2, 3500)
     elif style == "disco":
-        prog = pick(["0m7 0m7 5m7 5m7 10:7 10:7 3M7 7:7", "0m7 5m7 10:7 3M7 8M7 2h 7:7 0m7", "0m7 0m7 3M7 3M7 5m7 5m7 7m7 7:7", "0m7 10 8M7 7:7 0m7 10 8M7 7:7"]); two = pick(["8M7 10 0m7 0m7 8M7 10 3 7:7", "5m7 5m7 0m7 0m7 8M7 8M7 7:7 7:7"])
-        s, parts, ta, tb = song(108 + k * 2, 4, 0, prog, two, MINOR, CELLS4 + [[(0, .5), (.75, .75), (1.5, .5), (2, .5), (2.75, .25), (3, 1)]], 64, 81); who = pick([strings, horn, whistle])
+        prog = pick(["0m7 0m7 5m7 5m7 10:7 10:7 3M7 7:7", "0m7 5m7 10:7 3M7 8M7 2h 7:7 0m7", "0m7 0m7 3M7 3M7 5m7 5m7 7m7 7:7", "0m7 10 8M7 7:7 0m7 10 8M7 7:7"]) if minor else pick(["0M7 9m7 2m7 7:7 0M7 9m7 5M7 7:7", "5M7 7:7 4m7 9m7 5M7 7:7 0M7 0M7", "0M7 0M7 5M7 5M7 2m7 7:7 0M7 0M7"]); two = pick(["8M7 10 0m7 0m7 8M7 10 3 7:7", "5m7 5m7 0m7 0m7 8M7 8M7 7:7 7:7"]) if minor else pick(["5M7 5M7 4m7 9m7 2m7 7:7 0M7 0M7", "9m7 9m7 5M7 5M7 2m7 2m7 7:7 7:7"])
+        s, parts, ta, tb = song(108 + k * 2, 4, 0, prog, two, MINOR if minor else MAJOR, CELLS4 + [[(0, .5), (.75, .75), (1.5, .5), (2, .5), (2.75, .25), (3, 1)]], 64, 81); who = pick([strings, horn, whistle])
         for i, at, r, q in bars(s, parts):
             b = base(r, 31); v = voicing(r, q, 58)
             for x in range(8): s.play(fat, b + (12 if x % 2 else 0), at + x / 2, .36, .40, .5, 0)
@@ -283,7 +302,7 @@ def compose(style, k):
         melody(s, [(0, ta, None, 0), (1, tb, pick([ep, saw, horn]), 0), (2, ta, None, 0)], who, .29, .54, .35); room = (1.3, 6000)
     else:                                # swing
         prog = pick(["0:6 9:7 2m7 7:7 0:6 9:7 2m7 7:7", "0:6 0:7 5:6 5m6 0:6 9:7 2:7 7:7", "0:6 4:7 9:7 9:7 2:7 2:7 7:7 7:7"]) if not minor else pick(["0m6 0m6 5m6 0m6 8:7 7:7 0m6 7:7", "0m6 10:7 8:7 7:7 0m6 10:7 8:7 7:7"]); two = pick(["5:6 5m6 0:6 9:7 2:7 2:7 7:7 7:7", "4:7 4:7 9:7 9:7 2:7 2:7 7:7 7:7"]) if not minor else "5m6 5m6 0m6 0m6 2h 7:7 0m6 7:7"
-        s, parts, ta, tb = song(132 + k * 5, 4, .33, prog, two, HARMONIC if minor else MAJOR, CELLS4 + [[(0, .5), (.5, .5), (1, .5), (1.5, 1), (2.5, 1.5)]], 62, 80); who, other = lead_two(horn, clarinet)
+        s, parts, ta, tb = song(106 + k * 4, 4, .28, prog, two, HARMONIC if minor else MAJOR, CELLS4 + [[(0, .5), (.5, .5), (1, .5), (1.5, 1), (2.5, 1.5)]], 62, 80); who, other = lead_two(horn, clarinet)
         for i, at, r, q in bars(s, parts):
             b = base(r); v = voicing(r, q, 55); nxt = base(parts[(i + 1) // 8 % len(parts)][(i + 1) % 8][0]); third = Q[q][1]
             for x, m in enumerate((b, b + third, b + Q[q][2], nxt + (1 if nxt < b + 7 else -1))): s.play(upright, m, at + x, .9, .52, .5, .08)
@@ -297,7 +316,7 @@ def compose(style, k):
             if i >= 16 and i % 2 == 0:
                 for m in v[-2:]: s.play(horn, m + 12, at + 1.5, .35, .16, .7, .3); s.play(horn, m + 12, at + 3, .3, .13, .7, .3)
         melody(s, [(0, ta, None, 0), (1, tb, other, 0), (2, ta, None, 0)], who, .33, .52, .28); room = (1.2, 5500)
-    return s, room
+    bed(s, parts); return s, room
 
 def number(style, k): return STYLES.index(style) * 10 + k
 def make(i):

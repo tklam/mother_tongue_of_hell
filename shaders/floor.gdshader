@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded, shadows_disabled;
+#include "res://shaders/colours.gdshaderinc"
 // The dance floor: tiles that take turns to glow, fading into the dark at the edge. They swell and fade over eight
 // beats, never at once: flashing on every beat flickered, and is bad for people sensitive to light.
 uniform vec3 one : source_color = vec3(1.0, 0.3, 0.1);
@@ -26,6 +27,6 @@ void fragment() {
 	vec2 soft = max(px, vec2(0.03));
 	vec2 edge = 1.0 - smoothstep(vec2(0.45) - soft, vec2(0.45) + soft, in_cell);
 	edge = mix(edge, vec2(0.9), smoothstep(0.15, 0.5, px));
-	vec3 c = mix(one, two, mix(mod(cell.x + cell.y, 2.0), 0.5, smoothstep(0.15, 0.5, max(px.x, px.y))));
-	ALBEDO = c * edge.x * edge.y * (0.07 + 0.22 * lit) * smoothstep(7.5, 2.0, length(place.xz));
+	vec3 c = mix(light_of(one), light_of(two), mix(mod(cell.x + cell.y, 2.0), 0.5, smoothstep(0.15, 0.5, max(px.x, px.y))));
+	ALBEDO = look_of(c * edge.x * edge.y * (0.07 + 0.22 * lit) * smoothstep(7.5, 2.0, length(place.xz)));
 }

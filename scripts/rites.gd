@@ -72,13 +72,7 @@ func begin(who: Demon, grave: Dictionary) -> void:
 	by = who
 	now = grave
 	left = CAST
-	circle = MeshInstance3D.new()
-	var disc := CylinderMesh.new()
-	disc.top_radius = 1.5
-	disc.bottom_radius = 1.5
-	disc.height = .05
-	disc.material = Rift.glow(TINT, 1.5)
-	circle.mesh = disc
+	circle = Effects.flat(Effects.shared("rite", "rune", TINT, {"inner": .7, "points": 5.0, "turning": .5, "strength": 2.4}), 1.7)
 	add_child(circle)
 	circle.global_position = grave.at + Vector3.UP * .06
 	word = Label3D.new()

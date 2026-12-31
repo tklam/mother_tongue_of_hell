@@ -31,9 +31,17 @@ Every word comes with its reading and its English meaning. For Android and PC.
 ## Your vocabulary journal
 * Browse the words you have met by topic, by first sound or weakest first, and tap one to hear it.
 * Revise any group with quick listening, recall and matching questions.
-* **Quiet practice, with music:** no fights and no clock. New words a few at a time, questions and spelling for as long as you like, while you, your friends and the demons dance to 100 pieces of music.
+* **Quiet practice, with music:** no fights and no clock. New words a few at a time, questions and spelling for as long as you like, while you, your friends and the demons dance to 100 pieces of music, [written for concentration](#music-for-concentration).
 * Do a daily revision of the words that are due, without playing a chapter.
 * See how many words you have learnt, and how many you know by heart.
+
+## Music for concentration
+The 100 pieces of quiet practice are bright, steady and without words, and their loudness pulses gently 16 times a second. There is some
+research behind that: in [a 2024 study in *Communications Biology*](https://pmc.ncbi.nlm.nih.gov/articles/PMC11499863/), music with pulses in this
+"beta" range helped people stay attentive over time more than the same music with slower or faster pulses, mainly people with more ADHD symptoms.
+
+It is early evidence, not a promise: the effect was small, two of the authors worked for a company that sells such music, and nobody has tested
+the pieces in this game. If you study better in silence, turn the music off.
 
 ## Why a game?
 Vocabulary needs a lot of repetition, and a game gives you a reason to come back for it.
@@ -84,7 +92,7 @@ When the Babel Institute opened the gate, these creatures came through wearing s
 | <img src="docs/roster/wraith.png" width="112" alt="Hooded wraith with glowing eyes"> | **Wraith.** There's nothing inside the shroud but a voice. Take back one word and the wraith still has another. |
 | <img src="docs/roster/dead_knight.png" width="112" alt="The armoured undead knight"> | **Dead knight.** This slow, armoured swordsman carries three words. Keep track of the blade between answers. |
 | <img src="docs/roster/brute.png" width="112" alt="Horned brute with iron cuffs"> | **Brute.** Iron cuffs ring its wrists. The brute takes its time reaching you, but lands the heaviest blow of the pack. |
-| <img src="docs/roster/titan.png" width="112" alt="The partly mechanical titan"> | **Titan.** A brute rebuilt as a ten-metre machine. It takes twelve words to bring the giant down. |
+| <img src="docs/roster/titan.png" width="112" alt="The partly mechanical titan"> | **Titan.** A brute rebuilt as a machine, taller than a four-storey house. It takes twelve words to bring the giant down. |
 | <img src="docs/roster/boss.png" width="112" alt="Legion with mouths across its body"> | **Legion.** The Large Language Monster speaks through mouths all over its body. At the gate, sixteen words stand between you and the end of the Silence. |
 
 ## Controls
@@ -119,6 +127,6 @@ Replace the characters and demons with your own from Blender or any program that
 ## Credits
 Buildings and props: KayKit and Kenney. The five students and the townspeople: made with [Mazat](https://github.com/maravillalabs/mazat) (MIT). The undead: MakeHuman / MPFB bodies and clothes, moved by Quaternius' Universal
 Animation Library. Surfaces: ambientCG. All CC0 but the students and the townspeople; licences in `assets/licenses/`. Demons, gothic pieces, sounds and music are made by the scripts in `tools/`.
-Made with Godot Engine (MIT licence, https://godotengine.org/license). Font: Noto Sans CJK (SIL OFL).
+Made with Godot Engine (MIT licence, https://godotengine.org/license). Fonts: Noto Sans CJK, and Noto Sans for ten more scripts in the opening (SIL OFL).
 Voices are machine-generated: Supertonic 3 (Japanese, Korean; OpenRAIL-M), Kokoro 82M (Mandarin; Apache 2.0) and
 hk-cantonese-cc0-qwen3-tts (Cantonese; Apache 2.0). Readings: pypinyin, ToJyutping.

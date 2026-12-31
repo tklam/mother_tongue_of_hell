@@ -3,113 +3,113 @@
 "file": "00",
 "title": "Waltz of the Wet Umbrella",
 "style": "waltz",
-"bpm": 96.0,
+"bpm": 92.903,
 "bar": 3,
-"seconds": 45.0
+"seconds": 46.5
 },
 {
 "file": "01",
 "title": "Three Left Feet",
 "style": "waltz",
-"bpm": 103.0,
+"bpm": 96.0,
 "bar": 3,
-"seconds": 41.942
+"seconds": 45.0
 },
 {
 "file": "02",
 "title": "The Clockmaker's Daughter",
 "style": "waltz",
-"bpm": 110.0,
+"bpm": 102.857,
 "bar": 3,
-"seconds": 39.273
+"seconds": 42.0
 },
 {
 "file": "03",
 "title": "Candle Stubs",
 "style": "waltz",
-"bpm": 117.0,
+"bpm": 106.667,
 "bar": 3,
-"seconds": 36.923
+"seconds": 40.5
 },
 {
 "file": "04",
 "title": "Moths at the Window",
 "style": "waltz",
-"bpm": 124.0,
+"bpm": 110.769,
 "bar": 3,
-"seconds": 34.839
+"seconds": 39.0
 },
 {
 "file": "05",
 "title": "Attic Carousel",
 "style": "waltz",
-"bpm": 131.0,
+"bpm": 115.2,
 "bar": 3,
-"seconds": 32.977
+"seconds": 37.5
 },
 {
 "file": "06",
 "title": "The Polite Skeleton",
 "style": "waltz",
-"bpm": 138.0,
+"bpm": 120.0,
 "bar": 3,
-"seconds": 31.304
+"seconds": 36.0
 },
 {
 "file": "07",
 "title": "Sugar on the Gravestone",
 "style": "waltz",
-"bpm": 145.0,
+"bpm": 125.217,
 "bar": 3,
-"seconds": 29.793
+"seconds": 34.5
 },
 {
 "file": "08",
 "title": "Once Around the Well",
 "style": "waltz",
-"bpm": 152.0,
+"bpm": 130.909,
 "bar": 3,
-"seconds": 28.421
+"seconds": 33.0
 },
 {
 "file": "09",
 "title": "Goodnight, Gargoyle",
 "style": "waltz",
-"bpm": 159.0,
+"bpm": 137.143,
 "bar": 3,
-"seconds": 27.17
+"seconds": 31.5
 },
 {
 "file": "10",
 "title": "Homework at Midnight",
 "style": "lofi",
-"bpm": 72.0,
+"bpm": 72.453,
 "bar": 4,
-"seconds": 53.333
+"seconds": 53.0
 },
 {
 "file": "11",
 "title": "Rain on the Tram",
 "style": "lofi",
-"bpm": 74.0,
+"bpm": 73.846,
 "bar": 4,
-"seconds": 51.892
+"seconds": 52.0
 },
 {
 "file": "12",
 "title": "Second Cup",
 "style": "lofi",
-"bpm": 76.0,
+"bpm": 75.294,
 "bar": 4,
-"seconds": 50.526
+"seconds": 51.0
 },
 {
 "file": "13",
 "title": "Library Card",
 "style": "lofi",
-"bpm": 78.0,
+"bpm": 78.367,
 "bar": 4,
-"seconds": 49.231
+"seconds": 49.0
 },
 {
 "file": "14",
@@ -123,121 +123,121 @@
 "file": "15",
 "title": "Pencil Shavings",
 "style": "lofi",
-"bpm": 82.0,
+"bpm": 81.702,
 "bar": 4,
-"seconds": 46.829
+"seconds": 47.0
 },
 {
 "file": "16",
 "title": "Cat on the Keyboard",
 "style": "lofi",
-"bpm": 84.0,
+"bpm": 83.478,
 "bar": 4,
-"seconds": 45.714
+"seconds": 46.0
 },
 {
 "file": "17",
 "title": "Soft Reboot",
 "style": "lofi",
-"bpm": 86.0,
+"bpm": 85.333,
 "bar": 4,
-"seconds": 44.651
+"seconds": 45.0
 },
 {
 "file": "18",
 "title": "Convenience Store Light",
 "style": "lofi",
-"bpm": 88.0,
+"bpm": 87.273,
 "bar": 4,
-"seconds": 43.636
+"seconds": 44.0
 },
 {
 "file": "19",
 "title": "Dog-Eared Page",
 "style": "lofi",
-"bpm": 90.0,
+"bpm": 89.302,
 "bar": 4,
-"seconds": 42.667
+"seconds": 43.0
 },
 {
 "file": "20",
 "title": "Holiday in the Underworld",
 "style": "bossa",
-"bpm": 112.0,
+"bpm": 101.053,
 "bar": 4,
-"seconds": 51.429
+"seconds": 57.0
 },
 {
 "file": "21",
 "title": "Sandals for a Hound",
 "style": "bossa",
-"bpm": 116.0,
+"bpm": 103.784,
 "bar": 4,
-"seconds": 49.655
+"seconds": 55.5
 },
 {
 "file": "22",
 "title": "Lemon Ice",
+"style": "bossa",
+"bpm": 106.667,
+"bar": 4,
+"seconds": 54.0
+},
+{
+"file": "23",
+"title": "The Lift Goes Down",
+"style": "bossa",
+"bpm": 109.714,
+"bar": 4,
+"seconds": 52.5
+},
+{
+"file": "24",
+"title": "Beach Towel Seance",
+"style": "bossa",
+"bpm": 112.941,
+"bar": 4,
+"seconds": 51.0
+},
+{
+"file": "25",
+"title": "Coconut Prophecy",
+"style": "bossa",
+"bpm": 116.364,
+"bar": 4,
+"seconds": 49.5
+},
+{
+"file": "26",
+"title": "Slow Boat, No Ferryman",
+"style": "bossa",
+"bpm": 116.364,
+"bar": 4,
+"seconds": 49.5
+},
+{
+"file": "27",
+"title": "Parasol",
 "style": "bossa",
 "bpm": 120.0,
 "bar": 4,
 "seconds": 48.0
 },
 {
-"file": "23",
-"title": "The Lift Goes Down",
-"style": "bossa",
-"bpm": 124.0,
-"bar": 4,
-"seconds": 46.452
-},
-{
-"file": "24",
-"title": "Beach Towel Seance",
-"style": "bossa",
-"bpm": 128.0,
-"bar": 4,
-"seconds": 45.0
-},
-{
-"file": "25",
-"title": "Coconut Prophecy",
-"style": "bossa",
-"bpm": 132.0,
-"bar": 4,
-"seconds": 43.636
-},
-{
-"file": "26",
-"title": "Slow Boat, No Ferryman",
-"style": "bossa",
-"bpm": 136.0,
-"bar": 4,
-"seconds": 42.353
-},
-{
-"file": "27",
-"title": "Parasol",
-"style": "bossa",
-"bpm": 140.0,
-"bar": 4,
-"seconds": 41.143
-},
-{
 "file": "28",
 "title": "Postcard from the Gate",
 "style": "bossa",
-"bpm": 144.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 40.0
+"seconds": 46.5
 },
 {
 "file": "29",
 "title": "Warm Lava",
 "style": "bossa",
-"bpm": 148.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 38.919
+"seconds": 45.0
 },
 {
 "file": "30",
@@ -251,57 +251,57 @@
 "file": "31",
 "title": "Highway 666, Exit 7",
 "style": "synthwave",
-"bpm": 99.0,
+"bpm": 98.462,
 "bar": 4,
-"seconds": 58.182
+"seconds": 58.5
 },
 {
 "file": "32",
 "title": "Chrome Horns",
 "style": "synthwave",
-"bpm": 102.0,
+"bpm": 101.053,
 "bar": 4,
-"seconds": 56.471
+"seconds": 57.0
 },
 {
 "file": "33",
 "title": "Midnight Checkpoint",
 "style": "synthwave",
-"bpm": 105.0,
+"bpm": 103.784,
 "bar": 4,
-"seconds": 54.857
+"seconds": 55.5
 },
 {
 "file": "34",
 "title": "Laser Graveyard",
 "style": "synthwave",
-"bpm": 108.0,
+"bpm": 106.667,
 "bar": 4,
-"seconds": 53.333
+"seconds": 54.0
 },
 {
 "file": "35",
 "title": "Afterglow District",
 "style": "synthwave",
-"bpm": 111.0,
+"bpm": 109.714,
 "bar": 4,
-"seconds": 51.892
+"seconds": 52.5
 },
 {
 "file": "36",
 "title": "Turbo Requiem",
 "style": "synthwave",
-"bpm": 114.0,
+"bpm": 112.941,
 "bar": 4,
-"seconds": 50.526
+"seconds": 51.0
 },
 {
 "file": "37",
 "title": "Cassette Ghost",
 "style": "synthwave",
-"bpm": 117.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 49.231
+"seconds": 49.5
 },
 {
 "file": "38",
@@ -315,377 +315,377 @@
 "file": "39",
 "title": "The Night Has Pixels",
 "style": "synthwave",
-"bpm": 123.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 46.829
+"seconds": 46.5
 },
 {
 "file": "40",
 "title": "Imp Side-Scroller",
 "style": "chip",
-"bpm": 126.0,
+"bpm": 103.784,
 "bar": 4,
-"seconds": 45.714
+"seconds": 55.5
 },
 {
 "file": "41",
 "title": "Extra Life",
 "style": "chip",
-"bpm": 130.0,
+"bpm": 106.667,
 "bar": 4,
-"seconds": 44.308
+"seconds": 54.0
 },
 {
 "file": "42",
 "title": "Boss Door, Locked",
 "style": "chip",
-"bpm": 134.0,
+"bpm": 109.714,
 "bar": 4,
-"seconds": 42.985
+"seconds": 52.5
 },
 {
 "file": "43",
 "title": "Eight-Bit Bat",
 "style": "chip",
-"bpm": 138.0,
+"bpm": 112.941,
 "bar": 4,
-"seconds": 41.739
+"seconds": 51.0
 },
 {
 "file": "44",
 "title": "Coins in the Crypt",
 "style": "chip",
-"bpm": 142.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 40.563
+"seconds": 49.5
 },
 {
 "file": "45",
 "title": "Press Start to Repent",
 "style": "chip",
-"bpm": 146.0,
+"bpm": 120.0,
 "bar": 4,
-"seconds": 39.452
+"seconds": 48.0
 },
 {
 "file": "46",
 "title": "Warp Zone Blues",
 "style": "chip",
-"bpm": 150.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 38.4
+"seconds": 46.5
 },
 {
 "file": "47",
 "title": "Save Point",
 "style": "chip",
-"bpm": 154.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 37.403
+"seconds": 46.5
 },
 {
 "file": "48",
 "title": "Tiny Pitchfork",
 "style": "chip",
-"bpm": 158.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 36.456
+"seconds": 45.0
 },
 {
 "file": "49",
 "title": "High Score in Hades",
 "style": "chip",
-"bpm": 162.0,
+"bpm": 132.414,
 "bar": 4,
-"seconds": 35.556
+"seconds": 43.5
 },
 {
 "file": "50",
 "title": "The Imp's Wedding",
 "style": "jig",
-"bpm": 100.0,
+"bpm": 87.273,
 "bar": 2,
-"seconds": 38.4
+"seconds": 44.0
 },
 {
 "file": "51",
 "title": "Bones on the Table",
 "style": "jig",
-"bpm": 104.667,
+"bpm": 91.429,
 "bar": 2,
-"seconds": 36.688
+"seconds": 42.0
 },
 {
 "file": "52",
 "title": "Hoofbeats",
 "style": "jig",
-"bpm": 109.333,
+"bpm": 96.0,
 "bar": 2,
-"seconds": 35.122
+"seconds": 40.0
 },
 {
 "file": "53",
 "title": "The Crooked Mile",
 "style": "jig",
-"bpm": 114.0,
+"bpm": 96.0,
 "bar": 2,
-"seconds": 33.684
+"seconds": 40.0
 },
 {
 "file": "54",
 "title": "Barrel and Broomstick",
 "style": "jig",
-"bpm": 118.667,
+"bpm": 101.053,
 "bar": 2,
-"seconds": 32.36
+"seconds": 38.0
 },
 {
 "file": "55",
 "title": "Up the Chimney",
 "style": "jig",
-"bpm": 123.333,
+"bpm": 101.053,
 "bar": 2,
-"seconds": 31.135
+"seconds": 38.0
 },
 {
 "file": "56",
 "title": "The Witch's New Boots",
 "style": "jig",
-"bpm": 128.0,
+"bpm": 106.667,
 "bar": 2,
-"seconds": 30.0
+"seconds": 36.0
 },
 {
 "file": "57",
 "title": "Fair Day Below",
 "style": "jig",
-"bpm": 132.667,
+"bpm": 106.667,
 "bar": 2,
-"seconds": 28.945
+"seconds": 36.0
 },
 {
 "file": "58",
 "title": "Lanterns on the Moor",
 "style": "jig",
-"bpm": 137.333,
+"bpm": 112.941,
 "bar": 2,
-"seconds": 27.961
+"seconds": 34.0
 },
 {
 "file": "59",
 "title": "The Hound Stole My Hat",
 "style": "jig",
-"bpm": 142.0,
+"bpm": 112.941,
 "bar": 2,
-"seconds": 27.042
+"seconds": 34.0
 },
 {
 "file": "60",
 "title": "A Rose for Legion",
 "style": "tango",
-"bpm": 108.0,
+"bpm": 96.0,
 "bar": 4,
-"seconds": 53.333
+"seconds": 60.0
 },
 {
 "file": "61",
 "title": "Two Knives, One Rose",
 "style": "tango",
-"bpm": 111.0,
+"bpm": 98.462,
 "bar": 4,
-"seconds": 51.892
+"seconds": 58.5
 },
 {
 "file": "62",
 "title": "The Widow's Fan",
 "style": "tango",
-"bpm": 114.0,
+"bpm": 101.053,
 "bar": 4,
-"seconds": 50.526
+"seconds": 57.0
 },
 {
 "file": "63",
 "title": "Black Gloves",
 "style": "tango",
-"bpm": 117.0,
+"bpm": 103.784,
 "bar": 4,
-"seconds": 49.231
+"seconds": 55.5
 },
 {
 "file": "64",
 "title": "Do Not Look Back",
+"style": "tango",
+"bpm": 106.667,
+"bar": 4,
+"seconds": 54.0
+},
+{
+"file": "65",
+"title": "The Jealous Brute",
+"style": "tango",
+"bpm": 109.714,
+"bar": 4,
+"seconds": 52.5
+},
+{
+"file": "66",
+"title": "Velvet Staircase",
+"style": "tango",
+"bpm": 112.941,
+"bar": 4,
+"seconds": 51.0
+},
+{
+"file": "67",
+"title": "Last Table by the Door",
+"style": "tango",
+"bpm": 116.364,
+"bar": 4,
+"seconds": 49.5
+},
+{
+"file": "68",
+"title": "The Duke of Ashes",
 "style": "tango",
 "bpm": 120.0,
 "bar": 4,
 "seconds": 48.0
 },
 {
-"file": "65",
-"title": "The Jealous Brute",
-"style": "tango",
-"bpm": 123.0,
-"bar": 4,
-"seconds": 46.829
-},
-{
-"file": "66",
-"title": "Velvet Staircase",
-"style": "tango",
-"bpm": 126.0,
-"bar": 4,
-"seconds": 45.714
-},
-{
-"file": "67",
-"title": "Last Table by the Door",
-"style": "tango",
-"bpm": 129.0,
-"bar": 4,
-"seconds": 44.651
-},
-{
-"file": "68",
-"title": "The Duke of Ashes",
-"style": "tango",
-"bpm": 132.0,
-"bar": 4,
-"seconds": 43.636
-},
-{
 "file": "69",
 "title": "Cigar Box Heart",
 "style": "tango",
-"bpm": 135.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 42.667
+"seconds": 46.5
 },
 {
 "file": "70",
 "title": "Easy, Brimstone",
 "style": "reggae",
-"bpm": 132.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 43.636
+"seconds": 49.5
 },
 {
 "file": "71",
 "title": "Hammock over the Pit",
 "style": "reggae",
-"bpm": 135.0,
+"bpm": 120.0,
 "bar": 4,
-"seconds": 42.667
+"seconds": 48.0
 },
 {
 "file": "72",
 "title": "Slow Burn",
 "style": "reggae",
-"bpm": 138.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 41.739
+"seconds": 46.5
 },
 {
 "file": "73",
 "title": "Sunday in Limbo",
 "style": "reggae",
-"bpm": 141.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 40.851
+"seconds": 45.0
 },
 {
 "file": "74",
 "title": "No Hurry, Reaper",
 "style": "reggae",
-"bpm": 144.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 40.0
+"seconds": 45.0
 },
 {
 "file": "75",
 "title": "Echo in the Catacomb",
 "style": "reggae",
-"bpm": 147.0,
+"bpm": 132.414,
 "bar": 4,
-"seconds": 39.184
+"seconds": 43.5
 },
 {
 "file": "76",
 "title": "Mango Moon",
 "style": "reggae",
-"bpm": 150.0,
+"bpm": 137.143,
 "bar": 4,
-"seconds": 38.4
+"seconds": 42.0
 },
 {
 "file": "77",
 "title": "Barefoot Titan",
 "style": "reggae",
-"bpm": 153.0,
+"bpm": 137.143,
 "bar": 4,
-"seconds": 37.647
+"seconds": 42.0
 },
 {
 "file": "78",
 "title": "Roots of the Dead Tree",
 "style": "reggae",
-"bpm": 156.0,
+"bpm": 142.222,
 "bar": 4,
-"seconds": 36.923
+"seconds": 40.5
 },
 {
 "file": "79",
 "title": "One Good Word",
 "style": "reggae",
-"bpm": 159.0,
+"bpm": 147.692,
 "bar": 4,
-"seconds": 36.226
+"seconds": 39.0
 },
 {
 "file": "80",
 "title": "Mirrorball Skull",
 "style": "disco",
-"bpm": 108.0,
+"bpm": 106.667,
 "bar": 4,
-"seconds": 53.333
+"seconds": 54.0
 },
 {
 "file": "81",
 "title": "Platform Hooves",
 "style": "disco",
-"bpm": 110.0,
+"bpm": 109.714,
 "bar": 4,
-"seconds": 52.364
+"seconds": 52.5
 },
 {
 "file": "82",
 "title": "Saturday Night Fright",
 "style": "disco",
-"bpm": 112.0,
+"bpm": 112.941,
 "bar": 4,
-"seconds": 51.429
+"seconds": 51.0
 },
 {
 "file": "83",
 "title": "Get Down (All the Way Down)",
 "style": "disco",
-"bpm": 114.0,
+"bpm": 112.941,
 "bar": 4,
-"seconds": 50.526
+"seconds": 51.0
 },
 {
 "file": "84",
 "title": "Glitter Pentagram",
 "style": "disco",
-"bpm": 116.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 49.655
+"seconds": 49.5
 },
 {
 "file": "85",
 "title": "Legion on the Floor",
 "style": "disco",
-"bpm": 118.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 48.814
+"seconds": 49.5
 },
 {
 "file": "86",
@@ -699,104 +699,104 @@
 "file": "87",
 "title": "Hot Coals",
 "style": "disco",
-"bpm": 122.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 47.213
+"seconds": 46.5
 },
 {
 "file": "88",
 "title": "The Hustle of Souls",
 "style": "disco",
-"bpm": 124.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 46.452
+"seconds": 46.5
 },
 {
 "file": "89",
 "title": "Funky Familiar",
 "style": "disco",
-"bpm": 126.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 45.714
+"seconds": 45.0
 },
 {
 "file": "90",
 "title": "The Skeleton Key Club",
 "style": "swing",
-"bpm": 132.0,
+"bpm": 106.667,
 "bar": 4,
-"seconds": 43.636
+"seconds": 54.0
 },
 {
 "file": "91",
 "title": "Gazer's Got Rhythm",
 "style": "swing",
-"bpm": 137.0,
+"bpm": 109.714,
 "bar": 4,
-"seconds": 42.044
+"seconds": 52.5
 },
 {
 "file": "92",
 "title": "Top Hat, No Head",
 "style": "swing",
-"bpm": 142.0,
+"bpm": 112.941,
 "bar": 4,
-"seconds": 40.563
+"seconds": 51.0
 },
 {
 "file": "93",
 "title": "Jitterbug Jaw",
 "style": "swing",
-"bpm": 147.0,
+"bpm": 116.364,
 "bar": 4,
-"seconds": 39.184
+"seconds": 49.5
 },
 {
 "file": "94",
 "title": "Basement Big Band",
 "style": "swing",
-"bpm": 152.0,
+"bpm": 123.871,
 "bar": 4,
-"seconds": 37.895
+"seconds": 46.5
 },
 {
 "file": "95",
 "title": "Spats and Spells",
 "style": "swing",
-"bpm": 157.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 36.688
+"seconds": 45.0
 },
 {
 "file": "96",
 "title": "Nine Lives and a Trumpet",
 "style": "swing",
-"bpm": 162.0,
+"bpm": 128.0,
 "bar": 4,
-"seconds": 35.556
+"seconds": 45.0
 },
 {
 "file": "97",
 "title": "Cemetery Stomp",
 "style": "swing",
-"bpm": 167.0,
+"bpm": 132.414,
 "bar": 4,
-"seconds": 34.491
+"seconds": 43.5
 },
 {
 "file": "98",
 "title": "Dance Hall of Dis",
 "style": "swing",
-"bpm": 172.0,
+"bpm": 137.143,
 "bar": 4,
-"seconds": 33.488
+"seconds": 42.0
 },
 {
 "file": "99",
 "title": "One More for the Reaper",
 "style": "swing",
-"bpm": 177.0,
+"bpm": 142.222,
 "bar": 4,
-"seconds": 32.542
+"seconds": 40.5
 }
 ]

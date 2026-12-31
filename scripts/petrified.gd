@@ -55,6 +55,7 @@ func become(person: Array, word: Dictionary) -> void:
 	anim.play("run" if randf() < .7 else "talk")
 	anim.seek(randf() * anim.current_animation_length, true)
 	anim.pause()
+	Face.fix(model, "startled" if randf() < .7 else "sad", randf_range(.75, 1))
 	for m in model.find_children("*", "MeshInstance3D", true, false):
 		for i in m.mesh.get_surface_count():
 			var skin := m.mesh.surface_get_material(i) as BaseMaterial3D
@@ -94,6 +95,8 @@ func hurt() -> bool:
 		f[0].set_surface_override_material(f[1], f[2])
 	model.process_mode = Node.PROCESS_MODE_INHERIT
 	anim.play("talk", .4)
+	Face.show(model, "joy", .8, 1.6)
+	Gaze.follow(model, null, true)
 	burst(40)
 	glow.queue_free()
 	get_node("Body").queue_free()

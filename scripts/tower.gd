@@ -271,11 +271,7 @@ func lock(count := 1) -> void:
 		b.position = Vector3(0, 1.65, -HALF) if side == 0 else Vector3(-HALF, 1.65, 0)
 		bars.append(b)
 		for i in count:
-			var gem := MeshInstance3D.new()
-			var p := PrismMesh.new()
-			p.size = Vector3(.8, 1.1, .3)
-			p.material = Rift.glow(Color(.06, .04, .07), .1)
-			gem.mesh = p
+			var gem := Effects.crystal(Color(.06, .04, .07), Vector3(1.2, 1.3, .7), .3, true)
 			b.add_child(gem)
 			var off := (i - (count - 1) / 2.0) * 1.6
 			gem.position = Vector3(off, .2, -.2) if side == 0 else Vector3(-.2, .2, off)
@@ -287,7 +283,7 @@ func lock(count := 1) -> void:
 func fill(found: int) -> void:
 	for g in sockets:
 		if is_instance_valid(g) and g.get_meta("n") < found:
-			g.mesh.material = Rift.glow(Pickup.KEY, 5)
+			g.material_override = Effects.shared("lit", "crystal", Pickup.KEY, {"glowing": 2.2})
 
 func unlock() -> void:
 	for b in bars:

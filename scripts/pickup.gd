@@ -17,12 +17,8 @@ func setup(what: String, text: String, font: Font) -> void:
 		body.scale = Vector3.ONE * .8
 	else:
 		tint = KEY
-		var m := MeshInstance3D.new()
-		var p := PrismMesh.new()
-		p.size = Vector3(.55, .75, .16)
-		p.material = Rift.glow(tint, 2)
-		m.mesh = p
-		body = m
+		body = Node3D.new()
+		body.add_child(Effects.crystal(tint, Vector3(.9, 1.0, .9), 1.3, true))
 		var beam := MeshInstance3D.new()
 		var c := CylinderMesh.new()
 		c.top_radius = .08

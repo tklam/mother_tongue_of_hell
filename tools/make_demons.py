@@ -4,6 +4,7 @@ Limbs are separate objects with their origin at the joint, so the game animates 
 Demons face -Y in Blender, which is +Z in Godot."""
 import bpy, math, os, random
 from mathutils import Vector, noise
+FINE = 1.7                         # how many more triangles than the first demons had
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "demons")
 
 def mat(name, col, rough=.75, metal=0, emit=0, vcol=False):
@@ -31,18 +32,28 @@ def ball(p, r, s=(1, 1, 1), rot=(0, 0, 0), sub=3):
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     return o
 
-def tube(a, b, r1, r2, v=10):
+def tube(a, b, r1, r2, v=20):
     a, b = Vector(a), Vector(b); d = b - a
     bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=d.length, location=(a + b) / 2)
     o = bpy.context.object; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     return o
 
 def horn(points, r, m):
-    out = []
-    for i in range(len(points) - 1):
-        n = len(points) - 1
-        out.append(tube(points[i], points[i + 1], r * (1 - i / n), r * (1 - (i + 1) / n) + .002, 8))
-    return join(out, m)
+    """A curved horn, claw or tooth: round, pointed, and with rings on the big ones."""
+    p = [Vector(q) for q in points]; big = r >= .055; rings, sides = (18, 14) if big else (7, 8) if r > .028 else (4, 6)
+    p = [p[0] * 2 - p[1]] + p + [p[-1] * 2 - p[-2]]; n = len(points) - 1; verts, faces = [], []; side = None
+    for i in range(rings + 1):
+        t = i / rings; k = min(n - 1, int(t * n)); f = t * n - k; a, b, c, d = p[k:k + 4]
+        at = .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
+        to = (.5 * ((c - a) + 2 * (2 * a - 5 * b + 4 * c - d) * f + 3 * (3 * b - a - 3 * c + d) * f * f)).normalized()
+        side = (side - to * side.dot(to)).normalized() if side else to.orthogonal().normalized(); up = to.cross(side)
+        w = r * (1 - t) ** .8 * (1 + (.07 if i % 2 else -.05) * (big and 0 < t < .7)) + .001
+        for j in range(sides):
+            q = math.tau * j / sides; verts.append(at + (side * math.cos(q) + up * math.sin(q)) * w)
+            if i: faces.append((i * sides - sides + j, i * sides - sides + (j + 1) % sides, i * sides + (j + 1) % sides, i * sides + j))
+    faces.append(tuple(range(rings * sides, rings * sides + sides)))
+    me = bpy.data.meshes.new("horn"); me.from_pydata(verts, [], faces); o = bpy.data.objects.new("horn", me); bpy.context.collection.objects.link(o)
+    return join([o], m)
 
 def join(parts, m, name="part"):
     bpy.ops.object.select_all(action="DESELECT")
@@ -52,26 +63,48 @@ def join(parts, m, name="part"):
     o = bpy.context.object; o.name = name
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     o.data.materials.clear(); o.data.materials.append(m)
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(42))
     return o
 
 def flesh(parts, m, base, dark, voxel=.035, faces=1400, rough=.03, seed=0):
-    """Fuse blobs into one organic, lumpy, colour-mottled mesh."""
+    """Fuse blobs into one organic, lumpy, colour-mottled mesh, with sinews, and dark in its hollows."""
+    voxel *= .72; faces = int(faces * FINE)
     o = join(parts, m)
     r = o.modifiers.new("r", "REMESH"); r.mode = "VOXEL"; r.voxel_size = voxel
     s = o.modifiers.new("s", "SMOOTH"); s.iterations = 4; s.factor = .5
     for mod in ("r", "s"): bpy.ops.object.modifier_apply(modifier=mod)
     off = Vector((seed * 7.3, seed * 3.1, seed))
     for v in o.data.vertices:
-        v.co += v.normal * rough * noise.fractal(v.co * 5 + off, .8, 2, 4)
+        sinew = 1 - abs(noise.noise(Vector((v.co.x * 7, v.co.y * 7, v.co.z * 2.6)) + off)) * 3.2         # long ridges, down the body
+        v.co += v.normal * rough * (noise.fractal(v.co * 5 + off, .8, 2, 4) + .75 * max(-.4, sinew))
     if len(o.data.polygons) > faces:
         d = o.modifiers.new("d", "DECIMATE"); d.ratio = faces / len(o.data.polygons)
         bpy.ops.object.modifier_apply(modifier="d")
+    near = [[] for _ in o.data.vertices]
+    for e in o.data.edges: a, b = e.vertices; near[a].append(b); near[b].append(a)
+    vs = o.data.vertices; hollow = [sum((vs[k].co - v.co).normalized().dot(v.normal) for k in near[v.index]) / max(1, len(near[v.index])) for v in vs]
+    for _ in range(3): hollow = [.5 * h + .5 * sum(hollow[k] for k in near[i]) / max(1, len(near[i])) for i, h in enumerate(hollow)]
     c = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     for i, v in enumerate(o.data.vertices):
         t = max(0, min(1, .55 + .8 * noise.fractal(v.co * 3.5 + off, .8, 2, 4) + .25 * v.normal.z))
-        c.data[i].color = (*[a * t + b * (1 - t) for a, b in zip(base, dark)], 1)
+        sink = max(.35, min(1.35, 1 - hollow[i] * 3.2))
+        c.data[i].color = (*[(a * t + b * (1 - t)) * sink for a, b in zip(base, dark)], 1)
     bpy.ops.object.shade_smooth()
     return o
+
+def tufts(o, m, base, dark, n, long, where=lambda p: True, seed=0):
+    """Locks of hair standing out of a piece of flesh and hanging down."""
+    r = random.Random(seed); vs = [v for v in o.data.vertices if where(v.co)]; verts, faces, tints = [], [], []
+    for v in r.sample(vs, min(n, len(vs))):
+        out = v.normal; l = long * r.uniform(.6, 1.3); side = out.cross(Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), 1))).normalized(); w = l * .17; k = len(verts); t = r.random()
+        root = v.co - out * .012; mid = v.co + out * l * .3 + Vector((0, 0, -l * .4)) + side * r.uniform(-.1, .1) * l; tip = v.co + out * l * .34 + Vector((0, 0, -l)) + side * r.uniform(-.25, .25) * l
+        for at, wide in ((root, 1), (mid, .75)): verts += [at + side * w * wide, at - side * w * wide, at + out * w * wide * .9]
+        verts.append(tip); faces += [(k, k + 2, k + 5, k + 3), (k + 2, k + 1, k + 4, k + 5), (k + 3, k + 5, k + 6), (k + 5, k + 4, k + 6)]
+        for light in (.35, .35, .5, .9, .9, 1.1, 1.5): tints.append([(a * (.5 + t * .5) + b * (.5 - t * .5)) * light for a, b in zip(base, dark)])
+    me = bpy.data.meshes.new("tufts"); me.from_pydata(verts, [], faces); q = bpy.data.objects.new("tufts", me); bpy.context.collection.objects.link(q)
+    c = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    for i, x in enumerate(tints): c.data[i].color = (*x, 1)
+    me.materials.append(m); only(q); bpy.ops.object.shade_smooth(); return q
 
 def limb(name, pivot, parts, parent=None):
     """Join finished pieces (keeping materials) and put the origin on the joint."""
@@ -154,7 +187,8 @@ def brute():
                ball((.22, -.3, 1.95), .24, (1.1, .6, .85)), ball((-.22, -.3, 1.95), .24, (1.1, .6, .85)), ball((0, .15, 2.2), .33, (1.2, .9, .8))], sk, base, dark, voxel=.05, faces=2200, rough=.04, seed=11)
     belt = join([tube((0, -.02, 1.08), (0, -.02, 1.22), .4, .42, 14)], iron)
     runes = [join([tube((x + .07, -.5 + abs(x) * .1, 2.0), (x - .05, -.47 + abs(x) * .1, 1.62), .012, .026, 5)], hot) for x in (-.15, 0, .15)]
-    body = limb("Body", (0, 0, 1.15), [b, belt] + runes)
+    mane = tufts(b, fm, fur, furd, 520, .27, lambda p: p.z > 1.95 and (p.y > .02 or p.z > 2.28) and abs(p.x) < .72, 3)
+    body = limb("Body", (0, 0, 1.15), [b, belt, mane] + runes)
     h = flesh([ball((0, -.32, 2.4), .23, (1, 1.05, 1)), ball((0, -.54, 2.29), .15, (1.05, 1, .8)), ball((0, -.4, 2.5), .17, (1.3, .8, .5))], sk, base, dark, voxel=.03, faces=1100, rough=.02, seed=12)
     bits = [h]
     for s in (1, -1):
@@ -175,7 +209,7 @@ def brute():
         l = flesh([tube(f((.24, 0, 1.15)), f((.31, -.16, .68)), .26, .17), ball(f((.31, -.16, .68)), .18),
                    tube(f((.31, -.16, .68)), f((.31, .12, .32)), .15, .09), tube(f((.31, .12, .32)), f((.31, .0, .12)), .1, .12)], fm, fur, furd, voxel=.04, faces=900, rough=.05, seed=14)
         hoof = join([tube(f((.31, -.05, 0)), f((.31, -.02, .17)), .18, .12, 10)], bone)
-        limb(n, f((.24, 0, 1.15)), [l, hoof])
+        limb(n, f((.24, 0, 1.15)), [l, hoof, tufts(l, fm, fur, furd, 420, .17, lambda p: p.z > .2, 5)])
 
 def titan():
     """The brute rebuilt ten metres tall: half of it is machine. Same joints, so it moves the same way."""
@@ -207,6 +241,7 @@ def titan():
         bits.append(pipe([(s * .17, -.5, 1.72), (s * .34, -.5, 1.52), (s * .42, -.3, 1.32), (s * .36, 0, 1.16)], .035, hose))
         bits += [join([tube((s * .24, .38, 1.9), (s * .3, .5, 2.75), .11, .09, 12)], iron), ring((s * .3, .5, 2.72), (.06 * s, .12, .85), .12, .1, brass), ring((s * .301, .503, 2.775), (.06 * s, .12, .85), .075, .02, eye)]
     bits += [ring((0, .44 - abs(i - 2) * .04, 1.3 + i * .2), (0, .25, 1), .12, .1, steel if i % 2 else iron, 10) for i in range(5)]
+    bits.append(tufts(b, fm, fur, furd, 380, .27, lambda p: p.z > 1.95 and p.y > .05 and p.x > -.1, 3))
     body = limb("Body", (0, 0, 1.15), bits)
     # The head: one eye is a lens in a steel half of the face.
     h = flesh([ball((0, -.32, 2.4), .23, (1, 1.05, 1)), ball((0, -.54, 2.29), .15, (1.05, 1, .8)), ball((0, -.4, 2.5), .17, (1.3, .8, .5))], sk, base, dark, voxel=.03, faces=1100, rough=.02, seed=12)
@@ -232,7 +267,7 @@ def titan():
     limb("ArmR", (-.6, 0, 2.1), bits, body)
     # Left leg: fur with a brace. Right leg: a strut, two pistons and a steel hoof.
     l = flesh([tube((.24, 0, 1.15), (.31, -.16, .68), .26, .17), ball((.31, -.16, .68), .18), tube((.31, -.16, .68), (.31, .12, .32), .15, .09), tube((.31, .12, .32), (.31, .0, .12), .1, .12)], fm, fur, furd, voxel=.04, faces=900, rough=.05, seed=14)
-    limb("LegL", (.24, 0, 1.15), [l, join([tube((.31, -.05, 0), (.31, -.02, .17), .18, .12, 10)], bone), plate((.31, -.33, .7), (.26, .1, .26), steel, (.15, 0, 0), .04), ring((.31, .02, .44), (0, .28, -.36), .14, .1, iron)])
+    limb("LegL", (.24, 0, 1.15), [l, tufts(l, fm, fur, furd, 380, .17, lambda p: p.z > .2, 5), join([tube((.31, -.05, 0), (.31, -.02, .17), .18, .12, 10)], bone), plate((.31, -.33, .7), (.26, .1, .26), steel, (.15, 0, 0), .04), ring((.31, .02, .44), (0, .28, -.36), .14, .1, iron)])
     bits = [join([ball((-.24, 0, 1.12), .22, sub=2)], iron), join([tube((-.24, 0, 1.12), (-.31, -.16, .68), .16, .12, 12)], steel), plate((-.3, -.18, .95), (.34, .14, .36), steel, (-.35, 0, 0), .05),
             join([tube((-.47, -.16, .68), (-.15, -.16, .68), .13, .13, 14)], brass), join([tube((-.31, -.16, .68), (-.31, .12, .3), .1, .08, 10)], iron), join([ball((-.31, .12, .3), .1, sub=2)], brass),
             join([tube((-.31, .12, .3), (-.31, 0, .14), .08, .1, 10)], steel), join([tube((-.31, -.05, 0), (-.31, -.02, .18), .22, .14, 8)], iron), plate((-.31, -.2, .08), (.26, .16, .12), steel, (0, 0, 0), .03), ring((-.31, -.3, .68), (0, 1, 0), .06, .05, core)]
@@ -282,18 +317,23 @@ def boss():
               + [tube((math.cos(a) * .7, math.sin(a) * .6 + .1, .5), (math.cos(a) * 1.9, math.sin(a) * 1.5 + .1, .05), .3, .06) for a in [i * math.tau / 9 for i in range(9)]],
               sk, base, dark, voxel=.08, faces=3600, rough=.07, seed=21)
     bits = [b]
+    throat = mat("throat", (.015, .002, .004), .3); mouths = []
     def mouth(x, y, z, w, teeth):
-        bits.append(join([ball((x, y, z), w, (1.25, .5, .62))], gum))
+        """Lips round a dark throat, and two rows of teeth: three pieces, so that the game can open and shut it."""
+        rows = [[], []]
         for i in range(teeth):
             tx = x + (i - (teeth - 1) / 2) * w * 2 / teeth; drop = w * .55 * (1 - ((tx - x) / w / 1.3) ** 2)
-            bits.append(horn([(tx, y - w * .42, z + drop), (tx, y - w * .52, z + drop - w * .5)], w * .13, bone))
-            bits.append(horn([(tx, y - w * .42, z - drop), (tx, y - w * .52, z - drop + w * .42)], w * .12, bone))
+            rows[0].append(horn([(tx, y - w * .42, z + drop), (tx, y - w * .56, z + drop - w * .24), (tx, y - w * .5, z + drop - w * .5)], w * .13, bone))
+            rows[1].append(horn([(tx, y - w * .42, z - drop), (tx, y - w * .56, z - drop + w * .2), (tx, y - w * .5, z - drop + w * .42)], w * .12, bone))
+        mouths.append(((x, y, z), [join([ball((x, y, z), w, (1.25, .5, .62))], gum), join([ball((x, y - w * .1, z), w, (1.06, .45, .43))], throat)], *rows))
     mouth(0, -.72, 3.2, .5, 7); mouth(.42, -.55, 2.3, .26, 5); mouth(-.45, -.6, 1.75, .3, 5); mouth(.3, -.85, .95, .32, 5)
     for x, y, z in ((-.5, -.62, 2.55), (.62, -.6, 1.6), (-.2, -.72, 1.2), (.78, -.55, 3.0), (-.85, -.55, 2.95)):
         bits.append(join([ball((x, y, z), .1, (1, .6, 1), sub=2)], eye))
     for s in (1, -1):
         for i in range(3): bits.append(horn([(s * (.75 + i * .25), .1, 4.0 - i * .08), (s * (.95 + i * .35), .15, 4.75 - i * .25)], .12, iron))
     body = limb("Body", (0, 0, .6), bits)
+    for i, (at, lips, upper, lower) in enumerate(mouths):
+        for name, pieces in (("Lips", lips), ("Upper", upper), ("Lower", lower)): limb(name + str(i), at, pieces, body)
     h = flesh([ball((0, -.35, 4.75), .42, (1, 1.05, 1.1)), ball((0, -.6, 4.5), .27, (1.1, 1, .8))], sk, base, dark, voxel=.05, faces=1200, rough=.035, seed=22)
     hb = [h]
     for x, z in ((0, 5.0), (.2, 4.78), (-.2, 4.78)): hb.append(join([ball((x, -.76, z), .075, (1.2, .6, .8), sub=2)], eye))

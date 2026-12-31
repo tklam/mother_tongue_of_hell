@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+#include "res://shaders/colours.gdshaderinc"
 // People halfway between a drawing and a photograph. Of a drawing: light and shade that meet at an edge, tinted
 // shade, a bright rim. Of a photograph: light that falls off around the body, blood under the skin, a soft gloss,
 // the weave of cloth. `drawn` mixes the two.
@@ -22,7 +23,7 @@ void fragment() {
 	if (cut > .5 && c.a < .5) {
 		discard;
 	}
-	vec3 paint = c.rgb * tint.rgb;
+	vec3 paint = light_of(c.rgb) * light_of(tint.rgb);
 	// Cloth has threads, seen only from near by; further away they would flicker.
 	float near = cloth * (1.0 - smoothstep(.25, 1.0, length(fwidth(at)) * 900.0));
 	if (near > 0.0) {
@@ -32,7 +33,7 @@ void fragment() {
 	// Folds and hollows look away from the sky: a little darker underneath.
 	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
 	paint *= 1.0 - (1.0 - drawn) * .22 * (1.0 - eye) * smoothstep(.1, -.9, up);
-	ALBEDO = paint;
+	ALBEDO = look_of(paint);
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }

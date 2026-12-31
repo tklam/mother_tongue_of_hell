@@ -57,6 +57,13 @@ def cloth(name, colour):
         b.inputs["Base Color"].default_value = (*colour, 1); b.inputs["Roughness"].default_value = .9
     return m
 
+def round_(verts, ring, times):
+    """Takes the corners off a closed line, at the same height."""
+    for _ in range(times):
+        now = [verts[i].copy() for i in ring]
+        for k, i in enumerate(ring):
+            a, b = now[k - 1], now[(k + 1) % len(ring)]; verts[i].x = now[k].x / 2 + (a.x + b.x) / 4; verts[i].y = now[k].y / 2 + (a.y + b.y) / 4
+
 class Tailor:
     def __init__(self, body, rig, fit=False):
         self.body, self.rig, self.made, self.fit = body, rig, [], fit
@@ -183,7 +190,7 @@ class Tailor:
             geom = list({v for f in arm for v in f.verts}) + list({q for f in arm for q in f.edges}) + arm
             bmesh.ops.bisect_plane(b, geom=geom, plane_co=a + (e - a) * part, plane_no=d, clear_outer=True)
         b.to_mesh(o.data); b.free()
-    def lengthen(self, o, name, colour, cut, hem, flare, ease, behind=0.0):
+    def lengthen(self, o, name, colour, cut, hem, flare, ease, behind=0.0, folds=0.0):
         """Carries a top on down to the hem in one piece: the skirt grows out of the edge it is cut at."""
         b = bmesh.new(); b.from_mesh(o.data)
         bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, cut), plane_no=(0, 0, -1), clear_outer=True)
@@ -205,23 +212,50 @@ class Tailor:
         f = min(f, min(verts[i].y for i in ring)); my, d = (f + k) / 2, (k - f) / 2
         ay = [verts[i].y for i in ring]; am, ad, aw = (min(ay) + max(ay)) / 2, (max(ay) - min(ay)) / 2, max(abs(verts[i].x) for i in ring)
         rows, n, last = 18, len(ring), ring
+        if folds:                       # four times as many points around, or folds would be corners
+            more, fine = 4, []
+            for a, i in enumerate(ring):
+                j = ring[(a + 1) % n]; fine.append(i)
+                for q in range(1, more):
+                    mix = {g: weights[i].get(g, 0) * (1 - q / more) + weights[j].get(g, 0) * q / more for g in {*weights[i], *weights[j]}}
+                    fine.append(len(verts)); verts.append(verts[i].lerp(verts[j], q / more)); weights.append(mix)
+            for f in list(faces):         # the row above gets the new points too
+                for a in range(n):
+                    i, j = ring[a], ring[(a + 1) % n]
+                    if i in f and j in f:
+                        k = f.index(i); between = fine[a * more + 1:(a + 1) * more]
+                        if f[(k + 1) % len(f)] == j: f[k + 1:k + 1] = between
+                        elif f[k - 1] == j: f[k:k] = between[::-1]
+            ring = last = fine; n = len(ring); rows = 24; round_(verts, ring, 40); joint = [ring]
         turns = [math.atan2((verts[i].y - am) / ad, verts[i].x / aw) for i in ring]
         for r in range(1, rows + 1):
             z = cut + (hem - cut) * r / rows; t = min(1, (cut - z) / (cut - hipz + .16)); t = t * t * (3 - 2 * t)
             down = max(0, (hipz - z) / (hipz - hem)); grow = 1 + flare * down; legs = min(.9, down * 1.5); new = []
             for i, q in zip(ring, turns):
                 x = math.cos(q) * (w + ease) * grow; y = my + math.sin(q) * (d + ease) * (1 + flare * .8 * down) + max(0, math.sin(q)) * behind * down
+                if folds:                # soft and uneven, deeper behind and towards the hem, nearly none in front where it lies on the legs
+                    rear = .5 + .5 * math.sin(q); wave = math.sin(9 * q + .8 * math.sin(2 * q + 1) + .5 * down) + .45 * math.sin(14 * q + 2 + 1.1 * math.sin(q))
+                    fall = folds * min(1, max(0, (cut - .05 - z) / (cut - .05 - hem))) ** .9 * (.45 + .55 * rear) * wave
+                    x += math.cos(q) * fall; y += math.sin(q) * fall
                 x, y = verts[i].x + (x - verts[i].x) * t, verts[i].y + (y - verts[i].y) * t
                 s = max(0, min(1, .5 + x / (w * 1.1))); mine = {"pelvis": 1 - legs, "thigh_l": legs * s, "thigh_r": legs * (1 - s)}
+                if folds:                # behind, a rising heel pushes the hem out
+                    calf = min(1, max(0, (self.knee + .12 - z) / .2)) * max(0, math.sin(q)) ** .6 * .85
+                    for g in "lr": mine["calf_" + g] = mine["thigh_" + g] * calf; mine["thigh_" + g] *= 1 - calf
                 mix = {g: v * (1 - t) for g, v in weights[i].items()}
                 for g, v in mine.items(): mix[g] = mix.get(g, 0) + v * t
                 new.append(len(verts)); verts.append(Vector((x, y, z))); weights.append(mix)
+            if folds and r < 8: round_(verts, new, 40 - 5 * r); joint.append(new)
             for i in range(n): faces.append([last[i], last[(i + 1) % n], new[(i + 1) % n], new[i]])
             last = new
         self.made.remove(o); bpy.data.objects.remove(o)
         o = self.add(name, verts, faces, colour, weights)
         b = bmesh.new(); b.from_mesh(o.data); print("GOWN holes", len(bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=10)["faces"]))                      # no crease where the two met
-        for _ in range(10): bmesh.ops.smooth_vert(b, verts=[v for v in b.verts if abs(v.co.z - cut) < .07 and not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
+        for _ in range(0 if folds else 10): bmesh.ops.smooth_vert(b, verts=[v for v in b.verts if abs(v.co.z - cut) < .07 and not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
+        b.verts.ensure_lookup_table()
+        for _ in range(14 if folds else 0):                  # the same, with points four times as close below the seam as above it
+            bmesh.ops.smooth_vert(b, verts=[v for v in b.verts if cut - .06 < v.co.z < cut + .09 and not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=False)
+            for line in joint[:5]: round_([v.co for v in b.verts], line, 12)
         b.to_mesh(o.data); b.free(); return o
     def around(self, z):
         """Half width, front and back of the trunk at a height."""
@@ -310,13 +344,14 @@ class Tailor:
             if i: faces.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
         return self.add(name, verts, faces, colour, [{"neck_01": .6, "spine_03": .4} if i % 2 else {"spine_03": .8, "neck_01": .2} for i in range(len(verts))], thick=.004)
 
-def sew(style, body, rig, boy, badge, fit=False, flare=.24, slight=1, collar=.04, sink=0.0, behind=0.0):
-    """slight: how narrow the chest is beside the usual one. collar: its height; sink: how much lower it starts. behind: more room for the calves."""
+def sew(style, body, rig, boy, badge, fit=False, flare=.24, slight=1, collar=.04, sink=0.0, behind=0.0, folds=0.0):
+    """slight: how narrow the chest is beside the usual one. collar: its height; sink: how much lower it starts. behind: more room for the calves.
+    folds: how deep the cloth of a gown falls in folds, in metres at the hem; 0 is a smooth cone."""
     t = Tailor(body, rig, fit); hem = t.knee - .07; n = t.neck
     if boy:
         t.trousers("trousers", GREY if style == "uk" else INK, rig.data.bones["foot_l"].head_local.z - .025)
     if style == "cheungsam":
-        t.lengthen(t.top("gown_top", BLUE, .012, t.waist - .11, .5, rounds=30), "gown", BLUE, t.waist + .02, hem - .06, flare, .012, behind)
+        t.lengthen(t.top("gown_top", BLUE, .012, t.waist - .11, .5, rounds=30), "gown", BLUE, t.waist + (.1 if folds else .02), hem - .06, flare, .012, behind, folds)
         t.band("gown_collar", BLUE, collar, ease=.01, drop=-sink)
         t.band("gown_edge", NAVY, .004, drop=collar + .01 - sink, ease=.011)
         # The flap crosses from the collar to the right side, closed with knots.
