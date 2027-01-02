@@ -4,7 +4,7 @@ class_name Wardrobe
 
 const HEROES := ["Player", "Mage", "Rogue", "Barbarian", "Knight"]
 const DEMONS := ["imp", "hound", "bones", "rogue", "wraith", "gazer", "witch", "knight", "brute", "titan", "boss"]
-const LABELS := {"Player": "You", "Mage": "Odile", "Rogue": "Yuna", "Barbarian": "Bram", "Knight": "Tomas",
+const LABELS := {"Player": "Akane (you)", "Mage": "Odile", "Rogue": "Yuna", "Barbarian": "Bram", "Knight": "Tomas",
 	"bones": "Skeleton", "rogue": "Dead rogue", "knight": "Dead knight", "witch": "Witch, necromancer", "brute": "Brute", "titan": "Titan", "boss": "Legion"}
 const MOVES := {"heroes": ["idle", "cheer", "talk", "walk"], "demons": ["idle", "walk", "run", "attack", "hit", "death"]}
 const BIGGEST := 64 * 1024 * 1024  # bytes

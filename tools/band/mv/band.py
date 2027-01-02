@@ -207,10 +207,11 @@ class Guitarist(Student):
     """Lead, rhythm or bass: a guitar hung in front, the left hand from the tab, the right with a pick."""
     key, tuning, colour, L, GAP = "lead", GUITAR, (.42, .015, .03), .53, .0072
     HAND = dict(tilt=1.164, lean=.013, yaw=.565, x=-.011, y=-.0465, follow=.907, z=.0352); THUMB = (.425, .102, .10, .16, .22); GRIP = [0.799, -0.171, 0.213, 0.432, 1.155, 0.503, 0.388, -0.5, 0.7, 0.748]; CURL = dict(Middle=(.95, 1.45), Ring=(1.1, 1.5), Little=(1.2, 1.5))
-    also = (); chords_only = False
+    also = (); chords_only = air = False
     def setup(self):
         k = self.size; self.L, self.GAP = self.L * k, self.GAP * k; self.N = len(self.tuning); self.H_ = {a: v * k if a in "xyz" else v for a, v in self.HAND.items()}; self.PLACE = frame(V(.90, -.26, .36), V(-.35, -.05, .95)); self.home = V(-.115, -.155, .965 - .877) * k + V(0, 0, self.rest["J_Bip_C_Hips"][2])
         self.ends = {}; self.plan = []; self.by = {f: [] for f in range(4)}; hand = None; S = self.song; self.part = mixed(S, self.key, *self.also)
+        if self.air: self.part.notes = [(a, d, p - 12 if p >= 52 else p, *more) for a, d, p, *more in self.part.notes]          # low on the neck, so that the arm reaches far out
         for a, d, w, mute in fingering(self.part, self.tuning) if self.part.notes else []:
             down = sorted((f, s) for s, f in w if f > 0); t0, t1 = S.seconds(a), S.seconds(a + d); low = min((f for f, _ in down), default=hand or 3); high = max((f for f, _ in down), default=low)
             if hand is None: hand = max(1, low - (len(w) == 1))
@@ -263,7 +264,7 @@ class Guitarist(Student):
         for i in range(3): G[b[i]] = g; p.append(p[-1] + g @ (rest[b[i + 1]] - rest[b[i]] if i < 2 else self.TIP["R", "Thumb"])); g = g @ turn(hinge, q[8 + i] if i < 2 else 0)
         I = line["Index"][2] * .4 + line["Index"][3] * .6; T = p[2] * .25 + p[3] * .75; n = unit(T - I); down = unit(-Z + n * (Z @ n)); middle = (T + I) / 2 + down * .0045 * self.k_; return G, n, down, middle, middle + down * .008 * self.k_
     def play(self, t):
-        rest, k = self.rest, self.size; a_ = self.attention(t); G, P, hips = self.trunk(t, rest["J_Bip_C_Hips"] - V(0, 0, .006), look=a_); self.standing(G, P); lean = G["J_Bip_C_Chest"] @ self.G0.T; PL = lean @ self.PLACE; HM = P["J_Bip_C_Chest"] + lean @ (self.home - self.C0); X, Y, Z = PL.T; at = lambda x, y, z: HM + PL @ V(x, y, z); self.off_by = {}
+        rest, k = self.rest, self.size; a_ = self.attention(t); G, P, hips = self.trunk(t, rest["J_Bip_C_Hips"] - V(0, 0, .006), look=a_, move=1.7 if self.air else 1); self.standing(G, P); lean = G["J_Bip_C_Chest"] @ self.G0.T; PL = lean @ self.PLACE; HM = P["J_Bip_C_Chest"] + lean @ (self.home - self.C0); X, Y, Z = PL.T; at = lambda x, y, z: HM + PL @ V(x, y, z); self.off_by = {}
         if not self.plan: pos, across, want = 5, 2, {i: (2, 5 + i, 0) for i in range(4)}
         else: pos, across, want = self.left(t)
         H, wrist = self.hold(pos, across); fit = self.fitted if self.plan else np.zeros(6); a = np.linalg.norm(fit[3:]); H = PL @ (turn(fit[3:], a) @ H if a > 1e-6 else H); wrist = HM + PL @ (wrist + fit[:3]); kn = lambda f: rest[f"J_Bip_L_{f}1"] - rest["J_Bip_L_Hand"]
@@ -271,13 +272,20 @@ class Guitarist(Student):
         for i, f in enumerate(FINGERS[:4]): s, fr, press = want[i]; fr = max(fr, .6); q, e = self.finger("L", f, wrist + H @ kn(f), H, HM + PL @ self.spot(s, fr, press)); G.update(q); self.off_by[f] = e * (press > .9)
         b = [f"J_Bip_L_Thumb{i}" for i in (1, 2, 3)]; hinge = unit(np.cross(rest[b[1]] - rest[b[0]], V(0, 0, -1))); T = self.THUMB; a = H @ turn(V(0, 0, 1), T[0]) @ turn(V(1, 0, 0), T[1]) @ turn(hinge, T[2]); q = a @ turn(hinge, T[3]); G.update(zip(b, (a, q, q @ turn(hinge, T[4]))))
         if self.plan:
-            i = max(0, bisect.bisect_right(self.starts, t + .02) - 1); p = self.plan[i]; n_ = self.plan[min(i + 1, len(self.plan) - 1)]; part = min(1, max(0, (t + .02 - p[0]) / max(.05, min(.12, n_[0] - p[0])))); m = lambda p: sum(p[2]) / len(p[2]); s = m(p) + (m(n_) - m(p)) * smooth(part); wide = .006 * k + self.GAP * (max(p[2]) - min(p[2])) * .75; stroke = wide * math.cos(math.pi * part) * (1 if i % 2 == 0 else -1)
+            i = max(0, bisect.bisect_right(self.starts, t + .02) - 1); p = self.plan[i]; n_ = self.plan[min(i + 1, len(self.plan) - 1)]; part = min(1, max(0, (t + .02 - p[0]) / max(.05, min(.12, n_[0] - p[0])))); m = lambda p: sum(p[2]) / len(p[2]); s = m(p) + (m(n_) - m(p)) * smooth(part); wide = .07 * k if self.air else .006 * k + self.GAP * (max(p[2]) - min(p[2])) * .75; stroke = wide * math.cos(math.pi * part) * (1 if i % 2 == 0 else -1)
         else: s, stroke = 2, 0
         hold, n, down, middle, end = self.grip(self.GRIP, PL); wrist = at(.072 * k, self.string_y(s) + stroke, .0005 + .0015 * min(1, abs(stroke) / .006)) - end; arm, self.off_by["right arm"] = self.arm("R", G["J_Bip_R_Shoulder"], P["J_Bip_R_UpperArm"], wrist, hold["J_Bip_R_Hand"], V(-.88, -.55, .30), (.25, .88)); G.update(arm); G.update(hold)
         self.props[self.guitar] = (PL * k, HM); self.props[self.pick] = (np.array([np.cross(-down, n), -down, n]).T * k, wrist + middle); return G, hips
 
 class Lead(Guitarist): also, look_at_hands, chords_only = ("rhythm",), .6, True     # single notes exactly as in the approved solo
-class Rhythm(Guitarist): key, also, colour, off = "twin", ("rhythm",), (.03, .10, .36), 1.3
+class Rhythm(Guitarist):
+    """Akane. A song without a rhythm guitar doesn't stop her: she plays air guitar, along with Yuna, and with the tune where Yuna rests."""
+    key, also, colour, off = "twin", ("rhythm",), (.03, .10, .36), 1.3
+    def setup(self):
+        self.air = "rhythm" not in self.song.parts
+        if self.air: self.key, self.also, self.L, self.look_at_hands = "lead", ("voice",), .68, .1
+        super().setup()
+        if self.air: [setattr(o, "hide_render", True) for o in (self.pick, *self.guitar.children_recursive)]
 class Bassist(Guitarist): key, tuning, colour, L, GAP, off, look_at_hands = "bass", BASS, (.05, .05, .06), .60, .0105, 2.1, .35
 
 class Keys(Student):

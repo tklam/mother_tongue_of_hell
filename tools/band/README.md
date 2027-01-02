@@ -24,9 +24,10 @@ Without a graphics card one Blender needs 3.5 to 5 GB of free memory; the script
 | `jsong.py` | how the rock styles and `jpop` are written: the chords, tunes, form and band of Japanese songs |
 | `daily.py` | styles in turn, unused numbers only; the text for YouTube |
 | `mv/film.sh` | with a graphics card under an hour. Without one the processor draws (Blender 5.2 or later and Mesa), with all shadows: it measures itself first and takes the smoothest pictures it can finish in `BAND_HOURS` (9). Stopped? The same command goes on |
+| `mv/songs.py` | which song a film is for; `pilot` is The Empty Chair |
 | `mv/clothes.py` | the school badges, Odile's 長衫 and the jacket over the skirt, cut by the game's `tools/uniforms.py` |
 | `mv/film.py` | the music video: place, dancers, light and camera from the song's number; `film.sh` runs it and adds the sound |
-| `mv/band.py` | the five students play the song's notes; `demons.py` dance; `stage.py` places, light, camera |
+| `mv/band.py` | the five play the song's notes: Yuna (lead guitar), Akane (rhythm guitar; air guitar in songs without one), Tomas (bass), Odile (keyboard), Bram (drums); `demons.py` dance; `stage.py` places, light, camera |
 | `mv/solo.py` | Yuna plays what the tab says; `fit`, `thumbs` and `pick` search for how the hands sit |
 
 Samples: Karoryfer's Black And Green Guitars and Big Rusty Drums (CC0), MuseScore_General (MIT). Player: sfizz (BSD 2-Clause).

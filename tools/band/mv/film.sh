@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # The music video, or a part of it: tools/band/mv/film.sh <song.wav> <style> <seed> [place or any] [first bar] [bars or all] [width] [film.mp4]
+# The pilot: tools/band/mv/film.sh .voice_build/band/empty_chair/empty_chair.wav pilot 2 classroom 0 all 2560
 # Without a name the film goes to .voice_build/band/mv/film_<style>_<seed>.mp4. Stopped half way? The same command goes on from the last finished picture.
 # Without a graphics card the processor draws. It is slow, so it first measures itself and takes the best pictures it can finish in BAND_HOURS (9).
 # BAND_ROOM=3000: as if so many MB of memory were free.   BAND_CPU=1: the processor even if there is a card.   BLENDER=/path/to/blender: another Blender.
@@ -21,9 +22,9 @@ if [ "${BAND_CPU:-0}" = 1 ] || ! card || ! draws; then
 fi
 long=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$wav")
 read -r from len < <(python3 -c "
-import sys; sys.path.insert(0, 'tools/band'); import compose
-s = compose.compose('$style', $seed)[0]; a = s.seconds($first * 8); print(a, $long - a if '$bars' == 'all' else s.seconds(int('$bars'.replace('all', '0')) * 8))")
-code=$(cat tools/band/mv/*.py tools/band/mv/film.sh tools/band/{engine,compose,jsong}.py | sha256sum | cut -c1-10); pics="$out/frames/${style}_${seed}_${place}_${first}_${bars}_$([ $soft = 1 ] && echo soft || echo "$w")_$code"; mkdir -p "$pics"
+import sys; sys.path[:0] = ['tools/band/mv', 'tools/band']; from songs import song_of
+s = song_of('$style', $seed); a = s.seconds($first * 8); print(a, $long - a if '$bars' == 'all' else s.seconds(int('$bars'.replace('all', '0')) * 8))")
+code=$(cat tools/band/mv/*.py tools/band/mv/film.sh tools/band/{engine,compose,jsong,empty_chair}.py | sha256sum | cut -c1-10); pics="$out/frames/${style}_${seed}_${place}_${first}_${bars}_$([ $soft = 1 ] && echo soft || echo "$w")_$code"; mkdir -p "$pics"
 pids=(); trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
 all() {  # every worker does this; the last words of each go to a log
   pids=(); rm -f "$out"/film?.log; for ((i = 0; i < workers; i++)); do "$B" "${flags[@]}" -P tools/band/mv/film.py -- "$pics" "$1" "$style" "$seed" "$place" "${@:2}" $([ "$1" = probe ] && echo $i || echo $i $workers) > "$out/film$i.log" 2>&1 & pids+=($!); done

@@ -76,7 +76,7 @@ Four students from four schools met once a week in a room over a noodle shop. Wh
 
 | Portrait | Student |
 |---|---|
-| <img src="docs/roster/player.png" width="112" alt="The player in school uniform"> | **You.** Working nights meant you never made it to class. Now your first lesson comes over the radio: Dr. Vale tells you to spell the word a demon is wearing. |
+| <img src="docs/roster/player.png" width="112" alt="Akane, the player, in school uniform"> | **Akane (you).** Working nights meant you never made it to class. Now your first lesson comes over the radio: Dr. Vale tells you to spell the word a demon is wearing. |
 | <img src="docs/roster/mage.png" width="112" alt="Odile's portrait"> | **Odile (Mage).** She was studying for a test when the Silence came. She collects the little rules that Legion gets wrong, and she's learning how to say sorry to a friend. |
 | <img src="docs/roster/rogue.png" width="112" alt="Yuna's portrait"> | **Yuna (Rogue).** She steals words back from demons and checks every shelter for her sister. She remembers the empty chair in class, too. |
 | <img src="docs/roster/barbarian.png" width="112" alt="Bram's portrait"> | **Bram (Barbarian).** He was getting a word wrong, loudly, when the Silence came. It couldn't take the word out of his mouth. Now he wants his little brother to be able to say his name again. |

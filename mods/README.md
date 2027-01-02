@@ -16,7 +16,7 @@ On a phone, copy the `.glb` to the phone first. *Use the original* undoes it.
 ## Names
 | File | Who | Motions |
 |---|---|---|
-| `Player` | you, in the opening | idle |
+| `Player` | Akane (you), in the opening | idle |
 | `Mage`, `Rogue`, `Barbarian`, `Knight` | Odile, Yuna, Bram, Tomas | idle, cheer, talk, walk |
 | `bones`, `dead_rogue`, `dead_knight`, `witch` | the undead; `witch` is also the necromancer | idle, walk, run, attack, hit, death |
 | `imp`, `hound`, `wraith`, `gazer`, `brute`, `titan`, `boss` | demons; `titan` is the ten-metre machine, `boss` is Legion | none needed |
