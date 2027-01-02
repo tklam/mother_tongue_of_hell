@@ -1,8 +1,9 @@
 """The song of the day: python3 tools/band/daily.py [--style jazz] [--seed 500] [--another] [--no-video]
+       python3 tools/band/daily.py --clean        takes away what earlier films left behind, and does nothing else: pictures of films that stopped half way, test pictures, logs. Songs and finished films stay
 Takes the next style in turn and the next unused seed, and fills .voice_build/band/daily/<date>_<style>_<seed>/ with the song (mp3, wav, midi), its video (2560x1440), the tabs
 and youtube.txt: a draft title and description that says how the song was made: by an algorithm, in a program that AI wrote. Stopped during the video? Run it again and it goes on. Nothing is uploaded: listen first.
 used.json beside the folders remembers what was made; copy it along when you change machines."""
-import argparse, datetime, json, os, random, shutil, subprocess, sys
+import argparse, datetime, glob, json, os, random, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from compose import STYLES, FONT
 from engine import BAND, SFIZZ
@@ -55,8 +56,20 @@ def film(u):
     folder = f"{DAILY}/{u['folder']}"; name = f"{u['style']}_{u['seed']}"; print(f"Filming {u['title']}. This takes a while.", flush=True)
     subprocess.run([HERE + "/mv/film.sh", f"{folder}/{name}.wav", u["style"], str(u["seed"]), "any", "0", "all", "2560", f"{folder}/{name}.mp4"]).returncode and sys.exit("The song is ready, but the video stopped; the reason is above. Run the same command again: it goes on with the video.")
 
+def clean():
+    """Everything that making videos left behind. A film that stopped half way starts from its first picture after this."""
+    for p in glob.glob("/proc/[0-9]*/cmdline"):
+        try: line = open(p, "rb").read().split(b"\0")
+        except OSError: continue
+        if any(w.endswith((b"mv/film.sh", b"mv/film.py")) for w in line): sys.exit("A video is being made right now. Stop it first, or wait until it is ready; nothing was taken away.")
+    mv = BAND + "/mv"; gone = [q for w in (mv + "/frames/*", mv + "/*.png", mv + "/*.log", mv + "/*.part.mp4", DAILY + "/*/*.part.mp4", DAILY + "/unfinished") for q in glob.glob(w)]; size = 0
+    for q in gone:
+        size += sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(q) for f in fs) if os.path.isdir(q) else os.path.getsize(q); shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
+    print(f"Taken away: {len(gone)} files and folders, {size / 1e6:.0f} MB. Songs and finished films are still there.")
+
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--style", choices=ORDER); a.add_argument("--seed", type=int); a.add_argument("--another", action="store_true", help="one more song on the same day"); a.add_argument("--no-video", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--style", choices=ORDER); a.add_argument("--seed", type=int); a.add_argument("--another", action="store_true", help="one more song on the same day"); a.add_argument("--no-video", action="store_true"); a.add_argument("--clean", action="store_true", help="take away what earlier films left behind, and stop"); a = a.parse_args()
+    if a.clean: clean(); sys.exit()
     if not os.path.exists(FONT) or not os.path.exists(SFIZZ): sys.exit("Run tools/band/setup.sh first.")
     os.makedirs(DAILY, exist_ok=True); used = json.load(open(USED)) if os.path.exists(USED) else []; today = datetime.date.today().isoformat()
     if not a.no_video and not shutil.which("blender"): sys.exit("Blender 5.2 or later is missing: install it, or use --no-video.")

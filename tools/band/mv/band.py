@@ -1,7 +1,7 @@
 """The five students play: every hand and foot goes where the song's notes say. Grown out of solo.py, whose arms, fingers and springs these are. Inside Blender.
 Everybody is worked out standing at the origin and looking to -y; "stand" then puts them on the stage with their instrument."""
 import bisect, json, os, shutil, struct
-from looks import *
+from looks import *; import clothes
 from engine import fingering, GUITAR, BASS
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../..")); V = lambda *a: np.array(a, float); unit = lambda v: v / np.linalg.norm(v); FINGERS = ("Index", "Middle", "Ring", "Little", "Thumb"); I3 = np.eye(3)
 def turn(axis, a):
@@ -45,7 +45,7 @@ class Student:
     def __init__(self, name, song, where, yaw=0.0):
         self.name, self.song = name, song; self.on = playing(song); path = f"{ROOT}/tools/band/mv/students/{name}.vrm"; tmp = f"{bpy.app.tempdir}/{name}{os.getpid()}.glb"; before = set(bpy.data.objects); shutil.copy(path, tmp); bpy.ops.import_scene.gltf(filepath=tmp); os.remove(tmp); new = [o for o in bpy.data.objects if o not in before]
         for o in [o for o in new if o.name.startswith("Icosphere")]: new.remove(o); bpy.data.objects.remove(o)
-        pick = lambda n: next(o for o in new if o.name.split(".")[0] == n); self.rig = rig = next(o for o in new if o.type == "ARMATURE"); self.body, self.face, self.hair = pick("Body"), pick("Face"), pick("Hair"); bpy.context.view_layer.update(); W = np.array(rig.matrix_world.to_3x3()); W0 = np.array(rig.matrix_world.translation)
+        pick = lambda n: next(o for o in new if o.name.split(".")[0] == n); self.rig = rig = next(o for o in new if o.type == "ARMATURE"); self.body, self.face, self.hair = pick("Body"), pick("Face"), pick("Hair"); bpy.context.view_layer.update(); clothes.finish(name, rig, self.body, self.face); bpy.context.view_layer.update(); W = np.array(rig.matrix_world.to_3x3()); W0 = np.array(rig.matrix_world.translation)
         B = rig.data.bones; self.rest = {b.name: W @ np.array(b.head_local) + W0 for b in B}; self.tail = {b.name: W @ np.array(b.tail_local) + W0 for b in B}; self.rot = {b.name: W @ np.array(b.matrix_local.to_3x3()) for b in B}; self.parent = {b.name: b.parent.name if b.parent else None for b in B}; self.order = sorted((b.name for b in B), key=lambda b: len(B[b].parent_recursive))
         self.size = (np.linalg.norm(self.rest["J_Bip_L_LowerArm"] - self.rest["J_Bip_L_UpperArm"]) + np.linalg.norm(self.rest["J_Bip_L_Hand"] - self.rest["J_Bip_L_LowerArm"])) / .408; self.TIP = {(s, f): self.tip(f"J_Bip_{s}_{f}3") for s in "LR" for f in FINGERS}
         self.springs_of(path); self.dress(); self.stand = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(self.stand); [setattr(o, "parent", self.stand) for o in new if o.parent is None]; self.place = (where, yaw); self.stand.location = where; self.stand.rotation_euler = (0, 0, yaw); self.props = {}; self.flying = {}; self.k = __import__("random").Random(name); self.setup()
@@ -78,13 +78,14 @@ class Student:
         with open(path, "rb") as f: f.read(12); vrm = json.loads(f.read(struct.unpack("<II", f.read(8))[0]))
         node = [n.get("name") for n in vrm["nodes"]]; sp = vrm["extensions"]["VRMC_springBone"]; rest = self.rest; self.balls = []
         for c in sp["colliders"]: k, s = next(iter(c["shape"].items())); self.balls.append((node[c["node"]], gl(s["offset"]), gl(s.get("tail", s["offset"])), s["radius"]))
-        lines = [[node[j["node"]] for j in s["joints"] if node[j["node"]] in rest] for s in sp["springs"] if s["name"] == "Skirt"]; lines = [js for js in lines if js and js[0].endswith("_01")]; skirt = self.hang(lines); worn = {self.hair.vertex_groups[q.group].name for v in self.hair.data.vertices for q in v.groups if q.weight > .05}; self.chains = []
+        lines = [[node[j["node"]] for j in s["joints"] if node[j["node"]] in rest] for s in sp["springs"] if s["name"] == "Skirt"]; lines = [js for js in lines if js and js[0].endswith("_01")]; skirt = self.hang(lines); self.lifted = clothes.over_skirt(self.rig, self.body); worn = {self.hair.vertex_groups[q.group].name for v in self.hair.data.vertices for q in v.groups if q.weight > .05}; self.chains = []
         for s in sp["springs"]:
             hair = "Hair" in s["name"]; js = [node[j["node"]] for j in s["joints"]]
             if not (hair and any(j in worn for j in js) or skirt and s["name"] == "Skirt" and js[0].endswith("_01")): continue
             links = [(a, rest[b] - rest[a] if b in rest else self.tail[a] - rest[a]) for a, b in zip(js, js[1:] + [None]) if a in rest]; links = [(a, d) for a, d in links if np.linalg.norm(d) > 1e-4]; q = s["joints"][0]
             if links: self.chains.append((links, q["stiffness"] * (.22 if hair else 1), q["dragForce"] * (.6 if hair else 1) + (0 if hair else .25), q["hitRadius"], [i for g in s.get("colliderGroups") or [] for i in sp["colliderGroups"][g]["colliders"]], .10 if hair else .05))
     def hang(self, chains, most=.5):
+        if self.name in clothes.GOWN: most = .22
         o, rest = self.body, self.rest; cloth = [i for i, m in enumerate(o.data.materials) if "Bottoms" in m.name and "skirt" in m.name.lower()]; pts = {v for f in o.data.polygons if f.material_index in cloth for v in f.vertices}; mid = rest["J_Bip_C_Hips"]; M = o.matrix_world; lines = []
         for js in chains: p = [rest[b] for b in js]; lines.append((math.atan2(p[0][0] - mid[0], p[0][1] - mid[1]), js, [q[2] for q in p]))
         if not lines or not pts: return False

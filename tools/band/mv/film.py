@@ -65,10 +65,11 @@ for go in range(2000):                                                       # u
     if set(seen) == set(players) and seen.count("Lead") >= max(2, *(seen.count(n) for n in players)) and max(views) < .03: break
 print("CLOSE", go, {n: seen.count(n) for n in players}, "most hidden", round(max(views), 2), flush=True)
 sc = bpy.context.scene; sc.eevee.taa_render_samples = int(os.environ.get("BAND_SAMPLES", 16)); EVERY = int(os.environ.get("BAND_EVERY", 1)); print("FILM", name, stage.place, stage.style, crew, "shots", len(shots), [(b, round(0 if s is None else 1)) for b, s in stage.near] if "list" in args else "", flush=True)
+bpy.context.preferences.system.gl_texture_limit = os.environ.get("BAND_TEXTURES", "CLAMP_OFF"); sc.eevee.shadow_pool_size = os.environ.get("BAND_SHADOWS", "512"); sc.eevee.shadow_resolution_scale = float(os.environ.get("BAND_SHARP", 1))          # a small pool needs softer shadows, or they get stripes
 def draw(done, big, width, part="part"):
     """Draws one picture, larger than asked if big is more than width: shrinking it smooths the edges, for nearly no time on a processor. It appears under its name only when it is whole."""
     sc.render.resolution_x, sc.render.resolution_y = big, big * 9 // 16; raw = sc.render.filepath = f"{os.path.dirname(done)}/{part}_{os.path.basename(done)}"; bpy.ops.render.render(write_still=True)
-    if big != width: small = raw[:-4] + "_small.png"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf", f"scale={width}:-1:flags=area", small], check=True); os.replace(small, raw)
+    if big != width: small = raw[:-4] + "_small.png"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf", f"scale={width}:-1:flags={'area' if big > width else 'lanczos'}", small], check=True); os.replace(small, raw)
     os.replace(raw, done)
 if mode == "still":
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
@@ -83,9 +84,9 @@ elif mode == "time":
     print("DEFAULTS", e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_raytracing, e.shadow_resolution_scale); trial("default"); e.taa_render_samples = 16; trial("s16"); e.taa_render_samples = 8; trial("s8"); e.taa_render_samples = 16; e.shadow_resolution_scale = .5; trial("s16_halfshadow"); [m.__setattr__("show_render", False) for o in bpy.data.objects for m in o.modifiers if m.type == "SOLIDIFY"]; trial("s16_noline")
 elif mode == "probe":                                                       # how long pictures take on this machine, in the busiest part of the song
     b = next((b for b, c, _ in parts if c == "C"), 4) + .5; t0 = song.seconds(b * 8); [step(t0 + i / FPS, 1 / FPS) for i in range(3)]; i = 3
-    sc.render.resolution_x, sc.render.resolution_y = 3840, 2160
+    big = int(os.environ.get("BAND_BIG", 3840))
     for passes in (1, 1, 2):
-        i += 1; step(t0 + i / FPS, 1 / FPS); sc.eevee.taa_render_samples = passes; z = time.time(); draw(f"{out}/probe_{args[5]}.png", 3840, 2560); print("PROBE", passes, round(time.time() - z, 2), flush=True)
+        i += 1; step(t0 + i / FPS, 1 / FPS); sc.eevee.taa_render_samples = passes; z = time.time(); draw(f"{out}/probe_{args[5]}.png", big, 2560); print("PROBE", passes, round(time.time() - z, 2), flush=True)
     os.remove(f"{out}/probe_{args[5]}.png")
 else:
     # BAND_LEAD: seconds before the first note, when everybody stands still
