@@ -59,7 +59,7 @@ class Stage:
         PLACES[self.place](k, self.a, self.b); sc.render.engine = "BLENDER_EEVEE"; sc.view_settings.view_transform = "Standard"; sc.render.image_settings.compression = 5; w = sc.world = bpy.data.worlds.new("w"); w.use_nodes = True; g = w.node_tree.nodes["Background"]; g.inputs[0].default_value = (*SKY[self.place], 1); g.inputs[1].default_value = 1
         self.pulse = [(o.data.materials[0].node_tree.nodes["Emission"].inputs[1], o.data.materials[0].node_tree.nodes["Emission"].inputs[1].default_value, i) for i, o in enumerate(PULSE)]
         def spot(at, to, power, colour, wide=.9): l = bpy.data.lights.new("l", "SPOT"); l.energy = power; l.color = colour; l.spot_size = wide; l.spot_blend = .5; l.shadow_soft_size = .15; o = bpy.data.objects.new("l", l); sc.collection.objects.link(o); o.location = at; self.aim(o, to); return o
-        white = (1, .80, .66) if self.place == "classroom" else (1, .95, .90); self.key = spot((k.choice((-3, 3)), -7, 5), (0, 1, 1), 2600, white, 1.5); self.back = [spot((s * 5, 4.8, 4.6), (s * .5, 0, .8), 900, c, 1.2) for s, c in ((-1, self.a), (1, self.b))]
+        white = (1, .80, .66) if self.place == "classroom" else (1, .95, .90); self.key = spot((k.choice((-3, 3)), -7, 5), (0, 1, 1), 2600, white, 1.5); self.front = spot((0, -7, 3.6), (0, .2, 1.1), 1500, white, .62); self.back = [spot((s * 5, 4.8, 4.6), (s * .5, 0, .8), 900, c, 1.2) for s, c in ((-1, self.a), (1, self.b))]
         self.movers = []
         if self.place != "classroom" or not calm:
             for i, x in enumerate((-4.5, -1.5, 1.5, 4.5)):
@@ -68,7 +68,7 @@ class Stage:
     def aim(self, o, to): o.rotation_euler = (Vector(to) - o.location).to_track_quat("-Z", "Y").to_euler()
     def light(self, beat, loud, dt):
         """loud: 0 for a quiet verse, 1 for the chorus. It gets there slowly."""
-        self.level += (loud - self.level) * (1 - math.exp(-dt * 3)); e = self.level; self.key.data.energy = 2600 * (.62 + .38 * e); [setattr(o.data, "energy", 900 * (.35 + .9 * e)) for o in self.back]
+        self.level += (loud - self.level) * (1 - math.exp(-dt * 3)); e = self.level; self.key.data.energy = 2600 * (.62 + .38 * e); self.front.data.energy = (700 if self.place == "classroom" else 1900) * (.7 + .3 * e); [setattr(o.data, "energy", 900 * (.35 + .9 * e)) for o in self.back]
         for i, (o, glow, x) in enumerate(self.movers):
             t = beat * self.speed * (.5 if self.calm else 1) * math.tau / 2 + i * (1.57 if self.style == "wave" else 0); s = (-1) ** i if self.style == "cross" else 1; self.aim(o, (x * .7 + s * 2.2 * math.sin(t), -.5 + 1.2 * math.cos(t * .5), 0)); o.data.energy = 420 * e; glow.default_value = .04 + .22 * e
         for g, was, i in self.pulse: g.default_value = was * (.45 + .35 * e + .30 * e * (.5 + .5 * math.sin(beat * math.tau / 4 - i * .7)))
@@ -78,8 +78,8 @@ class Stage:
         for b, c, n in parts:
             at = 0
             while at < n:
-                d = min(n - at, 4 if self.calm or c in "IVE" else k.choice((2, 2, 4) if c == "P" else (2, 2, 2, 1, 4) if c in "CRS" else (4,))); kind = k.choice([x for x in ("push", "arc", "crane", "slide", "low", *["close"] * 5) if x != last or x == "close"]); s = k.choice((-1, 1)); solo = c == "S" and at == 0; kind = "close" if solo else kind; d = min(d, 2) if kind == "close" and not self.calm else d; last = kind; star = stars(c, k, solo); w = k.uniform(.84, 1.0)
-                self.near.append((b + at, star[0] if kind == "close" else None)); out.append((b + at, dict(push=lambda u, s=s, w=w: ((s * .9, -6.9 * w + 2.2 * u, 1.65), (0, .8, 1.35), 32), arc=lambda u, s=s, w=w: ((s * 5.6 * math.sin(-.75 + 1.1 * u) * w, -5.6 * math.cos(-.75 + 1.1 * u) * w, 1.9), (0, .8, 1.35), 32),
+                d = min(n - at, 4 if self.calm or c in "IVE" else k.choice((2, 2, 4) if c == "P" else (2, 2, 2, 1, 4) if c in "CRS" else (4,))); kind = k.choice([x for x in ("push", "arc", "crane", "slide", "low", *["close"] * 5) if x != last or x == "close"]); s = k.choice((-1, 1)); solo = c == "S" and at == 0; kind = "close" if solo else kind; d = min(d, 2) if kind == "close" and not self.calm else d; last = kind; star = stars(c, k, solo) if kind == "close" else None; w = k.uniform(.84, 1.0)
+                self.near.append((b + at, star[0] if kind == "close" else None)); out.append((b + at, dict(push=lambda u, s=s, w=w: ((s * .9, -6.9 * w + 2.2 * u, 1.65), (0, .8, 1.35), 32), arc=lambda u, s=s, w=w: ((s * 5.6 * math.sin(-.5 + .85 * u) * w, -5.6 * math.cos(-.5 + .85 * u) * w, 1.9), (0, .8, 1.35), 32),
                     crane=lambda u, s=s, w=w: ((s * 1.9, -6.0 * w, .7 + 3.0 * u), (0, .9, 1.4 - .3 * u), 30), slide=lambda u, s=s, w=w: ((s * (-2.6 + 5.2 * u), -5.1 * w, 1.5), (s * (-1.0 + 2.0 * u), .8, 1.3), 34), low=lambda u, s=s, w=w: ((s * (2.4 - 1.2 * u), -4.3 * w, .35), (0, .9, 1.7), 26),
                     close=lambda u, q=star: (q[1](u), q[2], q[3]))[kind])); at += d
         return out

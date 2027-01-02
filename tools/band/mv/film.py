@@ -11,7 +11,7 @@ lift = .4 if stage.place == "hall" else 0; up = lambda x, y: lift if -1.5 < y < 
 import band
 second, third = ("Rhythm", "Bassist") if "rhythm" in song.parts else ("Bassist", "Rhythm"); s = k.choice((-1, 1)); where = {"Lead": (-.60 * s, -.75), second: (.60 * s, -.75), third: (1.5 * s, .15), "Keys": (-1.45 * s, .2), "Drummer": (0, 1.4)}; who = dict(Lead="Rogue", Rhythm="Player", Bassist="Knight", Keys="Mage", Drummer="Barbarian")
 players = {n: getattr(band, n)(who[n], song, (x, y, up(x, y)), -math.atan2(x, 2.8)) for n, (x, y) in where.items() if not (n == "Rhythm" and "rhythm" not in song.parts)}; band.friends([*players.values()])
-crew = k.sample([d for d in TALL if d != "boss"], k.choice((4, 5, 6))); spots = k.choice((((-2.6, .1), (2.6, .1), (-2.5, 1.8), (2.5, 1.8), (-1.15, 2.7), (1.15, 2.7)), ((-2.4, -.9), (2.4, -.9), (-1.2, 2.6), (1.2, 2.6), (-2.6, 1.4), (2.6, 1.4)), ((-2.7, .7), (2.7, .7), (-1.7, 2.5), (1.7, 2.5), (0, 3.0), (2.5, -1.0))))
+crew = k.sample([d for d in TALL if d != "boss"], k.choice((4, 5, 6))); spots = k.choice((((-2.6, .1), (2.6, .1), (-2.5, 1.8), (2.5, 1.8), (-1.15, 2.7), (1.15, 2.7)), ((-3.0, .1), (3.0, .1), (-1.2, 2.6), (1.2, 2.6), (-2.6, 1.4), (2.6, 1.4)), ((-2.7, .7), (2.7, .7), (-1.7, 2.5), (1.7, 2.5), (0, 3.0), (3.0, -.2))))
 crew.sort(key=lambda d: TALL[d]); order = sorted(range(len(crew)), key=lambda i: spots[i][1]); team = [Dancer(d, (*spots[i], up(*spots[i])), -math.atan2(spots[i][0], 9), 1 if spots[i][0] <= 0 else -1) for d, i in zip(crew, order)]
 if stage.place in ("roof", "shrine", "street") and k.random() < .5: team.append(Dancer("boss", (k.choice((-3, 3, 0)), 12 if stage.place != "roof" else 11, -1.2), 0, 1)); crew.append("boss")
 half = 2 if song.bpm > 150 else 1; moves = {}
@@ -23,6 +23,28 @@ def step(t, dt):
     for i, d in enumerate(team): d.dance(beat / (4 if d.kind == "boss" else 1), moves[q, i], dt, .55 if c in "IV" or calm else 1)
     [p.show(t, dt) for p in players.values()]
     stage.light(bar * 4, loud, dt); first, path = next(s for s in reversed(shots) if s[0] <= bar); after = next((s[0] for s in shots if s[0] > bar), song.bars); stage.look(*path((bar - first) / (after - first))); stage.face(bar)
+def things():
+    """Everything that could stand in the way: (who, x, y, how wide, how high)."""
+    out = [(d, d.home.x, d.home.y, .30 + .22 * d.size * d.tall, d.home.z + d.size * d.tall) for d in team if d.kind != "boss"]
+    for n, p in players.items():
+        (x, y, z), a = p.place; at = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a)); out.append((n, x, y, .34, z + 1.58 * p.size))
+        for u, v, r, h in dict(Keys=[(0, -.35, .42, 1.0)], Drummer=[(0, -.7, .55, 1.0), (.45, -.66, .2, 1.2), (-.45, -.8, .25, 1.25)]).get(n, [(.5 * p.size, -.2, .25, 1.35)]): out.append((n, *at(u, v), r, z + h))
+    return out
+def hidden(a, b, mine):
+    """How much stands between the camera at a and what it looks at, b; 0 is a free view."""
+    bad = 0
+    for who, x, y, r, h in solid:
+        if who is mine or who == mine: continue
+        dx, dy = b[0] - a[0], b[1] - a[1]; u = max(0, min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))); away = math.hypot(a[0] + u * dx - x, a[1] + u * dy - y); line = a[2] + u * (b[2] - a[2])
+        if u < .97 and line - .22 * (1 - u) - .08 < h: bad += max(0, r + .12 - away)
+    return bad
+def free_view(path, to, mine):
+    """Walks round the person until nobody is in the way, as little as needed; if it must, it also goes higher."""
+    def moved(turn_, up_):
+        def go(u): p = path(u); x, y = p[0] - to[0], p[1] - to[1]; c, s = math.cos(turn_), math.sin(turn_); return (to[0] + x * c - y * s, to[1] + x * s + y * c, p[2] + up_)
+        return go
+    price = lambda q: sum(hidden(q(u), to, mine) for u in (0, .5, 1)); ways = [(20 * price(moved(t, h)) + abs(t) + 2 * h, t, h) for t in (0, .15, -.15, .3, -.3, .45, -.45, .6, -.6, .8, -.8, 1.0, -1.0) for h in (0, .3, .6)]; _, t, h = min(ways); return moved(t, h), price(moved(t, h))
+solid = things(); seen = []; views = []
 def star(c, k, first=False):
     """Whom the camera visits: whoever has the tune most often, the dancers about one time in four."""
     def clear(d):
@@ -30,12 +52,17 @@ def star(c, k, first=False):
         p, back = d.home, d.home.y > 2 and abs(d.home.x) < 2.5; s = 1 if p.x < 0 else -1; a = Vector((p.x + s * (.15 if back else .65), p.y - (2.5 if back else 3.0))); b = Vector((p.x, p.y)); w = b - a
         return all((Vector((x, y)) - a - w * max(0, min(1, (Vector((x, y)) - a) @ w / (w @ w)))).length > .75 or back and not wide and y < 2 for x, y, wide in [(q.home.x, q.home.y, True) for q in team if q is not d] + [(q.place[0][0], q.place[0][1], False) for q in players.values()])
     free = [d for d in team if d.kind != "boss" and clear(d)]
-    if k.random() < .26 and not first and free: d = k.choice(free); p = Vector((d.home.x, d.home.y, d.home.z + d.size * d.tall * .78)); s = 1 if p.x < 0 else -1; back = p.y > 2 and abs(p.x) < 2.5; return p, lambda u: (p.x + s * (.25 - .2 * u), p.y - 2.5, p.z + .5) if back else (p.x + s * (.9 - .5 * u), p.y - 3.0, p.z + .1), (p.x, p.y, p.z - .1), 36 if back else 42
-    n = "Lead" if first else k.choice([n for n in dict(S=["Lead"] * 4 + ["Rhythm"] * 2 + ["Drummer"], C=["Keys"] * 3 + ["Lead", "Rhythm", "Drummer", "Bassist"], R=["Rhythm", "Lead", "Drummer", "Bassist"], V=["Keys"] * 3 + ["Bassist", "Rhythm", "Lead"], P=["Keys"] * 2 + ["Drummer", "Rhythm", "Bassist"]).get(c, ["Lead", "Keys", "Rhythm"]) if n in players]); p = players[n]; (x, y, z), yaw = p.place; h = p.size; hands = k.random() < .45; s = k.choice((-1, 1)) if abs(x) < 2 else math.copysign(1, x); at = lambda a, b, c: Vector((x + a * math.cos(yaw) - b * math.sin(yaw), y + a * math.sin(yaw) + b * math.cos(yaw), z + c))
-    if n == "Drummer": to = at(0, -.3, .85 if hands else 1.05); return at(0, 0, 1.2), lambda u: at(s * (.35 - .3 * u), -2.3, 2.05 if hands else 1.9), to, 38 if hands else 42
-    if n == "Keys": to = at(0, -.20, 1.10) if hands else at(0, -.05, 1.22); return to, lambda u: at(s * (.75 - .4 * u), -1.55 if hands else -2.1, 1.8 if hands else 1.45), to, 34 if hands else 42
-    to = at(.10 * h, -.15, 1.05 * h) if hands else at(.05, -.05, 1.22 * h); return to, lambda u: at(.5 - .5 * u if s > 0 else -.2 + .5 * u, -1.35 * h if hands else -2.1 * h, 1.15 * h if hands else 1.3 * h), to, 42
-shots = stage.shots(parts, name, star); sc = bpy.context.scene; sc.eevee.taa_render_samples = 16; print("FILM", name, stage.place, stage.style, crew, "shots", len(shots), [(b, round(0 if s is None else 1)) for b, s in stage.near] if "list" in args else "", flush=True)
+    if k.random() < .26 and not first and free: d = k.choice(free); p = Vector((d.home.x, d.home.y, d.home.z + d.size * d.tall * .78)); s = 1 if p.x < 0 else -1; back = p.y > 2 and abs(p.x) < 2.5; to = (p.x, p.y, p.z - .1); path, left = free_view(lambda u: (p.x + s * (.25 - .2 * u), p.y - 2.5, p.z + .5) if back else (p.x + s * (.9 - .5 * u), p.y - 3.0, p.z + .1), to, d); views.append(left); return p, path, to, 36 if back else 42
+    n = "Lead" if first else k.choice([n for n in dict(S=["Lead"] * 4 + ["Rhythm"] * 2 + ["Drummer"], C=["Keys"] * 3 + ["Lead"] * 2 + ["Rhythm", "Drummer", "Bassist"], R=["Lead"] * 3 + ["Rhythm", "Drummer", "Bassist"], V=["Keys"] * 3 + ["Bassist", "Rhythm", "Lead"], P=["Keys"] * 2 + ["Drummer", "Rhythm", "Bassist"]).get(c, ["Lead", "Keys", "Rhythm"]) if n in players]); p = players[n]; (x, y, z), yaw = p.place; h = p.size; hands = k.random() < .45; s = k.choice((-1, 1)) if abs(x) < 2 else math.copysign(1, x); at = lambda a, b, c: Vector((x + a * math.cos(yaw) - b * math.sin(yaw), y + a * math.sin(yaw) + b * math.cos(yaw), z + c))
+    seen.append(n); show = lambda p_, path, to, lens: (p_, *(lambda f: (views.append(f[1]), f[0])[1:])(free_view(path, to, n)), to, lens)
+    if n == "Drummer": to = at(0, -.3, .85 if hands else 1.05); return show(at(0, 0, 1.2), lambda u: at(s * (.35 - .3 * u), -2.3, 2.05 if hands else 1.9), to, 38 if hands else 42)
+    if n == "Keys": to = at(0, -.20, 1.10) if hands else at(0, -.05, 1.22); return show(to, lambda u: at(s * (.75 - .4 * u), -1.55 if hands else -2.1, 1.8 if hands else 1.45), to, 34 if hands else 42)
+    to = at(.10 * h, -.15, 1.05 * h) if hands else at(.05, -.05, 1.22 * h); return show(to, lambda u: at(.5 - .5 * u if s > 0 else -.2 + .5 * u, -1.35 * h if hands else -2.1 * h, 1.15 * h if hands else 1.3 * h), to, 42)
+for go in range(2000):                                                       # until everybody has a close look, Yuna the most, and nobody is hidden
+    seen.clear(); views.clear(); shots = stage.shots(parts, f"{name}/{go}" if go else name, star)
+    if set(seen) == set(players) and seen.count("Lead") >= max(2, *(seen.count(n) for n in players)) and max(views) < .03: break
+print("CLOSE", go, {n: seen.count(n) for n in players}, "most hidden", round(max(views), 2), flush=True)
+sc = bpy.context.scene; sc.eevee.taa_render_samples = 16; print("FILM", name, stage.place, stage.style, crew, "shots", len(shots), [(b, round(0 if s is None else 1)) for b, s in stage.near] if "list" in args else "", flush=True)
 if mode == "still":
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     for b in map(float, args[5:]):
