@@ -1,7 +1,7 @@
 """The music video of a song: the five students play it and the demons dance. The song's number decides the place, who stands where, the dancers, light and camera.
   blender -b --factory-startup -P tools/band/mv/film.py -- <folder> still <style> <seed> <place or any> <bar> ...
-  blender -b --factory-startup -P tools/band/mv/film.py -- <folder> film <style> <seed> <place or any> <first bar> <seconds> <width> [share of]     pictures go to the folder; those already there are kept"""
-import os, sys, time
+  blender -b --factory-startup -P tools/band/mv/film.py -- <folder> film <style> <seed> <place or any> <first bar> <seconds> <width> [share of]     BAND_SAMPLES: smoothing passes, BAND_EVERY: 2 draws every second picture; pictures go to the folder; those already there are kept"""
+import os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + "/.."]; args = sys.argv[sys.argv.index("--") + 1:]; sys.argv = ["film"]
 import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from stage import *; from demons import *; import compose
@@ -18,9 +18,11 @@ half = 2 if song.bpm > 150 else 1; moves = {}
 for b, c, n in parts:                                                       # in the chorus they all do the same; elsewhere each does as it likes, and changes every four bars
     for q in range(0, n, 4): one = k.choice(CALM if calm else BURST if c == "C" else ROCK if c in "RSP" else CALM); [moves.__setitem__((b + q, i), one if c == "C" else k.choice(CALM if calm or c in "IV" else ROCK + BURST[:2])) for i in range(len(team))]
 def part(bar): return next(p for p in reversed(parts) if p[0] <= bar)
+alive = band.playing(song)
 def step(t, dt):
-    bar = min(song.bars - .001, t / song.seconds(8)); b, c, n = part(bar); beat = bar * 4 / half; loud = dict(I=.15, V=.3, P=.55, R=.75, S=.85, C=1, E=.5)[c] * (.5 if calm else 1); q = b + int(bar - b) // 4 * 4
-    for i, d in enumerate(team): d.dance(beat / (4 if d.kind == "boss" else 1), moves[q, i], dt, .55 if c in "IV" or calm else 1)
+    bar = max(0, min(song.bars - .001, t / song.seconds(8))); b, c, n = part(bar); beat = bar * 4 / half; loud = dict(I=.15, V=.3, P=.55, R=.75, S=.85, C=1, E=.5)[c] * (.5 if calm else 1); q = b + int(bar - b) // 4 * 4
+    on = alive(t); loud *= .4 + .6 * on
+    for i, d in enumerate(team): d.dance(beat / (4 if d.kind == "boss" else 1), moves[q, i], dt, .55 if c in "IV" or calm else 1, on)
     [p.show(t, dt) for p in players.values()]
     stage.light(bar * 4, loud, dt); first, path = next(s for s in reversed(shots) if s[0] <= bar); after = next((s[0] for s in shots if s[0] > bar), song.bars); stage.look(*path((bar - first) / (after - first))); stage.face(bar)
 def things():
@@ -62,7 +64,12 @@ for go in range(2000):                                                       # u
     seen.clear(); views.clear(); shots = stage.shots(parts, f"{name}/{go}" if go else name, star)
     if set(seen) == set(players) and seen.count("Lead") >= max(2, *(seen.count(n) for n in players)) and max(views) < .03: break
 print("CLOSE", go, {n: seen.count(n) for n in players}, "most hidden", round(max(views), 2), flush=True)
-sc = bpy.context.scene; sc.eevee.taa_render_samples = 16; print("FILM", name, stage.place, stage.style, crew, "shots", len(shots), [(b, round(0 if s is None else 1)) for b, s in stage.near] if "list" in args else "", flush=True)
+sc = bpy.context.scene; sc.eevee.taa_render_samples = int(os.environ.get("BAND_SAMPLES", 16)); EVERY = int(os.environ.get("BAND_EVERY", 1)); print("FILM", name, stage.place, stage.style, crew, "shots", len(shots), [(b, round(0 if s is None else 1)) for b, s in stage.near] if "list" in args else "", flush=True)
+def draw(done, big, width, part="part"):
+    """Draws one picture, larger than asked if big is more than width: shrinking it smooths the edges, for nearly no time on a processor. It appears under its name only when it is whole."""
+    sc.render.resolution_x, sc.render.resolution_y = big, big * 9 // 16; raw = sc.render.filepath = f"{os.path.dirname(done)}/{part}_{os.path.basename(done)}"; bpy.ops.render.render(write_still=True)
+    if big != width: small = raw[:-4] + "_small.png"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-vf", f"scale={width}:-1:flags=area", small], check=True); os.replace(small, raw)
+    os.replace(raw, done)
 if mode == "still":
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
     for b in map(float, args[5:]):
@@ -74,11 +81,18 @@ elif mode == "time":
         for _ in range(count): z = time.time(); n[0] += 1; step(t0 + n[0] / FPS, 1 / FPS); a += time.time() - z; z = time.time(); bpy.context.view_layer.update(); b += time.time() - z; z = time.time(); sc.render.filepath = f"{out}/time_{label}.png"; bpy.ops.render.render(write_still=True); c += time.time() - z
         print("TIME", label, "poses", round(a / count, 2), "meshes", round(b / count, 2), "picture", round(c / count, 2), "s", flush=True)
     print("DEFAULTS", e.taa_render_samples, e.use_shadows, e.shadow_ray_count, e.shadow_step_count, e.use_raytracing, e.shadow_resolution_scale); trial("default"); e.taa_render_samples = 16; trial("s16"); e.taa_render_samples = 8; trial("s8"); e.taa_render_samples = 16; e.shadow_resolution_scale = .5; trial("s16_halfshadow"); [m.__setattr__("show_render", False) for o in bpy.data.objects for m in o.modifiers if m.type == "SOLIDIFY"]; trial("s16_noline")
+elif mode == "probe":                                                       # how long pictures take on this machine, in the busiest part of the song
+    b = next((b for b, c, _ in parts if c == "C"), 4) + .5; t0 = song.seconds(b * 8); [step(t0 + i / FPS, 1 / FPS) for i in range(3)]; i = 3
+    sc.render.resolution_x, sc.render.resolution_y = 3840, 2160
+    for passes in (1, 1, 2):
+        i += 1; step(t0 + i / FPS, 1 / FPS); sc.eevee.taa_render_samples = passes; z = time.time(); draw(f"{out}/probe_{args[5]}.png", 3840, 2560); print("PROBE", passes, round(time.time() - z, 2), flush=True)
+    os.remove(f"{out}/probe_{args[5]}.png")
 else:
-    first, long, width = int(args[5]), float(args[6]), int(args[7]); share, of = (int(args[8]), int(args[9])) if len(args) > 9 else (0, 1); sc.render.resolution_x, sc.render.resolution_y = width, width * 9 // 16; t0 = song.seconds(first * 8); n = round(long * FPS); z = time.time()
+    # BAND_LEAD: seconds before the first note, when everybody stands still
+    first, long, width = int(args[5]), float(args[6]), int(args[7]); share, of = (int(args[8]), int(args[9])) if len(args) > 9 else (0, 1); sc.render.resolution_x, sc.render.resolution_y = width, width * 9 // 16; lead = float(os.environ.get("BAND_LEAD", 0)); t0 = song.seconds(first * 8) - lead; n = round((long + lead) * FPS); z = time.time()
     for i in range(-24, n * (share + 1) // of):
-        step(max(0, t0 + i / FPS), 1 / FPS)
+        step(max(-lead, t0 + i / FPS), 1 / FPS)
         done = f"{out}/{i:05d}.png"
-        if i >= n * share // of and not os.path.exists(done): sc.render.filepath = f"{out}/part{share}.png"; bpy.ops.render.render(write_still=True); os.replace(sc.render.filepath, done)
+        if i >= n * share // of and i % EVERY == 0 and not os.path.exists(done): draw(done, int(os.environ.get("BAND_BIG", width)), width)
         if i % 240 == 0: print("AT", i, "of", n * (share + 1) // of, flush=True)
     print("FILMED", n * (share + 1) // of - n * share // of, "frames in", round(time.time() - z), "s")

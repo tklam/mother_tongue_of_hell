@@ -36,5 +36,5 @@ if [ ! -x "$band/sfizz/build/library/bin/sfizz_render" ]; then
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 > "$band/sfizz/build.log" 2>&1 && cmake --build "$band/sfizz/build" -j "${JOBS:-4}" >> "$band/sfizz/build.log" 2>&1 || { tail -20 "$band/sfizz/build.log"; exit 1; }
 fi
 [ -f "$band/sfz/karoryfer.black-and-green-guitars/Programs/band_green_stac_b.sfz" ] || { echo "Tuning the guitars"; python3 "$here/tune_guitars.py"; }
-command -v blender >/dev/null || echo "For the videos, install Blender 5.2 or later: https://www.blender.org/download/ (a graphics card helps a lot)"
+command -v blender >/dev/null || echo "For the videos, install Blender 5.2 or later: https://www.blender.org/download/ (with a graphics card a video takes under an hour; without one the processor draws it, in up to about 9 hours)"
 echo "Ready. A song: python3 tools/band/daily.py"

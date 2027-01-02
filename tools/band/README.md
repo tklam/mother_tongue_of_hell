@@ -1,5 +1,5 @@
 # The band
-Songs for the band of the students, or of the demons. No part of the game: it needs neither Godot nor the game's files.
+Songs for the band of the students, or of the demons. No part of the game: it needs neither Godot nor the game to run; the films borrow the demons from assets/demons/
 
     tools/band/setup.sh                 # once on each machine: samples, soundfont, sfizz (2.5 GB, in .voice_build/band/)
     python3 tools/band/daily.py         # the song of the day, its video, tabs and the text for YouTube
@@ -15,6 +15,7 @@ Songs for the band of the students, or of the demons. No part of the game: it ne
 | `tune_guitars.py` | tunes each guitar sample; `setup.sh` runs it |
 | `jsong.py` | how the rock styles and `jpop` are written: the chords, tunes, form and band of Japanese songs |
 | `daily.py` | styles in turn, unused numbers only; the text for YouTube |
+| `mv/film.sh` | with a graphics card under an hour. Without one the processor draws (Blender 5.2 or later and Mesa), with the same size and shadows: it measures itself first and takes the smoothest pictures it can finish in `BAND_HOURS` (9). Stopped? The same command goes on |
 | `mv/film.py` | the music video: place, dancers, light and camera from the song's number; `film.sh` runs it and adds the sound |
 | `mv/band.py` | the five students play the song's notes; `demons.py` dance; `stage.py` places, light, camera |
 | `mv/solo.py` | Yuna plays what the tab says; `fit`, `thumbs` and `pick` search for how the hands sit |

@@ -53,7 +53,7 @@ BEFORE YOU PUBLISH
 def film(u):
     """The video of a song that is already there."""
     folder = f"{DAILY}/{u['folder']}"; name = f"{u['style']}_{u['seed']}"; print(f"Filming {u['title']}. This takes a while.", flush=True)
-    subprocess.run([HERE + "/mv/film.sh", f"{folder}/{name}.wav", u["style"], str(u["seed"]), "any", "0", "all", "2560", f"{folder}/{name}.mp4"], check=True)
+    subprocess.run([HERE + "/mv/film.sh", f"{folder}/{name}.wav", u["style"], str(u["seed"]), "any", "0", "all", "2560", f"{folder}/{name}.mp4"]).returncode and sys.exit("The song is ready, but the video stopped; the reason is above. Run the same command again: it goes on with the video.")
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--style", choices=ORDER); a.add_argument("--seed", type=int); a.add_argument("--another", action="store_true", help="one more song on the same day"); a.add_argument("--no-video", action="store_true"); a = a.parse_args()

@@ -36,8 +36,8 @@ class Dancer:
     def bend(self, j, a):
         if self.skel: b, up, was, base = self.rest[j]; b.rotation_quaternion = (base @ up.inverted() @ euler(*a) @ up @ was).to_quaternion()
         else: o, was = self.rest[j]; o.rotation_quaternion = (euler(*a) @ was).to_quaternion()
-    def dance(self, beat, move, dt, strength=1.0):
-        """beat counts from the beginning of the song; strength: small in quiet parts."""
+    def dance(self, beat, move, dt, strength=1.0, on_=1.0):
+        """beat counts from the beginning of the song; strength: small in quiet parts; on_: 0 when the music stops, and then they stand still."""
         on = beat % 1; even = int(beat // 1) % 2 == 0; dip = math.exp(-on * 4) if on < .8 else (on - .8) * 2.2; swing = math.sin(beat * math.pi) * self.side; fast = math.sin(beat * math.tau); p = {}; up = spin = tilt = 0.0; away = Vector(); bar = beat % 4
         if move == "sway": tilt = swing * .12; p = dict(spine=(0, swing * .25, swing * .14), arm_l=(0, 0, .6 + swing * .5), arm_r=(0, 0, -.6 + swing * .5), head=(0, 0, -swing * .25))
         elif move == "waltz": a = beat * math.tau / 8 * self.side; away = Vector((math.sin(a) * .3, .22 - math.cos(a) * .22, 0)); spin = math.sin(a) * .7; p = dict(arm_l=(-1.1, 0, .5), fore_l=(-1.1, 0, 0), arm_r=(-.35, 0, -1.25), fore_r=(-.25, 0, 0), head=(-.08, 0, swing * .1))
@@ -49,12 +49,13 @@ class Dancer:
         elif move == "fist": r, l = ("arm_r", "arm_l") if self.side > 0 else ("arm_l", "arm_r"); p = {r: (-2.75 + dip * .75, 0, -.12 * self.side), r.replace("arm", "fore"): (-.25 - dip * .7, 0, 0), l: (-.3, 0, .3 * self.side), l.replace("arm", "fore"): (-.9, 0, 0), "head": (-.2 + dip * .25, 0, 0), "spine": (dip * .1, 0, -.06 * self.side)}
         elif move == "stomp": tilt = swing * .10; p = dict(spine=(.18, swing * .2, 0), arm_l=(-.6 + swing * .6, 0, .5), arm_r=(-.6 - swing * .6, 0, -.5), fore_l=(-1.2, 0, 0), fore_r=(-1.2, 0, 0), head=(dip * .3, 0, -swing * .1))
         elif move == "jump": air = math.sin(on * math.pi); up = air * .20; p = dict(arm_l=(-.4, 0, 2.3 + air * .5), arm_r=(-.4, 0, -2.3 - air * .5), head=(-.15 + dip * .2, 0, 0), spine=(dip * .15, 0, 0))
+        strength *= on_; up *= on_; tilt *= on_; away *= on_; spin *= on_; fast *= on_; swing *= on_
         p = {j: tuple(x * strength for x in a) for j, a in p.items()}; knee = (.10 + dip * .34) * strength; lift = dict(stomp=.75, jump=0.0).get(move, .35) * strength
         if self.skel:
             for s, mine in (("_l", even), ("_r", not even)): k = knee + (lift * math.sin(on * math.pi) if mine else 0); p["leg" + s], p["knee" + s], p["foot" + s] = (-k, 0, 0), (k * 2, 0, 0), (-k, 0, 0)
             up -= self.tall * .47 * (1 - math.cos(knee)) / (self.tall / 2)
         elif self.legs: step = (lift + .05) * .7 * math.sin(on * math.pi); p["leg_l"], p["leg_r"] = (-step * even, 0, 0), (-step * (not even), 0, 0)
-        else: up += .18 + .12 * math.sin(beat * math.pi)                # those without legs float
+        else: up += .18 + .12 * on_ * math.sin(beat * math.pi)                # those without legs float
         p["jaw"] = (max(0, fast) * .25, 0, 0); e = 1.0 if dt <= 0 else 1 - math.exp(-dt * 14)
         for j in self.rest: old, new = self.pose.get(j, (0, 0, 0)), p.get(j, (0, 0, 0)); self.pose[j] = tuple(a + (b - a) * e for a, b in zip(old, new)); self.bend(j, self.pose[j])
         self.hop += (up - self.hop) * e; self.turn = spin if move == "spin" else self.turn % math.tau * (1 - e) + spin * e if self.turn % math.tau < math.pi else (self.turn % math.tau - math.tau) * (1 - e) + spin * e; self.lean += (tilt - self.lean) * e; self.shift += (away - self.shift) * e

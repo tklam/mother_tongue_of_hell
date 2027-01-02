@@ -25,6 +25,14 @@ def mixed(song, *keys):
             if (i < 0 or merged[i][1] <= q[0]) and (i + 1 >= len(merged) or merged[i + 1][0] >= q[0] + min(q[1], 1)): out.notes.append(q)
     return out
 
+def playing(song):
+    """A function of the time: 1 while the band plays, 0 when it stops: in the silence before a chorus, and when the last chord only rings. Heads and demons obey it."""
+    on = sorted((a, a + (2 if d > 12 else d)) for k, p in song.parts.items() if k != "voice" for a, d, *_ in p.notes); runs = []
+    for a, b in on:
+        if runs and a <= runs[-1][1] + 1.5: runs[-1][1] = max(runs[-1][1], b)
+        else: runs.append([a, b])
+    runs = [(song.seconds(a), song.seconds(b)) for a, b in runs]; return lambda t: max((smooth((t - a + .12) / .12) * (1 - smooth((t - b) / .25)) for a, b in runs), default=0)
+
 PAIRS = []                                                                     # friends who can see each other: (one, where the other is as an angle, the other, the same)
 def friends(players):
     """Finds who can look at whom without turning round."""
@@ -35,7 +43,7 @@ class Student:
     """One of the five: body, face, hair. play(t) comes from the musicians below."""
     look_at_hands = .5
     def __init__(self, name, song, where, yaw=0.0):
-        self.name, self.song = name, song; path = f"{ROOT}/tools/band/mv/students/{name}.vrm"; tmp = f"{bpy.app.tempdir}/{name}{os.getpid()}.glb"; before = set(bpy.data.objects); shutil.copy(path, tmp); bpy.ops.import_scene.gltf(filepath=tmp); os.remove(tmp); new = [o for o in bpy.data.objects if o not in before]
+        self.name, self.song = name, song; self.on = playing(song); path = f"{ROOT}/tools/band/mv/students/{name}.vrm"; tmp = f"{bpy.app.tempdir}/{name}{os.getpid()}.glb"; before = set(bpy.data.objects); shutil.copy(path, tmp); bpy.ops.import_scene.gltf(filepath=tmp); os.remove(tmp); new = [o for o in bpy.data.objects if o not in before]
         for o in [o for o in new if o.name.startswith("Icosphere")]: new.remove(o); bpy.data.objects.remove(o)
         pick = lambda n: next(o for o in new if o.name.split(".")[0] == n); self.rig = rig = next(o for o in new if o.type == "ARMATURE"); self.body, self.face, self.hair = pick("Body"), pick("Face"), pick("Hair"); bpy.context.view_layer.update(); W = np.array(rig.matrix_world.to_3x3()); W0 = np.array(rig.matrix_world.translation)
         B = rig.data.bones; self.rest = {b.name: W @ np.array(b.head_local) + W0 for b in B}; self.tail = {b.name: W @ np.array(b.tail_local) + W0 for b in B}; self.rot = {b.name: W @ np.array(b.matrix_local.to_3x3()) for b in B}; self.parent = {b.name: b.parent.name if b.parent else None for b in B}; self.order = sorted((b.name for b in B), key=lambda b: len(B[b].parent_recursive))
@@ -154,7 +162,7 @@ class Student:
     # ---------------------------------------------------- the whole body
     def trunk(self, t, hips, lean=.04, bow=0.0, look=0.0, yaw=.10, head=.42, move=1.0):
         """Hips to head, moving with the beat, and where the shoulders are."""
-        rest = self.rest; beat = t * self.song.bpm / 60 / self.half; sway = math.sin(beat * math.pi / 2 + self.off) * move; nod = abs(math.cos(beat * math.pi)) ** 2 * move; G = {}; g, to = self.glance(t); head += (max(-.95, min(.95, to)) - yaw - head) * g; X, Y, Z = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
+        rest = self.rest; beat = t * self.song.bpm / 60 / self.half; move *= self.on(t); sway = math.sin(beat * math.pi / 2 + self.off) * move; nod = abs(math.cos(beat * math.pi)) ** 2 * move; G = {}; g, to = self.glance(t); head += (max(-.95, min(.95, to)) - yaw - head) * g; X, Y, Z = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
         G["J_Bip_C_Hips"] = turn(Z, yaw + .03 * sway); G["J_Bip_C_Spine"] = turn(X, lean + bow * .5) @ G["J_Bip_C_Hips"]; G["J_Bip_C_Chest"] = turn(Y, .025 * sway) @ turn(X, bow * .5) @ G["J_Bip_C_Spine"]; G["J_Bip_C_UpperChest"] = turn(X, .03 + .02 * nod) @ G["J_Bip_C_Chest"]; G["J_Bip_C_Neck"] = turn(Z, head * .52 + .06 * look) @ turn(X, .10 - bow * .5 + .09 * nod + .03 * look) @ G["J_Bip_C_UpperChest"]; G["J_Bip_C_Head"] = turn(Z, head * .48 + .08 * look) @ turn(X, .14 - bow * .3 - .08 * (1 - look) + .12 * nod + .05 * look) @ turn(Y, -.06 + .03 * sway) @ G["J_Bip_C_Neck"]
         hips = hips + V(.012 * sway, 0, -.012 * nod); P = {"J_Bip_C_Hips": hips}
         for b in ("J_Bip_C_Spine", "J_Bip_C_Chest", "J_Bip_C_UpperChest", "J_Bip_C_Neck", "J_Bip_C_Head"): q = self.parent[b]; P[b] = P[q] + G[q] @ (rest[b] - rest[q])
@@ -170,7 +178,7 @@ class Student:
         a, x, b, y = r.choice(PAIRS); return (smooth(u / .15) * (1 - smooth((u - .7) / .2)), x if a == self.name else y) if self.name in (a, b) else (0, 0)
     def attention(self, t):
         """0: the audience, 1: the hands. Slowly from one to the other, each in their own time."""
-        u = t / 5.5 + self.off; i = math.floor(u); r = lambda i: 1.0 if __import__("random").Random(f"{self.name}{i}").random() < self.look_at_hands else 0.0; return (r(i) + (r(i + 1) - r(i)) * smooth((u - i - .88) / .12)) * (1 - self.glance(t)[0])
+        u = t / 5.5 + self.off; i = math.floor(u); r = lambda i: 1.0 if __import__("random").Random(f"{self.name}{i}").random() < self.look_at_hands else 0.0; return (r(i) + (r(i + 1) - r(i)) * smooth((u - i - .88) / .12)) * (1 - self.glance(t)[0]) * self.on(t)
     def show(self, t, dt):
         G, hips = self.play(t)
         if not self.flying: [self.springs(G, hips, t, 1 / 48) for _ in range(40)]
