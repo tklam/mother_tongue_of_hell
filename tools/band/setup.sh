@@ -30,10 +30,15 @@ fetch https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.
 samples karoryfer.black-and-green-guitars b3b3249d37dc977a1a297bd2dc053e6d9b6b805c
 samples karoryfer.big-rusty-drums f07ce00df34a46b6b08375be56fe116cf15782bc
 
-if [ ! -x "$band/sfizz/build/library/bin/sfizz_render" ]; then
+# sfizz 1.2.3 can play on before a recording is loaded, which cuts notes short, each time different ones. One more line makes it wait.
+if [ ! -x "$band/sfizz/build/library/bin/sfizz_render" ] || [ ! -f "$band/sfizz/build/.waits" ]; then
   echo "Building sfizz"; tar xzf "$band/sfizz/dl/s.tgz" -C "$band/sfizz/dl"
+  pool="$band/sfizz/dl/sfizz-1.2.3/src/sfizz/FilePool.cpp"
+  sed -i '/^void sfz::FilePool::waitForBackgroundLoading() noexcept$/{n;s/^{$/{\n    while (!filesToLoad->was_empty()) std::this_thread::sleep_for(std::chrono::microseconds(20));/}' "$pool"
+  [ "$(grep -c 'while (!filesToLoad->was_empty())' "$pool")" = 1 ] || { echo "sfizz could not be corrected"; exit 1; }
   cmake -S "$band/sfizz/dl/sfizz-1.2.3" -B "$band/sfizz/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DSFIZZ_RENDER=ON -DSFIZZ_JACK=OFF -DSFIZZ_SHARED=OFF -DSFIZZ_TESTS=OFF \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 > "$band/sfizz/build.log" 2>&1 && cmake --build "$band/sfizz/build" -j "${JOBS:-4}" >> "$band/sfizz/build.log" 2>&1 || { tail -20 "$band/sfizz/build.log"; exit 1; }
+  touch "$band/sfizz/build/.waits"
 fi
 [ -f "$band/sfz/karoryfer.black-and-green-guitars/Programs/band_green_stac_b.sfz" ] || { echo "Tuning the guitars"; python3 "$here/tune_guitars.py"; }
 command -v blender >/dev/null || echo "For the videos, install Blender 5.2 or later: https://www.blender.org/download/ (with a graphics card a video takes under an hour; without one the processor draws it, in up to about 9 hours)"

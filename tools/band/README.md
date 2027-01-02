@@ -31,3 +31,12 @@ Without a graphics card one Blender needs 3.5 to 5 GB of free memory; the script
 | `mv/solo.py` | Yuna plays what the tab says; `fit`, `thumbs` and `pick` search for how the hands sit |
 
 Samples: Karoryfer's Black And Green Guitars and Big Rusty Drums (CC0), MuseScore_General (MIT). Player: sfizz (BSD 2-Clause).
+
+## The pilot again
+"The Empty Chair" is not generated: its notes are written in `empty_chair.py`. From a fresh copy of the project:
+
+    tools/band/setup.sh                    # sounds and sfizz, in fixed versions; also corrects sfizz
+    python3 tools/band/empty_chair.py      # MIDI, tabs, wav, mp3 in .voice_build/band/empty_chair/
+    tools/band/mv/film.sh .voice_build/band/empty_chair/empty_chair.wav pilot 2 classroom 0 all 2560 "$PWD/.voice_build/band/empty_chair/empty_chair.mp4"
+
+MIDI and tabs come out the same to the byte, the sound the same to the ear. The film has the same stage, dancers and camera; Blender and the graphics card decide the last details.
