@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 NAME=gameplay SCENE=tools/record_gif.gd RATE=10 WIDE=300 COLOURS=80
-if [ "$2" = opening ]; then NAME=opening SCENE=tools/record_opening.gd RATE=8 WIDE=260 COLOURS=48; fi
+if [ "$2" = opening ]; then NAME=opening SCENE=tools/record_opening.gd RATE=6 WIDE=240 COLOURS=40; fi
 OUT="$(mktemp -d "${1:?give a folder for the pictures}/film_XXXX")"
 godot --path . --resolution 540x1170 --fixed-fps 30 -s "$SCENE" -- "$OUT"
 
